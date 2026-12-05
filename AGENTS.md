@@ -15,6 +15,20 @@ This repository is a library of film styles. Each style has a `styles/<slug>/STY
 
 **Films outside `styles/` are the user's: no LemoLab credit, no watermark.**
 
+## Current local production preference
+
+- **Narration is temporarily disabled for the user's films.** Until the user explicitly asks to turn it back on, skip all TTS, voice API/key prompts, voice dependency installs and speech-to-text checks. Keep the VieNeu integration available for later.
+- Build the video from visuals and on-screen text; music and sound effects may still be used. State "no narration" in the film's treatment. This preference takes precedence over the narration defaults below and in `DIRECTOR.md` / `TECHNIQUE.md`.
+
+## Tiêu chuẩn dựng theo video mẫu
+
+Áp dụng khi người dùng yêu cầu dựng lại hoặc bám sát **video mẫu do họ cung cấp**.
+
+1. **Đối chiếu diễn xuất theo từng cảnh.** Trước khi dựng, ghi mốc thời gian của mẫu trong `TREATMENT.md`, cùng nhân vật xuất hiện, ánh mắt, nét mặt, tư thế, cử chỉ và thời điểm phản ứng. Giữ đúng diễn biến cảm xúc và ý nghĩa hành động. Khi dùng rig VT, chuyển biểu cảm của mẫu sang mắt, miệng, đầu, vai và tay của VT. Tránh lặp một nét mặt hoặc tư thế cho các cảnh có cảm xúc khác nhau.
+2. **Lập bảng trang phục và phụ kiện theo từng vai.** Đối chiếu dáng áo quần, màu sắc, tóc hoặc mũ và phụ kiện dễ nhận ra. Khi dùng VT cho vai chính, giữ ngựa vằn khăn cam làm dấu nhận diện và bám mẫu ở các chi tiết phục trang còn lại. Cho đạo cụ xuất hiện đúng cảnh, đúng tay hoặc vị trí, và đủ rõ để người xem hiểu nó có vai trò gì. Kiểm tra tính nhất quán của trang phục và phụ kiện qua các góc quay.
+3. **Kiểm tra chuyển động cạnh mẫu.** Xem đoạn chuyển động thực tế ở ba nhịp: chuẩn bị, hành động và phản ứng. Đối chiếu hướng nhìn, mốc hành động, mức độ phản ứng, cách tay chân tiếp xúc với người hoặc vật, và độ rõ của chủ thể trong khung. Ví dụ, cảnh quần bốc cháy cần thấy nhân vật giật mình, nhìn xuống rồi phản ứng với lửa. Sửa những điểm làm sai hoặc làm mất ý cảnh trước khi xuất bản cuối.
+4. **Dựng liền mạch đến MP4 cuối.** Nếu video mẫu và yêu cầu đã đủ để xác định kịch bản, phong cách và định dạng, bắt đầu dựng theo mẫu với mặc định hợp lý cho các chi tiết còn lại. Chỉ dừng duyệt storyboard khi người dùng yêu cầu. Khi phim cần tạo giọng VieNeu, chạy `core/tts/tts_vieneu.py --check-key` bằng Python của dự án ngay từ đầu. Script tự đọc `VIENEU_API_KEY` trong môi trường hoặc `.env` ở gốc kho. Nếu thiếu khóa để tạo âm thanh mới, báo ngay để người dùng điền một lần trong `.env` và tiếp tục phần dựng có thể làm. Tự thực hiện tạo giọng, phối âm, xuất và kiểm tra MP4 cuối theo yêu cầu phim.
+
 ## Start
 
 - **Their own styles first.** If `~/lemo-my-styles/README.md` exists, read it: it lists every style the user has saved, wherever it's kept, and their own styles ([`MY-STYLES.md`](MY-STYLES.md)) count like library styles. When they name a style, look there first, then in the library.
@@ -39,7 +53,7 @@ This repository is a library of film styles. Each style has a `styles/<slug>/STY
 
 Users name a style by its gallery name in English or Chinese ("Impasto Oil Painting", "油画厚涂") or by its folder (`impasto`). Look it up in [`styles/README.md`](styles/README.md). If nothing matches clearly, show the closest two or three and ask.
 
-If the user hasn't picked a style:
+If the user hasn't picked a style and the supplied reference does not establish one:
 - Suggest two or three that fit their topic.
 - If they have their own styles, list those first, under "My styles" (in their language).
 - Show them the full list below in the chat, in the user's language only: English names (and English category names) for someone writing in English, Chinese names for someone writing in Chinese. Don't drop, merge or rename anything.
@@ -80,7 +94,7 @@ All 99 styles · 全部风格:
 
    **A style marked ✦ draws with an image generator** (its `style.json` says `"needs": ["image-generation"]`). Run `python3 core/image/gen_image.py --check` from the library root before you write the questions, next to `setup.sh`. If it fails, put its reason and the question in the same message: what will they make the images with instead (another image API or app, or their own drawings; you give them the prompts and the file names)? With no image generator at all, tell them plainly that a film in this style can't start, and offer two or three other styles that fit their topic. Never draw the characters in code as a stand-in.
 
-   Skip what their request already answers. Wait for the reply, fill every other gap with a sensible default, sum up the brief in a few lines and start. Don't come back with more questions.
+   Skip what their request already answers. If the reference establishes the brief, use the reference-film workflow above and proceed with the available material. Otherwise, wait for the reply, fill every other gap with a sensible default, sum up the brief in a few lines and start. Don't come back with more questions.
 2. **Treatment.** Write `TREATMENT.md` in the project folder (DIRECTOR.md §4), before you open the demo (an Edit & Documentary style gathers its material first: **Treatment first** above).
 3. **Look.** Render style frames or a model sheet with the real drawing code and check them against `STYLE.md` (DIRECTOR.md §5).
 4. **Storyboard, only if the user asked for it** (DIRECTOR.md §5). **Stop and wait for approval.** Otherwise don't stop.

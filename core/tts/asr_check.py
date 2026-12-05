@@ -1,9 +1,13 @@
-"""Whisper line-by-line check: python core/tts/asr_check.py lines.json voices_dir [--lang en|zh|ja|ko|auto] [--model base|small|…] [--threshold 0.92]
+"""Whisper line-by-line check: python core/tts/asr_check.py lines.json voices_dir [--lang en|vi|zh|ja|ko|auto] [--model base|small|…] [--threshold 0.92]
 Compares each line's text with its transcription (0.6 s of silence is padded on both sides first; short lines are misheard without it) and
 writes per-word timestamps to voices_dir/words.json (for lip sync and line breaks).
 A line in lines.json may carry an "asr" field that overrides the expected text (proper names, onomatopoeia, a word Whisper always hears as another).
---lang  auto (default) decides by the script: CJK characters mean zh, ja when kana make up a tenth of them or more, ko when hangul does; otherwise en
-        (so 列夫・托尔斯泰 or a stray の in a Chinese script stays zh). en requires an exact word-by-word match after dropping punctuation
+--lang  auto (default) decides by the script: CJK characters mean zh, ja when kana make up a tenth of them or more, ko when hangul does
+        (so 列夫・托尔斯泰 or a stray の in a Chinese script stays zh). Distinctive Vietnamese letters/tone marks mean vi; otherwise en.
+        Use --lang vi explicitly for Vietnamese: short phrases such as "Xin chào" have no distinctive letters.
+        vi compares Unicode words exactly after normalizing case, punctuation and combining accents; tones are preserved.
+        Vietnamese numbers are not converted: use "asr" for the expected spoken spelling when text uses digits.
+        en requires an exact word-by-word match after dropping punctuation
         and case (whole numbers 0–999 are turned into words on both sides, so "forty" and "40" match; larger numbers, years, ordinals like 3rd and
         numbers with punctuation (3.5, 1:30, 1,000, 40%) are not, so write the expected transcription in the "asr" field). zh (also ja / ko) compares
         by character, each number counting as one character with its value: 十九 and 19, 两千零二十六 and 2026, 一万九千 and 1.9万, 三点五 and 3.5,
@@ -137,10 +141,12 @@ def zh_check(a, b, threshold):
 def detect_lang(texts):
     """auto: CJK script decides, then kana mean Japanese and hangul Korean (Whisper is told the language, so Japanese must not be sent as zh).
     Kana or hangul have to be a real part of the text, a tenth of its CJK characters or more: Japanese and Korean lines are mostly kana or
-    hangul, while a Chinese script may write a name with ・ or use a single の."""
-    s = ''.join(texts)
+    hangul, while a Chinese script may write a name with ・ or use a single の. For Latin scripts only distinctive Vietnamese letters
+    select vi; shared accents in English names such as Beyoncé stay en. Use --lang vi explicitly for short Vietnamese phrases."""
+    s = unicodedata.normalize('NFC', ''.join(texts))
     cjk = len(CJK.findall(s)); latin = len(re.findall('[A-Za-z]', s))
-    if not (cjk and cjk >= 0.3 * (cjk + latin)): return 'en'
+    if not (cjk and cjk >= 0.3 * (cjk + latin)):
+        return 'vi' if re.search('[ăđơưĂĐƠƯ\u1ea0-\u1ef9]', s) else 'en'
     kana, hangul = len(KANA.findall(s)), len(HANGUL.findall(s))
     if hangul >= 0.1 * cjk and hangul >= kana: return 'ko'
     return 'ja' if kana >= 0.1 * cjk else 'zh'
@@ -153,6 +159,9 @@ def compare(want, got, lang, threshold=0.92):
         # Bare numerals on the script's side are tried whole and digit by digit (二〇二六 / 2026; 三二一 / 3、2、1)
         tries = [zh_check(zh_tokens(want, True, dd), zh_tokens(got, dec, not dec), threshold) for dd in (False, True) for dec in (True, False)]
         return next((t for t in tries if t[0]), tries[0])
+    if lang == 'vi':
+        words = lambda s: re.findall(r'\w+', unicodedata.normalize('NFC', s).casefold(), flags=re.UNICODE)
+        return words(want) == words(got), ''
     a, b = norm_en(want), norm_en(got)
     return a == b, ''
 

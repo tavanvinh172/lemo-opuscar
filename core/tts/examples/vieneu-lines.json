@@ -1,0 +1,12 @@
+[
+  {
+    "id": "intro",
+    "text": "Xin chào! Đây là giọng thuyết minh tiếng Việt cho bộ phim của bạn.",
+    "voice": "Ngọc Lan",
+    "speed": 1.0
+  },
+  {
+    "id": "next",
+    "text": "Mỗi câu được lưu thành một tệp âm thanh để đồng bộ với hình ảnh."
+  }
+]
