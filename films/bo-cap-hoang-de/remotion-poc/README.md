@@ -1,5 +1,42 @@
 # Thử nghiệm Remotion cho VT Clips
 
+## Visual Quality V3
+
+Kẹp V3 dùng `public/scorpion-light.glb` của Grab3D. Bộ ảnh dùng phương án **B · Chàm ba tông** để đọc rõ khớp, càng và đốt đuôi. A dùng hai tông tương phản. C dùng ba tông lam xám và giữ một phần độ sáng của texture gốc. Ba bản dùng cùng model, góc 3/4, viền và ánh sáng. Shader dùng góc giữa pháp tuyến và đèn chính để chọn mảng màu mờ.
+
+### Xuất lại ảnh
+
+- `npm run studio:v3` mở các composition tĩnh của V3.
+- `npm run previews:v3` render bốn góc Kẹp (1600 × 1200), ba khung bể (1080 × 1920) và ba ảnh vật liệu (1200 × 900) vào `out/duyet-hinh-v3/`. Có thể truyền ID composition và `--browser-executable=…` sau `--`.
+- `python3 tools/paint-board-v3.py` ghép `so-sanh-vat-lieu.png` từ ba ảnh vật liệu. Script dùng Pillow và Arial trên macOS.
+
+`src/art-style-kit/` gom bảng màu toon trong `materials.jsx`, viền theo mặt ngoài và nét gờ trong `outline.jsx`, hướng đèn cùng đèn cảnh trong `lighting.jsx` và camera phối cảnh/trực giao trong `camera.jsx`. V3 đặt cấu hình màu, GLB và góc quay trong `src/v3/`. Shader nhận màu, ngưỡng sáng, mức giữ texture và hướng đèn qua tham số chung.
+
+### Đối chiếu video rắn
+
+| Mốc mẫu | Kiểm tra trên V3 |
+| --- | --- |
+| 00:39 | Dải phản chiếu xiên và viền bể tạo cảm giác kính trong. Bát nước đọc được qua màu gốm và mặt nước. |
+| 00:51 | Góc toàn nhìn xéo qua bể, thấy Kẹp, cửa hang, cửa sổ và gỗ ấm. Góc cao từ đầu bể cho thấy đường từ hai càng tới cửa hang. |
+| 01:28 | Góc thấp sát đất dành phần lớn khung cho càng và mặt của Kẹp. Bóng in trên nền cho thấy điểm tiếp xúc. |
+
+So trực quan với mẫu, V3 dùng mảng màu phẳng và viền mực, với độ sáng bể gần mẫu hơn. Hạt ở càng và mép các đốt đuôi vẫn dày ở cận cảnh vì nằm trong hình học gốc. Đây là một chi tiết có thể tiết chế khi dựng lại lưới. Bốn góc nhân vật và ba bố cục là ảnh tĩnh để duyệt Art Direction.
+
+### Kiểm tra GLB và khả năng rig
+
+Grab3D ghi asset dùng **CC0 1.0**. Trang giấy phép nêu mesh và texture được tạo với Meshy, sau đó chỉnh trong Blender. Đây là asset bọ cạp cách điệu, chưa có xác nhận là bản scan của loài *Pandinus imperator*. Mã SHA-256 của tệp đã kiểm tra là `3b9f8d7df1a52d0fec6ca91d5804abbd24c82211db4eb1366ae43d97d43d2dac`. [Trang asset](https://grab3d.com/models/animals/scorpion/) · [Giấy phép và nguồn gốc](https://grab3d.com/dl/scorpion/LICENSE.txt)
+
+Blender 4.5.14 LTS nhập được một mesh gồm **400.000 tam giác**, **257.297 đỉnh**, một UV set và một material có hai texture JPEG nhúng. GLB chưa có skin, skeleton, weight hoặc clip. Sau khi gộp các đỉnh trong phạm vi 1 µm, còn **212.432 đỉnh**, **một khối liên thông**, **43.363 cạnh biên** và một cạnh thuộc hơn hai mặt. Thử Decimate ở 12% xuống **48.000 tam giác** giữ kích thước bao 124,685 × 150,211 × 53,559 mm theo trục Blender. Số đo đó chỉ xác nhận kích thước bao. Chất lượng biến dạng và silhouette của lưới đã giảm chưa được kiểm chứng.
+
+**Rig trực tiếp trên GLB nguồn không phù hợp để tái sử dụng qua nhiều tập.** Một khối liên thông đồng nghĩa chưa thể xoay từng chân, đốt đuôi hoặc ngón càng bằng cách đặt pivot vào các phần sẵn có. Hướng khả thi là dùng GLB làm mẫu gốc, dựng lưới mới cho thân và các phần cứng theo silhouette, tách các khớp và thêm đoạn nối cần biến dạng. Thử trước một chân và một càng ở các tư thế tĩnh với biên độ gập khác nhau để đánh giá đường viền và khe khớp. Nếu bước thử không giữ được chất lượng hình, hướng thay thế là dựng GLB riêng có topology và rig theo thiết kế V3.
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup \
+  --python tools/audit-kep.py -- "$PWD/public/scorpion-light.glb"
+```
+
+## Visual Quality V2
+
 Nhánh thử nghiệm Remotion + Three.js + React Three Fiber. V2 hiện là vòng look-development tĩnh, chưa chạy animation. Bộ hình gồm bốn góc Kẹp tự dựng, ba khung bể và hai GLB để so sánh chất lượng hình học/khả năng rig.
 
 ## Preview

@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "studio": "remotion studio src/review.jsx",
-    "previews": "node src/export-previews.mjs"
+    "previews": "node src/export-previews.mjs",
+    "studio:v3": "remotion studio src/v3/review.jsx",
+    "previews:v3": "node src/v3/export.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",
