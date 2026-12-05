@@ -1,3 +1,7 @@
 Tham chiếu hình ảnh: video rắn do người dùng cung cấp, xem các mốc 00:06, 00:39, 00:51, 01:08 và 01:28.
 Mô hình, vật liệu, bối cảnh và bố cục duyệt: tạo bằng mã của dự án.
 Chữ trên ảnh duyệt: Arial của hệ thống, chỉ kết xuất vào ảnh.
+
+Mô hình GLB chi tiết tĩnh dùng để so sánh: Scorpion 3D Model của Grab3D, https://grab3d.com/models/animals/scorpion/, giấy phép CC0 1.0. Bản kiểm tra V2 là bản lightweight GLB 400k tam giác. Tác giả ghi mô hình được dựng từ mesh AI và chỉnh sửa trong Blender.
+
+Mô hình GLB có rig dùng để so sánh: “Emperor Scorpion” của vinish.dev, https://vinish.dev/free-3d-models/spiders-and-scorpions/, giấy phép CC BY 4.0. Credit bắt buộc: “Emperor Scorpion” by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0.

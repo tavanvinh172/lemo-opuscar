@@ -11,7 +11,7 @@ function random(seed) {
 }
 
 function Block({p, size, color, rotation}) {
-  return <mesh position={p} rotation={rotation}><boxGeometry args={size} /><Toon color={color} /></mesh>;
+  return <mesh position={p} rotation={rotation} castShadow receiveShadow><boxGeometry args={size} /><Toon color={color} /></mesh>;
 }
 
 function Litter() {
@@ -33,7 +33,7 @@ function Litter() {
     instances.current.instanceMatrix.needsUpdate = true;
     instances.current.instanceColor.needsUpdate = true;
   }, []);
-  return <instancedMesh ref={instances} args={[undefined, undefined, count]}>
+  return <instancedMesh ref={instances} args={[undefined, undefined, count]} castShadow receiveShadow>
     <icosahedronGeometry args={[1, 0]} /><Toon color="#ffffff" />
   </instancedMesh>;
 }
@@ -94,7 +94,7 @@ function Bark() {
   return (
     <group>
       <Shadow position={[2.33,0.012,0]} width={2.9} depth={2.35} opacity={1} />
-      <mesh geometry={geometry}><Toon color="#ffffff" side={DoubleSide} vertexColors /></mesh>
+      <mesh geometry={geometry} castShadow receiveShadow><Toon color="#ffffff" side={DoubleSide} vertexColors /></mesh>
       {[4, 7, 10, 15, 19, 22].flatMap((arc) => [3, 8, 13, 18].map((row) => {
         const start = barkPoint(row-1,arc,false);
         const end = barkPoint(row+2,arc,false);
@@ -109,60 +109,37 @@ function Bark() {
 export function Terrarium({wide}) {
   return (
     <group>
-      <Block p={[0,-0.63,0]} size={[7.7,0.22,3.82]} color="#bc895e" />
-      <Block p={[0,-1.25,0]} size={[7.45,1.09,3.58]} color="#8c5740" />
-      {[-2.36,0,2.36].map((x) => (
-        <group key={x}>
-          <Block p={[x,-1.22,1.82]} size={[2.23,.91,.11]} color="#a97452" />
-          <Block p={[x+.65,-.99,1.92]} size={[.28,.056,.10]} color="#52423e" />
-        </group>
-      ))}
-      <Block p={[0,-0.23,0]} size={[7,0.45,3.19]} color="#a67754" />
-      <Block p={[0,-0.35,1.61]} size={[7.14,.18,.11]} color="#283d41" />
-      <Block p={[0,1.83,-1.63]} size={[7.14,.10,.10]} color="#365255" />
+      <Block p={[0,-0.63,0]} size={[7.7,0.22,3.82]} color="#d0a477" />
+      <Block p={[0,-0.84,0]} size={[7.45,.20,3.58]} color="#49372f" />
+      <Block p={[0,-0.23,0]} size={[7,0.45,3.19]} color="#986b4a" />
+      <Block p={[0,-0.35,1.61]} size={[7.14,.18,.11]} color="#152d35" />
+      <Block p={[0,1.83,-1.63]} size={[7.14,.10,.10]} color="#263d40" />
       {[-3.53,3.53].map((x) => (
         <group key={x}>
-          <Block p={[x,.75,-1.63]} size={[.09,2.24,.1]} color="#365255" />
-          <Block p={[x,1.83,0]} size={[.09,.10,3.27]} color="#365255" />
-          {wide && <Block p={[x,.75,1.63]} size={[.09,2.24,.10]} color="#3e5457" />}
+          <Block p={[x,.75,-1.63]} size={[.075,2.24,.10]} color="#263d40" />
+          <Block p={[x,1.83,0]} size={[.075,.10,3.27]} color="#263d40" />
+          {wide && <Block p={[x,.75,1.63]} size={[.075,2.24,.10]} color="#314d50" />}
         </group>
       ))}
-      {wide && <Block p={[0,1.83,1.63]} size={[7.14,.10,.10]} color="#3a5659" />}
+      {wide && <Block p={[0,1.83,1.63]} size={[7.14,.10,.10]} color="#314d50" />}
       {[-2.73,-2.48,.42].map((x,index) =>
         <Link key={x} start={[x,0.92+index*.1,-1.59]} end={[x+.38,1.61,-1.59]}
           radius={index===0 ? .019 : .011} color="#d6e9dc" />
       )}
-      <mesh position={[0,.83,-1.64]} renderOrder={2}>
-        <planeGeometry args={[7.03,2]} /><meshBasicMaterial transparent opacity={.09}
-          depthWrite={false} color="#b4d9d2" side={DoubleSide} />
+      <mesh position={[0,.83,-1.635]} renderOrder={2}>
+        <planeGeometry args={[7.02,2]} /><meshPhysicalMaterial color="#a5c9c7" transparent opacity={.12}
+          roughness={.09} metalness={.12} clearcoat={1} clearcoatRoughness={.04}
+          depthWrite={false} side={DoubleSide} />
+      </mesh>
+      <mesh position={[0,.83,1.635]} renderOrder={4}>
+        <planeGeometry args={[7.02,2]} /><meshPhysicalMaterial color="#a8d6d8" transparent opacity={.055}
+          roughness={.08} metalness={.2} clearcoat={1} clearcoatRoughness={.035}
+          depthWrite={false} side={DoubleSide} />
       </mesh>
       <Litter />
       <Bark />
       <Oval position={[-2.74,.07,-.94]} scale={[.31,.15,.27]} color="#886760" />
       <Oval position={[-2.47,.045,-1.10]} scale={[.21,.10,.17]} color="#a58672" />
-      <Block p={[0,-1.89,3.4]} size={[24,.16,17]} color="#bdad87" />
-      <Block p={[0,-1.71,-3.23]} size={[24,.19,.15]} color="#c3cead" />
-      <Block p={[0,4.18,-3.36]} size={[24,12,.16]} color="#accabb" />
-      <Block p={[-2.15,2.80,-3.14]} size={[3.18,2.43,.15]} color="#e1c7a4" />
-      <Block p={[-2.15,2.80,-3.04]} size={[2.96,2.20,.08]} color="#c8dcd2" />
-      <Block p={[-2.15,2.8,-2.986]} size={[.09,2.22,.035]} color="#eed6b6" />
-      <Block p={[-2.15,2.70,-2.985]} size={[2.96,.06,.035]} color="#eed6b6" />
-      <Oval position={[-2.34,2.19,-2.98]} scale={[1.35,.42,.014]} color="#abc09a" />
-      <Oval position={[-1.39,2.14,-2.949]} scale={[.64,.33,.014]} color="#8eb592" />
-      <Block p={[-2.15,1.67,-2.98]} size={[3.32,.14,.26]} color="#e6cbab" />
-      <Block p={[2.26,2.71,-3.12]} size={[1.47,.92,.09]} color="#3d5851" />
-      <Block p={[2.26,2.71,-3.063]} size={[1.25,.70,.03]} color="#c4a77b" />
-      <Oval position={[2.47,2.71,-3.029]} scale={[.13,.13,.011]} color="#d38e5d" />
-      <group position={[3.29,-.49,-.96]}>
-        <mesh position={[0,.16,0]}>
-          <cylinderGeometry args={[.20,.14,.32,16]} /><Toon color="#b16d4a" />
-        </mesh>
-        <Oval position={[0,.33,0]} scale={[.20,.021,.196]} color="#735038" />
-        {[-2,-1,0,1,2].map((index) => <Oval key={index}
-          position={[index*.065,.59+(.14-Math.abs(index)*.045),.05*(index%2)]}
-          rotation={[.27*(index%2),0,-index*.39]} scale={[.045,.32-Math.abs(index)*.026,.059]}
-          color={index%2 ? '#567b61' : '#77936a'} />)}
-      </group>
     </group>
   );
 }

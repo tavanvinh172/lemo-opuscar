@@ -2,10 +2,13 @@ import React, {useLayoutEffect} from 'react';
 import {useThree} from '@react-three/fiber';
 import {ThreeCanvas} from '@remotion/three';
 import {AbsoluteFill, Composition, registerRoot, useVideoConfig} from 'remotion';
-import {NoToneMapping} from 'three';
-import {reviewViews, terrariumView} from './camera.mjs';
+import {AgXToneMapping} from 'three';
+import {reviewViews, terrariumShots} from './camera.mjs';
 import {ScorpionModel} from './scorpion-model.jsx';
 import {Terrarium} from './stage.jsx';
+import {CinematicLighting} from './lighting.jsx';
+import {GroundingPass} from './postfx.jsx';
+import {ScorpionGLB} from './scorpion-glb.jsx';
 
 export function Camera({view}) {
   const camera = useThree((state) => state.camera);
@@ -30,22 +33,14 @@ export function Camera({view}) {
   return null;
 }
 
-function Lights({studio = false}) {
-  return <>
-    <ambientLight intensity={studio ? 1.15 : 1.25} color={studio ? '#e6e8ef' : '#e2f3ea'} />
-    <directionalLight position={[-3.5,7,3]} intensity={2.50} color={studio ? '#ffe5d0' : '#ffe0b9'} />
-    <directionalLight position={[5,3,-5]} intensity={0.68} color="#c8e1f4" />
-  </>;
-}
-
 function SubjectSheet({view}) {
   const {width,height}=useVideoConfig();
   return <AbsoluteFill>
-    <ThreeCanvas width={width} height={height} orthographic dpr={1}
-      gl={{antialias:true,toneMapping:NoToneMapping}}>
+    <ThreeCanvas width={width} height={height} orthographic dpr={1.15} shadows
+      gl={{antialias:true,toneMapping:AgXToneMapping,toneMappingExposure:1.05}}>
       <color attach="background" args={['#ede5d4']} />
       <Camera view={view} />
-      <Lights studio />
+      <CinematicLighting portrait />
       <ScorpionModel shadows={!view.up && view.id === 'KepThreeQuarter'} />
     </ThreeCanvas>
     <div style={{position:'absolute',top:67,left:73,color:'#263641',font:'800 70px Arial,sans-serif'}}>Kẹp</div>
@@ -53,19 +48,38 @@ function SubjectSheet({view}) {
   </AbsoluteFill>;
 }
 
-function LookFrame() {
+function TankReview({shot}) {
   const {width,height}=useVideoConfig();
   return <AbsoluteFill>
-    <ThreeCanvas width={width} height={height} dpr={1}
-      gl={{antialias:true,toneMapping:NoToneMapping}}>
-      <color attach="background" args={['#a0c0af']} />
-      <Camera view={terrariumView} />
-      <Lights />
+    <ThreeCanvas width={width} height={height} dpr={1} shadows
+      gl={{antialias:true,toneMapping:AgXToneMapping,toneMappingExposure:1.08}}>
+      <color attach="background" args={['#536961']} />
+      <fog attach="fog" args={['#536961',10,24]} />
+      <Camera view={shot} />
+      <CinematicLighting />
       <Terrarium wide />
-      <group position={[-.72,0,.19]} rotation={[0,.15,0]} scale={.83}>
+      <group position={[-.48,0,.19]} rotation={[0,.15,0]} scale={1.08}>
         <ScorpionModel />
       </group>
+      <GroundingPass />
     </ThreeCanvas>
+    <div style={{position:'absolute',inset:0,pointerEvents:'none',background:'radial-gradient(ellipse at 50% 48%, transparent 46%, rgba(10,17,21,.30) 100%)'}} />
+    <div style={{position:'absolute',left:56,bottom:70,color:'#f4e7cf',font:'700 38px Arial,sans-serif',letterSpacing:2,textShadow:'0 2px 12px #14231f'}}>{shot.label}</div>
+  </AbsoluteFill>;
+}
+
+function GLBAssessment({view, asset, scale, caption}) {
+  const {width,height}=useVideoConfig();
+  return <AbsoluteFill>
+    <ThreeCanvas width={width} height={height} orthographic dpr={1.15} shadows
+      gl={{antialias:true,toneMapping:AgXToneMapping,toneMappingExposure:1.0}}>
+      <color attach="background" args={['#ede5d4']} />
+      <Camera view={view} />
+      <CinematicLighting portrait />
+      <ScorpionGLB asset={asset} scale={scale} />
+    </ThreeCanvas>
+    <div style={{position:'absolute',top:67,left:73,color:'#263641',font:'800 65px Arial,sans-serif'}}>GLB · so sánh</div>
+    <div style={{position:'absolute',bottom:64,left:74,color:'#415563',font:'600 36px Arial,sans-serif'}}>{caption}</div>
   </AbsoluteFill>;
 }
 
@@ -73,7 +87,12 @@ function ReviewRoot() {
   return <>
     {reviewViews.map((view) => <Composition key={view.id} id={view.id} component={SubjectSheet}
       durationInFrames={1} fps={24} width={1600} height={1200} defaultProps={{view}} />)}
-    <Composition id="BeNuoi" component={LookFrame} durationInFrames={1} fps={24} width={1080} height={1920} />
+    {terrariumShots.map((shot) => <Composition key={shot.id} id={shot.id} component={TankReview}
+      durationInFrames={1} fps={24} width={1080} height={1920} defaultProps={{shot}} />)}
+    <Composition id="KepGLB" component={GLBAssessment} durationInFrames={1} fps={24}
+      width={1600} height={1200} defaultProps={{view:reviewViews[3],asset:'scorpion-light.glb',scale:17,caption:'Không rig · CC0 · 400k tam giác'}} />
+    <Composition id="KepGLBRigged" component={GLBAssessment} durationInFrames={1} fps={24}
+      width={1600} height={1200} defaultProps={{view:reviewViews[3],asset:'emperor-scorpion-rigged.glb',scale:9.5,caption:'Có rig · CC BY 4.0 · Idle / Walk / Strike'}} />
   </>;
 }
 

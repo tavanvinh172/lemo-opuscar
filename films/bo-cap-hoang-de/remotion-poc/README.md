@@ -1,24 +1,38 @@
 # Thử nghiệm Remotion cho VT Clips
 
-Thử nghiệm một cảnh Kẹp đi vào hang bằng Remotion, Three.js và React Three Fiber. Giai đoạn này gồm bốn góc kiểm tra nhân vật và một khung bể dọc để duyệt chất lượng hình ảnh. Việc dựng chuyển động tiếp tục sau khi duyệt.
+Nhánh thử nghiệm Remotion + Three.js + React Three Fiber. V2 hiện là vòng look-development tĩnh, chưa chạy animation. Bộ hình gồm bốn góc Kẹp tự dựng, ba khung bể và hai GLB để so sánh chất lượng hình học/khả năng rig.
 
-## Xem và xuất ảnh tĩnh
+## Preview
 
-Từ thư mục chứa file này, chạy `npm ci`. Dùng `npm run studio` để mở Remotion Studio. Dùng `npm run previews` để xuất năm ảnh PNG vào `out/duyet-hinh/`. Trên máy có Chromium riêng, có thể thêm `-- --browser-executable=/duong/dan/toi/chromium` vào lệnh xuất ảnh.
+Ảnh ở `out/duyet-hinh-v2/`:
 
-Các khung nhân vật có kích thước 1600 × 1200. Khung bể có kích thước 1080 × 1920. Tất cả được kết xuất trực tiếp từ cảnh 3D.
+- `kep-truoc.png`, `kep-ben.png`, `kep-tren.png`, `kep-3-4.png`: Kẹp tự dựng, 1600 × 1200.
+- `be-toan-canh.png`, `be-trung-canh.png`, `be-can-canh.png`: bể dọc, 1080 × 1920.
+- `kep-glb-static.png`: model chi tiết cao, 400k tam giác, CC0, không rig.
+- `kep-glb-rigged.png`: model 10k tam giác, có rig và clip Idle / Walk / Strike, CC BY 4.0.
+- `character-contact-v2.jpg`, `terrarium-contact-v2.jpg`: bảng tổng hợp để duyệt nhanh.
 
-## Mã nguồn
+Chạy `npm ci`, `npm run studio` để mở Remotion Studio. Chạy `npm run previews` để xuất lại chín ảnh tĩnh. Có thể thêm `-- --browser-executable=/đường/dẫn/chromium` nếu cần chỉ định Chromium.
+
+## Phán định look-dev V2
+
+Video rắn mẫu được xem ở 00:06, 00:39, 00:51, 01:08 và 01:28. Bản tự dựng nay có cấu trúc gần *Pandinus imperator*, càng lớn, vỏ đen ánh xanh, toon-band shader, rim light, silhouette stroke, shadow map, contact shadows và GTAO. Bể gom lại quanh nền đất, kính và vỏ cây; máy có góc rộng, trung và cận riêng.
+
+So trực tiếp, Kẹp tự dựng vẫn bóng kiểu vật liệu 3D hơn các mảng toon phẳng trong video mẫu; các khớp chân và tấm đuôi còn hơi cơ khí. Khung bể có chiều sâu và ánh kính nhưng nền hậu cảnh còn trống. Model GLB tĩnh có chi tiết sinh học/càng tốt nhất nhưng không rig nên chưa thể dùng cho cảnh đi bộ. Model GLB có rig tiện cho chuyển động xác định theo frame hơn, nhưng bản xem hiện tại có silhouette thô và tối hơn hướng mẫu. V2 vì vậy là bộ so sánh để duyệt art direction, chưa phải dấu xác nhận chuyển sang animation.
+
+## Module
 
 | File | Vai trò |
 | --- | --- |
-| [scorpion-model.jsx](src/scorpion-model.jsx) | Hình khối chitin, mai, càng, chân và đuôi mới cho Kẹp. |
-| [scorpion-rig.mjs](src/scorpion-rig.mjs) | Điểm khớp ở tư thế kiểm tra, theo cùng một hệ trục và đơn vị. |
-| [materials.jsx](src/materials.jsx) | Thang sáng tối toon, hình khối dùng chung và bóng tiếp xúc. |
-| [stage.jsx](src/stage.jsx) | Bể, nội thất, nền và vỏ cây. |
-| [camera.mjs](src/camera.mjs) | Bốn góc chuẩn để duyệt nhân vật và góc dọc của bể. |
-| [review.jsx](src/review.jsx) | Năm composition ảnh tĩnh. |
+| [scorpion-model.jsx](src/scorpion-model.jsx) | Model custom mesh của Kẹp. |
+| [scorpion-rig.mjs](src/scorpion-rig.mjs) | Tư thế nghỉ và điểm khớp theo hệ trục chung. |
+| [scorpion-glb.jsx](src/scorpion-glb.jsx) | Ranh giới loader tái sử dụng cho model GLB tĩnh hoặc có rig. |
+| [materials.jsx](src/materials.jsx) | Toon bands, specular shell, outline, bóng tiếp xúc và màu dùng chung. |
+| [lighting.jsx](src/lighting.jsx) | Key, rim, fill, hemisphere light và shadow-map settings. |
+| [postfx.jsx](src/postfx.jsx) | GTAO → OutputPass trong EffectComposer cho khung bể. |
+| [stage.jsx](src/stage.jsx) | Kính, bể, nền đất, rác nền và vỏ cây custom mesh. |
+| [camera.mjs](src/camera.mjs) | Bốn góc duyệt Kẹp và ba góc bối cảnh. |
+| [review.jsx](src/review.jsx) | Remotion compositions ảnh tĩnh tách biệt. |
+| [VISUAL-QUALITY-V2.md](VISUAL-QUALITY-V2.md) | Đối chiếu art direction, nguồn hình thái và quyết định renderer. |
 
-Video rắn mẫu được dùng để đối chiếu cách gom mảng sáng tối, độ mảnh của viền, mức độ nhìn xuyên qua bể và cách đặt chủ thể trong góc cận. Khung duyệt ưu tiên kính đọc được qua khung và vệt phản chiếu, nền đất ấm và môi trường bạc hà. Kẹp có mai trước, thân nhiều tấm, đuôi năm đốt, hai càng và tám chân đi. Bản này dùng mô hình làm bằng mã để có thể chỉnh hình và điểm khớp trực tiếp trong dự án.
-
-Sau khi duyệt, module chuyển động sẽ trả về trạng thái của rig từ số khung hình. Bản kiểm tra tiếp theo sẽ đối chiếu Studio với MP4, kiểm tra các điểm đặt chân ở góc thấp và đo riêng thời gian nạp cảnh, render và mã hóa với cấu hình được ghi lại. [Treatment đoạn thử](TREATMENT.md)
+GLB đối chiếu được giữ riêng trong `public/` và ghi license trong `CREDITS`. Chỉ model rigged mới có skeleton/animation; model chi tiết cao là một mesh tĩnh lớn. Lựa chọn model dùng cho phim cần cân bằng chất lượng silhouette và chuyển động tự nhiên trước khi dựng shot animation.

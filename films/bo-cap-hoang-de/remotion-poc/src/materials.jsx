@@ -15,6 +15,29 @@ export function Toon({color, ...props}) {
   return <meshToonMaterial color={color} gradientMap={toonGradient} {...props} />;
 }
 
+const shellProgram = (shader) => {
+  shader.fragmentShader = shader.fragmentShader.replace(
+    'vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular + reflectedLight.indirectSpecular + totalEmissiveRadiance;',
+    `vec3 diffuseLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
+    float diffuseLevel = dot(diffuseLight, vec3(0.2126, 0.7152, 0.0722));
+    float albedoLevel = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+    float illumination = diffuseLevel / max(albedoLevel, 0.025);
+    float toonLevel = illumination < 0.62 ? 0.56 : (illumination < 1.35 ? 0.82 : 1.0);
+    vec3 bandedDiffuse = diffuseLight * toonLevel;
+    vec3 outgoingLight = bandedDiffuse + reflectedLight.directSpecular + reflectedLight.indirectSpecular + totalEmissiveRadiance;`,
+  );
+};
+
+export function Shell({color = '#101820', ...props}) {
+  return <meshPhongMaterial color={color} specular="#435a6b" shininess={120}
+    onBeforeCompile={shellProgram} customProgramCacheKey={() => 'vt-shell-toon-specular-v2'} {...props} />;
+}
+
+export function ShellRidge({color = '#5c7180', ...props}) {
+  return <meshPhongMaterial color={color} specular="#a8d2e6" shininess={180}
+    onBeforeCompile={shellProgram} customProgramCacheKey={() => 'vt-shell-ridge-v2'} {...props} />;
+}
+
 export function Oval({position, scale, color, rotation, outline = false}) {
   return (
     <group position={position} scale={scale} rotation={rotation}>

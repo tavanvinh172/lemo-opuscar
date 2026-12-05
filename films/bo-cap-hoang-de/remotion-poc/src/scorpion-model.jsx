@@ -1,13 +1,12 @@
 import React, {useMemo} from 'react';
 import {BackSide, BufferGeometry, CatmullRomCurve3, Float32BufferAttribute, Vector3} from 'three';
-import {Oval, Shadow, Toon} from './materials.jsx';
+import {Oval, Shadow, Shell, Toon} from './materials.jsx';
 import {restRig} from './scorpion-rig.mjs';
 
 const ink = '#1c232b';
-const shell = '#405365';
-const ridge = '#66828c';
-const joint = '#38313a';
-const accent = '#675660';
+const shell = '#111d28';
+const ridge = '#506d7c';
+const accent = '#82705a';
 const upwards = new Vector3(0,1,0);
 const fallback = new Vector3(0,0,1);
 
@@ -51,7 +50,7 @@ function sculptSweep(points, radii, samples = 22, sides = 18) {
   return geo;
 }
 
-function Sculpt({points, radii, color, stroke = 0.007, samples, sides}) {
+function Sculpt({points, radii, color, stroke = 0.008, samples, sides, lustre = true}) {
   const [geometry, outline] = useMemo(() => {
     const geo = sculptSweep(points, radii, samples, sides);
     if (!stroke) return [geo,null];
@@ -64,80 +63,113 @@ function Sculpt({points, radii, color, stroke = 0.007, samples, sides}) {
     return [geo,hull];
   }, [points,radii,stroke,samples,sides]);
   return <group>
-    <mesh geometry={geometry}><Toon color={color} /></mesh>
+    <mesh geometry={geometry} castShadow receiveShadow>{lustre ? <Shell color={color} /> : <Toon color={color} />}</mesh>
     {outline && <mesh geometry={outline}><meshBasicMaterial color="#202631" side={BackSide} /></mesh>}
   </group>;
 }
 
 function Abdomen() {
   return <group>
-    <Sculpt points={[[-.74,.31,0],[-.42,.31,0],[-.02,.32,0],[.38,.33,0],[.61,.32,0]]}
-      radii={[[.036,.074],[.099,.253],[.105,.320],[.112,.28],[.063,.163]]} color={ink} />
-    {[.31,.355,.369,.35,.316,.266].map((width,i) => {
-      const x=.16-i*.143;
-      const y=.382-i*.009;
+    <Sculpt points={[[-.78,.31,0],[-.48,.32,0],[-.10,.33,0],[.25,.34,0],[.56,.33,0]]}
+      radii={[[.036,.09],[.125,.274],[.155,.355],[.153,.34],[.087,.22]]} color={ink} stroke={0.002} />
+    {Array.from({length:7},(_,i) => {
+      const width=.31 + Math.sin((i/6)*Math.PI)*.042;
+      const x=.30-i*.158;
+      const y=.398-i*.006;
       return <group key={i}>
-        <Sculpt points={[[x-.13,y,0],[x-.04,y+.019,0],[x+.052,y+.008,0],[x+.084,y-.016,0]]}
-          radii={[[.070,width*.86],[.129-i*.010,width],[.105-i*.009,width*.96],[.050,width*.78]]}
-          color={i%2 ? '#45596a' : '#4d6273'} stroke={.005} />
-        <Sculpt points={[[x-.065,y+.106-i*.009,-width*.60],[x-.038,y+.137-i*.010,0],[x-.065,y+.106-i*.009,width*.60]]}
-          radii={[[.003,.005],[.012,.014],[.003,.005]]} color={ridge} stroke={0} />
+        <Sculpt points={[[x-.142,y-.018,0],[x-.07,y+.011,0],[x+.055,y+.009,0],[x+.145,y-.026,0]]}
+          radii={[[.046,width*.82],[.108,width],[.111,width*.98],[.043,width*.76]]}
+          color={i%2 ? '#172632' : '#203443'} stroke={.002} />
+        <Sculpt points={[[x-.067,y+.094,-width*.72],[x-.023,y+.116,0],[x-.067,y+.094,width*.72]]}
+          radii={[[.002,.003],[.009,.012],[.002,.003]]} color={ridge} stroke={0} />
       </group>;
     })}
-    <Sculpt points={[[.06,.34,0],[.25,.354,0],[.47,.362,0],[.59,.328,0],[.65,.30,0]]}
-      radii={[[.070,.24],[.159,.329],[.134,.285],[.082,.224],[.029,.132]]} color={shell} />
-    <Sculpt points={[[.12,.467,0],[.30,.502,0],[.51,.447,0]]}
-      radii={[[.010,.125],[.023,.203],[.005,.120]]} color={ridge} stroke={0} />
-    {[-1,1].map((side) => <group key={side}>
-      <Oval position={[.397,.501,side*.050]} scale={[.023,.014,.020]} color="#171f27" />
-      <Oval position={[.404,.512,side*.048]} scale={[.006,.004,.006]} color="#d5a27a" />
-      <Oval position={[.552,.414,side*.176]} scale={[.016,.011,.014]} color="#222c32" />
-      <Oval position={[.592,.390,side*.151]} scale={[.012,.010,.011]} color="#222c32" />
+  </group>;
+}
+
+function Pectines() {
+  return <group>
+    {[-1,1].map(side => <group key={side}>
+      <Sculpt points={[[-.20,.16,side*.12],[-.22,.105,side*.25],[-.26,.073,side*.37]]}
+        radii={[[.025,.018],[.020,.016],[.012,.012]]} color="#947b57" stroke={.002} />
+      {Array.from({length:9},(_,i) => <Sculpt key={i}
+        points={[[-.20,.12,side*(.22+i*.019)],[-.245,.084,side*(.24+i*.019)],[-.295,.034,side*(.245+i*.019)]]}
+        radii={[[.009,.009],[.007,.007],[.002,.003]]} color={i%2 ? '#9b845f' : '#c4a875'} stroke={0} />)}
     </group>)}
+  </group>;
+}
+
+function Carapace() {
+  return <group>
+    <Sculpt points={[[.31,.33,0],[.43,.355,0],[.64,.36,0],[.83,.33,0],[.94,.287,0]]}
+      radii={[[.095,.20],[.194,.31],[.203,.37],[.147,.34],[.05,.18]]} color="#172a38" stroke={.003} samples={36} sides={28} />
+    {[-1,1].map(side => <group key={side}>
+      <Oval position={[.77,.405,side*.22]} scale={[.026,.018,.026]} color="#060d13" />
+      <Oval position={[.784,.414,side*.226]} scale={[.008,.006,.007]} color="#d6e5e5" />
+      {[0,1,2].map(i => <Oval key={i} position={[.855+i*.022,.32,side*(.24+i*.015)]}
+        scale={[.009,.007,.009]} color="#17232d" />)}
+    </group>)}
+    <Sculpt points={[[.90,.225,-.04],[.99,.185,0],[.91,.207,.04]]}
+      radii={[[.026,.032],[.032,.035],[.02,.025]]} color="#705648" stroke={.002} />
+    {[-1,1].map(side => <Sculpt key={side}
+      points={[[.94,.184,side*.015],[1.005,.155,side*.045],[1.075,.13,side*.05]]}
+      radii={[[.021,.018],[.015,.015],[.003,.006]]} color="#29242a" stroke={.001} />)}
   </group>;
 }
 
 function Leg({leg}) {
   const {shoulder,knee,ankle,toe} = leg;
+  const side = Math.sign(shoulder[2]) || 1;
+  const bendA = [shoulder[0]*.56+knee[0]*.44,shoulder[1]*.56+knee[1]*.44+.035,shoulder[2]*.52+knee[2]*.48+side*.035];
+  const bendB = [knee[0]*.56+ankle[0]*.44,knee[1]*.56+ankle[1]*.44-.032,knee[2]*.52+ankle[2]*.48+side*.025];
   return <group>
-    <Sculpt points={[shoulder,knee]} radii={[[.043,.042],[.074,.060],[.044,.040]]} color={shell} stroke={.004} />
-    <Sculpt points={[knee,ankle]} radii={[[.042,.042],[.045,.047],[.025,.024]]} color="#485867" stroke={.004} />
-    <Sculpt points={[ankle,toe]} radii={[[.025,.022],[.015,.017],[.008,.012]]} color={ink} stroke={.003} />
-    <Oval position={knee} scale={[.044,.039,.043]} color={accent} />
+    <Oval position={shoulder} scale={[.062,.041,.061]} color="#0b151d" />
+    <Sculpt points={[shoulder,bendA,knee]} radii={[[.050,.047],[.066,.058],[.054,.046]]} color="#233844" stroke={.005} samples={24} sides={18} />
+    <Sculpt points={[knee,bendB,ankle]} radii={[[.047,.040],[.039,.035],[.026,.024]]} color="#192a34" stroke={.004} samples={22} sides={16} />
+    <Sculpt points={[ankle,toe]} radii={[[.022,.020],[.013,.014],[.004,.008]]} color="#111d26" stroke={.001} samples={14} sides={12} />
+    <Oval position={knee} scale={[.034,.028,.034]} color="#4b5c67" />
   </group>;
 }
 
 function Claw({claw}) {
   const {side,shoulder,elbow,wrist} = claw;
   const z = (value) => side * value;
-  const start = [1.006,.205,z(.50)];
+  const start = [1.005,.205,z(.52)];
   return <group>
-    <Sculpt points={[shoulder,elbow,wrist]} radii={[[.061,.054],[.090,.092],[.066,.071]]} color={shell} />
-    <Sculpt points={[wrist,[.90,.211,z(.505)],[1.09,.201,z(.519)],[1.20,.189,z(.513)]]}
-      radii={[[.061,.073],[.125,.169],[.105,.171],[.036,.092]]} color="#435363" stroke={.009} />
-    <Sculpt points={[[.822,.281,z(.482)],[1.003,.317,z(.504)],[1.145,.274,z(.529)]]}
-      radii={[[.009,.046],[.022,.111],[.008,.038]]} color="#607585" stroke={0} />
-    <Sculpt points={[start,[1.23,.183,z(.635)],[1.39,.145,z(.632)],[1.47,.124,z(.549)]]}
-      radii={[[.057,.051],[.062,.073],[.040,.052],[.005,.010]]} color={shell} />
-    <Sculpt points={[start,[1.19,.189,z(.389)],[1.34,.154,z(.364)],[1.43,.130,z(.456)]]}
-      radii={[[.057,.049],[.064,.067],[.039,.042],[.006,.010]]} color="#4a5c6b" />
-    {[0,1,2].map((i) => <Oval key={i} position={[1.22+i*.049,.181-i*.012,z(.558+i*.008)]}
-      scale={[.018,.014,.016]} color={ink} />)}
+    <Sculpt points={[shoulder,elbow,wrist]} radii={[[.066,.058],[.104,.102],[.082,.078]]} color="#263b49" stroke={.002} samples={28} sides={20} />
+    <Sculpt points={[wrist,[.91,.224,z(.515)],[1.10,.220,z(.52)],[1.31,.191,z(.52)]]}
+      radii={[[.074,.086],[.195,.235],[.177,.257],[.074,.164]]} color="#111d28" stroke={.004} samples={40} sides={30} />
+    <Sculpt points={[start,[1.34,.188,z(.70)],[1.52,.145,z(.69)],[1.63,.128,z(.545)],[1.66,.12,z(.49)]]}
+      radii={[[.058,.058],[.071,.078],[.047,.065],[.020,.030],[.002,.005]]} color="#1d303d" stroke={.002} samples={36} sides={22} />
+    <Sculpt points={[start,[1.34,.18,z(.34)],[1.52,.146,z(.33)],[1.63,.128,z(.465)],[1.66,.12,z(.49)]]}
+      radii={[[.056,.058],[.065,.076],[.044,.060],[.018,.028],[.002,.005]]} color="#172731" stroke={.002} samples={36} sides={22} />
+    <Sculpt points={[[1.30,.258,z(.52)],[1.45,.216,z(.52)],[1.58,.16,z(.51)],[1.64,.12,z(.49)]]}
+      radii={[[.003,.028],[.010,.036],[.012,.025],[.001,.005]]} color="#92b0bf" stroke={0} samples={24} sides={14} />
+    {Array.from({length:5},(_,i) => <Oval key={i} position={[1.24+i*.038,.201-i*.014,z(.63+i*.009)]}
+      scale={[.011,.009,.012]} color="#192832" />)}
   </group>;
 }
 
 function Tail({points}) {
   const cap = points.at(-1);
   return <group>
+    <Sculpt points={points} radii={points.map((_,i) => {
+      const r=.118-i*.012;
+      return [r,r*.88];
+    })} color="#101922" stroke={.003} samples={54} sides={20} />
     {points.slice(1).map((end,i) => {
       const start = points[i];
-      const radius = .136-i*.015;
-      const mid = start.map((v,n) => (v+end[n])/2 + (n===1 ? .016 : 0));
-      return <Sculpt key={i} points={[start,mid,end]} radii={[[radius*.7,radius*.74],[radius,radius],[radius*.60,radius*.65]]}
-        color={i%2 ? '#485a66' : shell} stroke={.006} />;
+      const radius = .172-i*.018;
+      const mid = start.map((v,n) => (v+end[n])/2 + (n===1 ? .018 : 0));
+      return <group key={i}>
+        <Sculpt points={[start,mid,end]} radii={[[radius*.72,radius*.76],[radius,radius],[radius*.64,radius*.70]]}
+          color={i%2 ? '#1a2b36' : '#263c49'} stroke={.003} samples={24} sides={20} />
+        <Sculpt points={[[mid[0]-.016,mid[1]+radius*.78,mid[2]],[mid[0],mid[1]+radius*.95,mid[2]],[mid[0]+.018,mid[1]+radius*.78,mid[2]]]}
+          radii={[[.003,.005],[.006,.013],[.003,.005]]} color="#7393a0" stroke={0} samples={12} sides={12} />
+      </group>;
     })}
     <Sculpt points={[cap,[-.96,1.20,.111],[-.85,1.113,.117],[-.867,1.02,.12]]}
-      radii={[[.058,.055],[.071,.072],[.041,.036],[.006,.008]]} color={ink} />
+      radii={[[.080,.073],[.086,.078],[.047,.041],[.004,.008]]} color="#172531" stroke={.003} samples={26} sides={20} />
   </group>;
 }
 
@@ -146,6 +178,8 @@ export function ScorpionModel({rig = restRig, shadows = true}) {
     {shadows && <Shadow position={[.04,.008,0]} width={2.85} depth={1.52} opacity={.84} />}
     {rig.legs.map((leg) => <Leg key={leg.id} leg={leg} />)}
     <Abdomen />
+    <Carapace />
+    <Pectines />
     {rig.claws.map((claw) => <Claw key={claw.side} claw={claw} />)}
     <Tail points={rig.tail} />
   </group>;
