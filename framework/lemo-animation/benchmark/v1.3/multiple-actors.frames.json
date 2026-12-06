@@ -1,0 +1,41 @@
+{
+  "id": "MultipleActors",
+  "width": 960,
+  "height": 640,
+  "fps": 24,
+  "frames": 72,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "bundleSeconds": 4.972953041999999,
+  "wallSeconds": 11.519939208,
+  "samples": [
+    {
+      "frame": 0,
+      "direct": "43cb9ab086d6c79c633cf06b8de3c4b99f5f9464f691e0bfb7782b67ea5f0ee7",
+      "sequential": "43cb9ab086d6c79c633cf06b8de3c4b99f5f9464f691e0bfb7782b67ea5f0ee7",
+      "parallel": "43cb9ab086d6c79c633cf06b8de3c4b99f5f9464f691e0bfb7782b67ea5f0ee7"
+    },
+    {
+      "frame": 35,
+      "direct": "8a963400d35bce10cb068ad139d487e8f94e9b74bf5e729a53b241bfbdcb2766",
+      "sequential": "8a963400d35bce10cb068ad139d487e8f94e9b74bf5e729a53b241bfbdcb2766",
+      "parallel": "8a963400d35bce10cb068ad139d487e8f94e9b74bf5e729a53b241bfbdcb2766"
+    },
+    {
+      "frame": 71,
+      "direct": "8f4fb7d69ff2e0dccfeb6f819a66359a1d4b6002e3a510978aa09f85441a1fdd",
+      "sequential": "8f4fb7d69ff2e0dccfeb6f819a66359a1d4b6002e3a510978aa09f85441a1fdd",
+      "parallel": "8f4fb7d69ff2e0dccfeb6f819a66359a1d4b6002e3a510978aa09f85441a1fdd"
+    }
+  ]
+}

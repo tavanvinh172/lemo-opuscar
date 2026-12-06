@@ -3,7 +3,7 @@ import {Vector3} from 'three';
 import {weightsAt} from './anatomy.mjs';
 import {framePose,hideProfile,FLOOR,LENGTH,SCALE,TRACK_Z} from './motion.mjs';
 
-const source=await readFile(new URL('../../public/scorpion-light.glb',import.meta.url));
+const source=await readFile(new URL('../../../../../framework/lemo-animation/runtime/characters/kep/scorpion-light.glb',import.meta.url));
 const size=source.readUInt32LE(12);
 const gltf=JSON.parse(source.subarray(20,20+size));
 const primitive=gltf.meshes[0].primitives[0];

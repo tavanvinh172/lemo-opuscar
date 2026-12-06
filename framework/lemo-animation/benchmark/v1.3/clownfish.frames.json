@@ -1,0 +1,41 @@
+{
+  "id": "ClownfishFilm",
+  "width": 1440,
+  "height": 900,
+  "fps": 24,
+  "frames": 144,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "bundleSeconds": 9.822241208000001,
+  "wallSeconds": 13.820306083000002,
+  "samples": [
+    {
+      "frame": 0,
+      "direct": "2df4076fd66a60870073906d9d1e6332d8e9fe719ca2a6545dc8e960a1f4e98b",
+      "sequential": "2df4076fd66a60870073906d9d1e6332d8e9fe719ca2a6545dc8e960a1f4e98b",
+      "parallel": "2df4076fd66a60870073906d9d1e6332d8e9fe719ca2a6545dc8e960a1f4e98b"
+    },
+    {
+      "frame": 67,
+      "direct": "2e1f076bea8b58424046f0fc6506b7306484a827817626e12ef88d04a9728807",
+      "sequential": "2e1f076bea8b58424046f0fc6506b7306484a827817626e12ef88d04a9728807",
+      "parallel": "2e1f076bea8b58424046f0fc6506b7306484a827817626e12ef88d04a9728807"
+    },
+    {
+      "frame": 143,
+      "direct": "425fbf1d3213a52f0fa1ba093164e03fada2ada1032cdeeeb3aa732d570e010e",
+      "sequential": "425fbf1d3213a52f0fa1ba093164e03fada2ada1032cdeeeb3aa732d570e010e",
+      "parallel": "425fbf1d3213a52f0fa1ba093164e03fada2ada1032cdeeeb3aa732d570e010e"
+    }
+  ]
+}

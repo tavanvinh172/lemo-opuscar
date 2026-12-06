@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo} from 'react';
 import {PaintedSurface,useSurfaceStyle} from '../art/showcase.jsx';
-import {eyes,parts,finRotation} from '../../examples/clownfish/model.mjs';
+import {eyes,parts,finRotation} from './clownfish/model.mjs';
 
 const palette={bands:['#a56b64','#edd0b4','#fff4db'],ink:'#472939',thickness:.008};
 export default function Actor({pose}){

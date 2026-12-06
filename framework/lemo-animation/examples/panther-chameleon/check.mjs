@@ -21,7 +21,7 @@ for(const leg of legs){
     before=state;
   }
 }
-const bytes=await readFile(new URL('public/la-body.glb',import.meta.url));
+const bytes=await readFile(new URL('../../runtime/characters/panther-chameleon/la-body.glb',import.meta.url));
 const glb=await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer,'');
 const pose=poseAt(13);
 const rest=new Group();

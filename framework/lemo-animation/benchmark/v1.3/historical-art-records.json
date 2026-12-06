@@ -1,0 +1,65 @@
+{
+  "schema": "lemo-historical-art-records/1",
+  "note": "Secondary project records and reference images. Original user decision files and their signatures were not available in this checkout.",
+  "records": [
+    {
+      "id": "mo",
+      "revision": "mo-1.1",
+      "scope": "character-art-direction-baseline",
+      "status": "historical-scope-recorded",
+      "reviewerRecorded": "Vincent",
+      "decisionSource": {
+        "commit": "f24edb4538ceb01b64e54a79eaf115cfda4df185",
+        "path": "framework/lemo-animation/CHARACTER-REGISTRY.md"
+      },
+      "referenceBoard": {
+        "path": "framework/lemo-animation/examples/corn-snake/out/character-sheet.png",
+        "sha256": "adcc2cf196e180a4bfae4e82dbf21d285bd49e7a23f4208ad2b895d06bdb569f"
+      }
+    },
+    {
+      "id": "cam",
+      "revision": "cam-1.1",
+      "scope": "character-art-direction-baseline",
+      "status": "historical-scope-recorded",
+      "reviewerRecorded": "Vincent",
+      "decisionSource": {
+        "commit": "f24edb4538ceb01b64e54a79eaf115cfda4df185",
+        "path": "framework/lemo-animation/CHARACTER-REGISTRY.md"
+      },
+      "referenceBoard": {
+        "path": "framework/lemo-animation/examples/clownfish/out/character-sheet.png",
+        "sha256": "af7917d66d1bfdbc965a431642102bd938fdc6a3fc33830762b8e776d2c9a536"
+      }
+    },
+    {
+      "id": "la",
+      "revision": "la-1.1",
+      "scope": "character-art-direction-baseline",
+      "status": "historical-scope-recorded",
+      "reviewerRecorded": "Vincent",
+      "decisionSource": {
+        "commit": "f24edb4538ceb01b64e54a79eaf115cfda4df185",
+        "path": "framework/lemo-animation/CHARACTER-REGISTRY.md"
+      },
+      "referenceBoard": {
+        "path": "framework/lemo-animation/examples/panther-chameleon/out/character-sheet.png",
+        "sha256": "e0c496362462c9e7dfcc496b519859836c85fc01578132af946a788b1adc3d5b"
+      }
+    },
+    {
+      "id": "kep",
+      "revision": "kep-v3-b",
+      "scope": "V3 material B and character look",
+      "status": "historical-scope-recorded",
+      "decisionSource": {
+        "commit": "23c731e",
+        "path": "films/bo-cap-hoang-de/remotion-poc/education/TREATMENT.md"
+      },
+      "referenceBoard": {
+        "path": "framework/lemo-animation/benchmark/images/kep-v3-b.png",
+        "sha256": "2b796f7ce7818ce374a0dd4e5e29a3e721c267e4b6c96f5c830b43726fb9ef88"
+      }
+    }
+  ]
+}

@@ -23,3 +23,9 @@ Môi trường chịu cùng vòng xem cỡ xuất với nhân vật. Mỗi set p
 [Bảng môi trường](benchmark/environments/library.png) là mẫu đánh giá nội bộ. Bốn preset dùng các quyết định vật liệu, ánh sáng và bố cục của VT. Rạn nông có thêm vòng kiểm cận trong phim. Ba preset còn lại là baseline sử dụng thử. Khi vào phim mới, kiểm lại góc cận, mức chi tiết và điểm tiếp xúc của cảnh đó.
 
 `getEnvironment(id)` trả về palette nền, fog, giới hạn, hàm cao độ và anchors. Dùng `Environment` với `frame/fps` để trang trí chuyển động xác định theo frame. Phim có thể truyền độ phản ứng của đạo cụ và bóng kể chuyện. `environmentLight(id)` cung cấp profile đèn cho canvas. Anchor dùng đơn vị cảnh và giữ ổn định trong cùng một revision. Thiết lập camera nằm ở scene.
+
+## Asset rời và bố cục v1.3
+
+Asset có revision, thuộc tính cấu hình và điểm tương tác trong `environmentAssets`. Scene có thể dùng preset với `options` hoặc đặt từng `Terrain`, `Rock`, `Branch`, `Shelter`, `Plant`, `Coral`, `Anemone` và hiệu ứng nước. Mỗi preset chọn profile ánh sáng riêng. Cùng một `createBranch` đưa điểm trên cành tới rig, QA hình học và mesh hiển thị.
+
+Rừng nhiệt đới của Production Test 002 dùng cành cong có vân, seed đá riêng và hai lớp lá sau chủ thể. Các giá trị bố cục thuộc phim. [Hợp đồng tham số](API.md#cảnh-môi-trường-và-định-dạng) · [Bảng duyệt phim](../../films/la-hai-huong/out/shot-review.jpg).

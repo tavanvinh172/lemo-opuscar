@@ -1,0 +1,272 @@
+{
+  "schema": "lemo-geometry-qa/1",
+  "checks": [
+    {
+      "id": "cam-triangle-area",
+      "kind": "triangleArea",
+      "metrics": {
+        "faces": 101664,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 0.0000014164005567238106,
+        "maximumArea": 0.00007416127834151711,
+        "threshold": 1e-8
+      },
+      "scope": "All main body triangles, excluding fins and eyes. Scene units squared."
+    },
+    {
+      "id": "mo-triangle-area",
+      "kind": "triangleArea",
+      "metrics": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.786414064370327e-8,
+        "maximumArea": 0.00003724091810370987,
+        "threshold": 1e-9
+      },
+      "scope": "All main body triangles in pose zero, excluding eyes and tongue. Scene units squared."
+    },
+    {
+      "id": "cam-vs-reef-rock",
+      "kind": "collision",
+      "scope": "Full Cam body surface against the registered hard reef stone. Nine shot/behavior poses. This test concerns intersection, not containment.",
+      "metrics": {
+        "hits": 0,
+        "candidates": 0,
+        "truncated": false
+      },
+      "samples": [
+        {
+          "frame": 0,
+          "hits": 0,
+          "candidates": 0,
+          "truncated": false
+        },
+        {
+          "frame": 48,
+          "hits": 0,
+          "candidates": 0,
+          "truncated": false
+        },
+        {
+          "frame": 199,
+          "hits": 0,
+          "candidates": 0,
+          "truncated": false
+        },
+        {
+          "frame": 310,
+          "hits": 0,
+          "candidates": 0,
+          "truncated": false
+        },
+        {
+          "frame": 417,
+          "hits": 0,
+          "candidates": 0,
+          "truncated": false
+        },
+        {
+          "frame": 498,
+          "hits": 0,
+          "candidates": 0,
+          "truncated": false
+        },
+        {
+          "frame": 630,
+          "hits": 0,
+          "candidates": 0,
+          "truncated": false
+        },
+        {
+          "frame": 831,
+          "hits": 0,
+          "candidates": 0,
+          "truncated": false
+        },
+        {
+          "frame": 1007,
+          "hits": 0,
+          "candidates": 0,
+          "truncated": false
+        }
+      ]
+    },
+    {
+      "id": "cam-vs-sand",
+      "kind": "contact",
+      "scope": "Cam main body vertices vs the elevation function at all 1,008 frames. Fish has no stance interval.",
+      "metrics": {
+        "samples": 1008,
+        "stanceSamples": 0,
+        "penetration": 0,
+        "maxStanceGap": 0,
+        "maxStanceDrift": 0
+      },
+      "minimumGap": 0.5390843086779576
+    },
+    {
+      "id": "la-wrist-stance",
+      "kind": "contact",
+      "scope": "Four wrist targets on the perch cylinder over all 144 frames. Position measures axial and angular drift. Toe mesh penetration is outside this proxy.",
+      "metrics": {
+        "samples": 576,
+        "stanceSamples": 511,
+        "penetration": 0,
+        "maxStanceGap": 0.01767246129953537,
+        "maxStanceDrift": 2.2887833992611187e-16
+      }
+    },
+    {
+      "id": "mo-spine-strain",
+      "kind": "deformation",
+      "scope": "32 consecutive centerline edges on the spline over all 216 poses. The modeled surface and eyes are outside this exact strain calculation.",
+      "metrics": {
+        "poses": 216,
+        "edges": 32,
+        "maxStrain": 0.08733362789071797
+      }
+    }
+  ],
+  "allowedContacts": {
+    "camWithAnemone": {
+      "scope": "Cam main body against flexible tentacle surfaces at three frames in the retreat. Hits capped at four per tested pair. Visual adjustment and allowed collision are separate from solid prop clearance.",
+      "samples": [
+        {
+          "frame": 417,
+          "i": 0,
+          "hits": 4,
+          "candidates": 64,
+          "truncated": true
+        },
+        {
+          "frame": 417,
+          "i": 13,
+          "hits": 4,
+          "candidates": 26,
+          "truncated": true
+        },
+        {
+          "frame": 417,
+          "i": 21,
+          "hits": 4,
+          "candidates": 11,
+          "truncated": true
+        },
+        {
+          "frame": 417,
+          "i": 26,
+          "hits": 4,
+          "candidates": 26,
+          "truncated": true
+        },
+        {
+          "frame": 417,
+          "i": 34,
+          "hits": 4,
+          "candidates": 105,
+          "truncated": true
+        },
+        {
+          "frame": 452,
+          "i": 0,
+          "hits": 4,
+          "candidates": 67,
+          "truncated": true
+        },
+        {
+          "frame": 452,
+          "i": 4,
+          "hits": 4,
+          "candidates": 60,
+          "truncated": true
+        },
+        {
+          "frame": 452,
+          "i": 13,
+          "hits": 4,
+          "candidates": 60,
+          "truncated": true
+        },
+        {
+          "frame": 452,
+          "i": 17,
+          "hits": 4,
+          "candidates": 1642,
+          "truncated": true
+        },
+        {
+          "frame": 452,
+          "i": 21,
+          "hits": 4,
+          "candidates": 15,
+          "truncated": true
+        },
+        {
+          "frame": 452,
+          "i": 34,
+          "hits": 4,
+          "candidates": 213,
+          "truncated": true
+        },
+        {
+          "frame": 490,
+          "i": 0,
+          "hits": 4,
+          "candidates": 73,
+          "truncated": true
+        },
+        {
+          "frame": 490,
+          "i": 1,
+          "hits": 4,
+          "candidates": 184,
+          "truncated": true
+        },
+        {
+          "frame": 490,
+          "i": 4,
+          "hits": 4,
+          "candidates": 52,
+          "truncated": true
+        },
+        {
+          "frame": 490,
+          "i": 13,
+          "hits": 4,
+          "candidates": 20,
+          "truncated": true
+        },
+        {
+          "frame": 490,
+          "i": 17,
+          "hits": 4,
+          "candidates": 92,
+          "truncated": true
+        },
+        {
+          "frame": 490,
+          "i": 21,
+          "hits": 4,
+          "candidates": 48,
+          "truncated": true
+        },
+        {
+          "frame": 490,
+          "i": 26,
+          "hits": 4,
+          "candidates": 53,
+          "truncated": true
+        },
+        {
+          "frame": 490,
+          "i": 34,
+          "hits": 4,
+          "candidates": 55,
+          "truncated": true
+        }
+      ]
+    }
+  }
+}

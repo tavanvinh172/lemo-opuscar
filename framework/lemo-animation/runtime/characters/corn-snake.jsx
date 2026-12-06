@@ -1,7 +1,7 @@
 import React,{useLayoutEffect,useMemo,useEffect} from 'react';
 import {createCelPaint} from '../art/materials.jsx';
 import {createHullInk} from '../art/outline.jsx';
-import {createBody,deformBody,frameAt,createEye} from '../../examples/corn-snake/model.mjs';
+import {createBody,deformBody,frameAt,createEye} from './corn-snake/model.mjs';
 
 export default function Snake({pose:state}){
   const geometry=useMemo(createBody,[]);

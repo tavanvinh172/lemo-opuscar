@@ -1,4 +1,4 @@
-# Lemo Animation Framework v1.2
+# Lemo Animation Framework v1.3
 
 Bộ tiêu chuẩn và mã dùng lại cho sản xuất nhân vật 3D VT Clips. Nền chính là Remotion + Three.js + React Three Fiber. Đầu mối pipeline cũ tiếp tục phục vụ tương thích và đối chiếu.
 
@@ -9,15 +9,20 @@ Bộ tiêu chuẩn và mã dùng lại cho sản xuất nhân vật 3D VT Clips.
 - [Chọn phương pháp dựng hình](MODELING-STRATEGY.md) mô tả Procedural, GLB Asset và Hybrid.
 - [Visual Quality Benchmark](benchmark/) lưu ảnh đạt và ảnh cần sửa cùng rubric chung.
 - [Kiểm chứng ba nhân vật](GENERALIZATION.md) có kết quả Mơ v1.1, cá Cam và tắc kè hoa Lá.
-- [Character Registry](CHARACTER-REGISTRY.md) cung cấp nhân vật có animation runtime và GLB xem tĩnh.
+- [Character Registry](CHARACTER-REGISTRY.md) cung cấp Mơ, Cam, Lá và Kẹp cùng solver theo loài.
 - [Environment Production Standard](ENVIRONMENT-STANDARD.md) và [bảng set](benchmark/environments/library.png) giới thiệu bốn môi trường.
 - [Quality Assurance](QUALITY-ASSURANCE.md) mô tả phép đo hình học và nghiệm thu.
 - [Phim kiểm chứng dùng Cam từ registry](../../films/cam-hai-quy/README.md) có lời dẫn, sáu góc và hồ sơ kỹ thuật.
+
+- [API production và ví dụ](API.md).
+- [Bàn giao v1.3](DELIVERY-v1.3.md), [changelog](CHANGELOG.md) và [Production Test 002](../../films/la-hai-huong/README.md).
 
 ## Khởi động
 
 ```sh
 npm ci
+node tools/registry.mjs Lá
+npm test
 node tools/scaffold.mjs my-character /tmp/my-character
 npm run strategy -- examples/corn-snake/character.json
 npm run studio:pilot
@@ -37,4 +42,4 @@ Hai Agent Skills được đóng gói ở [skills/](skills/). Giữ nguyên cây
 
 ## Ranh giới tái sử dụng
 
-Bản đầu trích bốn module art, thư viện camera và phương pháp so hash từ Kẹp. `runtime/` độc lập với model và scene của các ví dụ. Pipeline Kẹp vẫn giữ entry point và bản module đã phát hành. Bản rắn có hình học liên tục và cách deform riêng theo chiều dài cơ thể.
+Bản đầu trích bốn module art, thư viện camera và phương pháp so hash từ Kẹp. `runtime/` độc lập với model và scene của các ví dụ. Pipeline Kẹp giữ entry point cũ và dùng các module production đã chuyển vị trí. Bản rắn có hình học liên tục và cách deform riêng theo chiều dài cơ thể.

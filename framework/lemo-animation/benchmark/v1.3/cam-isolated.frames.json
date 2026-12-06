@@ -1,0 +1,65 @@
+{
+  "id": "CamHaiQuy",
+  "width": 1440,
+  "height": 900,
+  "fps": 24,
+  "frames": 1008,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "bundleSeconds": 4.562530334,
+  "wallSeconds": 13.317117750000001,
+  "samples": [
+    {
+      "frame": 48,
+      "direct": "620128c037b9d2053ee83abc2056035ab743e7eee5d28efb21b4106d8d000229",
+      "sequential": "620128c037b9d2053ee83abc2056035ab743e7eee5d28efb21b4106d8d000229",
+      "parallel": "620128c037b9d2053ee83abc2056035ab743e7eee5d28efb21b4106d8d000229"
+    },
+    {
+      "frame": 199,
+      "direct": "f049255772c28de6bfc933520f05e55c3ffdac8d31f43e70a2780fd5202a67f0",
+      "sequential": "f049255772c28de6bfc933520f05e55c3ffdac8d31f43e70a2780fd5202a67f0",
+      "parallel": "f049255772c28de6bfc933520f05e55c3ffdac8d31f43e70a2780fd5202a67f0"
+    },
+    {
+      "frame": 417,
+      "direct": "02488a07e16903dcc8143eade674501b7eb354ae5dd637cc762a558f3608310a",
+      "sequential": "02488a07e16903dcc8143eade674501b7eb354ae5dd637cc762a558f3608310a",
+      "parallel": "02488a07e16903dcc8143eade674501b7eb354ae5dd637cc762a558f3608310a"
+    },
+    {
+      "frame": 630,
+      "direct": "a6fe7ab0a96d97b8d3ecdaab9f873f74aa56c2dbfb7f11a9fb69d2dde65fd05d",
+      "sequential": "a6fe7ab0a96d97b8d3ecdaab9f873f74aa56c2dbfb7f11a9fb69d2dde65fd05d",
+      "parallel": "a6fe7ab0a96d97b8d3ecdaab9f873f74aa56c2dbfb7f11a9fb69d2dde65fd05d"
+    },
+    {
+      "frame": 831,
+      "direct": "e2b522f534306f29846fcc3b2e51107f74fea961ad2b55e81de95f0054a1b73a",
+      "sequential": "e2b522f534306f29846fcc3b2e51107f74fea961ad2b55e81de95f0054a1b73a",
+      "parallel": "e2b522f534306f29846fcc3b2e51107f74fea961ad2b55e81de95f0054a1b73a"
+    },
+    {
+      "frame": 1007,
+      "direct": "8881f8aa4488d6afcc539f7a2f0d5c2033be14794ab3e6b7170a96b3fea6af79",
+      "sequential": "8881f8aa4488d6afcc539f7a2f0d5c2033be14794ab3e6b7170a96b3fea6af79",
+      "parallel": "8881f8aa4488d6afcc539f7a2f0d5c2033be14794ab3e6b7170a96b3fea6af79"
+    }
+  ],
+  "mediaRender": {
+    "codec": "h264",
+    "crf": 17,
+    "concurrency": 5
+  },
+  "filmSeconds": 14.477175707999999
+}

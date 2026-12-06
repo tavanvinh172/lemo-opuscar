@@ -1,4 +1,4 @@
-# VT Character Production Standard v1.1
+# VT Character Production Standard · Framework v1.3
 
 Dùng cho mô hình nhân vật và cảnh hoạt hình 3D mới của VT Clips. Remotion, Three.js và React Three Fiber là pipeline chính. Pipeline cũ phục vụ tương thích và đối chiếu. Áp dụng cùng tiêu chuẩn mỹ thuật cho vai chính, vai phụ và sinh vật nền. Độ chi tiết có thể thay đổi theo vai trò và cỡ khung hình.
 
@@ -38,3 +38,9 @@ Review mỹ thuật nội bộ có thể ghi `agent-reviewed` và bàn giao đ�
 ## Điều kiện đo
 
 Mỗi project khai báo dung sai trước khi chạy. Dùng ít nhất ba frame đại diện cho đầu, điểm đổi hành vi hoặc camera, và cuối. Kiểm tra giá trị hợp lệ và sự hiện diện của bằng chứng bằng validator. Phạm vi và sai số của phép đo phải được ghi theo từng dự án. Không coi thử trên proxy, một bản decimate hay các đôi khớp chọn lọc là bằng chứng kiểm toàn lưới.
+
+## Hợp đồng production v1.3
+
+Trước khi tạo tài sản, tra registry và ghi lại lựa chọn dùng chung theo workflow. Chốt Art Style Kit, Production Profile, camera và nguồn tương tác. Phim mới dùng `lemo-production/2` với production lock và bằng chứng cùng `sourceFingerprint`. Tăng revision tài sản khi thay đổi hình hoặc chuyển động. Kiểm lại các pose, shot và môi trường chịu ảnh hưởng.
+
+Khi phiên bản Chromium, GPU hoặc hệ điều hành thay đổi, thiết lập ngưỡng visual tolerance trước khi xem kết quả. Hash tuyệt đối vẫn là yêu cầu giữa direct, sequential và parallel trong cùng cấu hình đã khai báo. Technical Pass, Agent Review và Human Art Approval là ba kết quả riêng. Lưu hồ sơ duyệt của người dùng cho đúng revision và phạm vi.

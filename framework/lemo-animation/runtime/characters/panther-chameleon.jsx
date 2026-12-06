@@ -2,8 +2,8 @@ import React,{useEffect,useMemo} from 'react';
 import {useLoader} from '@react-three/fiber';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {PaintedSurface,useSurfaceStyle} from '../art/showcase.jsx';
-import {eyeMesh,eyePosition,eyeRotation,legs,legMeshes,tailMesh} from '../../examples/panther-chameleon/model.mjs';
-const assetUrl=new URL('../../examples/panther-chameleon/public/la-body.glb',import.meta.url).href;
+import {eyeMesh,eyePosition,eyeRotation,legs,legMeshes,tailMesh} from './panther-chameleon/model.mjs';
+const assetUrl=new URL('./panther-chameleon/la-body.glb',import.meta.url).href;
 
 const palette={bands:['#739488','#d2dfb7','#fff5d9'],ink:'#263e42',thickness:.0054};
 const eyeSides=[-1,1];
@@ -15,7 +15,7 @@ export default function Actor({pose}){
   const style=useSurfaceStyle(palette);
   useEffect(()=>()=>motion.forEach(geometry=>geometry.dispose()),[motion]);
   useEffect(()=>()=>eyes.forEach(geometry=>geometry.dispose()),[eyes]);
-  return <group position={[pose.x,pose.y,0]}>
+  return <group position={[pose.x,pose.y,pose.z??0]} quaternion={pose.orientation}>
     <PaintedSurface geometry={body} style={style}/>
     {motion.map((geometry,i)=><PaintedSurface key={i} geometry={geometry} style={style}/>)}
     {eyes.map((geometry,i)=><PaintedSurface key={i} position={eyePosition(eyeSides[i])}

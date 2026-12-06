@@ -40,7 +40,7 @@
       "sha256": "b1a083786565be8302a17129181bd9a092f5972f11244647e8f2b53d9e4b908a"
     },
     {
-      "path": "public/la-body.glb",
+      "registryAsset": {"id": "la", "path": "runtime/characters/panther-chameleon/la-body.glb"},
       "origin": "Mesh Blender do author-body.py tạo và xuất.",
       "author": "VT Clips",
       "rights": "Tài sản nguyên gốc của dự án. Ảnh tham chiếu chỉ dùng để nghiên cứu.",

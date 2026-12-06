@@ -81,5 +81,5 @@ for v in body.data.vertices:
         tint=blend(tint,tints['mouth'],nostril*.80)
     grain=.019*sin(x*109+sin(y*115)*2.3)*sin(z*143+y*67)
     colors.data[v.index].color=(*[max(0,c+grain) for c in tint],1)
-path=Path(__file__).resolve().parent/'public'/'la-body.glb'
+path=Path(__file__).resolve().parent/'la-body.glb'
 bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',export_vertex_color='ACTIVE',export_all_vertex_colors=True)

@@ -3,10 +3,11 @@ export const geometryKinds=Object.freeze({
   triangleArea:['faces','invalid','belowMinimum','minimumArea','maximumArea'],
   contact:['samples','stanceSamples','penetration','maxStanceGap','maxStanceDrift'],
   deformation:['poses','edges','maxStrain'],
+  reach:['samples','maximum'],
 });
 const counts={
   collision:['hits','candidates'],triangleArea:['faces','invalid','belowMinimum'],
-  contact:['samples','stanceSamples'],deformation:['poses','edges'],
+  contact:['samples','stanceSamples'],reach:['samples'],deformation:['poses','edges'],
 };
 const compares={eq:(a,b)=>a===b,lte:(a,b)=>a<=b,gte:(a,b)=>a>=b};
 export function inspectGeometryReport(report,spec){
@@ -34,6 +35,7 @@ export function inspectGeometryReport(report,spec){
       issues.push(check.id+' has invalid triangle area coverage');
     }
     if(check.kind==='contact'&&(metrics?.stanceSamples>metrics?.samples||!(metrics?.samples>0)))issues.push(check.id+' has invalid contact coverage');
+    if(check.kind==='reach'&&!(metrics?.samples>0))issues.push(check.id+' has invalid reach coverage');
     if(check.kind==='deformation'&&(!(metrics?.poses>0)||!(metrics?.edges>0)))issues.push(check.id+' has invalid deformation coverage');
   }
   if(!Array.isArray(spec?.assertions)||!spec.assertions.length)return [...issues,'Specify geometry QA assertions'];

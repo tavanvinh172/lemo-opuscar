@@ -2,13 +2,18 @@
 
 | Phép kiểm | Bằng chứng | Giới hạn |
 | --- | --- | --- |
-| `triangleArea` | Số mặt, diện tích hữu hạn, số mặt dưới ngưỡng và min/max. | Khai báo pose, topology và đơn vị bình phương. Khe nối, vật liệu và silhouette cần xem hình. |
-| `collision` | Box broad phase, cây hộp và kiểm giao tam giác theo trục phân cách. Ghi số cặp ứng viên và số cặp giao. | Đo giao bề mặt tại các pose công bố. Vật nằm hoàn toàn trong một khối kín cần phép đo chứa riêng. Giới hạn đếm làm mất khả năng kết luận ngưỡng trên. |
-| `contact` | Khoảng xuyên, độ hở và trôi trong pha đứng. | Khai báo surface hoặc proxy, vị trí đo và số frame. Với Lá, phép đo cổ chân trên trụ cành chưa đo trực tiếp mesh từng ngón. |
-| `deformation` | Độ đổi tương đối lớn nhất theo cạnh hoặc landmark giữa rest và pose. | Khai báo cạnh nào được đo. Độ giãn của đường tâm khác độ giãn của một đoạn lưới. |
+| Diện tích tam giác | Số mặt, diện tích hữu hạn, diện tích min/max và số mặt dưới ngưỡng. | Báo pose và topology của phần đo. Duyệt thêm silhouette và khe nối. |
+| Giao mặt | Broad phase và giao tam giác theo trục phân cách. Báo ứng viên, số cặp giao và giới hạn đếm. | Phát hiện giao bề mặt. Trường hợp chứa hoàn toàn cần phép đo riêng. |
+| Tiếp xúc | Độ xuyên, khe hở, độ trôi trong pha trụ. | Ghi mặt hoặc proxy. Ví dụ cổ chân trên trụ cành có phạm vi khác mesh từng ngón. |
+| Biến dạng và tầm với | Độ đổi cạnh giữa pose hoặc tầm với từ khớp đến target. | Ghi loại cạnh, landmark và số mẫu. |
+| Render | SHA trực tiếp, tuần tự, song song qua các mốc camera và hành vi. | Ghi Chromium, GPU, backend, OS, kích thước và FPS. |
+| Revision | Khớp production lock với mã và asset hiện tại. Kiểm fingerprint của frame, geometry và media. | Hồ sơ v1 giữ kiểm tra cũ, dùng bản ghi hồi cứu khi thiếu lock lúc render. |
 
-`runtime/qa/geometry.mjs` cung cấp phép đo và `runtime/qa/spec.mjs` xác thực chứng cứ. Một báo cáo có schema `lemo-geometry-qa/1` và danh sách `checks` với ID, loại, phạm vi và số liệu. Hồ sơ nhân vật có thể thêm `geometryQA: {report, assertions}`. Một assertion gồm `id`, `metric`, `op` và `limit`. Manifest cũ vẫn dùng được. Phim dùng `tools/validate-production.mjs` để kiểm registry, timeline, hash frame, số đo hình học, hash và thông số MP4.
+`npm test` chạy unit và validator với dữ liệu đúng và sai. `npm run test:render -- /tmp/lemo-regression` chạy integration bằng Chromium, trong đó Cam render từ bản sao chỉ có production runtime. Thêm `--full-cam` để xuất MP4 và `--cam-only` để chạy riêng Cam. [Kết quả v1.3](benchmark/v1.3/regression.json).
 
-Các hạn chế được lưu cùng mẫu. Với môi trường rạn, chạm xúc tu là phần diễn xuất, nên ghi riêng khỏi va chạm với đá. Với pose ngồi, đứng hoặc bám, kiểm thêm bằng camera ở gần mặt tiếp xúc. Khi chạy đủ pose mất thời gian, ghi số pose đã đo và tình huống cực hạn đại diện. Nhật ký lưu lỗi, bản đầu có hình và bản đã sửa.
+## Hai cách so ảnh
 
-**Technical Pass** xác nhận kết quả đo và build. **Agent Reviewed** xác nhận người dựng đã xem revision và ghi nhận lỗi. **Human Art Approval** lưu người duyệt, revision và phạm vi. Phê duyệt baseline nhân vật không cấp quyền phát hành mỹ thuật cho các phim dùng nhân vật đó.
+- **Cùng môi trường**. Yêu cầu SHA-256 PNG trùng tuyệt đối ở mỗi mốc direct, sequential và parallel. Bất kỳ sai lệch nào được điều tra trước khi xác nhận.
+- **Khác GPU, OS hoặc Chromium**. Giữ kiểm SHA bên trong mỗi môi trường rồi so ảnh giữa hai môi trường theo ngưỡng định trước. `python3 tools/compare-visual.py ref.png candidate.png --rmse .015 --fraction .01 --pixel-threshold 16` báo RMSE chuẩn hóa và tỷ lệ pixel lệch hơn 16/255 ở ít nhất một kênh. Cần Pillow. Đây là ngưỡng khởi điểm cho frame bằng kích thước. Xem thêm mép, vùng tiếp xúc và bố cục khó. Kết quả visual tolerance không thay thế SHA trong cùng môi trường.
+
+Technical Pass dựa vào build và bằng chứng đo. Agent Review ghi các mốc đã xem cùng giới hạn. Human Art Approval yêu cầu quyết định của người có thẩm quyền, revision nguồn, phạm vi và bằng chứng. Xem [hợp đồng release](API.md#phiên-bản-và-phát-hành).

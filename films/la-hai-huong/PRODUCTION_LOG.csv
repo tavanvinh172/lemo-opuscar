@@ -1,0 +1,8 @@
+stage,start_local,end_local,notes
+treatment,2026-12-06 13:30,2026-12-06 13:30,Three candidate structures and science sources
+construction,2026-12-06 13:30,2026-12-06 13:35,Registry asset and film runtime used in scene
+first-look,2026-12-06 13:35,2026-12-06 13:36,Six shot anchors rendered and reviewed
+revision-1,2026-12-06 13:36,2026-12-06 13:39,Reduced fog and improved scene layers and direction marks
+revision-2,2026-12-06 13:39,2026-12-06 13:40,Corrected one-pixel caption edge differences in sequential render
+final-render,2026-12-06 13:40,2026-12-06 13:41,Ten PNG anchors and 18.883 seconds for H.264 encoding and rendering
+media-and-QA,2026-12-06 13:41,2026-12-06 13:44,Decoded 1152 frames and checked a 12-point shot sheet

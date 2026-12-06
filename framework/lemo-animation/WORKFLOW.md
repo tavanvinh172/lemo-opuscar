@@ -1,19 +1,22 @@
-# Workflow và hợp đồng
+# Quy trình sản xuất 3D
 
-1. Nhân bản [template](templates/character/) bằng `node tools/scaffold.mjs <slug> <thư-mục-mới>`. Ghi thời điểm bắt đầu trước từng giai đoạn vào log. Đọc standard và style bible trước khi dựng.
-2. Viết treatment ngắn, nghiên cứu loài và ghi nguồn vào Character Manifest. Điền profile, chạy `npm run strategy -- <path>/character.json` rồi ghi đề xuất và lựa chọn theo [phiếu phương pháp](MODELING-STRATEGY.md). Lưu mọi lần đổi hướng từ bản xem đầu.
-3. Làm một character sheet có các góc nhận diện, pose kiểm tra và bối cảnh hoặc vai phụ khi có. Chấm [rubric visual](benchmark/) cho ảnh đầu và giữ bằng chứng cỡ xuất trước khi chỉnh. Sau đó thiết kế hành vi theo hình thể của loài và thử cảnh không nhãn.
-4. Dựng shot bằng thư viện camera. Mỗi shot chọn điều cần lộ và đạo cụ có tác dụng. Xem clip từ đầu tới cuối, tắt layer text và âm nếu có. Ghi lại các lỗi theo mốc và công đoạn đã tìm thấy.
-5. Xuất media. Dùng render evidence runner cho các frame neo, cùng props, browser, concurrency và độ phân giải. Đo giải phẫu, nền hoặc va chạm bằng công cụ thích hợp cho loài. Số liệu phải có phạm vi.
-6. Điền gate và đường dẫn bằng chứng. Chạy `npm run validate -- <path>/character.json`. Chạy thêm `--release` khi có người duyệt mỹ thuật. Bàn giao MP4, model hoặc bundle runtime, báo cáo và các điểm còn cần duyệt.
-7. Chốt log theo thời gian thực tế từng công đoạn, wall clock và thời gian máy nếu có. Phân biệt lần chỉnh sau khi thấy hình với lỗi kỹ thuật trước lần dựng đầu. Ghi cách đếm module tái sử dụng và mẫu đối chứng. Nếu thiếu baseline, giữ giá trị chưa đo.
+1. Chốt đề bài, style, thời lượng, định dạng và narration. Chạy `node tools/registry.mjs <tên-loài>` để thấy nhân vật, hành vi, môi trường, điểm tương tác, camera và profile. Tra bằng tên Việt, tên khoa học hoặc ID.
+2. Dùng lại tài sản đã đăng ký. Khi chưa đáp ứng, xác thực đặc trưng loài, ghi nguồn và quyền sử dụng, chạy `npm run strategy -- <character.json>` và chọn Procedural, GLB hoặc Hybrid. Dùng `node tools/scaffold.mjs <slug> <thư-mục>` cho hồ sơ nhân vật mới.
+3. Viết treatment và ba cách tổ chức. Lưu khung nhìn đầu, đánh giá silhouette, chất liệu và các pose giới hạn. Dùng môi trường có cung đường và mặt bám đã định nghĩa. Với vai phụ, xem chung khung ở cỡ xuất.
+4. Dùng `FilmComposition` và `storyCameras` để dựng shot. Timeline, vị trí đạo cụ, nội dung phụ đề và minh họa ở phim. Thêm React tùy chỉnh cho tương tác hoặc cảnh đặc biệt. Xem hành vi với chữ và âm được tắt khi đánh giá độ rõ.
+5. Khai báo `production.json` và tạo production lock trước khi xuất. Đo hình học và chạy so khung direct, sequential, parallel. Rà khung ở đầu, điểm chuyển hành vi/camera và cuối. Decode MP4, kiểm thông số và âm thanh khi có. Ghi thời gian máy, thời gian sản xuất và số vòng sửa.
+6. Chạy validator Character Manifest hoặc Production Manifest phù hợp. Chốt Technical Pass, Agent Review và Human Art Approval riêng. Một quyết định mỹ thuật có reviewer, ngày, revision, fingerprint nguồn, phạm vi và checksum của bằng chứng đã duyệt.
+7. Đưa cải tiến có thể dùng lại vào framework, tăng revision của phần thay đổi và chạy lại các phim/cảnh bị ảnh hưởng. Bàn giao media, nguồn, lock, kết quả, giới hạn và lệnh tạo lại.
 
-## Biên module
+## Quyền sở hữu dữ liệu
 
-`runtime/art/` cung cấp camera R3F, đèn, shader, viền. `runtime/cameras.mjs` tạo camera từ mục tiêu và mục đích. `tools/render-evidence.mjs` kiểm chứng renderer với một entry, ID phim và các frame truyền vào. Thư viện chung không biết điểm khớp, màu hay hành vi theo loài.
+| Phần | Trách nhiệm |
+| --- | --- |
+| `runtime/characters` | Model, rig, vật liệu, tài sản nhúng và solver theo loài. |
+| `runtime/environments` | Asset, bố cục preset, ánh sáng và mặt tương tác. |
+| `runtime/film` và `runtime/cameras.mjs` | Cơ chế lập lịch, đặt hình, dựng đồ họa và composition. |
+| `films` | Kịch bản, cue, target, âm thanh, dữ liệu và thành phẩm của phim. |
+| `examples` | Showcase, timeline pilot và các phép kiểm mẫu. |
+| `tools` | Đo và xác thực bằng chứng. |
 
-Mỗi nhân vật sở hữu mesh, tham số rig, cách tính pose theo frame, nguồn hình thái và palette. Cảnh phim sở hữu timeline và vị trí tương tác. Có thể dùng asset tĩnh kèm runtime rig, rig GLB, hoặc solver dựa trên đường cong. Ghi rõ khả năng của từng định dạng khi bàn giao.
-
-## Character Manifest
-
-`character.json` định danh nhân vật, loài, vai, nguồn, asset, bằng chứng theo nhóm, ngân sách và verdict. Đường dẫn bằng chứng tính từ thư mục manifest. `files` định danh các đầu ra cuối. `frameReport` chỉ tới JSON SHA được tạo từ renderer. `checks` nhận báo cáo đo có giá trị số, tên trường `metric`, phép so `lte`, `gte` hoặc `eq` và dung sai `limit`. Các gate có verdict riêng. Bản 1.1 thêm `modeling` và `files.visualReport`. Validator kiểm cấu trúc, băm asset, số đo, đường dẫn nội bộ và điều kiện phát hành. Validator không thay thế người đánh giá nghệ thuật.
+Không lưu đường dẫn đến demo hoặc phim ở các module production. Thay đổi mỹ thuật hoặc biến dạng tạo revision mới. Hồ sơ v1.0/v1.1 vẫn được kiểm ở đường chạy cũ. Dùng [hợp đồng v1.3](API.md) cho phim mới.

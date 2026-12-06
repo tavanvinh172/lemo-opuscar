@@ -1,0 +1,41 @@
+{
+  "id": "CornSnakePilot",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frames": 216,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "bundleSeconds": 9.545106041999999,
+  "wallSeconds": 13.653235542000001,
+  "samples": [
+    {
+      "frame": 0,
+      "direct": "e17bab2f4824a85787ca9a1ef93934dbba9fe7689bc8b0498433a678421eb287",
+      "sequential": "e17bab2f4824a85787ca9a1ef93934dbba9fe7689bc8b0498433a678421eb287",
+      "parallel": "e17bab2f4824a85787ca9a1ef93934dbba9fe7689bc8b0498433a678421eb287"
+    },
+    {
+      "frame": 94,
+      "direct": "fd49fc328b845d8c24d99b19599ea98482d2746907d63ed3fc6ffb935708a5bb",
+      "sequential": "fd49fc328b845d8c24d99b19599ea98482d2746907d63ed3fc6ffb935708a5bb",
+      "parallel": "fd49fc328b845d8c24d99b19599ea98482d2746907d63ed3fc6ffb935708a5bb"
+    },
+    {
+      "frame": 215,
+      "direct": "88743ba8e1744ce8cef176611594e7b8d1cd0db18ef8eead698cf1bbbdd0ade9",
+      "sequential": "88743ba8e1744ce8cef176611594e7b8d1cd0db18ef8eead698cf1bbbdd0ade9",
+      "parallel": "88743ba8e1744ce8cef176611594e7b8d1cd0db18ef8eead698cf1bbbdd0ade9"
+    }
+  ]
+}

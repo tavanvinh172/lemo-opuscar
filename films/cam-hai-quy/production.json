@@ -1,0 +1,170 @@
+{
+  "schema": "lemo-production/1",
+  "title": "Vì sao Cam ở gần hải quỳ?",
+  "revision": "cam-hai-quy-1.0",
+  "cast": [
+    {
+      "id": "cam",
+      "asset": "runtime",
+      "baseline": "cam-1.1",
+      "behaviors": [
+        "hover",
+        "swim",
+        "turn",
+        "shelter"
+      ]
+    }
+  ],
+  "environment": "reef-shallows",
+  "technical": "pass",
+  "agentReview": {
+    "status": "reviewed",
+    "revision": "cam-hai-quy-1.0",
+    "reviewer": "Codex"
+  },
+  "humanArtApproval": {
+    "status": "pending",
+    "scope": "production-release"
+  },
+  "render": {
+    "width": 1440,
+    "height": 900,
+    "fps": 24,
+    "frames": 1008,
+    "backend": "angle",
+    "anchors": [
+      48,
+      199,
+      417,
+      630,
+      831,
+      1007
+    ]
+  },
+  "shots": [
+    {
+      "start": 0,
+      "end": 144,
+      "camera": "dolly",
+      "purpose": "Đọc hải quỳ và đường bơi ra."
+    },
+    {
+      "start": 144,
+      "end": 336,
+      "camera": "tracking",
+      "purpose": "Bóng lướt qua và Cam đổi hướng."
+    },
+    {
+      "start": 336,
+      "end": 528,
+      "camera": "low-tracking",
+      "purpose": "Đọc lớp xúc tu che Cam khi cậu lách vào."
+    },
+    {
+      "start": 528,
+      "end": 768,
+      "camera": "macro",
+      "purpose": "Đọc tiếp xúc và lớp nhầy minh họa."
+    },
+    {
+      "start": 768,
+      "end": 888,
+      "camera": "topDown",
+      "purpose": "Đọc khoảng cách Cam giữ với hải quỳ."
+    },
+    {
+      "start": 888,
+      "end": 1008,
+      "camera": "dolly-out",
+      "purpose": "Kết cảnh Cam ló ra cạnh nơi trú."
+    }
+  ],
+  "geometryQA": {
+    "assertions": [
+      {
+        "id": "cam-triangle-area",
+        "metric": "invalid",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "cam-triangle-area",
+        "metric": "belowMinimum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "mo-triangle-area",
+        "metric": "belowMinimum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "cam-vs-reef-rock",
+        "metric": "hits",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "cam-vs-sand",
+        "metric": "samples",
+        "op": "eq",
+        "limit": 1008
+      },
+      {
+        "id": "cam-vs-sand",
+        "metric": "penetration",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "la-wrist-stance",
+        "metric": "stanceSamples",
+        "op": "gte",
+        "limit": 1
+      },
+      {
+        "id": "la-wrist-stance",
+        "metric": "penetration",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "la-wrist-stance",
+        "metric": "maxStanceGap",
+        "op": "lte",
+        "limit": 0.02
+      },
+      {
+        "id": "la-wrist-stance",
+        "metric": "maxStanceDrift",
+        "op": "lte",
+        "limit": 0.000001
+      },
+      {
+        "id": "mo-spine-strain",
+        "metric": "poses",
+        "op": "eq",
+        "limit": 216
+      },
+      {
+        "id": "mo-spine-strain",
+        "metric": "maxStrain",
+        "op": "lte",
+        "limit": 0.1
+      }
+    ]
+  },
+  "files": {
+    "entry": "root.jsx",
+    "treatment": "TREATMENT.md",
+    "log": "PRODUCTION_LOG.csv",
+    "review": "REVIEW.md",
+    "shotSheet": "out/shot-review.jpg",
+    "narration": "lines.json",
+    "frameEvidence": "out/frames.json",
+    "geometryEvidence": "out/geometry-qa.json",
+    "mediaEvidence": "out/media.json",
+    "film": "out/vi-sao-cam-o-gan-hai-quy.mp4"
+  }
+}

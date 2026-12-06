@@ -5,7 +5,7 @@ import {behaviors,sampleBehavior} from '../src/rig/behaviors.mjs';
 import {FRAMES,FLOOR,SCALE,TRACK_Z,stateAt} from '../src/education/timeline.mjs';
 
 async function readMesh(name) {
-  const bin=await readFile(new URL(`../public/${name}`,import.meta.url));
+  const bin=await readFile(new URL(`../../../../framework/lemo-animation/runtime/characters/kep/${name}`,import.meta.url));
   const size=bin.readUInt32LE(12);
   const gltf=JSON.parse(bin.subarray(20,20+size));
   const primitive=gltf.meshes[0].primitives[0];

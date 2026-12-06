@@ -1,0 +1,52 @@
+{
+  "schema": "lemo-geometry-qa/1",
+  "sourceFingerprint": "9d56365305e94fd595e6e1c3446c3ae1c8e01bf2bbad4845d56b2a0c80a69a96",
+  "checks": [
+    {
+      "id": "la-branch-wrists",
+      "kind": "contact",
+      "scope": "4 wrist targets and branch centerline in 1,152 frames. Does not measure individual toe penetration.",
+      "metrics": {
+        "samples": 4608,
+        "stanceSamples": 4209,
+        "penetration": 0,
+        "maxStanceGap": 0.017000000000000237,
+        "maxStanceDrift": 5.551115123125783e-16
+      }
+    },
+    {
+      "id": "la-leg-reach",
+      "kind": "reach",
+      "scope": "Hip-to-wrist distance against the combined reach of the two leg links.",
+      "metrics": {
+        "maximum": 0.8104409064629393,
+        "samples": 4608
+      }
+    },
+    {
+      "id": "la-extreme-limbs",
+      "kind": "triangleArea",
+      "scope": "Leg, digit and tail surfaces in ten limit poses.",
+      "metrics": {
+        "faces": 180000,
+        "invalid": 0,
+        "belowMinimum": 0,
+        "minimumArea": 0.0000018511490771233513,
+        "maximumArea": 0.0006896239718255342,
+        "threshold": 1e-10
+      },
+      "frames": [
+        0,
+        552,
+        606,
+        647,
+        702,
+        756,
+        815,
+        816,
+        940,
+        1151
+      ]
+    }
+  ]
+}

@@ -18,3 +18,30 @@ export function getEnvironment(id){
   if(!Object.hasOwn(environments,id))throw new Error('Unknown environment: '+id);
   return environments[id];
 }
+
+export const environmentRevisions=Object.freeze({
+  'reef-shallows':'reef-shallows-1.0',
+  'tropical-perch':'tropical-perch-1.1',
+  'cork-terrarium':'cork-terrarium-1.0',
+  'sunlit-meadow':'sunlit-meadow-1.0',
+});
+
+export const environmentAssets=Object.freeze({
+  terrain:{revision:'1.0',component:'Terrain',settings:['theme','floorBounds','heightAt'],interaction:'heightAt(x,z)'},
+  rock:{revision:'1.0',component:'Rock',settings:['position','scale','rotation','color','detail'],interaction:'center and extents'},
+  branch:{revision:'1.1',component:'Branch',settings:['surface','color','detail','bark'],interaction:'surface.at(distance), radius'},
+  shelter:{revision:'1.0',component:'Shelter',settings:['position','scale'],interaction:'mouth at local x=0'},
+  plant:{revision:'1.0',component:'Plant',settings:['position','index','aquatic'],interaction:'root at position'},
+  coral:{revision:'1.0',component:'Coral',settings:['position','scale','color','seed'],interaction:'base at position'},
+  anemone:{revision:'1.1',component:'Anemone',settings:['position','time','reactivity','quantity','scale'],interaction:'tentacleLine(i,time), soft contact'},
+  water:{revision:'1.0',component:'WaterShimmer',settings:['position','scale','time','opacity']},
+  lighting:{revision:'1.0',component:'Daylight',settings:['key','keyColor','fill','ambient']},
+});
+
+export function configureEnvironment(id,options={}){
+  const baseline=getEnvironment(id);
+  if(Object.keys(options).length===0)return baseline;
+  const {anchors,floorBounds,heightAt,background,fog}=options;
+  return {...baseline,anchors:{...baseline.anchors,...anchors},floorBounds:floorBounds??baseline.floorBounds,
+    heightAt:heightAt??baseline.heightAt,background:background??baseline.background,fog:fog??baseline.fog};
+}

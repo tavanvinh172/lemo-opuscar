@@ -1,3 +1,4 @@
+import {kepFullUrl} from '../../../../framework/lemo-animation/runtime/characters/kep/asset.jsx';
 import React, {useLayoutEffect, useMemo} from 'react';
 import {useLoader} from '@react-three/fiber';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -6,7 +7,7 @@ import {staticFile} from 'remotion';
 
 /** External high-detail, non-rigged asset. Kept behind a separate component boundary. */
 export function ScorpionGLB({asset = 'scorpion-light.glb', scale = 17, position = [0,0,0], rotation = [0,Math.PI/2,0]}) {
-  const gltf = useLoader(GLTFLoader, staticFile(asset));
+  const gltf = useLoader(GLTFLoader, asset==='scorpion-light.glb'?kepFullUrl:staticFile(asset));
   const model = useMemo(() => cloneSkinned(gltf.scene), [gltf.scene]);
   useLayoutEffect(() => {
     model.traverse((object) => {

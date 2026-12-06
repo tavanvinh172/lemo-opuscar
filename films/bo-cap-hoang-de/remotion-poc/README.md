@@ -11,7 +11,7 @@ Remotion + Three.js + React Three Fiber là pipeline chính cho các phim hoạt
 - `npm run studio:poc` mở phim. `npm run studio:rig` mở clip so sánh khớp và bốn composition Idle, Walk, Claw, Tail.
 - `npm run audio:poc` tạo lại âm thanh. `npm run render:poc` và `npm run render:joints` xuất hai MP4.
 - `npm run check:poc` kiểm tra 240 frame và 36.757 đỉnh lấy mẫu từ GLB gốc. Phép đo mô phỏng phép skinning và biên trong của hang. Nó không kiểm tra tự giao nhau trên toàn bộ cặp tam giác.
-- `tools/export-kep-48k.py` tạo GLB đối chiếu từ GLB nguồn với Decimate 12% trong Blender: `blender -b --factory-startup --python tools/export-kep-48k.py -- "$PWD/public/scorpion-light.glb" "$PWD/public/kep-48k.glb"`.
+- `tools/export-kep-48k.py` tạo GLB đối chiếu từ GLB nguồn với Decimate 12% trong Blender: `blender -b --factory-startup --python tools/export-kep-48k.py -- "$PWD/../../../framework/lemo-animation/runtime/characters/kep/scorpion-light.glb" "$PWD/../../../framework/lemo-animation/runtime/characters/kep/kep-48k.glb"`.
 
 ### Rig và kiểm tra chuyển động
 
@@ -27,7 +27,7 @@ Bản MP4 cuối đã được giải mã đủ 240 frame. Remotion Studio phát
 
 ## Visual Quality V3
 
-Kẹp V3 dùng `public/scorpion-light.glb` của Grab3D. Bộ ảnh dùng phương án **B · Chàm ba tông** để đọc rõ khớp, càng và đốt đuôi. A dùng hai tông tương phản. C dùng ba tông lam xám và giữ một phần độ sáng của texture gốc. Ba bản dùng cùng model, góc 3/4, viền và ánh sáng. Shader dùng góc giữa pháp tuyến và đèn chính để chọn mảng màu mờ.
+Kẹp V3 dùng `../../../framework/lemo-animation/runtime/characters/kep/scorpion-light.glb` của Grab3D. Bộ ảnh dùng phương án **B · Chàm ba tông** để đọc rõ khớp, càng và đốt đuôi. A dùng hai tông tương phản. C dùng ba tông lam xám và giữ một phần độ sáng của texture gốc. Ba bản dùng cùng model, góc 3/4, viền và ánh sáng. Shader dùng góc giữa pháp tuyến và đèn chính để chọn mảng màu mờ.
 
 ### Xuất lại ảnh
 
@@ -57,7 +57,7 @@ Blender 4.5.14 LTS nhập được một mesh gồm **400.000 tam giác**, **257
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup \
-  --python tools/audit-kep.py -- "$PWD/public/scorpion-light.glb"
+  --python tools/audit-kep.py -- "$PWD/../../../framework/lemo-animation/runtime/characters/kep/scorpion-light.glb"
 ```
 
 ## Visual Quality V2

@@ -1,0 +1,20 @@
+{
+  "sha256": "c29879438abd86dd02fbed1cea7b707623d52b0702b86722db3ed6326a1ed625",
+  "decoded": true,
+  "blackSegmentsAtLeast120ms": [],
+  "video": {
+    "codec": "h264",
+    "width": 1440,
+    "height": 900,
+    "fps": 24.0,
+    "frames": 1008,
+    "duration": 42.0
+  },
+  "audio": {
+    "codec": "aac",
+    "channels": 2,
+    "duration": 42.005,
+    "lufs": -13.25,
+    "dBTP": -4.43
+  }
+}

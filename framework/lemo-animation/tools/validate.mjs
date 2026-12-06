@@ -1,3 +1,4 @@
+import {getCharacter} from '../runtime/characters/catalog.mjs';
 import {inspectFrameEvidence} from '../runtime/qa/frame-evidence.mjs';
 import {inspectGeometryReport} from '../runtime/qa/spec.mjs';
 import {recommendStrategy,strategies} from '../runtime/modeling-strategy.mjs';
@@ -49,7 +50,15 @@ for(const [i,role] of roles.entries()){
 for(const [i,asset] of list(m.assets,'assets').entries()){
   const key='assets['+i+']';
   requireValue(nonempty(asset?.origin)&&nonempty(asset?.author)&&nonempty(asset?.rights)&&nonempty(asset?.changes),key+' needs provenance');
-  const value=await file(asset?.path,key+'.path');
+  let value;
+  if(asset?.registryAsset){
+    const {id,path}=asset.registryAsset;
+    try{
+      const registered=getCharacter(id);
+      if(!registered.implementation.includes(path)||!path.endsWith('.glb'))throw new Error();
+      value=resolve(import.meta.dirname,'..',path);
+    }catch{issues.push(key+' must reference a registered GLB');}
+  }else value=await file(asset?.path,key+'.path');
   const digest=value?createHash('sha256').update(await readFile(value)).digest('hex'):null;
   requireValue(sha.test(asset?.sha256??'')&&asset.sha256===digest,key+' checksum mismatch');
 }

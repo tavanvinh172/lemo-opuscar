@@ -1,0 +1,163 @@
+{
+  "schema": "lemo-historical-source-lock/1",
+  "baseline": "Production Baseline 001",
+  "revision": "cam-hai-quy-1.0",
+  "git": "f24edb4538ceb01b64e54a79eaf115cfda4df185",
+  "archive": {
+    "file": "cam-hai-quy.zip",
+    "sha256": "bdf17b672f74d5ffe7e7f1600af586327f139579f13bb0a6694faa946e2a8764"
+  },
+  "assets": {
+    "character": "cam-1.1",
+    "model": "v1.2 procedural Cam at git revision",
+    "rig": "v1.2 procedural fins and body",
+    "behaviors": [
+      "hover",
+      "swim",
+      "turn",
+      "shelter"
+    ],
+    "environment": "reef-shallows",
+    "artStyleKit": "framework v1.2 at git revision",
+    "filmRuntime": "film-owned Remotion composition at archive revision"
+  },
+  "packages": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/bundler": "4.0.543",
+    "@remotion/renderer": "4.0.543",
+    "@remotion/three": "4.0.543",
+    "react": "19.3.1",
+    "remotion": "4.0.543",
+    "three": "0.183.2"
+  },
+  "files": [
+    {
+      "path": "films/cam-hai-quy/production.json",
+      "source": "film-archive",
+      "sha256": "be21cb56ea51b75bd953182034312e1a74cb2f5ef38428f2a1b24e2839fc2ef6"
+    },
+    {
+      "path": "films/cam-hai-quy/public/cam-mix.wav",
+      "source": "film-archive",
+      "sha256": "c3cf933e884d36f8afff276a4ad96010fff931aaefafefaff248a744dac48a51"
+    },
+    {
+      "path": "films/cam-hai-quy/root.jsx",
+      "source": "film-archive",
+      "sha256": "82019c55c86d2e04a02e92461f898781036a8ae45a081c5cdf76a5729712dc5e"
+    },
+    {
+      "path": "films/cam-hai-quy/timeline.mjs",
+      "source": "film-archive",
+      "sha256": "874bae86df8b4dd1566a6bcd60be5d35041eb3289daa02cdefd2ce27cee1ed80"
+    },
+    {
+      "path": "framework/lemo-animation/examples/clownfish/model.mjs",
+      "source": "git",
+      "sha256": "dcf143028c46f54b23a911352b38e8bf315469aef314919def64318afb4771d7"
+    },
+    {
+      "path": "framework/lemo-animation/examples/corn-snake/model.mjs",
+      "source": "git",
+      "sha256": "8fa6a653c537d66d1bce7a974de88a73b305ad7c66d96440a9f5f53216da1cf8"
+    },
+    {
+      "path": "framework/lemo-animation/examples/panther-chameleon/model.mjs",
+      "source": "git",
+      "sha256": "d063faf7f7cee4ea48ae34e729881dbfbbcc4e06c07abd45086b5d8859cbf6e6"
+    },
+    {
+      "path": "framework/lemo-animation/examples/panther-chameleon/public/la-body.glb",
+      "source": "git",
+      "sha256": "e34b35fe53feb4808d0fb9ae18cfe9d4b0aee10d386698b85a6c85d50438165c"
+    },
+    {
+      "path": "framework/lemo-animation/package-lock.json",
+      "source": "git",
+      "sha256": "02db1ab94f003b945a94ce6c1cd681e09220c6a775d83961cd985e116beee439"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/camera.jsx",
+      "source": "git",
+      "sha256": "5c5b51a0617a7f41b6594ef5dac2418aa73f7666914b51beed926634bc10eac1"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/lighting.jsx",
+      "source": "git",
+      "sha256": "9e3f4cce1c12b9b6feddb0fab9a78ac948a5f7c711a0ac5f4a319ca56f633355"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/materials.jsx",
+      "source": "git",
+      "sha256": "34c4484233cb7541691c3f73ccb255aa5fa6c34aec3c05bd7740c668c75d19dd"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/outline.jsx",
+      "source": "git",
+      "sha256": "3dc4978ab1d555b4f557e6b1dd465946afb06e7162de7a85da1ca08b74fb5331"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/showcase.jsx",
+      "source": "git",
+      "sha256": "0bbbadc2912728fc2ed38e75af213de0e17b7dbb699811b097d32d7ff780ebb2"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/cameras.mjs",
+      "source": "git",
+      "sha256": "9756af1f276dfef59779d2d056141b3dc6b442c42782102c8a4085a1d94833e7"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/catalog.mjs",
+      "source": "git",
+      "sha256": "f615099b0c4518becd2034948ccd0cd8a34686400ef1153f1dc2696707c00e76"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/clownfish.jsx",
+      "source": "git",
+      "sha256": "01e2323c6951b119c3b636662cd90db6b85e3946c53e22b513d8f8c37bcb6407"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/corn-snake.jsx",
+      "source": "git",
+      "sha256": "1fc0e8386a1788e8cdd7b03054d55e4ded40d82b548c0c0e31f814b99d87512a"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/panther-chameleon.jsx",
+      "source": "git",
+      "sha256": "868750c7095a784ff3b8c74207f588998b329b52fe5fe9c481c9d872e710573a"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/registry.jsx",
+      "source": "git",
+      "sha256": "775665149afb632e93ac4b250dfc6e47d0601f7e7b453f4831e524d7834eb56c"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/catalog.mjs",
+      "source": "git",
+      "sha256": "3fd371ce4473491c09c25428bc4870477d5b709bfa3bb6c98d8d856b482fc184"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/reef.mjs",
+      "source": "git",
+      "sha256": "c638097f804742b16edcad5d657d5dd7ea778e1748adba88d24cd9961f82dd01"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/registry.jsx",
+      "source": "git",
+      "sha256": "561ac64748f9de3d6b0ecd179a4e43377a415be6dc3407f9e24ae17fa4fd1803"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/mesh.mjs",
+      "source": "git",
+      "sha256": "d7d2db31ece668420b6cf69d53127693cd7be42c1db5424c909d9ad1638297f1"
+    }
+  ],
+  "archivedEvidence": {
+    "out/frames.json": "cb3beda27d42caf98555cd55df8d9898bb76b94e324ff67a739ce52f905d05e7",
+    "out/geometry-qa.json": "691138df19d380c2e06e4c7a41823e28456cbe11b050c0876126a5f082960fd0",
+    "out/media.json": "da829d42daf92b36afcd7b7b8a606df84a863f51e37bca24824a5afa3e8bb56a",
+    "out/vi-sao-cam-o-gan-hai-quy.mp4": "c29879438abd86dd02fbed1cea7b707623d52b0702b86722db3ed6326a1ed625"
+  },
+  "sourceFingerprint": "740b06e622b4f32e8ece4d4d0ab4df75ff02b20335bef4da02707eafd4718daa",
+  "provenance": "Retrospective: archived film files and baseline framework commit. The original renderer did not emit a source fingerprint."
+}

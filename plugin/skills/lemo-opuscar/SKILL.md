@@ -11,6 +11,8 @@ The styles, guides and tools live in the Lemo-Opuscar library (github.com/lemomo
 2. **Install the core tools early.** Start `sh "<skill base directory>/scripts/setup.sh" deps` right away, in the background if you can: it takes a few minutes the first time. Add `deps voice` or `deps music` later, only if the film needs them (`$LIB/TECHNIQUE.md` §1). Report missing system tools (Node, ffmpeg, Python) in your one round of questions; don't install system software yourself. A style marked ✦ also needs an image generator the user provides (`$LIB/AGENTS.md`, Workflow, Brief). Packages a style needs (its `STYLE.md` lists them) you install yourself, into the project folder.
 3. **Follow the library.** Read `$LIB/AGENTS.md` and do what it says, starting with **Start** (the user's own styles in `~/lemo-my-styles/`; when they started the skill without writing anything, the language question first, then the ways in): finding the style or making their own, the one round of questions, the treatment, production and delivery.
 
+For 3D animated films in VT, read `$LIB/framework/lemo-animation/WORKFLOW.md`. Search the production registry first with `node "$LIB/framework/lemo-animation/tools/registry.mjs" <species>`, then reuse the registered character, environment, behaviors and camera when they meet the brief. Use the framework's production profiles, source lock and Quality Gates. Follow the project's narration setting.
+
 What changes in skill mode:
 
 | | |

@@ -1,0 +1,10 @@
+start,end,stage,kind,change,evidence
+12:02:38,12:03:03,Treatment,story,Chọn tình huống quay lại nơi trú và viết năm câu lời dẫn,TREATMENT.md
+12:03:03,12:04:49,Narration,recovery,VieNeu bị duyệt tự động chặn gửi kịch bản. macOS say trong sandbox trả AIFF rỗng. Chạy Linh cục bộ ngoài sandbox,lines.json
+12:03:29,12:04:20,Registry,implementation,Tách component khỏi ba pilot và định nghĩa API điều khiển,../../framework/lemo-animation/runtime/characters/registry.jsx
+12:04:49,12:07:18,Environment and shots,implementation,Dựng bốn preset môi trường và sáu cảnh phim với Cam,root.jsx
+12:07:18,12:08:00,Mix,recovery,Thiếu scipy. Dùng numpy và soxr để xử lý giọng và tạo score,mix.py
+12:08:00,12:36:49,First edit and QA,verification,Film runner đo 22.65 giây. Giờ tường gồm khoảng nghỉ trong lượt làm,out/shot-review-draft.jpg
+12:36:49,12:37:30,Visual revision,art revision,Làm tròn xúc tu thêm lớp xa trên rạn và nới khung cận,root.jsx
+12:37:30,12:40:44,Final picture and library,verification,Kiểm shader và điểm trao đổi với đạo cụ. Chỉnh bố cục riêng của bể và cỏ,out/frames.json
+12:40:44,12:41:04,Media check,verification,Giải mã 1008 frame và đo âm AAC stereo không có đoạn đen,out/media.json

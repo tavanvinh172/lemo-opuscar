@@ -1,0 +1,152 @@
+{
+  "schema": "lemo-production/2",
+  "title": "Vì sao Lá nhìn hai hướng cùng lúc?",
+  "revision": "la-hai-huong-1.0",
+  "cast": [
+    {
+      "id": "la",
+      "asset": "runtime",
+      "baseline": "la-1.2",
+      "behaviors": [
+        "observe",
+        "step-perch",
+        "focus"
+      ]
+    }
+  ],
+  "environment": "tropical-perch",
+  "environmentAssets": [
+    "terrain",
+    "branch",
+    "plant",
+    "rock",
+    "lighting"
+  ],
+  "profile": "shorts",
+  "narration": false,
+  "audio": {
+    "kind": "ambience",
+    "lufsMin": -42,
+    "lufsMax": -17
+  },
+  "publicDir": "public",
+  "sourceFiles": [
+    "timeline.mjs",
+    "ambience.py",
+    "geometry.mjs",
+    "TREATMENT.md"
+  ],
+  "technical": "pass",
+  "agentReview": {
+    "status": "reviewed",
+    "reviewer": "Codex",
+    "revision": "la-hai-huong-1.0"
+  },
+  "humanArtApproval": {
+    "status": "pending",
+    "scope": "production-release"
+  },
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "frames": 1152,
+    "backend": "angle",
+    "anchors": [
+      0,
+      84,
+      235,
+      450,
+      552,
+      650,
+      816,
+      940,
+      1085,
+      1151
+    ]
+  },
+  "shots": [
+    {
+      "start": 0,
+      "end": 144,
+      "camera": "dolly",
+      "purpose": "Định vị Lá trên cành."
+    },
+    {
+      "start": 144,
+      "end": 360,
+      "camera": "orbit",
+      "purpose": "Đọc chuyển động mắt tháp."
+    },
+    {
+      "start": 360,
+      "end": 552,
+      "camera": "tracking",
+      "purpose": "Đọc hai hướng nhìn."
+    },
+    {
+      "start": 552,
+      "end": 816,
+      "camera": "tracking",
+      "purpose": "Đọc bước chân."
+    },
+    {
+      "start": 816,
+      "end": 1008,
+      "camera": "tracking",
+      "purpose": "Đọc lúc hai mắt cùng theo mồi."
+    },
+    {
+      "start": 1008,
+      "end": 1152,
+      "camera": "dolly",
+      "purpose": "Nhắc lại hai chế độ mắt."
+    }
+  ],
+  "geometryQA": {
+    "assertions": [
+      {
+        "id": "la-branch-wrists",
+        "metric": "penetration",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "la-branch-wrists",
+        "metric": "maxStanceGap",
+        "op": "lte",
+        "limit": 0.019
+      },
+      {
+        "id": "la-branch-wrists",
+        "metric": "maxStanceDrift",
+        "op": "lte",
+        "limit": 1e-05
+      },
+      {
+        "id": "la-leg-reach",
+        "metric": "maximum",
+        "op": "lte",
+        "limit": 0.835
+      },
+      {
+        "id": "la-extreme-limbs",
+        "metric": "invalid",
+        "op": "eq",
+        "limit": 0
+      }
+    ]
+  },
+  "files": {
+    "entry": "root.jsx",
+    "sourceLock": "out/production-lock.json",
+    "treatment": "TREATMENT.md",
+    "log": "PRODUCTION_LOG.csv",
+    "review": "QA.md",
+    "shotSheet": "out/shot-review.jpg",
+    "frameEvidence": "out/frames.json",
+    "geometryEvidence": "out/geometry-qa.json",
+    "mediaEvidence": "out/media.json",
+    "film": "out/la-hai-huong.mp4"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "sourceFingerprint": "9d56365305e94fd595e6e1c3446c3ae1c8e01bf2bbad4845d56b2a0c80a69a96",
+  "sha256": "b16a8046503983d928287dc975122cb6f594a1e002be5215e4189e3f394a9425",
+  "decoded": true,
+  "blackSegmentsAtLeast120ms": [],
+  "video": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24.0,
+    "frames": 1152,
+    "duration": 48.0
+  },
+  "audio": {
+    "codec": "aac",
+    "channels": 2,
+    "duration": 48.0,
+    "lufs": -37.42,
+    "dBTP": -23.4
+  }
+}
