@@ -1,0 +1,11 @@
+{
+  "frames": 144,
+  "bodyTriangles": 101664,
+  "bodyVertices": 50834,
+  "nonFiniteVertices": 0,
+  "degenerateBodyTriangles": 0,
+  "boundaryOrNonmanifoldBodyEdges": 0,
+  "maxTailAngle": 0.46312452012546657,
+  "turnRadians": 3.141592653589793,
+  "scope": "Body connectivity, finite coordinates across parts and tail rotation across all poses. No volume or fin collision test."
+}

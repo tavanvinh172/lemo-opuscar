@@ -1,0 +1,206 @@
+{
+  "standard": "1.1",
+  "id": "cam-clownfish",
+  "name": "Cam",
+  "species": {
+    "scientific": "Amphiprion ocellaris",
+    "common": "Cá hề ocellaris",
+    "references": [
+      {
+        "title": "USGS",
+        "url": "https://nas.er.usgs.gov/queries/FactSheet.aspx?lang=en&speciesID=3243",
+        "trait": "Ba vạch trắng và vây lưng."
+      },
+      {
+        "title": "Animal Diversity Web",
+        "url": "https://animaldiversity.org/accounts/Amphiprion_ocellaris/",
+        "trait": "Vây đuôi tròn và hình dạng trưởng thành."
+      },
+      {
+        "title": "Oregon Coast Aquarium",
+        "url": "https://aquarium.org/animals/ocellaris-clownfish/",
+        "trait": "Màu và viền vây."
+      }
+    ]
+  },
+  "roles": [
+    {
+      "name": "Cam",
+      "kind": "lead",
+      "lookEvidence": "out/character-sheet.png"
+    }
+  ],
+  "assets": [
+    {
+      "path": "out/cam.glb",
+      "origin": "Bề mặt thân, vây và mắt phát triển cho Cam.",
+      "author": "VT Clips",
+      "rights": "Tài sản nguyên gốc của dự án. Ảnh tham chiếu chỉ dùng để nghiên cứu.",
+      "changes": "GLB tĩnh có màu và các vây. Chuyển động Remotion nằm trong model.mjs và root.jsx.",
+      "sha256": "0a73d1b1cd5fdf0373d0e2fb9b031dc456d4e150c6a97895bd68b2482d2fae8d"
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "Bơi ra",
+      "visibleCues": [
+        "Thân tiến ra khỏi hải quỳ",
+        "Đuôi quạt ngang"
+      ]
+    },
+    {
+      "name": "Đổi hướng",
+      "visibleCues": [
+        "Mõm đổi sang hướng ngược",
+        "Thấy cuống và đuôi khi xoay"
+      ]
+    },
+    {
+      "name": "Quay về hải quỳ",
+      "visibleCues": [
+        "Cá hạ thấp xuống",
+        "Xúc tu che dần đầu và hông"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 36,
+      "camera": "medium",
+      "purpose": "Thấy hải quỳ và hướng bơi đầu tiên."
+    },
+    {
+      "start": 36,
+      "end": 86,
+      "camera": "tracking",
+      "purpose": "Đọc nhịp vây đuôi và đổi hướng."
+    },
+    {
+      "start": 86,
+      "end": 144,
+      "camera": "medium",
+      "purpose": "Thấy cá hạ độ cao và được xúc tu che."
+    }
+  ],
+  "modeling": {
+    "profile": {
+      "anatomy": {
+        "surface": "parametric",
+        "irregularLandmarks": false
+      },
+      "motion": {
+        "deformation": "continuous",
+        "contactRig": false,
+        "customControls": true
+      },
+      "asset": {
+        "status": "none"
+      }
+    },
+    "recommended": "procedural",
+    "selected": "procedural",
+    "rationale": "Thân dẹp và vây tròn có thể dựng bằng bề mặt liên tục được định hình riêng. Điều khiển vây và đuôi tại gốc ở runtime.",
+    "lookTest": "out/character-sheet.png"
+  },
+  "render": {
+    "fps": 24,
+    "width": 1440,
+    "height": 900,
+    "frames": 144,
+    "backend": "angle",
+    "anchors": [
+      0,
+      67,
+      143
+    ]
+  },
+  "files": {
+    "model": "out/cam.glb",
+    "sheet": "out/character-sheet.png",
+    "film": "out/pilot.mp4",
+    "log": "PRODUCTION_LOG.csv",
+    "frameReport": "out/frames.json",
+    "visualReport": "visual.json"
+  },
+  "checks": [
+    {
+      "report": "out/geometry.json",
+      "metric": "nonFiniteVertices",
+      "op": "eq",
+      "limit": 0
+    },
+    {
+      "report": "out/geometry.json",
+      "metric": "degenerateBodyTriangles",
+      "op": "eq",
+      "limit": 0
+    },
+    {
+      "report": "out/geometry.json",
+      "metric": "boundaryOrNonmanifoldBodyEdges",
+      "op": "eq",
+      "limit": 0
+    },
+    {
+      "report": "out/geometry.json",
+      "metric": "maxTailAngle",
+      "op": "lte",
+      "limit": 0.48
+    }
+  ],
+  "review": {
+    "technical": "pass",
+    "art": "agent-reviewed"
+  },
+  "gates": {
+    "G0": {
+      "status": "pass",
+      "evidence": [
+        "TREATMENT.md"
+      ]
+    },
+    "G1": {
+      "status": "pass",
+      "evidence": [
+        "ANATOMY.md",
+        "model.mjs"
+      ]
+    },
+    "G2": {
+      "status": "pass",
+      "evidence": [
+        "visual.json",
+        "out/character-sheet.png"
+      ]
+    },
+    "G3": {
+      "status": "pass",
+      "evidence": [
+        "out/geometry.json",
+        "out/pilot.mp4"
+      ]
+    },
+    "G4": {
+      "status": "pass",
+      "evidence": [
+        "TREATMENT.md",
+        "out/motion-review.jpg"
+      ]
+    },
+    "G5": {
+      "status": "pass",
+      "evidence": [
+        "out/frames.json"
+      ]
+    },
+    "G6": {
+      "status": "pass",
+      "evidence": [
+        "PRODUCTION_LOG.csv",
+        "visual.json",
+        "out/character-sheet.png"
+      ]
+    }
+  }
+}

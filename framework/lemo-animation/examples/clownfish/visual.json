@@ -1,0 +1,56 @@
+{
+  "rubric": "1.1",
+  "revision": "cam-1.1",
+  "reviewer": "Codex · đánh giá nội bộ",
+  "outcome": "meets-benchmark",
+  "criteria": {
+    "silhouette": {
+      "score": 2,
+      "notes": "Nhận ra dáng bầu, vây lưng và vây đuôi tròn khi nhìn nhỏ. Có đủ mặt hông và trên.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "anatomy": {
+      "score": 2,
+      "notes": "Ba vạch nhận diện, vây ngực, bụng, hậu môn và lưng phân biệt được. Gai vây lưng được cách điệu theo khối.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "material": {
+      "score": 2,
+      "notes": "Vây và da ở cùng dải toon lì. Viền vây tối không lấn vạch trắng.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "texture": {
+      "score": 2,
+      "notes": "Đã tăng mẫu mặt và làm mềm điểm chuyển sắc của viền vạch, xem 100% tại 1440 × 900.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "lighting": {
+      "score": 2,
+      "notes": "Sương nước và bóng giúp định vị hải quỳ, Cam lộ rõ ở đoạn bơi rồi bị xúc tu che sau khi hạ độ cao.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "styleConsistency": {
+      "score": 2,
+      "notes": "Vật liệu lì của cá và môi trường gần nhau. Hải quỳ giản lược để kiểm mạch hành động.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    }
+  }
+}

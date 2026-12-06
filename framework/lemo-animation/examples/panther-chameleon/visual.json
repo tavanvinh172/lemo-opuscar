@@ -1,0 +1,56 @@
+{
+  "rubric": "1.1",
+  "revision": "la-1.1",
+  "reviewer": "Codex · đánh giá nội bộ",
+  "outcome": "meets-benchmark",
+  "criteria": {
+    "silhouette": {
+      "score": 2,
+      "notes": "Sau lần sửa, gối và đuôi cuộn không còn nếp gãy rõ. Cut cận ưu tiên mắt và chân trước.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "anatomy": {
+      "score": 2,
+      "notes": "Mào thấp, mắt tháp, mõm thuôn, đuôi cuộn và hai bó ngón ở mỗi chi có mặt. Tỷ lệ bàn chân tăng nhẹ để đọc điểm bám.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "material": {
+      "score": 2,
+      "notes": "Thân GLB và chi runtime dùng chung palette cel lì. Mắt tháp cùng mức bóng với thân.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "texture": {
+      "score": 2,
+      "notes": "Sọc dọc và đường sáng hông làm dịu mép. Vân trong khung mắt cận còn được giản lược.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "lighting": {
+      "score": 2,
+      "notes": "Cành và bóng tiếp xúc giúp nhìn vị trí bàn chân. Nền lá dùng mảng ít tương phản.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "styleConsistency": {
+      "score": 2,
+      "notes": "Mesh Blender và các chi liên tục sau khi làm mượt. Cảnh cận giữ palette và độ dày viền.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    }
+  }
+}

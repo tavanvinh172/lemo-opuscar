@@ -1,9 +1,10 @@
 {
   "name": "lemo-animation-framework",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "strategy": "node tools/select-strategy.mjs",
     "validate": "node tools/validate.mjs",
     "evidence": "node tools/render-evidence.mjs",
     "studio:pilot": "remotion studio examples/corn-snake/root.jsx",

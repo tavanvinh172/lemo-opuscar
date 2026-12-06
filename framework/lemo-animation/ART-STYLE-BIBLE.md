@@ -19,3 +19,7 @@ Establishing cho biết vị trí. Tracking nối hành trình. Macro chỉ dùn
 ## Phiếu rà mỹ thuật
 
 Xem silhouette, chi tiết nhận diện theo loài, chất liệu, vai phụ, dáng ở một cực trị, lực tiếp xúc, độ khác nhau của hành vi, ý định góc máy và hệ quả câu chuyện. Ghi mốc cụ thể và điều cần sửa. Dùng ảnh, clip và nhận định người xem khi có. Phép đo render nằm ở biên bản kỹ thuật riêng.
+
+## Mẫu đối chiếu
+
+Dùng [Visual Quality Benchmark](benchmark/) để chọn ảnh đạt hoặc ảnh có lỗi tương ứng trước khi dựng nhân vật. Xem silhouette nhỏ, kiểm shape và ánh sáng ở cỡ xuất, sau đó xem crop 100% ở biên hoa văn và outline trong vùng chuyển động. Lưu ảnh trước và sau kèm pose. Ghi rõ các quyết định cách điệu trong phiếu giải phẫu.

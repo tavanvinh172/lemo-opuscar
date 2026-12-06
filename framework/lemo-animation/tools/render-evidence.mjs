@@ -2,20 +2,24 @@ import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {bundle} from '@remotion/bundler';
-import {openBrowser,renderFrames,renderStill,selectComposition} from '@remotion/renderer';
+import {openBrowser,renderFrames,renderMedia,renderStill,selectComposition} from '@remotion/renderer';
 
 const args=process.argv.slice(2);
 const [entry,id,dir,frameList]=args.filter(arg=>!arg.startsWith('--'));
 if(!entry||!id||!dir||!frameList){
-  console.error('Usage: node tools/render-evidence.mjs entry.jsx ID out/ 0,100,215 [--browser-executable=...]');
+  console.error('Usage: node tools/render-evidence.mjs entry.jsx ID out/ 0,100,215 [--sheet=ID] [--film=pilot.mp4] [--public-dir=path] [--browser-executable=...]');
   process.exit(2);
 }
 const backend='angle';
-const executable=args.find(arg=>arg.startsWith('--browser-executable='))?.split(/=(.*)/s)[1];
+const option=(name)=>args.find(arg=>arg.startsWith('--'+name+'='))?.slice(name.length+3);
+const executable=option('browser-executable');
+const sheet=option('sheet');
+const film=option('film');
+const publicDir=option('public-dir');
 const anchors=frameList.split(',').map(Number);
 await mkdir(dir,{recursive:true});
 const start=performance.now();
-const serveUrl=await bundle({entryPoint:resolve(entry)});
+const serveUrl=await bundle({entryPoint:resolve(entry),...(publicDir?{publicDir:resolve(publicDir)}:{})});
 const bundleSeconds=(performance.now()-start)/1000;
 const browser=await openBrowser('chrome',{browserExecutable:executable,chromiumOptions:{gl:backend}});
 const base={serveUrl,puppeteerInstance:browser,logLevel:'warn',scale:1};
@@ -24,6 +28,10 @@ const inputProps={};
 try{
   const comp=await selectComposition({...base,id,inputProps});
   const {width,height,fps,durationInFrames:frames}=comp;
+  if(sheet){
+    const composition=await selectComposition({...base,id:sheet,inputProps});
+    await renderStill({...base,composition,inputProps,imageFormat:'png',output:resolve(dir,'character-sheet.png'),frame:0});
+  }
   const samples=[];
   async function run(index,concurrency){
     let value;
@@ -41,5 +49,12 @@ try{
   const result={id,width,height,fps,frames,backend,concurrency:[1,3],bundleSeconds,wallSeconds:(performance.now()-start)/1000,samples};
   await writeFile(resolve(dir,'frames.json'),JSON.stringify(result,null,2)+'\n');
   if(samples.some(s=>s.direct!==s.sequential||s.direct!==s.parallel))process.exitCode=1;
+  if(film&&!process.exitCode){
+    const startFilm=performance.now();
+    await renderMedia({...base,composition:comp,inputProps,codec:'h264',crf:17,concurrency:3,
+      outputLocation:resolve(dir,film)});
+    result.filmSeconds=(performance.now()-startFilm)/1000;
+    await writeFile(resolve(dir,'frames.json'),JSON.stringify(result,null,2)+'\n');
+  }
   console.log(JSON.stringify(result,null,2));
 }finally{await browser.close({silent:true});}

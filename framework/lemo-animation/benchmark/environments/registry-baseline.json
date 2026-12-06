@@ -1,0 +1,23 @@
+[
+  {
+    "id": "mo",
+    "frame": 94,
+    "baseline": "fd49fc328b845d8c24d99b19599ea98482d2746907d63ed3fc6ffb935708a5bb",
+    "registry": "fd49fc328b845d8c24d99b19599ea98482d2746907d63ed3fc6ffb935708a5bb",
+    "identical": true
+  },
+  {
+    "id": "cam",
+    "frame": 67,
+    "baseline": "2e1f076bea8b58424046f0fc6506b7306484a827817626e12ef88d04a9728807",
+    "registry": "2e1f076bea8b58424046f0fc6506b7306484a827817626e12ef88d04a9728807",
+    "identical": true
+  },
+  {
+    "id": "la",
+    "frame": 62,
+    "baseline": "97274aefe1eb5522fd9d32078df8c5d1d6377235098077e55bfc8daff16e745b",
+    "registry": "97274aefe1eb5522fd9d32078df8c5d1d6377235098077e55bfc8daff16e745b",
+    "identical": true
+  }
+]

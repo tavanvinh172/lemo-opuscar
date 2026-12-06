@@ -1,15 +1,60 @@
 {
-  "standard": "1.0",
+  "standard": "1.1",
   "id": "character-id",
   "name": "",
-  "species": {"scientific": "", "common": "", "references": []},
+  "species": {
+    "scientific": "",
+    "common": "",
+    "references": []
+  },
   "roles": [],
   "assets": [],
   "behaviors": [],
   "shots": [],
-  "render": {"fps": 24, "width": 1080, "height": 1920, "frames": 216, "backend": "angle", "anchors": [0, 108, 215]},
-  "files": {"model": "", "sheet": "", "film": "", "log": "", "frameReport": ""},
+  "render": {
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "frames": 216,
+    "backend": "angle",
+    "anchors": [
+      0,
+      108,
+      215
+    ]
+  },
+  "files": {
+    "model": "",
+    "sheet": "",
+    "film": "",
+    "log": "",
+    "frameReport": "",
+    "visualReport": "visual.json"
+  },
   "checks": [],
-  "review": {"technical": "pending", "art": "pending"},
-  "gates": {}
+  "review": {
+    "technical": "pending",
+    "art": "pending"
+  },
+  "gates": {},
+  "modeling": {
+    "profile": {
+      "anatomy": {
+        "surface": "parametric",
+        "irregularLandmarks": false
+      },
+      "motion": {
+        "deformation": "continuous",
+        "contactRig": false,
+        "customControls": true
+      },
+      "asset": {
+        "status": "none"
+      }
+    },
+    "recommended": "",
+    "selected": "",
+    "rationale": "",
+    "lookTest": ""
+  }
 }

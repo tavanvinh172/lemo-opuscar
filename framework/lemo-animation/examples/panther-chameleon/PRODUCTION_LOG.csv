@@ -1,0 +1,7 @@
+stage,started,ended,elapsed_seconds,kind,change,evidence
+Treatment,2026-12-06T10:58:57+07:00,2026-12-06T10:59:20+07:00,23,implementation,Chọn chuyển vị trí bám trên một cành.,TREATMENT.md
+Dựng và xuất GLB thân,2026-12-06T11:01:19+07:00,2026-12-06T11:01:52+07:00,33,implementation,Blender crash lúc khởi tạo Metal trong sandbox. Xuất lại thành công.,public/la-body.glb
+"Rig, sân khấu và reach",2026-12-06T11:01:52+07:00,2026-12-06T11:03:32+07:00,100,implementation,"Thử chân quá tầm 0.911, chỉnh stride và đo còn 0.815.",out/geometry.json
+Chờ môi trường và bản xuất đầu,2026-12-06T11:03:32+07:00,2026-12-06T11:13:31+07:00,599,verification,Chặng wall clock có khoảng ngắt. Film lần đầu đo 4.10 giây.,../../benchmark/images/la-first.png
+"Xem cận và sửa gối, gốc đuôi",2026-12-06T11:13:31+07:00,2026-12-06T11:15:13+07:00,102,art revision,"Làm mượt ring frames và đường cong gối, chỉnh chi tiết mắt.",model.mjs
+Xuất MP4 và kiểm file,2026-12-06T11:15:13+07:00,2026-12-06T11:16:57+07:00,104,verification,"Render ba chế độ, giải mã và lấy mẫu khung.",out/motion-review.jpg

@@ -1,61 +1,82 @@
-import {BufferGeometry,CatmullRomCurve3, Color, Float32BufferAttribute, Matrix4, Quaternion, Vector3} from 'three';
+import {BufferGeometry,CatmullRomCurve3, Color, Float32BufferAttribute, Matrix4, Quaternion, SphereGeometry, Vector3} from 'three';
 
 export const BODY_LENGTH=2.82;
 export const RINGS=448;
-export const SIDES=80;
+export const SIDES=104;
 
 const landmarks=[
-  [0,.025,.019],[.009,.049,.031],[.017,.065,.040],[.030,.079,.051],[.047,.091,.057],
-  [.064,.079,.049],[.083,.056,.041],[.118,.057,.053],[.206,.071,.066],
-  [.36,.086,.075],[.53,.088,.077],[.66,.078,.070],[.79,.064,.058],
-  [.89,.039,.037],[.969,.015,.020],[1,.0016,.0035],
+  [0,.003,.004],[.003,.042,.030],[.009,.058,.040],[.019,.069,.049],
+  [.034,.081,.059],[.047,.084,.062],[.057,.076,.058],[.074,.059,.053],
+  [.093,.052,.052],[.132,.061,.063],[.206,.073,.075],
+  [.36,.084,.091],[.53,.087,.094],[.66,.078,.086],[.79,.064,.072],
+  [.89,.039,.047],[.969,.015,.022],[1,.0016,.0035],
 ];
 const remap=(x)=>Math.max(0,Math.min(1,x));
 export const ease=(x)=>{const t=remap(x);return t*t*(3-2*t);};
 const mix=(a,b,t)=>a+(b-a)*t;
 
+const slopes=landmarks.map((row,i)=>[1,2].map(axis=>{
+  const a=landmarks[i-1], b=landmarks[i+1];
+  const left=a?(row[axis]-a[axis])/(row[0]-a[0]):null;
+  const right=b?(b[axis]-row[axis])/(b[0]-row[0]):null;
+  return left===null?right:right===null?left:left*right<=0?0:2*left*right/(left+right);
+}));
 export function section(u){
   const n=landmarks.findIndex(row=>row[0]>=u);
   if(n<=0)return landmarks[n<0?landmarks.length-1:0].slice(1);
-  const a=landmarks[n-1],b=landmarks[n];
-  const t=ease((u-a[0])/(b[0]-a[0]));
-  return [mix(a[1],b[1],t),mix(a[2],b[2],t)];
+  const a=landmarks[n-1], b=landmarks[n], span=b[0]-a[0];
+  const t=(u-a[0])/span, t2=t*t, t3=t2*t;
+  return [1,2].map(axis=> (2*t3-3*t2+1)*a[axis]+(t3-2*t2+t)*span*slopes[n-1][axis-1]
+    +(-2*t3+3*t2)*b[axis]+(t3-t2)*span*slopes[n][axis-1]);
 }
 
 const palette=Object.fromEntries(Object.entries({
   orange:'#df9750',flank:'#efb574',saddle:'#ae4a34',sideSpot:'#a55539',
   ink:'#563533',ivory:'#f0dbc0',ventral:'#3d3739',underTail:'#e4c39f',muzzle:'#f4cd93',
 }).map(([key,value])=>[key,new Color(value)]));
-const color=new Color();
+const color=new Color(), headColor=new Color();
 const TAU=Math.PI*2;
 function wrap(angle){return Math.atan2(Math.sin(angle),Math.cos(angle));}
 function painted(u,theta){
-  const top=Math.cos(theta), width=Math.abs(Math.sin(theta));
-  if(u<.074){
-    const crown=(u-.014)/.054;
-    const dist=Math.abs(wrap(theta));
-    const center=.69*Math.max(0,crown);
-    const spear=Math.abs(dist-center)<.17+.085*crown;
-    const cheek=Math.abs(dist-1.43)<.094+u*.90&&u>.023;
-    const jaw=u>.007&&u<.061&&Math.abs(top+.23+.08*Math.sin(u*36))<.048;
-    if(jaw)return palette.ink;
-    if((spear&&crown>=0&&crown<=1.13&&top>.33)||cheek)return palette.saddle;
-    return top<-.10?palette.muzzle:palette.orange;
+  const top=Math.cos(theta), phi=wrap(theta), a=Math.abs(phi);
+  const feather=(edge,value,size=.035)=>ease((edge+size-value)/(2*size));
+  if(u<.094){
+    const crown=(u-.011)/.064;
+    const spear=Math.abs(a-(.12+.69*crown));
+    const cheek=Math.abs(a-1.46-.17*Math.sin(u*49));
+    const jawCenter=-.34+.15*Math.sin(((u-.008)/.069)*Math.PI);
+    const jaw=feather(.037,Math.abs(top-jawCenter),.024)*feather(.034,Math.abs(u-.041),.005);
+    const headMark=Math.max(
+      feather(.16,spear,.047)*feather(.53,Math.abs(crown-.52),.06),
+      feather(.10,cheek,.045)*feather(.022,Math.abs(u-.044),.008));
+    color.copy(palette.orange).lerp(palette.muzzle,feather(0,top,.15));
+    color.lerp(palette.saddle,headMark*.92).lerp(palette.ink,jaw*.86);
+    const nostril=Math.hypot((u-(.010+.0015*Math.sign(phi)))/.0036,(a-1.30)/.103);
+    headColor.copy(color.lerp(palette.ink,.83*feather(1,nostril,.45)));
+    if(u<=.067)return headColor;
   }
-  if(top<-.62){
-    const lanes=Math.floor((Math.sin(theta)+.8)*3);
-    const rows=Math.floor((u-.075)*78);
-    if(u>.92)return width>.22&&width<.47?palette.ventral:palette.underTail;
-    return (lanes+rows)%2===0 ? palette.ventral : palette.ivory;
+  if(top<-.66){
+    const column=(Math.sin(theta)+.80)*3;
+    const row=(u-.078)*75;
+    const checker=Math.tanh(Math.sin(Math.PI*column)*3)*Math.tanh(Math.sin(Math.PI*row)*2);
+    color.copy(palette.ivory).lerp(palette.ventral,.5+.5*checker);
+    if(u>.92)color.lerp(a>2.65?palette.underTail:palette.ventral,ease((u-.92)/.03));
+    return u<.094?color.lerp(headColor,1-ease((u-.067)/.027)):color;
   }
-  const cycles=(u-.092)*22.2+.14*Math.sin(u*33);
-  const phase=cycles-Math.floor(cycles+.5);
-  const saddle=Math.pow(Math.abs(phase)/.325,4)+Math.pow(Math.abs(wrap(theta))/.99,4);
-  if(saddle<1)return saddle<.59?palette.saddle:palette.ink;
-  const stagger=phase+.45-Math.floor(phase+.95);
-  const side=Math.pow(stagger/.195,2)+Math.pow((top-.025)/.245,2);
-  if(side<1)return side<.57?palette.sideSpot:palette.ink;
-  return color.copy(palette.flank).lerp(palette.orange,Math.max(0,top)*.87);
+  const cycles=(u-.091)*22.0+.19*Math.sin(u*29)+.075*Math.sin(u*77);
+  const index=Math.floor(cycles+.5);
+  const phase=cycles-index;
+  const skew=.084*Math.sin(phi*3.2+index*1.67)+.036*Math.sin(phi*7.2+index*.9);
+  const wide=.32+.068*Math.sin(index*2.41)+.03*Math.cos(index*.76);
+  const spread=1.03+.15*Math.sin(index*1.45+phi*.64);
+  const saddle=Math.hypot((phase-skew)/wide,phi/spread);
+  const stagger=cycles+.44+.055*Math.sin(phi*6+index*1.91);
+  const side=Math.hypot((stagger-Math.round(stagger))/(.16+.035*Math.sin(index*2.12)),
+    (top-.005-.10*Math.sin(index*1.8+Math.sign(phi)))/.24);
+  color.copy(palette.flank).lerp(palette.orange,Math.max(0,top)*.87);
+  color.lerp(palette.ink,feather(1,side,.15)).lerp(palette.sideSpot,feather(.71,side,.15));
+  color.lerp(palette.ink,feather(1,saddle,.125)).lerp(palette.saddle,feather(.79,saddle,.125));
+  return u<.094?color.lerp(headColor,1-ease((u-.067)/.027)):color;
 }
 
 const route=new CatmullRomCurve3([
@@ -136,7 +157,10 @@ export function deformBody(g,state){
     for(let j=0;j<SIDES;j++){
       const [s,c]=angles[j];
       const w=s*width*(c<-.50?1+.23*(-c-.50):1);
-      const y=height*Math.max(-.72,c);
+      const floor=-.72;
+      const jawSoftness=.065+.05*(1-ease(u/.07));
+      const blend=ease((c-floor+jawSoftness)/(2*jawSoftness));
+      const y=height*mix(floor,Math.max(floor,c),blend)*(i<32&&c<0?.94:1);
       p.setXYZ(i*SIDES+j,center.x+w*side.x+y*up.x,center.y+w*side.y+y*up.y,center.z+w*side.z+y*up.z);
     }
   }
@@ -147,15 +171,27 @@ export function deformBody(g,state){
   return g;
 }
 
-export const mouthPartSpecs=[
-  ...[-1,1].flatMap(side=>[
-    {name:'eye-ink',at:[.009,.028,side*.067],size:[.025,.023,.024],color:'#633833'},
-    {name:'iris',at:[.011,.030,side*.081],size:[.018,.017,.012],color:'#c58642'},
-    {name:'round-pupil',at:[.014,.030,side*.091],size:[.011,.011,.006],color:'#24232a'},
-    {name:'eye-glint',at:[.017,.036,side*.095],size:[.004,.004,.003],color:'#fff8df'},
-    {name:'nostril',at:[.095,.014,side*.043],size:[.007,.004,.0035],color:'#8c563c'},
-  ]),
-];
+export function createEye(side){
+  const geometry=new SphereGeometry(1,48,32);
+  geometry.rotateX(side*Math.PI/2);
+  const p=geometry.attributes.position;
+  const colors=new Float32Array(p.count*3);
+  const tans=['#2b2730','#ba7640','#76523f','#ce8d62','#fff4da'].map(c=>new Color(c));
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i), y=p.getY(i), z=p.getZ(i)*side;
+    const radial=Math.hypot(x-.13,y+.035);
+    color.copy(tans[3]).lerp(tans[2],ease((z-.32)/.42));
+    color.lerp(tans[1],ease((z-.66)/.13)*(1-ease((radial-.70)/.10)));
+    color.lerp(tans[0],1-ease((radial-.36)/.11));
+    const glint=Math.hypot(x-.325,y-.28);
+    color.lerp(tans[4],z>0?1-ease((glint-.077)/.07):0);
+    color.toArray(colors,i*3);
+  }
+  geometry.setAttribute('color',new Float32BufferAttribute(colors,3));
+  geometry.deleteAttribute('uv');
+  return geometry.scale(.020,.020,.012).rotateY(side*.25)
+    .translate(.044,.031,side*.060);
+}
 
 export function anatomyMetrics(states){
   let minimumClearance=Infinity, maxStretch=0, minimumBodyGap=Infinity;

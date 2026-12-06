@@ -9,3 +9,7 @@ Render bản xem,2026-12-06T03:09:11+00:00,2026-12-06T03:10:05+00:00,54,verifica
 Đọc hành vi và đo hình chiếu,2026-12-06T03:10:05+00:00,2026-12-06T03:10:23+00:00,18,verification,Phát hiện cửa trú nằm ngoài khung cận,REVIEW.md
 Chỉnh camera và render cuối,2026-12-06T03:10:23+00:00,2026-12-06T03:11:31+00:00,68,cinematography revision,Hai cỡ cảnh cho thấy cửa trú; render và decode lại,out/pilot.mp4
 Nghiệm thu và log,2026-12-06T03:11:31+00:00,2026-12-06T03:12:40+00:00,69,verification,"GLTFLoader, validator, kiểm từ chối hash giả và release thiếu duyệt mỹ thuật",REVIEW.md
+Dựng lại mặt và hoa văn,2026-12-06T10:57:10+07:00,2026-12-06T10:57:55+07:00,45,art revision,"Bo đầu, hàm, mắt và tiết diện thân. Kiểm 216 pose.",out/geometry.json
+Render và xem cận,2026-12-06T10:57:55+07:00,2026-12-06T10:58:57+07:00,62,verification,"Lệnh đầu chạy sai thư mục, đã đổi về framework. Xem đường hàm, viền và bụng.",out/character-sheet.png
+Tinh chỉnh mép màu và vai hàm,2026-12-06T10:58:57+07:00,2026-12-06T10:59:20+07:00,23,art revision,"Pha chuyển tiếp vùng thái dương và lọc biên caro, giữ đường spline.",model.mjs
+Xuất MP4 và bằng chứng,2026-12-06T10:59:20+07:00,2026-12-06T10:59:54+07:00,34,verification,"Render 9 giây, ba điểm neo và model tĩnh.",out/frames.json

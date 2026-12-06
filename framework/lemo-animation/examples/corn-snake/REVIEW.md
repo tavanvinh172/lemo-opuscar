@@ -1,5 +1,7 @@
 # Pilot Mơ · kiểm tra từ đầu đến cuối
 
+Các mục phía dưới ghi kết quả v1.0. Xem [đối chiếu và phép đo v1.1](../../GENERALIZATION.md) và [phiếu hình hiện hành](visual.json) cho đầu ra mới trong out/.
+
 ## Kết quả
 
 - Mô hình GLB tĩnh 75.360 tam giác mở lại được bằng GLTFLoader. Bề mặt thân khép kín gồm 71.840 tam giác. Model chuyển động bằng rig theo đường cong trong mã nguồn.

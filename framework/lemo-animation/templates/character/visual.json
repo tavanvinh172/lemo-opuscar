@@ -1,0 +1,38 @@
+{
+  "rubric": "1.1",
+  "revision": "",
+  "reviewer": "",
+  "outcome": "changes-needed",
+  "criteria": {
+    "silhouette": {
+      "score": 0,
+      "notes": "",
+      "evidence": []
+    },
+    "anatomy": {
+      "score": 0,
+      "notes": "",
+      "evidence": []
+    },
+    "material": {
+      "score": 0,
+      "notes": "",
+      "evidence": []
+    },
+    "texture": {
+      "score": 0,
+      "notes": "",
+      "evidence": []
+    },
+    "lighting": {
+      "score": 0,
+      "notes": "",
+      "evidence": []
+    },
+    "styleConsistency": {
+      "score": 0,
+      "notes": "",
+      "evidence": []
+    }
+  }
+}

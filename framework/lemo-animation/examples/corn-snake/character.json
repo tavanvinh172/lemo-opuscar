@@ -1,5 +1,5 @@
 {
-  "standard": "1.0",
+  "standard": "1.1",
   "id": "mo-corn-snake",
   "name": "Mơ",
   "species": {
@@ -33,11 +33,11 @@
   "assets": [
     {
       "path": "out/mo-ran-ngo.glb",
-      "origin": "Mesh, pattern và các mặt mắt viết mới trong ví dụ này.",
-      "author": "VT Clips · pilot Lemo Animation Framework",
-      "rights": "Tài sản nguyên gốc của dự án VT Clips, không nhúng tài sản từ ảnh tham chiếu.",
-      "changes": "Đầu có tiết diện riêng, vẽ màu theo bề mặt, mắt nhúng trong GLB tĩnh. Runtime deform riêng.",
-      "sha256": "fbdfc1e54af3720d54d2d0db0771da90a9e0ce18866701f794004caa9e616228"
+      "origin": "Mesh, palette và mắt viết mới trong pilot.",
+      "author": "VT Clips",
+      "rights": "Tài sản nguyên gốc của dự án. Ảnh tham chiếu chỉ dùng để nghiên cứu.",
+      "changes": "Mơ v1.1, GLB tĩnh có mắt và màu đỉnh, chuyển động nằm trong model.mjs.",
+      "sha256": "c491032761eabaf88ec15cc686ca9a0ac511e6d91d8591a88095b00f1bd13dd4"
     }
   ],
   "behaviors": [
@@ -100,7 +100,8 @@
     "sheet": "out/character-sheet.png",
     "film": "out/pilot.mp4",
     "log": "PRODUCTION_LOG.csv",
-    "frameReport": "out/frames.json"
+    "frameReport": "out/frames.json",
+    "visualReport": "visual.json"
   },
   "checks": [
     {
@@ -149,7 +150,8 @@
     "G2": {
       "status": "pass",
       "evidence": [
-        "out/character-sheet.png"
+        "out/character-sheet.png",
+        "visual.json"
       ]
     },
     "G3": {
@@ -179,5 +181,25 @@
         "REVIEW.md"
       ]
     }
+  },
+  "modeling": {
+    "profile": {
+      "anatomy": {
+        "surface": "parametric",
+        "irregularLandmarks": false
+      },
+      "motion": {
+        "deformation": "continuous",
+        "contactRig": false,
+        "customControls": true
+      },
+      "asset": {
+        "status": "none"
+      }
+    },
+    "recommended": "procedural",
+    "selected": "procedural",
+    "rationale": "Tiết diện thay đổi liên tục và solver theo độ dài cung dùng chung hình học này. Kiểm đầu, bụng và thân ở pose bò lẫn nâng đầu.",
+    "lookTest": "out/character-sheet.png"
   }
 }

@@ -1,3 +1,7 @@
+import {inspectFrameEvidence} from '../runtime/qa/frame-evidence.mjs';
+import {inspectGeometryReport} from '../runtime/qa/spec.mjs';
+import {recommendStrategy,strategies} from '../runtime/modeling-strategy.mjs';
+import {summarizeVisual,visualCriteria} from '../runtime/visual-quality.mjs';
 import {createHash} from 'node:crypto';
 import {readFile,realpath,stat} from 'node:fs/promises';
 import {dirname,isAbsolute,relative,resolve,sep} from 'node:path';
@@ -28,7 +32,8 @@ async function file(path,key){
   }catch{issues.push(key+' must be a file inside the project: '+path);return null;}
 }
 const sha=/^[a-f0-9]{64}$/;
-requireValue(m.standard==='1.0','standard must be 1.0');
+const current=m.standard==='1.1';
+requireValue(current||m.standard==='1.0','standard must be 1.0 or 1.1');
 requireValue(/^[a-z][a-z0-9-]+$/.test(m.id??''),'invalid id');
 requireValue(nonempty(m.name),'name is missing');
 requireValue(nonempty(m.species?.scientific)&&nonempty(m.species?.common),'species names are missing');
@@ -82,6 +87,13 @@ for(const [i,check] of (Array.isArray(m.checks)?m.checks:[]).entries()){
   requireValue(Number.isFinite(evidence[check.metric])&&compare(evidence[check.metric],check.limit),
     key+' failed: '+check.metric+' '+check.op+' '+check.limit);
 }
+if(m.geometryQA){
+  const path=await file(m.geometryQA.report,'geometryQA.report');
+  if(path){
+    const report=JSON.parse(await readFile(path,'utf8'));
+    issues.push(...inspectGeometryReport(report,m.geometryQA));
+  }
+}
 for(let i=0;i<=6;i++){
   const key='G'+i;
   const gate=m.gates?.[key];
@@ -91,25 +103,50 @@ for(let i=0;i<=6;i++){
   }
 }
 
+if(current){
+  try {
+    const recommendation=recommendStrategy(m.modeling?.profile);
+    requireValue(m.modeling.recommended===recommendation.strategy,'modeling recommendation is out of date');
+    requireValue(strategies.includes(m.modeling.selected),'invalid modeling selection');
+    requireValue(nonempty(m.modeling.rationale),'modeling selection needs a rationale');
+    await file(m.modeling.lookTest,'modeling.lookTest');
+  } catch(error){issues.push('modeling: '+error.message);}
+  const path=await file(m.files?.visualReport,'files.visualReport');
+  if(path){
+    try {
+      const visual=JSON.parse(await readFile(path,'utf8'));
+      const summary=summarizeVisual(visual.criteria);
+      requireValue(visual.rubric==='1.1'&&nonempty(visual.revision)&&nonempty(visual.reviewer),'visual report needs rubric, revision and reviewer');
+      requireValue(visual.outcome===summary.outcome,'visual outcome does not match scores');
+      for(const key of visualCriteria){
+        const criterion=visual.criteria[key];
+        requireValue(nonempty(criterion.notes),'visual '+key+' needs notes');
+        for(const evidence of list(criterion.evidence,'visual '+key+' evidence'))await file(evidence,'visual '+key+' evidence');
+      }
+      requireValue(m.gates?.G2?.status!=='pass'||summary.outcome==='meets-benchmark',
+        'G2 cannot pass when a visual criterion needs changes');
+      requireValue(m.review?.art!=='approved'||(summary.outcome==='meets-benchmark'&&m.review.artRevision===visual.revision),
+        'Art Approval requires a passing visual rubric for the approved revision');
+    }catch(error){issues.push('visual report: '+error.message);}
+  }
+}
+
 requireValue(['pass','pending','fail'].includes(m.review?.technical),'invalid technical verdict');
 requireValue(['approved','agent-reviewed','pending','changes-requested'].includes(m.review?.art),'invalid art verdict');
 if(m.review?.technical==='pass'||release){
-  for(let i=0;i<=6;i++)requireValue(m.gates?.['G'+i]?.status==='pass','G'+i+' must pass for technical signoff');
+  for(const gate of (current?['G0','G1','G3','G4','G5','G6']:['G0','G1','G2','G3','G4','G5','G6'])){
+    requireValue(m.gates?.[gate]?.status==='pass',gate+' must pass for technical signoff');
+  }
   const evidence=await file(m.files?.frameReport,'technical frame evidence');
   if(evidence){
     const report=JSON.parse(await readFile(evidence,'utf8'));
-    for(const key of ['width','height','fps','frames','backend'])requireValue(report[key]===r[key],key+' differs in render evidence');
-    for(const anchor of anchors){
-      const record=report.samples?.find(row=>row.frame===anchor);
-      requireValue(sha.test(record?.direct??'')&&record.direct===record.sequential&&record.direct===record.parallel,
-        'frame '+anchor+' must match across direct, sequential and parallel renders');
-    }
+    issues.push(...inspectFrameEvidence(report,r,anchors));
   }
 }
 if(release||m.review?.art==='approved'){
-  requireValue(m.review?.technical==='pass','technical approval missing');
+  if(release||!current)requireValue(m.review?.technical==='pass','technical approval missing');
   requireValue(m.review?.art==='approved'&&nonempty(m.review?.artReviewer)&&nonempty(m.review?.artRevision)&&
-    /^\d{4}-\d{2}-\d{2}$/.test(m.review?.artDate??''),'release requires art approver, approved revision and date');
+    /^\d{4}-\d{2}-\d{2}$/.test(m.review?.artDate??''),'Art Approval requires an approver, approved revision and date');
 }
 for(const message of issues)console.error(message);
 if(issues.length)process.exitCode=1;

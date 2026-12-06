@@ -1,0 +1,6 @@
+stage,started,ended,elapsed_seconds,kind,change,evidence
+Treatment và phương pháp,2026-12-06T10:58:57+07:00,2026-12-06T10:59:20+07:00,23,implementation,"Chốt bơi ra, đổi hướng và trở về. Hồ sơ loài được chuẩn bị trong cùng lượt làm framework.",TREATMENT.md
+"Mesh, pose và cảnh",2026-12-06T10:59:20+07:00,2026-12-06T11:00:54+07:00,94,implementation,"Dựng tiết diện, vây màng, tuyến bơi và hải quỳ. Khoảng này có thao tác Mơ song song.",model.mjs
+Bản xuất đầu,2026-12-06T11:00:54+07:00,2026-12-06T11:01:19+07:00,25,verification,Ghi lại ảnh gốc. Render film lần đầu đo 4.80 giây trong runner.,../../benchmark/images/cam-first.png
+Xem và sửa,2026-12-06T11:01:19+07:00,2026-12-06T11:03:23+07:00,124,art revision,"Phát hiện răng cưa dải trắng, nâng độ phân giải bề mặt và đổi hạ độ cao. Chặng có làm Lá xen kẽ.",root.jsx
+Chờ môi trường và xuất lại,2026-12-06T11:03:23+07:00,2026-12-06T11:13:28+07:00,605,verification,Chặng wall clock có khoảng ngắt. Render film lần cuối đo 7.51 giây.,out/frames.json

@@ -1,0 +1,215 @@
+{
+  "standard": "1.1",
+  "id": "la-panther-chameleon",
+  "name": "Lá",
+  "species": {
+    "scientific": "Furcifer pardalis",
+    "common": "Tắc kè hoa Panther",
+    "references": [
+      {
+        "title": "University of Florida IFAS",
+        "url": "https://ask.ifas.ufl.edu/publication/UW501",
+        "trait": "Mào thấp, gờ mắt và mõm."
+      },
+      {
+        "title": "Animal Diversity Web",
+        "url": "https://www.animaldiversity.org/accounts/Furcifer_pardalis/",
+        "trait": "Sắc độ và bó ngón theo cặp chi."
+      },
+      {
+        "title": "San Diego Zoo",
+        "url": "https://animals.sandiegozoo.org/animals/chameleon",
+        "trait": "Mắt tháp và đuôi bám."
+      }
+    ]
+  },
+  "roles": [
+    {
+      "name": "Lá",
+      "kind": "lead",
+      "lookEvidence": "out/character-sheet.png"
+    }
+  ],
+  "assets": [
+    {
+      "path": "out/la.glb",
+      "origin": "Thân Blender nguyên gốc, ghép với chi, mắt và đuôi runtime ở pose tĩnh.",
+      "author": "VT Clips",
+      "rights": "Tài sản nguyên gốc của dự án. Ảnh tham chiếu chỉ dùng để nghiên cứu.",
+      "changes": "Bản review pose, không bake rig hoặc chuyển động.",
+      "sha256": "b1a083786565be8302a17129181bd9a092f5972f11244647e8f2b53d9e4b908a"
+    },
+    {
+      "path": "public/la-body.glb",
+      "origin": "Mesh Blender do author-body.py tạo và xuất.",
+      "author": "VT Clips",
+      "rights": "Tài sản nguyên gốc của dự án. Ảnh tham chiếu chỉ dùng để nghiên cứu.",
+      "changes": "Asset thân có màu đỉnh, đọc bằng GLTFLoader trong composition.",
+      "sha256": "e34b35fe53feb4808d0fb9ae18cfe9d4b0aee10d386698b85a6c85d50438165c"
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "Nhìn dò",
+      "visibleCues": [
+        "Mắt trái và phải đổi hướng khác nhau",
+        "Bàn chân giữ vị trí trên cành"
+      ]
+    },
+    {
+      "name": "Chuyển chỗ bám",
+      "visibleCues": [
+        "Chân nâng và đưa ra theo từng nhịp",
+        "Thân dịch có chân trụ"
+      ]
+    },
+    {
+      "name": "Ổn định trên cành",
+      "visibleCues": [
+        "Chân đặt xuống và giữ điểm",
+        "Thân thôi dịch, mắt vẫn chuyển động"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 36,
+      "camera": "medium",
+      "purpose": "Định vị bàn chân và cành."
+    },
+    {
+      "start": 36,
+      "end": 101,
+      "camera": "tracking",
+      "purpose": "Thấy chân bước và chân trụ."
+    },
+    {
+      "start": 101,
+      "end": 144,
+      "camera": "macro",
+      "purpose": "Đọc mắt sau khi ổn định vị trí."
+    }
+  ],
+  "modeling": {
+    "profile": {
+      "anatomy": {
+        "surface": "sculpted",
+        "irregularLandmarks": true
+      },
+      "motion": {
+        "deformation": "local",
+        "contactRig": true,
+        "customControls": true
+      },
+      "asset": {
+        "status": "verified",
+        "motionFit": "needs-adaptation"
+      }
+    },
+    "recommended": "hybrid",
+    "selected": "hybrid",
+    "rationale": "Dùng thân Blender tạo hình riêng cho mào, gờ mắt, đầu và thân. Tách chân, mắt và đuôi sang rig runtime để kiểm bám cành.",
+    "lookTest": "out/character-sheet.png"
+  },
+  "render": {
+    "fps": 24,
+    "width": 1440,
+    "height": 900,
+    "frames": 144,
+    "backend": "angle",
+    "anchors": [
+      0,
+      62,
+      143
+    ]
+  },
+  "files": {
+    "model": "out/la.glb",
+    "sheet": "out/character-sheet.png",
+    "film": "out/pilot.mp4",
+    "log": "PRODUCTION_LOG.csv",
+    "frameReport": "out/frames.json",
+    "visualReport": "visual.json"
+  },
+  "checks": [
+    {
+      "report": "out/geometry.json",
+      "metric": "maxReach",
+      "op": "lte",
+      "limit": 0.835
+    },
+    {
+      "report": "out/geometry.json",
+      "metric": "maxStanceDrift",
+      "op": "lte",
+      "limit": 1e-06
+    },
+    {
+      "report": "out/geometry.json",
+      "metric": "minStanceGap",
+      "op": "gte",
+      "limit": 0
+    },
+    {
+      "report": "out/geometry.json",
+      "metric": "maxStanceGap",
+      "op": "lte",
+      "limit": 0.02
+    }
+  ],
+  "review": {
+    "technical": "pass",
+    "art": "agent-reviewed"
+  },
+  "gates": {
+    "G0": {
+      "status": "pass",
+      "evidence": [
+        "TREATMENT.md"
+      ]
+    },
+    "G1": {
+      "status": "pass",
+      "evidence": [
+        "ANATOMY.md",
+        "model.mjs"
+      ]
+    },
+    "G2": {
+      "status": "pass",
+      "evidence": [
+        "visual.json",
+        "out/character-sheet.png"
+      ]
+    },
+    "G3": {
+      "status": "pass",
+      "evidence": [
+        "out/geometry.json",
+        "out/pilot.mp4"
+      ]
+    },
+    "G4": {
+      "status": "pass",
+      "evidence": [
+        "TREATMENT.md",
+        "out/motion-review.jpg"
+      ]
+    },
+    "G5": {
+      "status": "pass",
+      "evidence": [
+        "out/frames.json"
+      ]
+    },
+    "G6": {
+      "status": "pass",
+      "evidence": [
+        "PRODUCTION_LOG.csv",
+        "visual.json",
+        "out/character-sheet.png"
+      ]
+    }
+  }
+}

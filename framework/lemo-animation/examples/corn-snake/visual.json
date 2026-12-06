@@ -1,0 +1,56 @@
+{
+  "rubric": "1.1",
+  "revision": "mo-1.1",
+  "reviewer": "Codex · đánh giá nội bộ",
+  "outcome": "meets-benchmark",
+  "criteria": {
+    "silhouette": {
+      "score": 2,
+      "notes": "Khối thân dày hơn và thuôn đuôi. Xem thêm cận 3/4 và dáng lưng.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "anatomy": {
+      "score": 2,
+      "notes": "Mõm và hàm dưới phân biệt được, mắt nằm thấp vào khối mặt với đồng tử tròn. Đã kiểm lưng, bụng và dáng nâng đầu.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "material": {
+      "score": 2,
+      "notes": "Da lì, ba mức sáng và viền ấm mảnh phù hợp style của pilot.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "texture": {
+      "score": 2,
+      "notes": "Đốm lưng thay độ rộng, độ lệch và góc. Mép màu và caro được lọc ở cấp đỉnh. Không thấy răng cưa rõ ở khung cận đã lấy mẫu.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "lighting": {
+      "score": 2,
+      "notes": "Cửa hang và đầu tách nhau, bóng giúp đọc khoảng cách lúc nhấc đầu.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    },
+    "styleConsistency": {
+      "score": 2,
+      "notes": "Dáng và chất liệu nhất quán qua ba cỡ cảnh. Cảnh và viền có mức cách điệu tương ứng.",
+      "evidence": [
+        "out/character-sheet.png",
+        "out/motion-review.jpg"
+      ]
+    }
+  }
+}

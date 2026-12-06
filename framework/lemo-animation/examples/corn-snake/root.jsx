@@ -1,39 +1,13 @@
-import React,{useLayoutEffect,useMemo,useEffect} from 'react';
+import {RuntimeCharacter} from '../../runtime/characters/registry.jsx';
+import React,{useMemo} from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import {AbsoluteFill,Composition,registerRoot,useCurrentFrame,useVideoConfig} from 'remotion';
 import {BufferGeometry,Color,DoubleSide,Float32BufferAttribute,NoToneMapping,PCFShadowMap} from 'three';
 import {ArtCamera} from '../../runtime/art/camera.jsx';
-import {StagePaint,createCelPaint} from '../../runtime/art/materials.jsx';
+import {StagePaint} from '../../runtime/art/materials.jsx';
 import {Daylight} from '../../runtime/art/lighting.jsx';
-import {createHullInk} from '../../runtime/art/outline.jsx';
 import {storyCameras} from '../../runtime/cameras.mjs';
-import {createBody,deformBody,ease,frameAt,mouthPartSpecs,storyState} from './model.mjs';
-
-function Snake({state}){
-  const geometry=useMemo(createBody,[]);
-  const paint=useMemo(()=>createCelPaint({bands:['#a98a77','#e4c9b0','#fff2dd'],
-    thresholds:[.12,.56],shadowStrength:.42,vertexColors:true}),[]);
-  const ink=useMemo(()=>createHullInk({color:'#543833',thickness:.0027}),[]);
-  const head=frameAt(.047,state);
-  const tongue=state.flick;
-  useLayoutEffect(()=>{deformBody(geometry,state);},[geometry,state]);
-  useEffect(()=>()=>{geometry.dispose();paint.dispose();ink.dispose();},[geometry,paint,ink]);
-  return <>
-    <mesh geometry={geometry} material={paint} frustumCulled={false} castShadow receiveShadow dispose={null}/>
-    <mesh geometry={geometry} material={ink} frustumCulled={false} dispose={null}/>
-    <group position={head.center} quaternion={head.rotation}>
-      {mouthPartSpecs.map((part,i)=><mesh key={i} position={part.at} scale={part.size}>
-        <sphereGeometry args={[1,16,10]}/><meshBasicMaterial color={part.color}/>
-      </mesh>)}
-      {tongue>.08&&<group position={[.120,-.020,0]} scale={[tongue,1,tongue]}>
-        <mesh position={[.056,0,0]}><boxGeometry args={[.121,.006,.012]}/><meshBasicMaterial color="#773b52"/></mesh>
-        {[-1,1].map(side=><mesh key={side} position={[.126,0,side*.012]} rotation={[0,-side*.48,0]}>
-          <boxGeometry args={[.040,.004,.0043]}/><meshBasicMaterial color="#773b52"/>
-        </mesh>)}
-      </group>}
-    </group>
-  </>;
-}
+import {ease,frameAt,storyState} from './model.mjs';
 
 function floatGeometry(positions,colors,triangles){
   const geometry=new BufferGeometry();
@@ -140,7 +114,7 @@ function Film(){
   const state=storyState(frame);
   return <AbsoluteFill data-pilot-frame={frame}>
     <Canvas view={sceneCamera(frame,state)} width={width} height={height}>
-      <Tray/><Snake state={state}/>
+      <Tray/><RuntimeCharacter sample={{id:'mo',pose:state}}/>
     </Canvas>
   </AbsoluteFill>;
 }
@@ -149,10 +123,10 @@ const targets={top:[-.91,0,.02], belly:[-.91,0,.02]};
 function Panel({kind,label,width,height}){
   const state=storyState(112);
   const head=frameAt(0,state).center;
-  const view=kind==='head'?{position:[head.x+.60,.45,head.z+.76],target:[head.x-.04,.16,head.z],vertical:.53}
+  const view=kind==='head'?{position:[head.x+.67,.38,head.z+.85],target:[head.x-.04,.16,head.z],vertical:.53}
     :{position:[-.91,kind==='top'?4:-4,.02],target:targets[kind],up:[0,0,-1],vertical:2.16};
   return <div style={{position:'relative',height,width,overflow:'hidden'}}>
-    <Canvas view={view} width={width} height={height} orthographic background="#f1e5cf"><Snake state={state}/></Canvas>
+    <Canvas view={view} width={width} height={height} orthographic background="#f1e5cf"><RuntimeCharacter sample={{id:'mo',pose:state}}/></Canvas>
     <div style={{position:'absolute',bottom:24,left:30,font:'bold 24px Arial',color:'#513b37'}}>{label}</div>
   </div>;
 }

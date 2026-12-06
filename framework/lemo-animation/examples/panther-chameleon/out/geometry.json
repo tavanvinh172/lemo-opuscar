@@ -1,0 +1,9 @@
+{
+  "frames": 144,
+  "bodyTriangles": 69120,
+  "maxReach": 0.8152277982956347,
+  "maxStanceDrift": 2.220446049250313e-16,
+  "minStanceGap": 0.017672461299535258,
+  "maxStanceGap": 0.01767246129953537,
+  "scope": "Four IK wrist targets over 144 frames, branch cylinder proxy. Toe mesh contact and joint creases reviewed in output; no triangle collision sweep."
+}
