@@ -30,19 +30,19 @@ function createColorMesh(positions, colors, indices) {
   return geo;
 }
 
-function Substrate() {
+function Substrate({floorChips = false}) {
   const chips = useMemo(() => {
     const rng = seeded(5056);
     const vertices = [];
     const colors = [];
     const indices = [];
     const shades = ['#ac795a','#c48d64','#d2a775','#9b6c54','#e3b982','#ba916a','#b17c60'];
-    for (let n = 0; n < 960; n++) {
+    for (let n = 0; n < (floorChips ? 1380 : 960); n++) {
       const x = -2.17 + rng()*4.34;
       const z = -1.15 + rng()*2.30;
       const angle = rng()*Math.PI*2;
       const radius = .012 + .061*rng()**1.7;
-      const height = .004 + .014*rng();
+      const height = .004 + (floorChips ? .008 : .014)*rng();
       const tint = new Color(shades[Math.floor(rng()*shades.length)]);
       const i = vertices.length/3;
       vertices.push(x, height, z);
@@ -56,14 +56,14 @@ function Substrate() {
       }
     }
     return createColorMesh(vertices,colors,indices);
-  }, []);
+  }, [floorChips]);
   return <>
     <Box at={[0,-.11,0]} size={[4.46,.22,2.44]} color="#b27d57" receive />
     <mesh geometry={chips} receiveShadow><StagePaint vertexColors /></mesh>
   </>;
 }
 
-function corkGeometry() {
+function corkGeometry(profile) {
   const across = 72;
   const along = 36;
   const stride = across + 1;
@@ -76,7 +76,7 @@ function corkGeometry() {
     const groove = Math.sin(angle*22+Math.sin(u*3)*2);
     const color = new Color(inner ? '#664433' : groove < -.52 ? '#8e583f' : '#b47b50');
     color.lerp(new Color(inner ? '#9f6446' : '#d3a46d'), (inner ? .30 : .28) + .18*Math.sin(j*.51+i*.11));
-    return {position:corkPoint(u,angle,inner), color};
+    return {position:corkPoint(u,angle,inner,0,profile), color};
   };
   for (const inner of [false,true]) {
     for (let i=0; i<=along; i++) for (let j=0; j<=across; j++) {
@@ -98,19 +98,35 @@ function corkGeometry() {
   return createColorMesh(positions,colors,indices);
 }
 
-function corkPoint(u, angle, inner = false, lift = 0) {
+const reviewHide = {mouth:.94,length:1.20,height:.59,radius:.67,z:-.35};
+
+function corkPoint(u, angle, inner = false, lift = 0, profile = reviewHide) {
   const groove = Math.sin(angle*22+Math.sin(u*3)*2);
   const tooth = .015*Math.sin(angle*46.23) + .042*Math.sin(angle*10.31);
   const gap = (inner ? .003 : .105 + .021*groove + .018*Math.sin(angle*41+2*u)) + lift;
   return [
-    .94 + 1.20*u + tooth*(1-u)**3,
-    Math.sin(angle)*(.59+gap)*(1+.065*Math.sin(u*5)),
-    Math.cos(angle)*(.67+gap) -.35 + .033*Math.sin(u*4),
+    profile.mouth + profile.length*u + tooth*(1-u)**3,
+    Math.sin(angle)*(profile.height+gap)*(1+.065*Math.sin(u*5)),
+    Math.cos(angle)*(profile.radius+gap) + profile.z + .033*Math.sin(u*4),
   ];
 }
 
-function Hide() {
-  const geometry = useMemo(corkGeometry, []);
+function Hide({profile = reviewHide}) {
+  const geometry = useMemo(() => corkGeometry(profile), [profile]);
+  const backing = useMemo(() => {
+    if (!profile.backing) return null;
+    const positions = [profile.mouth+profile.length,0,profile.z];
+    const indices = [];
+    for (let j=0;j<=48;j++) {
+      positions.push(...corkPoint(1,Math.PI*j/48,true,.028,profile));
+      if (j>0) indices.push(0,j,j+1);
+    }
+    const result=new BufferGeometry();
+    result.setAttribute('position',new Float32BufferAttribute(positions,3));
+    result.setIndex(indices);
+    result.computeVertexNormals();
+    return result;
+  }, [profile]);
   const seams = useMemo(() => {
     const rng = seeded(316);
     const vertices = [];
@@ -118,15 +134,18 @@ function Hide() {
       const angle = .17 + rng()*2.80;
       const start = .06 + rng()*.68;
       const length = .075 + rng()*.19;
-      const point = i => corkPoint(start+length*i/14, angle+.011*Math.sin(i*.29+line), false, .0045);
+      const point = i => corkPoint(start+length*i/14, angle+.011*Math.sin(i*.29+line), false, .0045, profile);
       for (let i = 0; i < 14; i++) vertices.push(...point(i), ...point(i+1));
     }
     const result = new BufferGeometry();
     result.setAttribute('position', new Float32BufferAttribute(vertices,3));
     return result;
-  }, []);
+  }, [profile]);
   return <>
     <mesh geometry={geometry} receiveShadow castShadow><StagePaint side={DoubleSide} vertexColors /></mesh>
+    {backing && <mesh geometry={backing} castShadow receiveShadow>
+      <StagePaint color="#51392d" side={DoubleSide} />
+    </mesh>}
     <lineSegments geometry={seams}>
       <lineBasicMaterial color="#79492f" transparent opacity={.49} />
     </lineSegments>
@@ -234,11 +253,11 @@ function Room() {
   </>;
 }
 
-export function Habitat({exterior}) {
+export function Habitat({exterior, hide, floorChips}) {
   return <>
     <Room />
-    <Substrate />
-    <Hide />
+    <Substrate floorChips={floorChips} />
+    <Hide profile={hide} />
     <WaterDish />
     <Glass exterior={exterior} />
   </>;

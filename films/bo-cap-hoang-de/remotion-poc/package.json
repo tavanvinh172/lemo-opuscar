@@ -7,7 +7,13 @@
     "studio": "remotion studio src/review.jsx",
     "previews": "node src/export-previews.mjs",
     "studio:v3": "remotion studio src/v3/review.jsx",
-    "previews:v3": "node src/v3/export.mjs"
+    "previews:v3": "node src/v3/export.mjs",
+    "studio:rig": "remotion studio src/rig/review.jsx",
+    "studio:poc": "remotion studio src/rig/film/root.jsx",
+    "audio:poc": "node src/rig/film/audio.mjs",
+    "render:poc": "remotion render src/rig/film/root.jsx KepVaoHang out/rigging-poc/kep-vao-hang.mp4 --gl=angle --crf=17",
+    "render:joints": "remotion render src/rig/review.jsx KepJointPilot out/rigging-poc/doi-chieu-khop.mp4 --gl=angle",
+    "check:poc": "node src/rig/check.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

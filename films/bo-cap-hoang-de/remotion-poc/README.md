@@ -1,5 +1,26 @@
 # Thử nghiệm Remotion cho VT Clips
 
+## Rigging & Animation POC
+
+`out/rigging-poc/kep-vao-hang.mp4` là phim thử 240 frame, 24 fps, 1080 × 1920. Kẹp dùng GLB chi tiết của V3 và vật liệu B. Cảnh mở bằng góc toàn nhìn qua kính, cắt ở frame 91 sang góc thấp để thấy chân bước và càng thăm dò cửa hang. Âm thanh tiếng nền và tiếng chạm đất được tạo từ frame chân tiếp đất. Phim có chữ tiếng Việt và không có lời dẫn.
+
+- `npm run studio:poc` mở phim. `npm run studio:rig` mở clip so sánh khớp và bốn composition Idle, Walk, Claw, Tail.
+- `npm run audio:poc` tạo lại âm thanh. `npm run render:poc` và `npm run render:joints` xuất hai MP4.
+- `npm run check:poc` kiểm tra 240 frame và 36.757 đỉnh lấy mẫu từ GLB gốc. Phép đo mô phỏng phép skinning và biên trong của hang. Nó không kiểm tra tự giao nhau trên toàn bộ cặp tam giác.
+- `tools/export-kep-48k.py` tạo GLB đối chiếu từ GLB nguồn với Decimate 12% trong Blender: `blender -b --factory-startup --python tools/export-kep-48k.py -- "$PWD/public/scorpion-light.glb" "$PWD/public/kep-48k.glb"`.
+
+### Rig và kiểm tra chuyển động
+
+Đặt pivot theo điểm khớp đo trên GLB V3. Các phần vỏ có một xương chi phối. Chỉ các dải hẹp quanh khớp dùng tối đa hai xương để nối liền phần vỏ. Cách này tách quyền điều khiển từng đốt trên mesh liền và tránh tạo mép hở do cắt mesh. Kẹp dùng một đệm xoay ở gốc mỗi chân, IK hai đoạn với điểm gập theo tư thế nghỉ và một đốt bàn chân để giữ đầu chân trên nền. Pha chống chân giữ mục tiêu cố định trong tọa độ bể. Pha vung đưa chân đi theo cung thấp. Nhịp bốn cặp chân được bố trí lệch pha, với bước chân sau gần máy ngắn hơn vì giới hạn tầm với. Càng, đuôi và chân dùng giới hạn góc trong solver. [Blender Manual về quan hệ xương](https://docs.blender.org/manual/en/3.0/animation/armatures/bones/properties/relations.html) · [Tổng quan vận động của động vật hình nhện](https://www.sciencedirect.com/science/article/pii/S0022191012000200)
+
+Clip `doi-chieu-khop.mp4` chạy chân trước, ngón càng cùng bên và một khớp đuôi trên lưới 400.000 và 48.000 tam giác. Bản 48.000 giữ hình dáng lớn trong clip thử. Mảng sáng trên đuôi và các chỗ lồi ở càng thô hơn khi xoay. Phim dùng lưới gốc và giảm nhẹ biến thiên pháp tuyến ở lòng càng để giữ hình dáng mà bớt tương phản ở hạt nhỏ.
+
+Trong phép đo cuối, sai lệch mục tiêu chân chống chỉ ở mức sai số số học của solver. Đỉnh lấy mẫu thấp nhất vẫn nằm trên nền và bán kính chuẩn hóa lớn nhất bên trong hang là khoảng 0,905 với 1,0 là mái trong. Càng dừng trước vách sau. Kiểm tra hình ở lúc gập chân, mở càng, qua cửa hang và khi đuôi khuất cho thấy các mảng vỏ vẫn liền ở kích thước phát hành. Dải nối mềm và nguồn GLB liền vẫn giới hạn biên độ sử dụng của rig này. Các tư thế mạnh hơn cần được kiểm tra riêng.
+
+Các thông số khớp, phân vùng và lưới nằm trong `src/rig/`. Bộ Art Style Kit chỉ nhận tham số vật liệu và ánh sáng chung. Phần bể dùng cấu hình hang dài hơn và lớp mùn riêng cho POC. Ảnh duyệt V3 vẫn dùng cấu hình bể ban đầu.
+
+Bản MP4 cuối đã được giải mã đủ 240 frame. Remotion Studio phát qua điểm cắt mà không báo lỗi JavaScript hoặc shader. FFmpeg không phát hiện đoạn đen từ 0,08 giây trở lên. Âm thanh AAC đạt đỉnh −12,1 dBFS. Lần kết xuất cuối mất 17,45 giây theo đồng hồ, có cache bundle, dùng Chromium ANGLE, 3 luồng và CRF 17. Đây là số đo của cấu hình POC tại máy hiện tại.
+
 ## Visual Quality V3
 
 Kẹp V3 dùng `public/scorpion-light.glb` của Grab3D. Bộ ảnh dùng phương án **B · Chàm ba tông** để đọc rõ khớp, càng và đốt đuôi. A dùng hai tông tương phản. C dùng ba tông lam xám và giữ một phần độ sáng của texture gốc. Ba bản dùng cùng model, góc 3/4, viền và ánh sáng. Shader dùng góc giữa pháp tuyến và đèn chính để chọn mảng màu mờ.
