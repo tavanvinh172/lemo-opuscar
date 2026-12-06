@@ -1,25 +1,33 @@
-# VT Clips · Art Style Bible v1.0
+# VT Clips · Art Style Bible v1.4
 
-## Tạo hình
+## Tạo hình và chất liệu
 
-Giữ silhouette nhận ra được ở khung dọc nhỏ. Đầu, khớp, đuôi và phần tiếp xúc phải thể hiện đặc điểm của loài. Chọn một hoặc hai đặc trưng lớn để đọc trước. Chi tiết nhỏ gợi chất liệu, tránh làm viền rung hoặc hoa văn cạnh tranh với động tác. Với vai phụ, chụp một ảnh đứng cạnh vai chính, dưới cùng nguồn sáng và cùng cỡ xem.
+Bắt đầu bằng silhouette nhận diện được ở bản thu nhỏ khoảng 230 px cao. Kiểm đầu, mắt, vị trí chi hoặc vây, đường lưng và đặc trưng loài ở chính diện, hông và 3/4. Lưu dáng trung tính và tư thế cực hạn. Xem [Visual Reference Library](benchmark/v1.4/README.md) trước khi chốt màu.
 
-## Màu và nét
+Giữ toon lì với hai đến bốn mảng sáng. Cá Cung có bụng sáng, lưng bạc xanh, dải tối và vây mỏng hổ phách. Ruồi Lá dùng nâu đồng, cánh có gân và mắt nâu đỏ. Kẹp V3 giữ bảng chàm ba tông. Mơ giữ đốm đỏ gạch và dấu đầu. Cam giữ sọc crema có biên đậm. Lá giữ mắt tháp, đuôi cuộn và phối màu lục. Kiểm hai vai trong cùng cảnh ở tỷ lệ thật, rồi kiểm vai nhỏ bằng khung phóng đại có nhãn.
 
-Dùng màu mờ theo các mảng sáng, trung gian và tối. Giữ màu nhận dạng ổn định khi đổi camera. Viền bao thấp hơn độ tương phản của nét nhận diện quan trọng bên trong, nhưng đủ tách khỏi nền. Giảm độ dày viền ở chi tiết rất nhỏ nếu hai mép chạm nhau ở video. Dùng palette nhân vật riêng. Chàm ba tông đã chốt cho Kẹp, còn rắn Mơ dùng màu quả mơ, đỏ gạch và nâu mực. Thư viện vật liệu nhận tham số, không chứa quy tắc theo loài.
+`useMatteSurface` điều tiết vân nhỏ theo độ phủ pixel. `useSpeciesFinish` dùng cel bands, outline và shadow riêng theo loài. Ưu tiên vùng sắc độ rộng. Đặt phản quang ở chi tiết có chủ đích, chẳng hạn một chấm sáng nhỏ ở mắt. So crop 100% ở mép vây, hoa văn và outline trên các frame liền kề.
 
-## Ánh sáng và sân khấu
+## Môi trường và ánh sáng
 
-Nguồn sáng có hướng đọc rõ cho mắt, dáng và tiếp xúc. Dùng bóng nền để định vị trọng lượng. Bối cảnh có nhóm sáng tối riêng và có vùng ít chi tiết quanh hành động chính. Giới hạn màu nhấn mạnh vào điểm người xem cần nhìn. Xem một khung ở độ phân giải xuất và phiên bản thu nhỏ. Nếu mắt chú ý vào nền, giảm tương phản nền trước khi tăng hiệu ứng chủ thể.
+Mỗi shot chọn một vùng ưu tiên quanh hành động. Tiền cảnh đóng khung. Trung cảnh giữ mặt bám, đạo cụ và đường di chuyển rõ. Hậu cảnh dùng mảng màu ít tương phản và các cụm đủ lớn để đọc lớp. Chừa lối nhìn giữa mắt và mục tiêu. Wide cần cho biết quan hệ vị trí. Macro cần đọc được vật liệu và điểm chạm.
 
-## Nhịp hình và camera
+Chọn key có hướng, fill vừa đủ và rim nhẹ nếu cần. Dùng bóng xác định mặt bám, vây hoặc vật tiếp xúc. Giảm phản quang nước quanh tia và prey. Kính dựa vào mép bể, phản quang nhẹ và góc quy chiếu. Bể cần thấy cửa hang lẫn mặt ngoài.
 
-Establishing cho biết vị trí. Tracking nối hành trình. Macro chỉ dùng khi chi tiết làm thay đổi cách hiểu. Dùng top-down để đọc đường đi và khoảng cách. Dolly hoặc orbit cần lộ thêm thông tin. Giữ một trục chuyển động nhất quán qua điểm cắt hoặc cho người xem một góc trung gian. Mỗi nhịp hình giữ đủ lâu để đọc động tác. Chữ và tiếng có thể hỗ trợ, nhưng phiên bản tắt chúng vẫn phải cho thấy ai làm gì và điều gì thay đổi.
+## Diễn xuất và camera
 
-## Phiếu rà mỹ thuật
+Cho người xem đọc dấu hiệu chuẩn bị, hành động, hệ quả và trở lại trạng thái ổn định. Đuôi, cánh hoặc mắt nối theo nhịp chính. Kéo chậm khi động tác quá nhanh và ghi rõ minh họa. Nối nguyên nhân với hệ quả bằng mắt, điểm chạm, trục máy và thay đổi trạng thái.
 
-Xem silhouette, chi tiết nhận diện theo loài, chất liệu, vai phụ, dáng ở một cực trị, lực tiếp xúc, độ khác nhau của hành vi, ý định góc máy và hệ quả câu chuyện. Ghi mốc cụ thể và điều cần sửa. Dùng ảnh, clip và nhận định người xem khi có. Phép đo render nằm ở biên bản kỹ thuật riêng.
+Hướng cành, cạnh đá hoặc mặt nước dẫn mắt tới hành động. Chừa khoảng trống theo hướng nhìn và safe area của Shorts. Mỗi macro phải cho thấy thông tin mới. Dùng cutaway chỉ khi mặt phân lớp làm rõ hành động.
 
-## Mẫu đối chiếu
+## Kiểm trước khi render
 
-Dùng [Visual Quality Benchmark](benchmark/) để chọn ảnh đạt hoặc ảnh có lỗi tương ứng trước khi dựng nhân vật. Xem silhouette nhỏ, kiểm shape và ánh sáng ở cỡ xuất, sau đó xem crop 100% ở biên hoa văn và outline trong vùng chuyển động. Lưu ảnh trước và sau kèm pose. Ghi rõ các quyết định cách điệu trong phiếu giải phẫu.
+1. Bảng nhân vật và vai phụ với silhouette, vật liệu và tư thế giới hạn.
+2. Showcase môi trường có wide, medium, macro và máy chuyển động.
+3. Animatic hoặc bảng cut points, so cỡ, hướng và hành động.
+4. Frame neo tại tiếp xúc, chuyển hành vi và chuyển camera.
+5. Đoạn tương tác tắt chữ và tiếng, kiểm chuẩn bị, chạm và phản ứng.
+6. So mẫu đạt, mẫu lỗi và trước/sau trong Visual Reference Library.
+7. Sửa lỗi rồi đối chiếu revision cuối. Ghi Technical Pass, Agent Visual Review và Human Art Approval riêng.
+
+Dùng [danh mục lỗi](benchmark/v1.4/DEFECTS.md), ghi mức độ, mốc, quan sát và điều kiện sửa. Quyết định của người dùng gắn với revision và scope đã duyệt.

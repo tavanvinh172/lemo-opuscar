@@ -19,4 +19,10 @@
 | `examples` | Showcase, timeline pilot và các phép kiểm mẫu. |
 | `tools` | Đo và xác thực bằng chứng. |
 
-Không lưu đường dẫn đến demo hoặc phim ở các module production. Thay đổi mỹ thuật hoặc biến dạng tạo revision mới. Hồ sơ v1.0/v1.1 vẫn được kiểm ở đường chạy cũ. Dùng [hợp đồng v1.3](API.md) cho phim mới.
+Không lưu đường dẫn đến demo hoặc phim ở các module production. Thay đổi mỹ thuật hoặc biến dạng tạo revision mới. Hồ sơ v1.0/v1.1 vẫn được kiểm ở đường chạy cũ. Dùng [hợp đồng production](API.md) cho phim mới.
+
+## Visual gates v1.4
+
+Trước bản xuất, lưu bảng chính/phụ, ba lớp môi trường và các cỡ máy, animatic hoặc cut points, frame tiếp xúc, đoạn xem tắt chữ/âm và đối chiếu Visual Reference Library. Ghi các vòng theo loại lỗi và điều kiện chốt. Với phim có Visual QA, đính `visualEvidence` vào manifest và cùng fingerprint với lock.
+
+Sau khi xuất, phân loại bài học thành phần riêng phim, tài sản dùng lại hoặc thay đổi framework. Đưa cải tiến vào module tương ứng, bổ sung test có thể lặp và cập nhật skill. Giữ source lock cũ tại revision đã xuất để tái tạo.

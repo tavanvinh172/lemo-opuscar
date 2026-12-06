@@ -10,3 +10,7 @@ Dùng model, rig và set hiện có qua [API production](../../API.md) nếu đ�
 Giữ timeline thuộc phim. Đưa tài sản, logic, art kit hoặc kiểm tra dùng chung vào framework. Tăng revision khi sửa mỹ thuật hoặc chuyển động và cập nhật các phim ảnh hưởng theo phạm vi. Dựng từ `FilmComposition` với profile phù hợp hoặc dùng component React tùy chỉnh.
 
 Chạy Quality Gates và xuất MP4, production lock, báo cáo và log sản xuất. Bàn giao ba trạng thái riêng, gắn revision camera, rig và bằng chứng với đúng phạm vi duyệt.
+
+Dùng [Visual Reference Library](../../benchmark/v1.4/README.md) để chọn một mẫu đạt và một lỗi cần tránh. Chọn preset ánh sáng, phân lớp tiền/trung/hậu cảnh, đo silhouette nhân vật chính và vai phụ. Xem animatic, pose giới hạn và đoạn tương tác tắt chữ/tiếng trước bản xuất. Ghi lỗi, cách sửa và tiêu chí nghiệm thu theo [Visual QA](../../benchmark/v1.4/DEFECTS.md).
+
+Sau phim, phân loại film-specific, reusable và framework-level. Chỉ đưa kết quả dùng lại vào đúng registry, art, behavior, environment hoặc QA. Bổ sung API, test và changelog.

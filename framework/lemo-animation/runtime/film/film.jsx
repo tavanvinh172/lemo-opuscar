@@ -9,17 +9,17 @@ import {getProductionProfile} from './profiles.mjs';
 import {Caption,FilmTitle,SafeArea} from './graphics.jsx';
 
 const empty=[];
-export function FilmComposition({id,production}){
+export function FilmComposition({id,production,defaultProps}){
   const profile=getProductionProfile(production.profile,production);
   const durationInFrames=production.frames;
   validateSchedule(production.scenes,{end:durationInFrames});
   for(const scene of production.scenes)validateSchedule(scene.shots,scene);
-  const component=()=> <Film production={production} profile={profile}/>;
+  const component=({clean=false})=> <Film production={production} profile={profile} clean={clean}/>;
   return <Composition id={id} component={component} width={profile.width} height={profile.height}
-    fps={profile.fps} durationInFrames={durationInFrames}/>;
+    fps={profile.fps} durationInFrames={durationInFrames} defaultProps={defaultProps}/>;
 }
 
-export function Film({production,profile}){
+export function Film({production,profile,clean=false}){
   const frame=useCurrentFrame(),{width,height,fps}=useVideoConfig();
   const scene=activeCue(production.scenes,frame);
   const interactions=scene.interactions?.({frame,fps})??{};
@@ -33,19 +33,19 @@ export function Film({production,profile}){
   const Props=scene.Props,Graphics=scene.Graphics;
   return <AbsoluteFill style={{backgroundColor:environment.background}}>
     <ShowcaseCanvas width={width} height={height} view={view} background={environment.background}
-      lightProfile={environmentLight(scene.environment)}>
+      lightProfile={environmentLight(scene.environment,scene.lighting)}>
       <Environment id={scene.environment} options={scene.options} frame={frame} fps={fps}
         reactivity={interactions.reactivity} shadow={interactions.shadow}/>
       {actors.map(({key,sample,transform})=><RuntimeCharacter key={key} sample={sample} {...transform}/>)}
       {Props&&<Props {...context} view={view}/>}
     </ShowcaseCanvas>
-    {Graphics&&<Graphics {...context} view={view}/>}
+    {!clean&&Graphics&&<Graphics {...context} view={view}/>}
     <SafeArea profile={profile}>
-      {title&&<FilmTitle profile={profile} eyebrow={title.eyebrow} style={title.style}>{title.content}</FilmTitle>}
-      {caption&&<Caption profile={profile} style={caption.style}>{caption.content}</Caption>}
+      {!clean&&title&&<FilmTitle profile={profile} eyebrow={title.eyebrow} style={title.style}>{title.content}</FilmTitle>}
+      {!clean&&caption&&<Caption profile={profile} style={caption.style}>{caption.content}</Caption>}
     </SafeArea>
     {opacity>0&&<AbsoluteFill style={{background:scene.transitionColor??'#142a20',opacity}}/>}
-    {(production.audio??empty).filter(track=>track.kind!=='narration'||profile.narration).map(track=>
+    {!clean&&(production.audio??empty).filter(track=>track.kind!=='narration'||profile.narration).map(track=>
       <Sequence key={track.id} from={track.start??0} durationInFrames={track.duration}>
         <Audio src={track.src??staticFile(track.file)} volume={track.volume??1}/>
       </Sequence>)}

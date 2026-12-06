@@ -25,6 +25,8 @@ Khi yêu cầu là phim hoạt hình 3D, bắt đầu ở [Lemo Animation Framew
 4. Dùng lại tài sản phù hợp qua public API. Chỉ tạo model, rig, hành vi hoặc môi trường mới nếu thư viện chưa đáp ứng đề bài. Đưa tài sản và cải tiến dùng chung vào framework với revision và kiểm thử.
 5. Viết treatment và dựng phim theo [workflow 3D](framework/lemo-animation/WORKFLOW.md). Tạo production lock và thực hiện Quality Gates. Ghi Technical Pass, Agent Review và Human Art Approval theo đúng bằng chứng và phạm vi.
 6. Bàn giao bản xuất cùng manifest, log và hướng dẫn dựng lại. Chạy lại regression bị ảnh hưởng trước khi chốt revision.
+7. Theo Art Style Bible v1.4, xem bảng nhân vật chính/phụ, showcase môi trường, animatic hoặc cut points, keyframes và clip tắt chữ/tiếng trước khi render cuối. Ghi lỗi theo taxonomy và so Visual Reference Library.
+8. Cuối phim ghi Post-production Review, phân loại film-specific, reusable và framework-level. Chuyển bài học dùng chung vào đúng module cùng API và test.
 
 ## Current local production preference
 

@@ -10,8 +10,8 @@ import {resolveActors,activeCue,validateSchedule,transitionOpacity} from '../run
 import {getProductionProfile,frameCamera} from '../runtime/film/profiles.mjs';
 import {triangleAreas} from '../runtime/qa/geometry.mjs';
 
-test('registry discovers four characters and versioned behavior contracts',()=>{
-  assert.deepEqual(Object.keys(characterCatalog),['mo','cam','la','kep']);
+test('registry discovers legacy and new characters and versioned behavior contracts',()=>{
+  assert.deepEqual(Object.keys(characterCatalog),['mo','cam','la','kep','archer','leafFly']);
   for(const actor of Object.values(characterCatalog)){
     for(const key of ['name','species','revision','modelRevision','rigRevision','behaviorRevision']){
       assert.equal(typeof actor[key],'string');

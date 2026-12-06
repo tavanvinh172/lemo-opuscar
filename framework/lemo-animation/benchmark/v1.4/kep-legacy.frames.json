@@ -1,0 +1,29 @@
+{
+  "id": "KepJointPilot",
+  "width": 1400,
+  "height": 600,
+  "fps": 24,
+  "frames": 72,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "bundleSeconds": 25.466426792,
+  "wallSeconds": 28.157138459,
+  "samples": [
+    {
+      "frame": 36,
+      "direct": "d56fdfb96f154451cf7f6cde6fb648faa736dedc68949e1051689cdf8e0f1d3d",
+      "sequential": "d56fdfb96f154451cf7f6cde6fb648faa736dedc68949e1051689cdf8e0f1d3d",
+      "parallel": "d56fdfb96f154451cf7f6cde6fb648faa736dedc68949e1051689cdf8e0f1d3d"
+    }
+  ]
+}

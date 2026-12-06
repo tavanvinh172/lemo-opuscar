@@ -1,5 +1,6 @@
 import {characterCatalog} from '../runtime/characters/catalog.mjs';
 import {environments,environmentAssets,environmentRevisions} from '../runtime/environments/catalog.mjs';
+import {lightingPresets} from '../runtime/art/presets.mjs';
 import {cameraPurposes} from '../runtime/cameras.mjs';
 import {productionProfiles} from '../runtime/film/profiles.mjs';
 
@@ -12,5 +13,5 @@ console.log(JSON.stringify({
   })),
   environments:Object.fromEntries(Object.entries(environments).map(([id,{label,anchors}])=>
     [id,{label,revision:environmentRevisions[id],anchors}])),
-  assets:environmentAssets,cameras:cameraPurposes,profiles:productionProfiles,
+  assets:environmentAssets,cameras:cameraPurposes,profiles:productionProfiles,lighting:Object.keys(lightingPresets),
 },null,2));

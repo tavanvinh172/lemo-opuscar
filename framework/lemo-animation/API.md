@@ -51,3 +51,15 @@ Xem [timeline sản xuất của Lá](../../films/la-hai-huong/timeline.mjs) và
 - `node tools/production-lock.mjs production.json out/production-lock.json` ghi root bundle, dependency graph, SHA-256 từng file, npm lock, tài sản và revision. Liệt kê `publicDir` và các file nguồn bổ sung trong `production.json` khi có asset tải qua URL ở runtime.
 - `tools/render-evidence.mjs --manifest=production.json` ghi fingerprint cùng Chromium, GPU và hệ điều hành. Geometry QA và media phải ghi cùng fingerprint. `tools/validate-production.mjs` đối chiếu lock với checkout hiện tại và ba bằng chứng với lock.
 - Human Art Approval dùng hồ sơ riêng `--approval=review-approval.json --release`. Record cần `status: "approved"`, `revision`, `sourceFingerprint`, `scope: "production-release"`, `reviewer`, `date`, `evidence` (file quyết định thực tế bên trong project), và `evidenceSha256`. Ghi tách rời manifest nguồn để thêm quyết định duyệt mà SHA nguồn render vẫn giữ nguyên.
+
+## API v1.4
+
+- `Environment` thêm `reef-garden`, `canopy-ravine`, `terrarium-studio`, `mangrove-tide` và `indoor-studio`. Options có seed, mật độ, điểm neo, kích thước hoặc hàm nền, fog và màu nền. Rừng nhận branch, ngập mặn nhận waterOpacity.
+- Asset rời gồm `ReliefTerrain`, `ErodedRock`, `OrganicWood`, `CanopyLeaf`, `Foliage`, `SoftCoral`, `FlowAnemone`, `TideSurface` và `DriftParticles`. `Foliage shape="strap"` dùng cho cỏ và cây nước, `variant="canopy"` cho tán. `OrganicWood` nhận centerline và tiết diện bán kính. `habitatScatter` tái tạo vị trí theo seed và bounds.
+- Dùng `getLightingPreset(id)` với `ShowcaseCanvas` hoặc khai `scene.lighting` trong Film Runtime. Backend toon nhận bộ chất liệu và viền theo loài từ `runtime/art/surface.jsx`.
+- Camera bổ sung `wide`, `closeUp`, `extremeCloseUp`, `pointOfView`, `reveal`, `cutaway` và `explanatory`. Shot nhận `compose: {subject: [.33,.55], span: 2.2}` cùng `horizontalSpan`.
+- `makeProjection(view,width,height)` đưa landmark 3D sang lớp giải thích. Kết hợp `TargetHighlight`, `GuideLine`, `SectionPlane`, `MeasureMark`, `Magnification`, `VisualTag`, `ComparisonPanels` và `BeatStrip` trong `scene.Graphics`.
+- `actionPhase`, `aimPitch`, `pointBetween`, `fallAt`, `evaluateContact` và `avoidPoint` lấy dữ liệu cảnh. `FilmComposition defaultProps={{clean:true}}` tắt chữ, graphics và audio để xem diễn xuất.
+- Manifest có thể chỉ `files.visualEvidence` tới `lemo-visual-review/1`. Validator kiểm fingerprint, bảy gate, tệp bằng chứng và lỗi critical mở. Hồ sơ Art Approval dùng quy trình duyệt riêng.
+
+Xem [timeline Cá Cung](../../films/ca-cung-thu/timeline.mjs) và [các showcase](examples/v1.4/).

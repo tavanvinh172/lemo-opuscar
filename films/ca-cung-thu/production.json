@@ -1,0 +1,221 @@
+{
+  "schema": "lemo-production/2",
+  "title": "Cá Cung bắn nước thế nào?",
+  "revision": "ca-cung-thu-1.0",
+  "cast": [
+    {
+      "id": "archer",
+      "asset": "runtime",
+      "baseline": "archer-1.0",
+      "behaviors": [
+        "glide",
+        "watch",
+        "brace",
+        "shoot",
+        "intercept",
+        "recover"
+      ]
+    },
+    {
+      "id": "leafFly",
+      "asset": "runtime",
+      "baseline": "leaf-fly-1.0",
+      "behaviors": [
+        "perch",
+        "alert",
+        "tumble",
+        "float"
+      ]
+    }
+  ],
+  "environment": "mangrove-tide",
+  "environmentAssets": [
+    "relief",
+    "erodedRock",
+    "tree",
+    "leaf",
+    "foliage",
+    "tide",
+    "drift",
+    "lighting"
+  ],
+  "profile": "shorts",
+  "narration": false,
+  "audio": {
+    "kind": "ambience",
+    "lufsMin": -47,
+    "lufsMax": -17
+  },
+  "publicDir": "public",
+  "sourceFiles": [
+    "timeline.mjs",
+    "ambience.py",
+    "geometry.mjs",
+    "TREATMENT.md",
+    "DESIGN.md"
+  ],
+  "technical": "pass",
+  "agentReview": {
+    "status": "reviewed",
+    "reviewer": "Codex",
+    "revision": "ca-cung-thu-1.0"
+  },
+  "humanArtApproval": {
+    "status": "pending",
+    "scope": "production-release"
+  },
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "frames": 1152,
+    "backend": "angle",
+    "anchors": [
+      0,
+      30,
+      150,
+      320,
+      475,
+      635,
+      652,
+      662,
+      800,
+      854,
+      1108,
+      1151
+    ]
+  },
+  "shots": [
+    {
+      "start": 0,
+      "end": 72,
+      "camera": "macro",
+      "purpose": "Cú tia hất ruồi rời lá."
+    },
+    {
+      "start": 72,
+      "end": 240,
+      "camera": "reveal",
+      "purpose": "Xác lập cành lá và cá dưới mặt nước."
+    },
+    {
+      "start": 240,
+      "end": 408,
+      "camera": "tracking",
+      "purpose": "Thấy ánh mắt hướng lên trước khi tăng tốc."
+    },
+    {
+      "start": 408,
+      "end": 576,
+      "camera": "closeUp",
+      "purpose": "Đọc miệng đưa sát mặt nước."
+    },
+    {
+      "start": 576,
+      "end": 744,
+      "camera": "cutaway",
+      "purpose": "Theo tia từ miệng tới ruồi."
+    },
+    {
+      "start": 744,
+      "end": 840,
+      "camera": "tracking",
+      "purpose": "Theo ruồi và điểm tiếp nước."
+    },
+    {
+      "start": 840,
+      "end": 960,
+      "camera": "medium",
+      "purpose": "Thấy cá chạm mồi tại mặt nước."
+    },
+    {
+      "start": 960,
+      "end": 1152,
+      "camera": "dolly",
+      "purpose": "Quay lại mặt nước yên."
+    }
+  ],
+  "geometryQA": {
+    "assertions": [
+      {
+        "id": "fish-main-surface",
+        "metric": "invalid",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "fish-main-surface",
+        "metric": "belowMinimum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "fly-membrane-body",
+        "metric": "invalid",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "fly-membrane-body",
+        "metric": "belowMinimum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "jet-launch",
+        "metric": "maximum",
+        "op": "lte",
+        "limit": 0.003
+      },
+      {
+        "id": "jet-prey",
+        "metric": "maximum",
+        "op": "lte",
+        "limit": 0.057
+      },
+      {
+        "id": "prey-landing",
+        "metric": "maximum",
+        "op": "lte",
+        "limit": 0.003
+      },
+      {
+        "id": "fish-catch",
+        "metric": "maximum",
+        "op": "lte",
+        "limit": 0.01
+      },
+      {
+        "id": "fly-leaf",
+        "metric": "maxStanceGap",
+        "op": "lte",
+        "limit": 0.009
+      },
+      {
+        "id": "fly-leaf",
+        "metric": "penetration",
+        "op": "lte",
+        "limit": 0.009
+      },
+      {
+        "id": "fish-avoidance",
+        "metric": "penetration",
+        "op": "eq",
+        "limit": 0
+      }
+    ]
+  },
+  "files": {
+    "entry": "root.jsx",
+    "sourceLock": "out/production-lock.json",
+    "treatment": "TREATMENT.md",
+    "log": "PRODUCTION_LOG.csv",
+    "review": "QA.md",
+    "shotSheet": "out/shot-review.jpg",
+    "frameEvidence": "out/frames.json",
+    "geometryEvidence": "out/geometry-qa.json",
+    "visualEvidence": "out/visual-review.json",
+    "mediaEvidence": "out/media.json",
+    "film": "out/ca-cung-thu.mp4"
+  }
+}

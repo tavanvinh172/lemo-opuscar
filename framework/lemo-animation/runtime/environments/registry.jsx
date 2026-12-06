@@ -1,6 +1,8 @@
 import React from 'react';
 import {StagePaint} from '../art/materials.jsx';
 import {getEnvironment,configureEnvironment} from './catalog.mjs';
+import {getLightingPreset} from '../art/presets.mjs';
+import {ProductionEnvironment} from './production/stage.jsx';
 import {lightProfiles} from './lighting.jsx';
 import {reefStoneRadius} from './reef.mjs';
 import {Terrain} from './assets/terrain.jsx';
@@ -13,7 +15,10 @@ import {Coral} from './assets/coral.jsx';
 import {ProjectedShadow,WaterShimmer} from './assets/water.jsx';
 export {getEnvironment,environments} from './catalog.mjs';
 export {Terrain,Stones,Rock} from './assets/index.jsx';
-export function environmentLight(id){return lightProfiles[getEnvironment(id).theme];}
+export function environmentLight(id,preset){
+  const {lighting,theme}=getEnvironment(id);
+  return preset||lighting?getLightingPreset(preset??lighting):lightProfiles[theme];
+}
 const reefDecor=[[-4.3,-2],[-3.1,-2.9],[.11,-3.50],[1.62,-2.54],[3.86,-1.4],[4.55,-2.43],[-5.4,-.74],[3.5,-4.4]];
 const forestDecor=[[-4,-2.4],[-2.8,-1.80],[-2,-3.7],[.4,-2.9],[2.25,-2.9],[3.4,-1.7],[4.2,-3.5],[-3.9,.2],[3.4,1.7]];
 const meadowDecor=[[-3.2,-2.6],[-1.9,-2.5],[.3,-3.1],[1.4,-2.3],[2.7,-2.8],[-3.0,1.1],[3.6,.5]];
@@ -78,6 +83,8 @@ const emptyOptions=Object.freeze({});
 const sets={saltwater:Reef,forest:Forest,tank:Tank,meadow:Meadow};
 export function Environment({id,frame=0,fps=24,reactivity=0,shadow,options=emptyOptions}){
   const environment=React.useMemo(()=>configureEnvironment(id,options),[id,options]);
+  if(environment.production)return <ProductionEnvironment environment={environment} options={options}
+    time={frame/fps} reactivity={reactivity}/>;
   const Set=sets[environment.theme];
   return <>
     <fogExp2 attach="fog" args={[environment.background,environment.fog]}/>

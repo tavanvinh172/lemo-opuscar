@@ -1,0 +1,263 @@
+{
+  "isolatedCamWithoutExamples": true,
+  "results": [
+    {
+      "name": "cam-isolated",
+      "composition": "CamHaiQuy",
+      "exit": 0,
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparison": [
+        {
+          "frame": 48,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 199,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 417,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 630,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 831,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 1007,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        }
+      ],
+      "mismatches": [],
+      "filmSeconds": 28.400425249999998
+    },
+    {
+      "name": "corn-snake",
+      "composition": "CornSnakePilot",
+      "exit": 0,
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparison": [
+        {
+          "frame": 0,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 94,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 215,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        }
+      ],
+      "mismatches": []
+    },
+    {
+      "name": "clownfish",
+      "composition": "ClownfishFilm",
+      "exit": 0,
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparison": [
+        {
+          "frame": 0,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 67,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 143,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        }
+      ],
+      "mismatches": []
+    },
+    {
+      "name": "panther-chameleon",
+      "composition": "ChameleonFilm",
+      "exit": 0,
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparison": [
+        {
+          "frame": 0,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 62,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        },
+        {
+          "frame": 143,
+          "identicalModes": true,
+          "exactHistoricalMatch": true
+        }
+      ],
+      "mismatches": []
+    },
+    {
+      "name": "multiple-actors",
+      "composition": "MultipleActors",
+      "exit": 0,
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparison": [
+        {
+          "frame": 0,
+          "identicalModes": true,
+          "exactHistoricalMatch": null
+        },
+        {
+          "frame": 35,
+          "identicalModes": true,
+          "exactHistoricalMatch": null
+        },
+        {
+          "frame": 71,
+          "identicalModes": true,
+          "exactHistoricalMatch": null
+        }
+      ],
+      "mismatches": []
+    },
+    {
+      "name": "kep-legacy",
+      "composition": "KepJointPilot",
+      "exit": 0,
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparison": [
+        {
+          "frame": 36,
+          "identicalModes": true,
+          "exactHistoricalMatch": null
+        }
+      ],
+      "mismatches": []
+    }
+  ],
+  "failures": [],
+  "camMP4": {
+    "prefix": "CamHaiQuy",
+    "hash": "c29879438abd86dd02fbed1cea7b707623d52b0702b86722db3ed6326a1ed625",
+    "identical": true
+  },
+  "la002": {
+    "originalGit": "559d0cbd758cea7bb12e1046307ab14e9edfca2a",
+    "lockedFilesVerified": 59,
+    "frames": [
+      {
+        "frame": 0,
+        "sameSha256": true,
+        "identicalModes": true
+      },
+      {
+        "frame": 84,
+        "sameSha256": true,
+        "identicalModes": true
+      },
+      {
+        "frame": 235,
+        "sameSha256": true,
+        "identicalModes": true
+      },
+      {
+        "frame": 450,
+        "sameSha256": true,
+        "identicalModes": true
+      },
+      {
+        "frame": 552,
+        "sameSha256": true,
+        "identicalModes": true
+      },
+      {
+        "frame": 650,
+        "sameSha256": true,
+        "identicalModes": true
+      },
+      {
+        "frame": 816,
+        "sameSha256": true,
+        "identicalModes": true
+      },
+      {
+        "frame": 940,
+        "sameSha256": true,
+        "identicalModes": true
+      },
+      {
+        "frame": 1085,
+        "sameSha256": true,
+        "identicalModes": true
+      },
+      {
+        "frame": 1151,
+        "sameSha256": true,
+        "identicalModes": true
+      }
+    ],
+    "mp4SHA256": "b16a8046503983d928287dc975122cb6f594a1e002be5215e4189e3f394a9425",
+    "identicalMP4": true,
+    "frozenLock": "9d56365305e94fd595e6e1c3446c3ae1c8e01bf2bbad4845d56b2a0c80a69a96",
+    "replayConfiguration": {
+      "platform": "darwin",
+      "release": "25.5.0",
+      "arch": "arm64",
+      "browser": "HeadlessChrome/158.0.8127.36",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+    }
+  }
+}

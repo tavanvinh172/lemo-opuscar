@@ -29,3 +29,15 @@ Môi trường chịu cùng vòng xem cỡ xuất với nhân vật. Mỗi set p
 Asset có revision, thuộc tính cấu hình và điểm tương tác trong `environmentAssets`. Scene có thể dùng preset với `options` hoặc đặt từng `Terrain`, `Rock`, `Branch`, `Shelter`, `Plant`, `Coral`, `Anemone` và hiệu ứng nước. Mỗi preset chọn profile ánh sáng riêng. Cùng một `createBranch` đưa điểm trên cành tới rig, QA hình học và mesh hiển thị.
 
 Rừng nhiệt đới của Production Test 002 dùng cành cong có vân, seed đá riêng và hai lớp lá sau chủ thể. Các giá trị bố cục thuộc phim. [Hợp đồng tham số](API.md#cảnh-môi-trường-và-định-dạng) · [Bảng duyệt phim](../../films/la-hai-huong/out/shot-review.jpg).
+
+## Set production v1.4
+
+|`id`|Tiền, trung và hậu cảnh|Điểm hành động|
+|---|---|---|
+| reef-garden | Đá sát máy, đá san hô mềm và hải quỳ ở giữa, tầng đá lớn xa trong màu sương. | Center hải quỳ và hình dạng mặt đá. |
+| canopy-ravine | Lá gần khung, cành chính và cây dưới tán, các thân xa nhạt dần. | Arc của cành thiết lập từ Branch API. |
+| terrarium-studio | Mép bể, đất/bát/hang, cửa sổ và cây ngoài bể. | Mouth của hang, lòng bát, hàm cao độ. |
+| mangrove-tide | Rễ gần, tán và mặt nước trên, nền và rễ dưới nước. | Cao độ mặt nước, cành mồi và vùng tránh rễ/đá. |
+| indoor-studio | Cạnh tủ và đạo cụ giữa, cửa sổ/ánh sáng phía sau. | Anchor tủ và nguồn sáng. |
+
+Lá, cỏ hoặc cây nước dùng Foliage với hình cong và gân trên lưới. Nhánh nhỏ, xúc tu, san hô mềm và hạt nước có pha theo thời gian cục bộ và seed. Thu nhỏ nền hoặc giảm vân nếu action bị cạnh tranh. Chốt wide, medium, macro và camera move trước khi giao. [Showcase và trước/sau](benchmark/v1.4/README.md).

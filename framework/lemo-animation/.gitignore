@@ -10,3 +10,4 @@ examples/*/out/*
 
 !examples/*/PRODUCTION_LOG.csv
 !examples/*/TREATMENT.md
+benchmark/v1.4/local-*/

@@ -1,0 +1,92 @@
+{
+  "schema": "lemo-geometry-qa/1",
+  "sourceFingerprint": "4801e3af850fc8c095bdd34f42d5de125addf0f3f403acb42f77245ec70159b4",
+  "checks": [
+    {
+      "id": "fish-main-surface",
+      "kind": "triangleArea",
+      "scope": "Main surface at ten behavior poses and four fin shapes",
+      "metrics": {
+        "faces": 83936,
+        "invalid": 0,
+        "belowMinimum": 0,
+        "minimumArea": 4.821448868938196e-7,
+        "maximumArea": 0.0011301753953822215,
+        "threshold": 1e-10
+      }
+    },
+    {
+      "id": "fly-membrane-body",
+      "kind": "triangleArea",
+      "scope": "One reusable wing membrane and body surface",
+      "metrics": {
+        "faces": 3756,
+        "invalid": 0,
+        "belowMinimum": 0,
+        "minimumArea": 0.000011019252220023645,
+        "maximumArea": 0.00024861990838603854,
+        "threshold": 1e-10
+      }
+    },
+    {
+      "id": "jet-launch",
+      "kind": "reach",
+      "scope": "Jet origin against the rig mouth at release",
+      "metrics": {
+        "samples": 1,
+        "maximum": 5.295880929093773e-17
+      }
+    },
+    {
+      "id": "jet-prey",
+      "kind": "reach",
+      "scope": "Jet tip against a dorsal thorax proxy scaled by .75 at the impact instant",
+      "metrics": {
+        "samples": 1,
+        "maximum": 0.03731544870072281
+      }
+    },
+    {
+      "id": "prey-landing",
+      "kind": "reach",
+      "scope": "Fly coordinate when fall ends against the water ripple center",
+      "metrics": {
+        "samples": 1,
+        "maximum": 9.71445146547012e-17
+      }
+    },
+    {
+      "id": "fish-catch",
+      "kind": "reach",
+      "scope": "Rig mouth position against the floating prey target at the catch",
+      "metrics": {
+        "samples": 1,
+        "maximum": 8.326672684688674e-17
+      }
+    },
+    {
+      "id": "fly-leaf",
+      "kind": "contact",
+      "scope": "Feet centroid against local leaf midrib, while attached. Individual legs outside proxy.",
+      "metrics": {
+        "samples": 580,
+        "stanceSamples": 580,
+        "penetration": 0.00041985386610021713,
+        "maxStanceGap": 0,
+        "maxStanceDrift": 0
+      }
+    },
+    {
+      "id": "fish-avoidance",
+      "kind": "contact",
+      "scope": "Center of fish against one rock avoidance sphere across 1,152 poses. Whole body outside proxy.",
+      "metrics": {
+        "samples": 1152,
+        "stanceSamples": 0,
+        "penetration": 0,
+        "maxStanceGap": 0,
+        "maxStanceDrift": 0
+      }
+    }
+  ]
+}

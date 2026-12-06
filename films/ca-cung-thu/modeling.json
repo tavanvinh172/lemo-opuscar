@@ -1,0 +1,5 @@
+{
+  "anatomy": {"surface":"parametric","irregularLandmarks":false},
+  "motion": {"deformation":"continuous","contactRig":true,"customControls":true},
+  "asset": {"status":"none"}
+}

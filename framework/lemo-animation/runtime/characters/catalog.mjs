@@ -2,6 +2,8 @@ import {snakeBehaviors} from './corn-snake/behaviors.mjs';
 import {fishBehaviors} from './clownfish/behaviors.mjs';
 import {perchBehaviors} from './panther-chameleon/behaviors.mjs';
 import {behaviors as kepModes,sampleBehavior as sampleKep} from './kep/behaviors.mjs';
+import {archerBehaviors} from './archerfish/behaviors.mjs';
+import {flyBehaviors} from './leaf-fly/behaviors.mjs';
 import revisions from './revisions.json' with {type:'json'};
 
 const kepBehaviors=Object.fromEntries(Object.keys(kepModes).map(mode=>[mode,({frame,fps,progress,params})=>{
@@ -12,7 +14,7 @@ const kepBehaviors=Object.fromEntries(Object.keys(kepModes).map(mode=>[mode,({fr
   return {...state,detail};
 }]));
 
-const implementations={mo:snakeBehaviors,cam:fishBehaviors,la:perchBehaviors,kep:kepBehaviors};
+const implementations={mo:snakeBehaviors,cam:fishBehaviors,la:perchBehaviors,kep:kepBehaviors,archer:archerBehaviors,leafFly:flyBehaviors};
 export const characterCatalog=Object.freeze(Object.fromEntries(Object.entries(revisions).map(([id,metadata])=>[id,
   Object.freeze({...metadata,id,assets:Object.freeze({runtime:Object.freeze({format:'r3f',animated:true,component:id})}),
     behaviors:Object.freeze(implementations[id])})])));

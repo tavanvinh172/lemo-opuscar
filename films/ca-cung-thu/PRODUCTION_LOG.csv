@@ -1,0 +1,10 @@
+stage,start_local,end_local,elapsed_min,notes
+brief-and-reference,2026-12-06 14:14,2026-12-06 14:16,2,Registry and five reference frames inspected
+environment-design-and-code,2026-12-06 14:16,2026-12-06 14:26,10,Existing presets retained and layered sets built
+character-rig-and-story,2026-12-06 14:24,2026-12-06 14:35,11,Fish and dipteran procedural assets and eight shots
+visual-iteration-1,2026-12-06 14:25,2026-12-06 14:30,5,Tentacles wood joints and terrarium macro
+visual-iteration-2,2026-12-06 14:35,2026-12-06 14:38,3,Water gloss opening action frame and swim exit
+visual-iteration-3,2026-12-06 14:39,2026-12-06 14:43,4,Corrected character flex crop and refined soft anemone
+visual-iteration-4,2026-12-06 14:46,2026-12-06 14:49,3,Reframed wide and moved prey off leaf before downward motion
+production-render,2026-12-06 14:49,2026-12-06 14:51,2,Final render anchors and interaction clip; exact render seconds in frames.json
+final-QA,2026-12-06 14:51,2026-12-06 14:53,2,Decode source lock and check visual reports; overlaps framework documentation

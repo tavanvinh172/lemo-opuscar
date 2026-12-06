@@ -22,6 +22,7 @@ const manifestPath=option('manifest');
 const lock=manifestPath?await createProductionLock(manifestPath):null;
 const concurrency=Number(option('concurrency')??5);
 const crf=Number(option('crf')??17);
+const mediaRange=option('range')?.split('-').map(Number);
 const keepVariants=args.includes('--keep-variants');
 const anchors=frameList.split(',').map(Number);
 await mkdir(dir,{recursive:true});
@@ -70,15 +71,17 @@ try{
   await writeFile(resolve(dir,'frames.json'),JSON.stringify(result,null,2)+'\n');
   if(samples.some(s=>s.direct!==s.sequential||s.direct!==s.parallel))process.exitCode=1;
   if(film&&!process.exitCode){
+    if(mediaRange&&(mediaRange.length!==2||mediaRange.some(value=>!Number.isInteger(value))||
+      mediaRange[0]<0||mediaRange[1]>=frames||mediaRange[0]>=mediaRange[1]))throw new Error('Invalid media frame range');
     const startFilm=performance.now();
     let lastProgress=-1;
-    await renderMedia({...base,composition:comp,inputProps,codec:'h264',crf,concurrency,
+    await renderMedia({...base,composition:comp,inputProps,codec:'h264',crf,concurrency,frameRange:mediaRange,
       outputLocation:resolve(dir,film),onProgress:({progress})=>{
         const percent=Math.floor(progress*10)*10;
         if(percent!==lastProgress){lastProgress=percent;console.log('MP4 '+percent+'%');}
       }});
     await checkSource();
-    result.mediaRender={codec:'h264',crf,concurrency};
+    result.mediaRender={codec:'h264',crf,concurrency,...(mediaRange?{range:mediaRange}:{})};
     result.filmSeconds=(performance.now()-startFilm)/1000;
     await writeFile(resolve(dir,'frames.json'),JSON.stringify(result,null,2)+'\n');
   }

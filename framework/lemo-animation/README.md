@@ -1,4 +1,4 @@
-# Lemo Animation Framework v1.3
+# Lemo Animation Framework v1.4
 
 Bộ tiêu chuẩn và mã dùng lại cho sản xuất nhân vật 3D VT Clips. Nền chính là Remotion + Three.js + React Three Fiber. Đầu mối pipeline cũ tiếp tục phục vụ tương thích và đối chiếu.
 
@@ -9,13 +9,16 @@ Bộ tiêu chuẩn và mã dùng lại cho sản xuất nhân vật 3D VT Clips.
 - [Chọn phương pháp dựng hình](MODELING-STRATEGY.md) mô tả Procedural, GLB Asset và Hybrid.
 - [Visual Quality Benchmark](benchmark/) lưu ảnh đạt và ảnh cần sửa cùng rubric chung.
 - [Kiểm chứng ba nhân vật](GENERALIZATION.md) có kết quả Mơ v1.1, cá Cam và tắc kè hoa Lá.
-- [Character Registry](CHARACTER-REGISTRY.md) cung cấp Mơ, Cam, Lá và Kẹp cùng solver theo loài.
+- [Character Registry](CHARACTER-REGISTRY.md) cung cấp Mơ, Cam, Lá, Kẹp, Cá Cung và Ruồi Lá cùng solver theo loài.
 - [Environment Production Standard](ENVIRONMENT-STANDARD.md) và [bảng set](benchmark/environments/library.png) giới thiệu bốn môi trường.
 - [Quality Assurance](QUALITY-ASSURANCE.md) mô tả phép đo hình học và nghiệm thu.
 - [Phim kiểm chứng dùng Cam từ registry](../../films/cam-hai-quy/README.md) có lời dẫn, sáu góc và hồ sơ kỹ thuật.
 
 - [API production và ví dụ](API.md).
 - [Bàn giao v1.3](DELIVERY-v1.3.md), [changelog](CHANGELOG.md) và [Production Test 002](../../films/la-hai-huong/README.md).
+
+- [Bàn giao v1.4](DELIVERY-v1.4.md) và [Visual Reference Library](benchmark/v1.4/README.md).
+- [Production Test 003 · Cá Cung](../../films/ca-cung-thu/README.md).
 
 ## Khởi động
 

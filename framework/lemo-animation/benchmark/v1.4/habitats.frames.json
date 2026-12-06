@@ -1,0 +1,101 @@
+{
+  "id": "HabitatShowcase",
+  "width": 1440,
+  "height": 900,
+  "fps": 24,
+  "frames": 576,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "bundleSeconds": 1.332799375,
+  "wallSeconds": 22.426444209,
+  "samples": [
+    {
+      "frame": 24,
+      "direct": "10bf56e0ad14a3da37a8a96f29fbc17324e5dc3ab18eda55e118426065871c50",
+      "sequential": "10bf56e0ad14a3da37a8a96f29fbc17324e5dc3ab18eda55e118426065871c50",
+      "parallel": "10bf56e0ad14a3da37a8a96f29fbc17324e5dc3ab18eda55e118426065871c50"
+    },
+    {
+      "frame": 74,
+      "direct": "1786857f38770419a236a2b60f1d2af3fbe5a5f6ac4267c62504095d370887d0",
+      "sequential": "1786857f38770419a236a2b60f1d2af3fbe5a5f6ac4267c62504095d370887d0",
+      "parallel": "1786857f38770419a236a2b60f1d2af3fbe5a5f6ac4267c62504095d370887d0"
+    },
+    {
+      "frame": 120,
+      "direct": "a3b0290da6fe8ac23831105c45904002b139932ee1b058cdf07f30d8e3d31081",
+      "sequential": "a3b0290da6fe8ac23831105c45904002b139932ee1b058cdf07f30d8e3d31081",
+      "parallel": "a3b0290da6fe8ac23831105c45904002b139932ee1b058cdf07f30d8e3d31081"
+    },
+    {
+      "frame": 170,
+      "direct": "94d964c82544d5fbf63bec892b20a5aab043fef9ea3fce6a080d5ea94086695b",
+      "sequential": "94d964c82544d5fbf63bec892b20a5aab043fef9ea3fce6a080d5ea94086695b",
+      "parallel": "94d964c82544d5fbf63bec892b20a5aab043fef9ea3fce6a080d5ea94086695b"
+    },
+    {
+      "frame": 216,
+      "direct": "000729da99279cb03f98c27871b777a4a7c4cd9dc01ad0adfd28eb8b092c5aa9",
+      "sequential": "000729da99279cb03f98c27871b777a4a7c4cd9dc01ad0adfd28eb8b092c5aa9",
+      "parallel": "000729da99279cb03f98c27871b777a4a7c4cd9dc01ad0adfd28eb8b092c5aa9"
+    },
+    {
+      "frame": 266,
+      "direct": "3c1f891998e138a98a357603ce58ea9558c42f9a812ea2cc04b9dd9b0561a5a6",
+      "sequential": "3c1f891998e138a98a357603ce58ea9558c42f9a812ea2cc04b9dd9b0561a5a6",
+      "parallel": "3c1f891998e138a98a357603ce58ea9558c42f9a812ea2cc04b9dd9b0561a5a6"
+    },
+    {
+      "frame": 312,
+      "direct": "2729ca0ce7cec5e8156aac92eb65816e9359bc3c7f52e2cfb4a704cfc1eeee16",
+      "sequential": "2729ca0ce7cec5e8156aac92eb65816e9359bc3c7f52e2cfb4a704cfc1eeee16",
+      "parallel": "2729ca0ce7cec5e8156aac92eb65816e9359bc3c7f52e2cfb4a704cfc1eeee16"
+    },
+    {
+      "frame": 362,
+      "direct": "2cc93543142c3cf7b6d34f2f888bf354bb214531ebe09f457d33db2f0a4512c9",
+      "sequential": "2cc93543142c3cf7b6d34f2f888bf354bb214531ebe09f457d33db2f0a4512c9",
+      "parallel": "2cc93543142c3cf7b6d34f2f888bf354bb214531ebe09f457d33db2f0a4512c9"
+    },
+    {
+      "frame": 408,
+      "direct": "a24ddfe5eead536fb8ec8c974a5fa4fcc6c86e18c3fdf99faa0b98b8b6b49c52",
+      "sequential": "a24ddfe5eead536fb8ec8c974a5fa4fcc6c86e18c3fdf99faa0b98b8b6b49c52",
+      "parallel": "a24ddfe5eead536fb8ec8c974a5fa4fcc6c86e18c3fdf99faa0b98b8b6b49c52"
+    },
+    {
+      "frame": 458,
+      "direct": "fc9c3359db30d67e962af115d790302d762068caa4c2b6161132a76972092065",
+      "sequential": "fc9c3359db30d67e962af115d790302d762068caa4c2b6161132a76972092065",
+      "parallel": "fc9c3359db30d67e962af115d790302d762068caa4c2b6161132a76972092065"
+    },
+    {
+      "frame": 504,
+      "direct": "33c92e32780de9dcf3be41c077b7cf3328707dacb39a805e6e8d69b6a6a8e238",
+      "sequential": "33c92e32780de9dcf3be41c077b7cf3328707dacb39a805e6e8d69b6a6a8e238",
+      "parallel": "33c92e32780de9dcf3be41c077b7cf3328707dacb39a805e6e8d69b6a6a8e238"
+    },
+    {
+      "frame": 554,
+      "direct": "d598cd8d50fa83509165854a5dbde249c99a31273de3c23921d4482cd3c69785",
+      "sequential": "d598cd8d50fa83509165854a5dbde249c99a31273de3c23921d4482cd3c69785",
+      "parallel": "d598cd8d50fa83509165854a5dbde249c99a31273de3c23921d4482cd3c69785"
+    }
+  ],
+  "mediaRender": {
+    "codec": "h264",
+    "crf": 18,
+    "concurrency": 5
+  },
+  "filmSeconds": 15.538988708000002
+}

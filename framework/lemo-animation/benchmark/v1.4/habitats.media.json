@@ -1,0 +1,13 @@
+{
+  "sha256": "c2fc8899c333488dc7b00f48396d69b31ff2d079119181262ab2b5ed66ee487f",
+  "decoded": true,
+  "blackSegmentsAtLeast120ms": [],
+  "video": {
+    "codec": "h264",
+    "width": 1440,
+    "height": 900,
+    "fps": 24.0,
+    "frames": 576,
+    "duration": 24.0
+  }
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 · 2026-12-06
+
+- Thêm các set rạn, rừng, bể, phòng và rừng ngập mặn với asset hữu cơ có seed, điểm tương tác và tám preset sáng.
+- Thêm Cá Cung và Ruồi Lá, rig khóa điểm miệng và phân nhịp chuẩn bị, tác động, hồi phục.
+- Mở rộng shot library, cách đặt điểm nhìn theo profile và lớp đồ họa giải thích. Thêm chế độ xem tắt chữ/âm.
+- Thêm Visual QA 13 nhóm lỗi, Visual Reference Library, review trước/sau và Production Test 003.
+- Kiểm lại bản xuất v1.3 từ khi nâng cấp. Giữ các set và tài sản baseline cũ.
+
 ## 1.3.0 · 2026-12-06
 
 - Chuyển model, rig và GLB production của Mơ, Cam, Lá và Kẹp vào runtime. Di chuyển timeline pilot ra examples. Kẹp dùng lại GLB, rig, vật liệu B và tám hành vi.

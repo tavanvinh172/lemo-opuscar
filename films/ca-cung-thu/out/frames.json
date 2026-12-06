@@ -1,0 +1,102 @@
+{
+  "id": "CaCungThu",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frames": 1152,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "sourceFingerprint": "4801e3af850fc8c095bdd34f42d5de125addf0f3f403acb42f77245ec70159b4",
+  "bundleSeconds": 12.132514334000001,
+  "wallSeconds": 34.864913125,
+  "samples": [
+    {
+      "frame": 0,
+      "direct": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027",
+      "sequential": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027",
+      "parallel": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027"
+    },
+    {
+      "frame": 30,
+      "direct": "31778b945e080f41132b712632c9807199b764aa40b6255662a9de460e2880c9",
+      "sequential": "31778b945e080f41132b712632c9807199b764aa40b6255662a9de460e2880c9",
+      "parallel": "31778b945e080f41132b712632c9807199b764aa40b6255662a9de460e2880c9"
+    },
+    {
+      "frame": 150,
+      "direct": "ab909b6b1f799005d4c4f018eca9e3ca9ee8fd11c13f60031dacacb6cfc03479",
+      "sequential": "ab909b6b1f799005d4c4f018eca9e3ca9ee8fd11c13f60031dacacb6cfc03479",
+      "parallel": "ab909b6b1f799005d4c4f018eca9e3ca9ee8fd11c13f60031dacacb6cfc03479"
+    },
+    {
+      "frame": 320,
+      "direct": "6d2087916c1320e9e4eee03016f002832aac81e29049622ec80e4b62e889d0ec",
+      "sequential": "6d2087916c1320e9e4eee03016f002832aac81e29049622ec80e4b62e889d0ec",
+      "parallel": "6d2087916c1320e9e4eee03016f002832aac81e29049622ec80e4b62e889d0ec"
+    },
+    {
+      "frame": 475,
+      "direct": "46e65d41b0bde872c03efbb363a93dcd28e6aec401006de87274763567ec224a",
+      "sequential": "46e65d41b0bde872c03efbb363a93dcd28e6aec401006de87274763567ec224a",
+      "parallel": "46e65d41b0bde872c03efbb363a93dcd28e6aec401006de87274763567ec224a"
+    },
+    {
+      "frame": 635,
+      "direct": "309ee13d14b194faa33f4cdfffdaa5ab27bf077053dad64bdf9026512d003555",
+      "sequential": "309ee13d14b194faa33f4cdfffdaa5ab27bf077053dad64bdf9026512d003555",
+      "parallel": "309ee13d14b194faa33f4cdfffdaa5ab27bf077053dad64bdf9026512d003555"
+    },
+    {
+      "frame": 652,
+      "direct": "ee6baceb296517656d4e3069acc6a2c529f1523ad8c9afb063070559357d8812",
+      "sequential": "ee6baceb296517656d4e3069acc6a2c529f1523ad8c9afb063070559357d8812",
+      "parallel": "ee6baceb296517656d4e3069acc6a2c529f1523ad8c9afb063070559357d8812"
+    },
+    {
+      "frame": 662,
+      "direct": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201",
+      "sequential": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201",
+      "parallel": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201"
+    },
+    {
+      "frame": 800,
+      "direct": "6e7bfe37ef82ca8e9fc2c62939ef9f377cbb5c8a8ce7b68d9c5759c772c5bad9",
+      "sequential": "6e7bfe37ef82ca8e9fc2c62939ef9f377cbb5c8a8ce7b68d9c5759c772c5bad9",
+      "parallel": "6e7bfe37ef82ca8e9fc2c62939ef9f377cbb5c8a8ce7b68d9c5759c772c5bad9"
+    },
+    {
+      "frame": 854,
+      "direct": "06b04554fdb3ec8056b71639e5d420e1e1cbd8d72c20c5cdb1c24466b8054547",
+      "sequential": "06b04554fdb3ec8056b71639e5d420e1e1cbd8d72c20c5cdb1c24466b8054547",
+      "parallel": "06b04554fdb3ec8056b71639e5d420e1e1cbd8d72c20c5cdb1c24466b8054547"
+    },
+    {
+      "frame": 1108,
+      "direct": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045",
+      "sequential": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045",
+      "parallel": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045"
+    },
+    {
+      "frame": 1151,
+      "direct": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c",
+      "sequential": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c",
+      "parallel": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c"
+    }
+  ],
+  "mediaRender": {
+    "codec": "h264",
+    "crf": 18,
+    "concurrency": 6
+  },
+  "filmSeconds": 25.324863584
+}

@@ -1,5 +1,5 @@
 import {sampleCharacter} from '../characters/catalog.mjs';
-import {storyCameras} from '../cameras.mjs';
+import {composeView,storyCameras} from '../cameras.mjs';
 import {smooth} from '../mesh.mjs';
 import {frameCamera} from './profiles.mjs';
 
@@ -41,7 +41,8 @@ export function resolveCamera(shots,context,profile){
   const args=typeof shot.args==='function'?shot.args({...context,progress}):shot.args;
   const camera=typeof shot.view==='function'?shot.view({...context,progress}):
     storyCameras[shot.camera]({...args,progress});
-  return frameCamera(camera,profile,shot.horizontalSpan);
+  const framed=frameCamera(camera,profile,shot.horizontalSpan);
+  return shot.compose?composeView(framed,profile,shot.compose):framed;
 }
 
 export function transitionOpacity(scene,frame){

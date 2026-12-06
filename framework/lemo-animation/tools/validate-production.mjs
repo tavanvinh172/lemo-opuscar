@@ -6,6 +6,7 @@ import {getEnvironment} from '../runtime/environments/catalog.mjs';
 import {inspectFrameEvidence} from '../runtime/qa/frame-evidence.mjs';
 import {getProductionProfile} from '../runtime/film/profiles.mjs';
 import {checkArtApproval,checkSourceEvidence,createProductionLock} from './production-lock.mjs';
+import {inspectVisualReview} from '../runtime/qa/visual-review.mjs';
 import {inspectGeometryReport} from '../runtime/qa/spec.mjs';
 
 const path=process.argv[2],release=process.argv.includes('--release');
@@ -101,6 +102,16 @@ const media=await json(files.mediaEvidence,'Media evidence');
 if(sourceLock){
   for(const [name,report] of Object.entries({frames,geometry,media})){
     errors.push(...checkSourceEvidence(report,sourceLock,name));
+  }
+}
+if(sourceLock&&files.visualEvidence){
+  const visual=await json(files.visualEvidence,'Visual review evidence');
+  errors.push(...inspectVisualReview(visual,sourceLock));
+  for(const gate of Object.values(visual?.gates??{})){
+    for(const path of Array.isArray(gate?.evidence)?gate.evidence:[])await exists(path,'Visual review reference');
+  }
+  for(const defect of Array.isArray(visual?.defects)?visual.defects:[]){
+    await exists(defect.evidence,'Visual defect evidence');
   }
 }
 const film=await exists(files.film,'Film');

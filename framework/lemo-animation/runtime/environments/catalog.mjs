@@ -1,3 +1,4 @@
+import {productionEnvironments} from './production/layout.mjs';
 export const sandHeight=(x,z)=>-1.14+.055*Math.sin(x*1.55+z*.86)+.029*Math.cos(z*2.6-x*.92);
 export const forestHeight=(x,z)=>-.78+.13*Math.sin(x*.58+z*.52)+.10*Math.cos(z*.88-x*.72);
 export const tankHeight=(x,z)=>-.73+.045*Math.sin(x*2.1+z)*Math.cos(z*.82);
@@ -10,6 +11,7 @@ export const environments=Object.freeze({
     anchors:{perch:point(0,-.56,0),canopy:point(-1.5,2.1,-3)},floorBounds:point(18,16)},
   'cork-terrarium':{label:'Bể nuôi có vỏ bần',theme:'tank',background:'#b1c5ad',fog:.031,heightAt:tankHeight,
     anchors:{shelter:point(.93,-.70,-.49),dish:point(-1.45,-.65,.23)},floorBounds:point(6,3.8)},
+  ...productionEnvironments,
   'sunlit-meadow':{label:'Đồng cỏ ven rừng',theme:'meadow',background:'#bbd3aa',fog:.058,heightAt:meadowHeight,
     anchors:{rock:point(1.68,-.82,-.35),path:point(-.2,-.70,0)},floorBounds:point(20,17)},
 });
@@ -24,6 +26,7 @@ export const environmentRevisions=Object.freeze({
   'tropical-perch':'tropical-perch-1.1',
   'cork-terrarium':'cork-terrarium-1.0',
   'sunlit-meadow':'sunlit-meadow-1.0',
+  ...Object.fromEntries(Object.keys(productionEnvironments).map(id=>[id,id+'-1.0'])),
 });
 
 export const environmentAssets=Object.freeze({
@@ -35,7 +38,19 @@ export const environmentAssets=Object.freeze({
   coral:{revision:'1.0',component:'Coral',settings:['position','scale','color','seed'],interaction:'base at position'},
   anemone:{revision:'1.1',component:'Anemone',settings:['position','time','reactivity','quantity','scale'],interaction:'tentacleLine(i,time), soft contact'},
   water:{revision:'1.0',component:'WaterShimmer',settings:['position','scale','time','opacity']},
-  lighting:{revision:'1.0',component:'Daylight',settings:['key','keyColor','fill','ambient']},
+  lighting:{revision:'1.1',component:'Daylight',settings:['key','keyColor','fill','ambient','keyIntensity','rimIntensity']},
+  relief:{revision:'1.0',component:'ReliefTerrain',settings:['bounds','heightAt','palette','seed','position'],interaction:'heightAt(x,z)'},
+  erodedRock:{revision:'1.0',component:'ErodedRock',settings:['position','rotation','scale','seed','palette','form','detail'],interaction:'center and scaled extents'},
+  tree:{revision:'1.0',component:'OrganicWood',settings:['points','radii','palette','seed','position','rotation','scale','wind','finish','roughness'],interaction:'authored centerline and radii'},
+  leaf:{revision:'1.0',component:'CanopyLeaf',settings:['position','rotation','scale','seed','palette','shape','wind'],interaction:'base at position'},
+  foliage:{revision:'1.0',component:'Foliage',settings:['position','rotation','scale','density','spread','seed','palette','shape','variant','wind']},
+  softCoral:{revision:'1.0',component:'SoftCoral',settings:['position','rotation','scale','density','seed','palette','shape'],interaction:'base at position'},
+  tide:{revision:'1.0',component:'TideSurface',settings:['size','position','palette','opacity'],interaction:'surface height = position.y'},
+  flowAnemone:{revision:'1.0',component:'FlowAnemone',settings:['position','scale','rotation','seed','density','reactivity','palette','tipPalette'],
+    interaction:'center of soft polyp'},
+  drift:{revision:'1.0',component:'DriftParticles',settings:['bounds','center','seed','density','tint']},
+  terrarium:{revision:'1.0',component:'Environment',settings:['seed','density','anchors','background','fog'],interaction:'shelter, dish and terrain height'},
+  indoor:{revision:'1.0',component:'Environment',settings:['background','fog','lighting','floorBounds'],interaction:'cabinet and window anchors'},
 });
 
 export function configureEnvironment(id,options={}){

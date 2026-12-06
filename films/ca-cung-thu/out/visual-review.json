@@ -1,0 +1,147 @@
+{
+  "schema": "lemo-visual-review/1",
+  "revision": "ca-cung-thu-1.0",
+  "sourceFingerprint": "4801e3af850fc8c095bdd34f42d5de125addf0f3f403acb42f77245ec70159b4",
+  "reviewer": "Codex",
+  "status": "reviewed",
+  "gates": {
+    "characterSheet": {
+      "evidence": [
+        "out/character-board.jpg"
+      ],
+      "observation": "Kiểm hông, 3/4, hai mắt, vây đuôi, vân cánh và cụm chân của hai vai."
+    },
+    "environmentShow": {
+      "evidence": [
+        "out/habitat-board.jpg"
+      ],
+      "observation": "So 12 mốc rạn, rừng và bể. Rừng ngập mặn kiểm thêm trong phim."
+    },
+    "animatic": {
+      "evidence": [
+        "TREATMENT.md",
+        "out/first-look.jpg"
+      ],
+      "observation": "Tám cut point và chín mốc bản đầu. Xác lập nước, cá và vị trí ruồi."
+    },
+    "keyframes": {
+      "evidence": [
+        "out/frames.json",
+        "out/shot-review.jpg"
+      ],
+      "observation": "12 mốc render từ hook đến payoff."
+    },
+    "motionClip": {
+      "evidence": [
+        "out/interaction-review.jpg",
+        "out/interaction.frames.json"
+      ],
+      "observation": "Clip sạch: ngẩng đầu, tia đến đích, mồi rơi và đón ở mặt nước."
+    },
+    "referenceMatch": {
+      "evidence": [
+        "out/reference-comparison.jpg"
+      ],
+      "observation": "So trước/sau cùng camera. Áp dụng kính, ưu tiên silhouette và vật liệu lì từ mẫu tham chiếu."
+    },
+    "revisionReview": {
+      "evidence": [
+        "out/transition-defect.jpg",
+        "out/shot-review.jpg"
+      ],
+      "observation": "Rà xuất cuối và so lại mép lá, khung rộng và cá quay đầu."
+    }
+  },
+  "defects": [
+    {
+      "id": "REEF-01",
+      "category": "geometry",
+      "severity": "moderate",
+      "evidence": "out/reference-comparison.jpg",
+      "observation": "Xúc tu lần đầu như thanh thẳng.",
+      "remedy": "Đổi geometry theo đường cong, dạng ngọn thon và bề mặt lì.",
+      "accept": "Đọc được nhiều cung và hướng uốn ở macro.",
+      "status": "fixed"
+    },
+    {
+      "id": "FOREST-01",
+      "category": "geometry",
+      "severity": "moderate",
+      "evidence": "out/habitat-board.jpg",
+      "observation": "Gãy băng màu tại điểm đổi frame dọc thân cây.",
+      "remedy": "Vận chuyển pháp tuyến từ đoạn trước và giảm biến dạng tiết diện.",
+      "accept": "Thân cong đọc liên tục ở wide và dolly.",
+      "status": "fixed"
+    },
+    {
+      "id": "TANK-01",
+      "category": "camera",
+      "severity": "major",
+      "evidence": "out/reference-comparison.jpg",
+      "observation": "Góc gần chỉ cho thấy mặt bên của vỏ trú.",
+      "remedy": "Dời tâm và đặt máy chéo về phía đầu hang.",
+      "accept": "Thấy miệng hang và độ dày vỏ trong cùng crop.",
+      "status": "fixed"
+    },
+    {
+      "id": "FILM-01",
+      "category": "lighting",
+      "severity": "major",
+      "evidence": "out/first-look.jpg",
+      "observation": "Đốm nước sáng cạnh tranh tia.",
+      "remedy": "Giảm glint và tắt dần theo chiều sâu camera.",
+      "accept": "Tia nổi bật hơn sóng nền, điểm chạm còn đọc được.",
+      "status": "fixed"
+    },
+    {
+      "id": "FILM-02",
+      "category": "composition",
+      "severity": "moderate",
+      "evidence": "out/shot-review.jpg",
+      "observation": "Khung thiết lập vướng đuôi cá nhiều hơn cần thiết.",
+      "remedy": "Đặt tâm lệch trái và tăng span cho toàn cảnh.",
+      "accept": "Cá và ruồi cùng có chỗ để đọc trong khung thiết lập.",
+      "status": "fixed"
+    },
+    {
+      "id": "FILM-03",
+      "category": "animation",
+      "severity": "major",
+      "evidence": "out/first-look.jpg",
+      "observation": "Cá rút lùi trong khi đầu hướng về phía mồi.",
+      "remedy": "Cho thân và hướng bơi quay trước lúc rời khung.",
+      "accept": "Hướng thân và đường bơi thống nhất ở payoff.",
+      "status": "fixed"
+    },
+    {
+      "id": "FILM-04",
+      "category": "story",
+      "severity": "moderate",
+      "evidence": "out/shot-review.jpg",
+      "observation": "Hook giữ ứng viên gần lá quá lâu.",
+      "remedy": "Nén lại thời gian trong shot mở và theo quỹ đạo ruồi.",
+      "accept": "Thấy cú hất và con ruồi rời lá trong ba giây.",
+      "status": "fixed"
+    },
+    {
+      "id": "CAST-01",
+      "category": "support",
+      "severity": "major",
+      "evidence": "out/character-board.jpg",
+      "observation": "Bảng lần đầu đẩy khung ruồi xuống và cắt thân cá.",
+      "remedy": "Chuyển hai panel sang hàng ngang và lùi máy.",
+      "accept": "Đọc toàn thân cá và hai góc nhìn đủ cánh ruồi.",
+      "status": "fixed"
+    },
+    {
+      "id": "FILM-05",
+      "category": "contact",
+      "severity": "major",
+      "evidence": "out/transition-defect.jpg",
+      "observation": "Ruồi cắt qua mép lá khi bắt đầu rơi.",
+      "remedy": "Trượt khỏi mép theo trục z, rồi mới cho rơi xuống; kiểm vị trí lúc đi qua mép.",
+      "accept": "Chuỗi 1,25–2,5 giây và pose trước/sau tiếp xúc đọc được, proxy không kéo ruồi xuyên qua lá.",
+      "status": "fixed"
+    }
+  ]
+}
