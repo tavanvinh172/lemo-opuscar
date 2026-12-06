@@ -32,20 +32,36 @@ export function seededRandom(seed){
   return ()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
 }
 
+/** A smooth seeded field in [0,1]; `habitatScatter` thins its candidates with it when `clump` is above zero. */
+export function patchField(seed=1){
+  const random=seededRandom(seed*15485863+31);
+  const phase=Array.from({length:4},()=>random()*Math.PI*2);
+  const frequency=[1.6+random()*1.2,1.6+random()*1.2,2.6+random()*1.4,2.6+random()*1.4];
+  return (x,z)=>Math.min(1,Math.max(0,.5+.25*(Math.sin(x*frequency[0]+phase[0])+Math.sin(z*frequency[1]+phase[1]))
+    +.125*(Math.sin((x+z)*frequency[2]+phase[2])+Math.sin((x-z)*frequency[3]+phase[3]))));
+}
+
 export function habitatScatter({seed=1,density=1,quantity=10,bounds=[-4,4,-4,0],focus=[0,0],
-  clearance=.8,heightAt=()=>0}={}){
+  clearance=.8,heightAt=()=>0,clump=0,sizeSkew=0}={}){
   if(!Number.isFinite(density)||density<0||density>4||!Number.isInteger(quantity)||quantity<0||
-    bounds.length!==4||bounds.some(value=>!Number.isFinite(value))||bounds[0]>bounds[1]||bounds[2]>bounds[3]){
+    bounds.length!==4||bounds.some(value=>!Number.isFinite(value))||bounds[0]>bounds[1]||bounds[2]>bounds[3]||
+    !Number.isFinite(clump)||clump<0||clump>1||!Number.isFinite(sizeSkew)||sizeSkew<0||sizeSkew>1){
     throw new Error('Invalid habitat scatter');
   }
   const random=seededRandom(seed);
   const [left,right,far,near]=bounds;
   const count=Math.round(quantity*density);
   const placements=[];
-  for(let i=0;i<count*4&&placements.length<count;i++){
-    const x=left+(right-left)*random(),z=far+(near-far)*random(),size=.54+random()*.95;
+  const patch=clump>0?patchField(seed):null;
+  const attempts=clump>0?count*16:count*4;
+  for(let i=0;i<attempts&&placements.length<count;i++){
+    const x=left+(right-left)*random(),z=far+(near-far)*random(),draw=random();
+    // The skew keeps the size range but moves its mass to small plants: the mean size drops, so raise `density` to keep coverage.
+    const skewed=sizeSkew>0?Math.pow(draw,1+1.4*sizeSkew):draw;
+    const size=.54+skewed*.95;
     const rotation=random()*Math.PI*2;
     if(Math.hypot(x-focus[0],z-focus[1])<clearance)continue;
+    if(patch&&patch(x,z)<clump*.9)continue;
     placements.push({position:[x,heightAt(x,z),z],scale:size,rotation:[0,rotation,0],seed:seed+i});
   }
   return placements;

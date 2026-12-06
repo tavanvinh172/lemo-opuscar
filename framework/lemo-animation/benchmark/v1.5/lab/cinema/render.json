@@ -1,0 +1,86 @@
+{
+  "lab": "benchmark/v1.5/lab/cinema",
+  "baselineCommit": "7eb089654bde99c35829150b1f452f62e312c319",
+  "film": "films/ca-cung-thu-1.0, rendered from its own root: CaCungThuClean for the picture and CaCungThu for the same picture with titles, captions and explanatory graphics",
+  "browser": "Microsoft Edge 158.0.4370.61 (Chromium)",
+  "renderer": "ANGLE Metal (--gl=angle)",
+  "exportResolution": [1080, 1920],
+  "analysisResolution": [270, 480],
+  "fps": 24,
+  "frames": 1152,
+  "compositions": {
+    "CaCungThuClean": "the film without titles, captions or graphics (from films/ca-cung-thu/root.jsx)",
+    "CaCungThu": "the same film with its title, captions and explanatory graphics (from films/ca-cung-thu/root.jsx)",
+    "CinemaMaskAll": "both actors white over black environment geometry and the film's leaf, so occlusion is kept",
+    "CinemaMaskFish": "only the archerfish, the same way",
+    "CinemaMaskFly": "only the fly, the same way"
+  },
+  "commands": {
+    "film": "npx remotion render ../../films/ca-cung-thu/root.jsx CaCungThuClean /tmp/cinema/film --sequence --image-format=jpeg --jpeg-quality=90 --scale=0.5 --gl=angle --browser-executable=\"<edge>\"",
+    "filmGraphics": "npx remotion render ../../films/ca-cung-thu/root.jsx CaCungThu /tmp/cinema/film-graphics --sequence --image-format=jpeg --jpeg-quality=90 --scale=0.5 --muted --gl=angle --browser-executable=\"<edge>\"",
+    "masks": "npx remotion render ./benchmark/v1.5/lab/cinema/root.jsx <CinemaMaskAll|CinemaMaskFish|CinemaMaskFly> /tmp/cinema/mask-<name> --sequence --image-format=jpeg --jpeg-quality=90 --scale=0.5 --gl=angle --browser-executable=\"<edge>\"",
+    "convert": "DYLD_LIBRARY_PATH=<remotion compositor dir> <remotion ffmpeg> -i /tmp/cinema/<name>/element-%04d.jpeg -vf \"scale=270:480:flags=area\" -pix_fmt rgb24 /tmp/cinema/png/<name>/%04d.png",
+    "measure": "node benchmark/v1.5/poc/11-cinema/analyze.mjs"
+  },
+  "stills": {
+    "out/clean-0000.jpg": {
+      "sha256": "baebf53c8c9bf96cfa44dbe0d887f435948eb9d28049a1e325d6fa78f84ba859",
+      "what": "Frame 0 of the clean film: the fly is the readable subject, the fish is a sliver in the bottom-left corner"
+    },
+    "out/clean-0030.jpg": {
+      "sha256": "4c34b773d5eb035c0da8b07acbdaf4184877dae5ba65251f4b528a644c6876b0",
+      "what": "Frame 30 of the clean film, still the opening macro shot"
+    },
+    "out/clean-0300.jpg": {
+      "sha256": "e7d4d549b148342ce9e527961b3e854eae5eb2dc4d111842fc4df88a294a9af1",
+      "what": "Frame 300, the first tracking shot, the fish cropped by the left edge"
+    },
+    "out/clean-0640.jpg": {
+      "sha256": "765e055506bbcfa8749fbb9ecae403b20c33f16f30bd5f3ef72ba0e59fdeba88",
+      "what": "Frame 640, the cutaway that shows the water jet from the mouth to the fly"
+    },
+    "out/clean-0790.jpg": {
+      "sha256": "be57147c0401ee50e814cb00ecdb22456bd926aa5191e18fc0c5cf3e99e52365",
+      "what": "Frame 790, the shot that follows the falling prey: the fly is the readable subject and the fish is small in the corner"
+    },
+    "out/clean-1000.jpg": {
+      "sha256": "e06b6a08c572fadf835defd290ee0f91d6d41f9a50498fa20621ca4cc7a9f67f",
+      "what": "Frame 1000, the closing dolly shot"
+    },
+    "out/clean-1151.jpg": {
+      "sha256": "a7b9b92dd61f9de0b8e2edb91b42d7d3962c8c864c545d8ac13688bc3b88924f",
+      "what": "The last frame of the clean film, inside the fade"
+    },
+    "out/graphics-0000.jpg": {
+      "sha256": "baebf53c8c9bf96cfa44dbe0d887f435948eb9d28049a1e325d6fa78f84ba859",
+      "what": "Frame 0 of the film with graphics: identical to the clean frame, the title has not appeared yet"
+    },
+    "out/graphics-0640.jpg": {
+      "sha256": "9e5c532888f47e92f14d94facbb0cd4a91c5aa4a8a6a69715dafaa253f86eff1",
+      "what": "Frame 640 of the film with graphics, the shot with the most graphics over the actors"
+    },
+    "out/mask-fish-0300.jpg": {
+      "sha256": "12be24c39cafaf90f6229646e94764583b51bbf7ac9494ecf62ca276a78f68ca",
+      "what": "Fish mask at frame 300"
+    },
+    "out/mask-fish-0640.jpg": {
+      "sha256": "4c6aa82ab8fda05e7a86a4399c4e63c750e60ba542c277133c738d7d178c7ea9",
+      "what": "Fish mask at frame 640"
+    },
+    "out/mask-fly-0300.jpg": {
+      "sha256": "a3eee3c81e97f80785305d12b6eb705a229f00326b7676dfca5b756d3e097a14",
+      "what": "Fly mask at frame 300"
+    },
+    "out/mask-fly-0640.jpg": {
+      "sha256": "729d0ea2b40e2246ea66a32f9c427b3c192e37b8df3f79af6bc858777b1d1bb5",
+      "what": "Fly mask at frame 640"
+    }
+  },
+  "notes": [
+    "The five sequences are about 250 MB at half scale and are kept outside the repository; they are regenerated with the commands above.",
+    "The composition with graphics needs --muted: without it the render stops with 'Error while downloading http://localhost:3000/public/tide.wav: 404', because the audio file is not in the bundle's public directory.",
+    "The ffmpeg binary that ships with Remotion needs DYLD_LIBRARY_PATH set to the compositor directory and has no rawvideo muxer, so the sequences are converted to PNG and read with decodePng.",
+    "Masks are rendered from the lab scene, which reproduces the film's leaf so the occlusion matches the film; the film's water jet and landing ripples are transparent meshes and are hidden in the masks, as they are in every other lab.",
+    "The film fades out over its last 14 frames, so the composition of the ending is read at the frame before the fade starts."
+  ]
+}

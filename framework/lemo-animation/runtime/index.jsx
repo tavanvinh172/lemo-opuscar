@@ -13,8 +13,27 @@ export {Caption,FilmTitle,SafeArea,ExplanatoryGraphics,DirectionMark} from './fi
 export {lightingPresets,getLightingPreset} from './art/presets.mjs';
 export {ReliefTerrain,ErodedRock,OrganicWood,CanopyLeaf,Foliage,SoftCoral,DriftParticles,TideSurface,FlowAnemone}
   from './environments/production/assets.jsx';
-export {habitatScatter,windAt} from './environments/production/layout.mjs';
+export {habitatScatter,patchField,windAt} from './environments/production/layout.mjs';
+export {scatterVariety,leafTints,objectTint} from './environments/production/variety.mjs';
 export {makeProjection,TargetHighlight,GuideLine,SectionPlane,MeasureMark,Magnification,VisualTag,ComparisonPanels,BeatStrip}
   from './film/visual-explanation.jsx';
 export {actionPhase,aimPitch,pointBetween,distanceBetween,fallAt,evaluateContact,avoidPoint}
   from './interaction/acting.mjs';
+export {defineLandmarks,toWorld,rotatePoint,poseTransform} from './interaction/landmarks.mjs';
+export {defineInteraction} from './interaction/sequence.mjs';
+export {twoBoneIK,curlChain} from './interaction/ik.mjs';
+export {WaterJet,DropletField,RippleRings,WaterRipples} from './vfx/water.jsx';
+export {jetPoints,jetWidths,tubeMesh,dropletState,crownDroplets,rippleState,seededUnit} from './vfx/water.mjs';
+export {waveRadius,waveAmplitude,waveBand,waveIntensity,waveEvents} from './vfx/ripple.mjs';
+export {splashState,crownPoint,crownSurface} from './vfx/splash.mjs';
+export {SplashCrown} from './vfx/splash.jsx';
+export {surfaceUniforms} from './vfx/surface.mjs';
+export {WaterSurfaceFx} from './vfx/surface.jsx';
+export {DepthHaze} from './environments/production/haze.jsx';
+export {hazeBands,hazeAmounts,hazeClarity} from './environments/production/haze.mjs';
+export {sdSphere,sdEllipsoid,sdCapsule,sdRoundCone,smin,surfaceNets,sdfSurface} from './sdf.mjs';
+export {ContactShadow} from './environments/contact.jsx';
+export {contactFalloff,contactBlob,tintShadow} from './environments/contact.mjs';
+export {BackdropGradient} from './art/backdrop.jsx';
+export {archerLandmarks} from './characters/archerfish/landmarks.mjs';
+export {kingfisherLandmarks} from './characters/kingfisher/landmarks.mjs';

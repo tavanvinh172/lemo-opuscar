@@ -1,0 +1,38 @@
+{
+  "lab": "benchmark/v1.5/lab/splash",
+  "baselineCommit": "7eb089654bde99c35829150b1f452f62e312c319",
+  "film": "none (standalone lab; no film scene used)",
+  "browser": "Microsoft Edge 158.0.4370.61 (Chromium)",
+  "renderer": "ANGLE Metal (--gl=angle)",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "stillFrames": [3, 9, 16, 22],
+  "camera": {"target": [0, 0.07, 0], "position": [0, 0.44, 2.3], "fov": 34},
+  "subject": "one impact at age 0 on a neutral water plane; before = DropletField only, after = the same droplets plus SplashCrown",
+  "crown": {"duration": 1.1, "height": 0.22, "radius": 0.16, "spread": 0.34, "lobes": 9, "seed": 11, "segments": 72, "rows": 12},
+  "droplets": {"count": 22, "seed": 29, "speed": 1.6, "spread": 0.9, "gravity": 6.4, "size": 0.02, "lifetime": 1.1},
+  "commands": {
+    "still": "npx remotion still ./benchmark/v1.5/lab/splash/root.jsx <CompositionId> benchmark/v1.5/lab/splash/out/<CompositionId>-<frame>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\"",
+    "measure": "node benchmark/v1.5/poc/07-splash/analyze.mjs"
+  },
+  "sha256": {
+    "SplashBefore-3.png": "a153eefcd79aeb99327ce68adddc452c16870102adb840f37a4ae1feeba9f06c",
+    "SplashBefore-9.png": "a522454ecea2445694c0dd02e463fbbe1f1d4782c79f88a191490dc79afd9f96",
+    "SplashBefore-16.png": "b57213f80123f7e17f50bed86d23e6ca00c0d352b84c31bbd07be40774bec7c1",
+    "SplashBefore-22.png": "3f898db4d68f083021e4bfd20e66becee7b4b3f691a2d25eddc92668b43ef6a6",
+    "SplashAfter-3.png": "66788176ab08d6e068deec30bf7e645cc79bde4c53b6996d8b9b506c62eb3a3c",
+    "SplashAfter-9.png": "07aa801c1e57320f34a05f3d00dff491a742545f0c89348e5d5499bff2aacd27",
+    "SplashAfter-16.png": "3361bf1eedfa01f22813216cba9172416d25df87762671ac25654c1b78f2ec83",
+    "SplashAfter-22.png": "e5ff8b8f2939273387d678985198f24a307ff733a309fbec9363a9d00cd0d2b3",
+    "SplashBeforeMask-3.png": "c481e61949ea382f3165bf3c7db2d30e8cf8864ad2e5128bdcd840ec1d1e1dd6",
+    "SplashBeforeMask-9.png": "bcdb867153b97cf8c0df947eb38ed21b3799e20056215a877034a42f5944df9d",
+    "SplashBeforeMask-16.png": "81a86ea3e4a2fed5f6027f781e3c077875315b0f9754afd12e6a51416f6a9a61",
+    "SplashBeforeMask-22.png": "51ddfe48706f51d79094b7bc1953cca3d85e2fb6843aaa8a0dcde6343c50a68d",
+    "SplashAfterMask-3.png": "841804c37be23d7eaf919624d3c4578593a75c687fd5594b1bc3215412abce74",
+    "SplashAfterMask-9.png": "46a58a0489fb148b2d239d5f02d6bad11986fb7bfbc3e4a4ddeab5e76ec4cbc6",
+    "SplashAfterMask-16.png": "1035478c4c659266fccfa2b506d0ce2af38d0ce70d480d8aafe8712384eb55f2",
+    "SplashAfterMask-22.png": "52dacd6060ec33e9f52031a6bffd7dd94490814bf7bc655a817b40b926532456"
+  },
+  "determinism": "SplashAfter-9.png rendered again in a separate process: identical sha256 (07aa801c…).",
+  "regression": "Film frame 828 of CaCungThuClean re-rendered after the runtime/index.jsx splash export matches the stored baseline still byte-for-byte (f8e65f77…). Suite: 47/47 pass."
+}

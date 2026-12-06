@@ -1,0 +1,36 @@
+{
+  "lab": "benchmark/v1.5/lab/water",
+  "baselineCommit": "7eb089654bde99c35829150b1f452f62e312c319",
+  "film": "films/ca-cung-thu (read-only)",
+  "browser": "Microsoft Edge 158.0.4370.61 (Chromium)",
+  "renderer": "ANGLE Metal (--gl=angle)",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "stillFrames": [620, 651, 660, 830],
+  "clip": {"frames": "600-696", "durationSeconds": 4.0417, "codec": "h264", "crf": 18, "concurrency": 6},
+  "timingSeconds": {
+    "clipBeforeWarm": 22.19,
+    "clipAfterWarm": 21.86,
+    "stillAfter620": 8.76,
+    "stillBefore620": 15.98,
+    "note": "Clip timings include bundle/browser/encode startup. Still timings are startup-dominated; use the clip pair for relative cost."
+  },
+  "commands": {
+    "afterStill": "npx remotion still benchmark/v1.5/lab/water/root.jsx CaCungWaterAfter out/after-<frame>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\"",
+    "beforeStill": "npx remotion still ../../films/ca-cung-thu/root.jsx CaCungThuClean out/before-<frame>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\"",
+    "afterClip": "npx remotion render benchmark/v1.5/lab/water/root.jsx CaCungWaterAfter out/after-600-696.mp4 --frames=600-696 --codec=h264 --crf=18 --gl=angle --concurrency=6",
+    "beforeClip": "npx remotion render ../../films/ca-cung-thu/root.jsx CaCungThuClean out/before-600-696.mp4 --frames=600-696 --codec=h264 --crf=18 --gl=angle --concurrency=6"
+  },
+  "sha256": {
+    "after-600-696.mp4": "228e37a9e3f6e4b1ccf4df81ecf4463ebb8b0db9198393ad13a3f58f305855b0",
+    "before-600-696.mp4": "a5c60b37979c58f1c0a7aa892bd6c8ffaac5fe3d3801a2269f12efc76f30f81b",
+    "after-620.png": "614353dd9df46dadfd8f088252ab9e128620357f4653e57c05c7107901c9543c",
+    "after-651.png": "ade56ab52e6a52b7f1daa9bc85839908bdf7485e6be77e49a9ce9702eebcaf44",
+    "after-660.png": "467950c02e1ffec80d2738d7240b0debd6cfe9e6a3a9a3bd026572fdaa5413df",
+    "after-830.png": "4aaf2e1c6008df57eb714441686f7813a6bcc2fd933f3cc5c1c16ed6d84740f6",
+    "before-620.png": "5a3a4898e7929747b3f8cc056f43a53184d35ad10de82ea34f4477840c20a749",
+    "before-651.png": "66cb3591f8f00ebd272f1853e77f21dea3d49bf9b2f0f2c396f3f5b83467538b",
+    "before-660.png": "bd649df795cad863e57ce10f0b57444f28261d0b848b44ea1376796a195e63e6",
+    "before-830.png": "11800af73e23608f586934dd80df4398ed78d80bf1960aa1f8e05ad000e73c2d"
+  }
+}

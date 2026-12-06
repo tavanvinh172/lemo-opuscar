@@ -1,0 +1,46 @@
+{
+  "lab": "benchmark/v1.5/lab/surface",
+  "baselineCommit": "7eb089654bde99c35829150b1f452f62e312c319",
+  "film": "films/ca-cung-thu-1.0 (scene and camera reused; Props replaced by the lab's own leaf + overlay)",
+  "browser": "Microsoft Edge 158.0.4370.61 (Chromium)",
+  "renderer": "ANGLE Metal (--gl=angle)",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "stillFrames": [780, 1000],
+  "overlay": {"origin": [1.33, 0.02, 0.275], "size": 3.2, "scale": 2.2, "caustic": 0.6, "fresnel": 0.25, "glint": 0.5, "hole": 0, "opacity": 0.9},
+  "compositions": {
+    "CaCungSurfaceBefore": "film scene with the lab leaf only (no overlay)",
+    "CaCungSurfaceAfter": "the same plus WaterSurfaceFx with default settings",
+    "CaCungSurfaceCausticOnly": "the same with fresnel 0",
+    "CaCungSurfaceFresnelOnly": "the same with caustic 0",
+    "CaCungSurfaceFootprint": "the same with a white disc of the overlay footprint drawn over everything"
+  },
+  "commands": {
+    "still": "npx remotion still ./benchmark/v1.5/lab/surface/root.jsx <CompositionId> benchmark/v1.5/lab/surface/out/<name>-<frame>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\"",
+    "filmStill": "npx remotion still ../../films/ca-cung-thu/root.jsx CaCungThuClean benchmark/v1.5/lab/surface/out/before-<frame>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\"",
+    "measure": "node benchmark/v1.5/poc/08-surface/analyze.mjs",
+    "timing": "npx remotion render ./benchmark/v1.5/lab/surface/root.jsx <CaCungSurfaceBefore|CaCungSurfaceAfter> <out> --sequence --image-format=jpeg --frames=780-803 --gl=angle --browser-executable=\"<edge>\""
+  },
+  "sha256": {
+    "before-780.png": "6f9c4b25045b0e3a6d14c8449ff28965cc03fc88c3a2d2a1d9534b9603a943ab",
+    "before-1000.png": "0344a15daa885259f96a0d0bc9af8d909cca5e4033f913c8ba8a691c84922335",
+    "after-780.png": "6a20c9fbc7e6d1381de3123b094cba7c4caddd2073a0ec5b37b870b92a2e8e9f",
+    "after-1000.png": "c98849a04d03d3b1e230b4ec0769b1f4db3188d51ce0878eb5db73aec68fe0d8",
+    "CausticOnly-780.png": "81fb8e0f654b78987930ff6e52c77afc7e07e767f727a89faf06be3864b58f89",
+    "CausticOnly-1000.png": "ce5e90849d335f9e9d41811be67739fb1888a9c91a7d6635194ced3757ff5997",
+    "FresnelOnly-780.png": "2363f61aee849c0195f31bde06e16dd07697ec20089fd103e89c3227f8f13c70",
+    "FresnelOnly-1000.png": "bf10dd65a45d8b3d54ba90904ccbb6fb26f515ee3c3e476af971948e1b118ac0",
+    "footprint-780.png": "6c5e92ba0049e538613eef4b2e21c526e55906ebf34ff4e9b6a643dfd2fd7048",
+    "footprint-1000.png": "91866345992510c437ba2a79a6a89313ca9f0972a2c7afd654179f5ee9a7d244",
+    "determinism-780.png": "6a20c9fbc7e6d1381de3123b094cba7c4caddd2073a0ec5b37b870b92a2e8e9f",
+    "regression-828.png": "f8e65f77bf2656bec7fe4851fef3b0cdf2cfe165f58d0e63cd29b3b2dc38f709"
+  },
+  "determinism": "after-780.png rendered again in a separate process: identical sha256 (6a20c9fb…).",
+  "regression": "Film frame 828 of CaCungThuClean re-rendered after the surface export matches the stored baseline still byte-for-byte (f8e65f77…). before-1000.png is the film's own frame 1000 (0344a15d…), unchanged by the lab. Suite: 49/49 pass.",
+  "timing": {
+    "method": "24 frames (780-803) rendered as a JPEG sequence, warm cache, two passes in alternating order",
+    "beforeMs": [4499, 4420],
+    "afterMs": [5957, 4773],
+    "note": "The overlay adds roughly 0.35-1.46 s per 24 frames (about 15-61 ms per frame), but the spread between passes is as large as the difference, so this is an order of magnitude, not a measured per-frame cost."
+  }
+}

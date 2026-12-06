@@ -1,0 +1,33 @@
+{
+  "generated": "2026-12-06",
+  "node": "v26.13.1",
+  "models": [
+    {
+      "name": "parts (sphere + 2 sweeps + 2 caps)",
+      "triangles": 5568,
+      "vertices": 3019,
+      "medianBuildMs": 0.8,
+      "minBuildMs": 0.7,
+      "deterministic": true,
+      "hash": "0c352554cf1da835"
+    },
+    {
+      "name": "sdf cell .02",
+      "triangles": 5168,
+      "vertices": 2586,
+      "medianBuildMs": 18.5,
+      "minBuildMs": 16.2,
+      "deterministic": true,
+      "hash": "3eb92f77e39ff6fd"
+    },
+    {
+      "name": "sdf cell .008",
+      "triangles": 31736,
+      "vertices": 15870,
+      "medianBuildMs": 175.5,
+      "minBuildMs": 168,
+      "deterministic": true,
+      "hash": "5b3eb0cfe8685f3d"
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "generatedAt": "2026-12-06T14:47:53.175Z",
+  "character": "boi (Alcedo atthis)",
+  "reference": {
+    "lengthCm": 16.5,
+    "lengthRangeCm": [
+      16,
+      18
+    ],
+    "wingspanCm": 25,
+    "wingspanRangeCm": [
+      24,
+      26
+    ],
+    "wingChordMm": 73.3,
+    "tailMm": 32.3,
+    "tarsusMm": 9.9,
+    "billMm": 42.2,
+    "massG": [
+      30,
+      46
+    ]
+  },
+  "anatomy": {
+    "cmPerUnit": 7.6252,
+    "lengthUnits": 2.1639,
+    "measures": [
+      {
+        "name": "Chiều dài mỏ – mút đuôi",
+        "units": 2.1639,
+        "cm": 16.5,
+        "referenceCm": 16.5,
+        "ratio": 1,
+        "note": "đặt thẳng cơ thể"
+      },
+      {
+        "name": "Sải cánh (xòe)",
+        "units": 3.19,
+        "cm": 24.32,
+        "referenceCm": 25,
+        "ratio": 0.973,
+        "note": "từ đường giữa thân tới mút cánh"
+      },
+      {
+        "name": "Cánh gập (cổ tay – mút)",
+        "units": 0.94,
+        "cm": 7.17,
+        "referenceCm": 7.33,
+        "ratio": 0.978,
+        "note": "đo trên trục thân"
+      },
+      {
+        "name": "Đuôi",
+        "units": 0.4,
+        "cm": 3.05,
+        "referenceCm": 3.2299999999999995,
+        "ratio": 0.944,
+        "note": "từ gốc đuôi tới mút"
+      },
+      {
+        "name": "Cổ chân (tarsus)",
+        "units": 0.14,
+        "cm": 1.07,
+        "referenceCm": 0.99,
+        "ratio": 1.078,
+        "note": "đoạn dưới của chân"
+      },
+      {
+        "name": "Mỏ (từ viền lông)",
+        "units": 0.51,
+        "cm": 3.89,
+        "referenceCm": 4.220000000000001,
+        "ratio": 0.922,
+        "note": "từ viền lông tới mút mỏ"
+      }
+    ]
+  },
+  "cost": {
+    "rows": [
+      {
+        "part": "body",
+        "mirrored": false,
+        "triangles": 5200,
+        "vertices": 2602,
+        "buildMs": 1.09,
+        "digest": "4774c5d1a6844b64"
+      },
+      {
+        "part": "head",
+        "mirrored": false,
+        "triangles": 32336,
+        "vertices": 16170,
+        "buildMs": 183.98,
+        "digest": "6aa8338aa34caeab"
+      },
+      {
+        "part": "wing",
+        "mirrored": true,
+        "triangles": 396,
+        "vertices": 230,
+        "buildMs": 0.31,
+        "digest": "0345b9d6a71d6c1e"
+      },
+      {
+        "part": "tail",
+        "mirrored": false,
+        "triangles": 476,
+        "vertices": 240,
+        "buildMs": 0.1,
+        "digest": "7e2fbf9b37b2b10c"
+      },
+      {
+        "part": "leg+toes",
+        "mirrored": true,
+        "triangles": 1004,
+        "vertices": 512,
+        "buildMs": null,
+        "digest": null
+      }
+    ],
+    "totalTriangles": 40812,
+    "budget": 150000,
+    "insideBudget": true
+  },
+  "ik": [
+    {
+      "perchAxis": [
+        1,
+        0,
+        0
+      ],
+      "frames": 48,
+      "clamped": 0,
+      "worstFootError": 6.359601310784502e-17,
+      "footSpacing": 0.23,
+      "spacingAlongAxis": 1,
+      "feetConstant": true
+    },
+    {
+      "perchAxis": [
+        0,
+        0,
+        1
+      ],
+      "frames": 48,
+      "clamped": 0,
+      "worstFootError": 5.551115123125783e-17,
+      "footSpacing": 0.23,
+      "spacingAlongAxis": 1,
+      "feetConstant": true
+    },
+    {
+      "mode": "dive",
+      "grip": 0,
+      "clamped": false,
+      "toeTipX": -0.1811,
+      "toeRootX": -0.05,
+      "footLocal": [
+        -0.05,
+        -0.2,
+        0.07
+      ]
+    }
+  ],
+  "continuity": [
+    {
+      "behavior": "perch",
+      "frames": 48,
+      "maxDelta": {
+        "position": 0.0005,
+        "beakTip": 0,
+        "yaw": 0,
+        "pitch": 0.0008,
+        "spread": 0,
+        "flap": 0,
+        "tailPitch": 0.009,
+        "headYaw": 0.0064,
+        "headPitch": 0.0048
+      },
+      "maxBeakStep": 0.0087
+    },
+    {
+      "behavior": "bob",
+      "frames": 48,
+      "maxDelta": {
+        "position": 0.0131,
+        "beakTip": 0,
+        "yaw": 0,
+        "pitch": 0.0549,
+        "spread": 0,
+        "flap": 0,
+        "tailPitch": 0.1144,
+        "headYaw": 0.0064,
+        "headPitch": 0.0406
+      },
+      "maxBeakStep": 0.0468
+    },
+    {
+      "behavior": "hover",
+      "frames": 48,
+      "maxDelta": {
+        "position": 0.0043,
+        "beakTip": 0,
+        "yaw": 0,
+        "pitch": 0,
+        "spread": 0,
+        "flap": 0.5369,
+        "tailPitch": 0,
+        "headYaw": 0,
+        "headPitch": 0
+      },
+      "maxBeakStep": 0.0043
+    },
+    {
+      "behavior": "dive",
+      "frames": 48,
+      "maxDelta": {
+        "position": 0.1007,
+        "beakTip": 0,
+        "yaw": 0,
+        "pitch": 0.1578,
+        "spread": 0.1638,
+        "flap": 0,
+        "tailPitch": 0,
+        "headYaw": 0,
+        "headPitch": 0.026
+      },
+      "maxBeakStep": 0.2182
+    }
+  ],
+  "silhouette": [
+    {
+      "name": "RigMaskSide.png",
+      "view": "side",
+      "maskThreshold": 128,
+      "areaPx": 148473,
+      "modelAreaPx": 149052,
+      "iou": 0.9614,
+      "bboxPx": [
+        93,
+        702,
+        1000,
+        1206
+      ],
+      "bboxWidth": 908,
+      "bboxHeight": 505,
+      "aspect": 1.798,
+      "fillRatio": 0.3238,
+      "modelBboxPx": [
+        85.9,
+        701.7,
+        1000.8,
+        1207.3
+      ],
+      "bboxDeltaPx": [
+        -7.1,
+        -0.3,
+        0.8,
+        1.3
+      ],
+      "columnsCompared": 908,
+      "meanTopDeltaPx": 3.33,
+      "meanBottomDeltaPx": 4.21,
+      "maxTopDeltaPx": 18.8,
+      "maxBottomDeltaPx": 150.1,
+      "worstTopColumn": 93,
+      "worstBottomColumn": 647,
+      "worstTopPair": [
+        1081,
+        1062.2
+      ],
+      "worstBottomPair": [
+        1048,
+        1198.1
+      ]
+    },
+    {
+      "name": "RigMaskSide.png",
+      "view": "side",
+      "maskThreshold": 40,
+      "areaPx": 150015,
+      "modelAreaPx": 149052,
+      "iou": 0.9583,
+      "bboxPx": [
+        91,
+        701,
+        1000,
+        1207
+      ],
+      "bboxWidth": 910,
+      "bboxHeight": 507,
+      "aspect": 1.7949,
+      "fillRatio": 0.3252,
+      "modelBboxPx": [
+        85.9,
+        701.7,
+        1000.8,
+        1207.3
+      ],
+      "bboxDeltaPx": [
+        -5.1,
+        0.7,
+        0.8,
+        0.3
+      ],
+      "columnsCompared": 910,
+      "meanTopDeltaPx": 3.5,
+      "meanBottomDeltaPx": 3.63,
+      "maxTopDeltaPx": 18.7,
+      "maxBottomDeltaPx": 40.8,
+      "worstTopColumn": 91,
+      "worstBottomColumn": 508,
+      "worstTopPair": [
+        1082,
+        1063.3
+      ],
+      "worstBottomPair": [
+        1129,
+        1088.2
+      ]
+    },
+    {
+      "name": "RigMaskThreeQuarter.png",
+      "view": "threeQuarter",
+      "maskThreshold": 128,
+      "areaPx": 127147,
+      "modelAreaPx": 127686,
+      "iou": 0.9647,
+      "bboxPx": [
+        170,
+        716,
+        951,
+        1217
+      ],
+      "bboxWidth": 782,
+      "bboxHeight": 502,
+      "aspect": 1.5578,
+      "fillRatio": 0.3239,
+      "modelBboxPx": [
+        166.3,
+        716,
+        951.9,
+        1218
+      ],
+      "bboxDeltaPx": [
+        -3.7,
+        0,
+        0.9,
+        1
+      ],
+      "columnsCompared": 782,
+      "meanTopDeltaPx": 3.18,
+      "meanBottomDeltaPx": 4.02,
+      "maxTopDeltaPx": 16.3,
+      "maxBottomDeltaPx": 151.9,
+      "worstTopColumn": 228,
+      "worstBottomColumn": 645,
+      "worstTopPair": [
+        1009,
+        992.7
+      ],
+      "worstBottomPair": [
+        1050,
+        1201.9
+      ]
+    },
+    {
+      "name": "RigMaskThreeQuarter.png",
+      "view": "threeQuarter",
+      "maskThreshold": 40,
+      "areaPx": 128534,
+      "modelAreaPx": 127686,
+      "iou": 0.9613,
+      "bboxPx": [
+        170,
+        716,
+        951,
+        1217
+      ],
+      "bboxWidth": 782,
+      "bboxHeight": 502,
+      "aspect": 1.5578,
+      "fillRatio": 0.3274,
+      "modelBboxPx": [
+        166.3,
+        716,
+        951.9,
+        1218
+      ],
+      "bboxDeltaPx": [
+        -3.7,
+        0,
+        0.9,
+        1
+      ],
+      "columnsCompared": 782,
+      "meanTopDeltaPx": 3.29,
+      "meanBottomDeltaPx": 3.54,
+      "maxTopDeltaPx": 15.8,
+      "maxBottomDeltaPx": 99,
+      "worstTopColumn": 229,
+      "worstBottomColumn": 507,
+      "worstTopPair": [
+        1008,
+        992.2
+      ],
+      "worstBottomPair": [
+        1182,
+        1083
+      ]
+    }
+  ],
+  "readability": {
+    "characterHeightPx": 230,
+    "fullResolutionBboxHeightPx": 505,
+    "scale": 0.4554,
+    "pxPerUnit": 191.1,
+    "featuresPx": {
+      "mút mỏ (2×beakR2)": 3.82,
+      "mút ngón chân": 2.1,
+      "mút đuôi": 4.59,
+      "mắt": 17.58,
+      "thân (bề ngang)": 111.61
+    }
+  },
+  "determinism": {
+    "poseDigest": "ebe7f7f88e89946c",
+    "repeatDigest": "ebe7f7f88e89946c",
+    "identical": true
+  }
+}

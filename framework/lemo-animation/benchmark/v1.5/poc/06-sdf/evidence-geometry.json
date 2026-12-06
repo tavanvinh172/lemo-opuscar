@@ -1,0 +1,128 @@
+{
+  "generated": "2026-12-06",
+  "source": "lab/kingfisher/out",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "junctionRois": {
+    "beakJunction": [
+      620,
+      850,
+      90,
+      160
+    ],
+    "neckJunction": [
+      380,
+      840,
+      80,
+      260
+    ]
+  },
+  "variants": {
+    "HeadParts": {
+      "areaPx": 113225,
+      "bbox": [
+        205,
+        796,
+        785,
+        316
+      ],
+      "crease": {
+        "meanLaplace": 0.74,
+        "sharpShare": 0.0023,
+        "pixels": 104383
+      },
+      "junctionCrease": {
+        "beakJunction": {
+          "meanLaplace": 0.88,
+          "sharpShare": 0.0067,
+          "pixels": 9361
+        },
+        "neckJunction": {
+          "meanLaplace": 0.84,
+          "sharpShare": 0.0037,
+          "pixels": 16675
+        }
+      }
+    },
+    "HeadSdf": {
+      "areaPx": 116692,
+      "bbox": [
+        205,
+        796,
+        777,
+        316
+      ],
+      "crease": {
+        "meanLaplace": 0.66,
+        "sharpShare": 0.0001,
+        "pixels": 108012
+      },
+      "junctionCrease": {
+        "beakJunction": {
+          "meanLaplace": 0.74,
+          "sharpShare": 0,
+          "pixels": 9786
+        },
+        "neckJunction": {
+          "meanLaplace": 0.62,
+          "sharpShare": 0,
+          "pixels": 18509
+        }
+      }
+    },
+    "HeadSdfFine": {
+      "areaPx": 118297,
+      "bbox": [
+        204,
+        796,
+        785,
+        316
+      ],
+      "crease": {
+        "meanLaplace": 0.64,
+        "sharpShare": 0,
+        "pixels": 109564
+      },
+      "junctionCrease": {
+        "beakJunction": {
+          "meanLaplace": 0.7,
+          "sharpShare": 0,
+          "pixels": 9839
+        },
+        "neckJunction": {
+          "meanLaplace": 0.6,
+          "sharpShare": 0,
+          "pixels": 18530
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "HeadParts vs HeadSdfFine": {
+      "iou": 0.955,
+      "silhouette": {
+        "maxTop": 29,
+        "maxBottom": 23,
+        "mean": 3.39
+      }
+    },
+    "HeadSdf vs HeadSdfFine": {
+      "iou": 0.9862,
+      "silhouette": {
+        "maxTop": 7,
+        "maxBottom": 4,
+        "mean": 1.01
+      }
+    },
+    "HeadParts vs HeadSdf": {
+      "iou": 0.9467,
+      "silhouette": {
+        "maxTop": 29,
+        "maxBottom": 23,
+        "mean": 3.99
+      }
+    }
+  }
+}

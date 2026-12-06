@@ -1,0 +1,61 @@
+{
+  "lab": "benchmark/v1.5/lab/scatter",
+  "baselineCommit": "7eb089654bde99c35829150b1f452f62e312c319",
+  "film": "films/ca-cung-thu-1.0 for the Mangrove set (scene, camera and actors reused); the Reef and Forest sets are the framework's own production environments with a fixed camera",
+  "browser": "Microsoft Edge 158.0.4370.61 (Chromium)",
+  "renderer": "ANGLE Metal (--gl=angle)",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "variety": {
+    "source": "benchmark/v1.5/lab/scatter/variety.json",
+    "Mangrove": {"clump": 0.55, "sizeSkew": 0.45, "leaves": 0.16, "objects": 0.12},
+    "Reef": {"clump": 0.5, "sizeSkew": 0.45, "leaves": 0.16, "objects": 0.12},
+    "Forest": {"clump": 0.5, "sizeSkew": 0.45, "leaves": 0.16, "objects": 0.12},
+    "note": "tufts carry the shapes, palettes, densities and lean listed in variety.json; the After variant is the only thing that sets options.variety."
+  },
+  "sets": {
+    "Mangrove": {"environment": "mangrove-tide", "options": {"seed": 37, "density": 1.08, "waterOpacity": 0.25, "fog": 0.046, "background": "#8db39f"}, "frames": [300, 1000], "camera": "film camera from films/ca-cung-thu/timeline.mjs"},
+    "Reef": {"environment": "reef-garden", "options": {"seed": 16, "density": 1}, "frames": [300], "camera": {"position": [-0.87, 1.7, 5.9], "target": [-0.8, -0.23, -0.24], "fov": 43}, "actor": {"id": "cam", "behavior": "swim", "frame": 31, "position": [-0.6, 0.07, 0.31]}},
+    "Forest": {"environment": "canopy-ravine", "options": {"seed": 16, "density": 1}, "frames": [300], "camera": {"position": [1.34, 1.82, 4.41], "target": [-0.03, -0.14, -0.25], "fov": 48}, "actor": {"id": "la", "behavior": "step-perch", "frame": 50, "position": [0, -0.42, 0]}}
+  },
+  "compositions": {
+    "Scatter<Set>Before": "the set with its own options and no variety",
+    "Scatter<Set>After": "the same with options.variety from variety.json",
+    "Scatter<Set>BeforeActors": "actors white over black environment geometry (occlusion kept), no variety",
+    "Scatter<Set>AfterActors": "the same actor mask with variety, the control that variety never reaches a character"
+  },
+  "commands": {
+    "still": "npx remotion still ./benchmark/v1.5/lab/scatter/root.jsx <CompositionId> benchmark/v1.5/lab/scatter/out/<name>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\"",
+    "filmStill": "npx remotion still ../../films/ca-cung-thu/root.jsx CaCungThuClean benchmark/v1.5/lab/scatter/out/regression-828.png --frame=828 --gl=angle --browser-executable=\"<edge>\"",
+    "measure": "node benchmark/v1.5/poc/10-scatter/analyze.mjs",
+    "timing": "npx remotion render ./benchmark/v1.5/lab/scatter/root.jsx <ScatterForestBefore|ScatterForestAfter> <out> --sequence --image-format=jpeg --frames=300-323 --gl=angle --browser-executable=\"<edge>\""
+  },
+  "sha256": {
+    "before-Mangrove-300-beauty.png": "b7fbae8bddfb4199ba85ab8025f6b860446f05c2fc6f70cdfcab2e6014fd53c7",
+    "after-Mangrove-300-beauty.png": "f41fa4eb84f3c353471ab01f6bc6a709d95c68d0049f33e758a0bc772381de5e",
+    "before-Mangrove-300-actors.png": "07e56f1ca669618df47cc3e352ee9309591c18bea394f2f547f711a1562b89e6",
+    "after-Mangrove-300-actors.png": "07e56f1ca669618df47cc3e352ee9309591c18bea394f2f547f711a1562b89e6",
+    "before-Mangrove-1000-beauty.png": "51405378026f570eed4261a7f6e56cd4f73ea779f924cbb7773f550f0475ce7a",
+    "after-Mangrove-1000-beauty.png": "c918a4eb4be4f840dffb518fdeb7a93c844566e0732e20d74c49a1340441a2b5",
+    "before-Mangrove-1000-actors.png": "6378732ce4e8d3e73d2e69e1f15a70e47c22c72cb90b46fd5045dff2c2f8638f",
+    "after-Mangrove-1000-actors.png": "6378732ce4e8d3e73d2e69e1f15a70e47c22c72cb90b46fd5045dff2c2f8638f",
+    "before-Reef-300-beauty.png": "da4f61f7df5771764519670ac8c31e5a624da3fd462849c1001f7a4f47d83614",
+    "after-Reef-300-beauty.png": "9345d8a041149fea578361b11c1c4714e08486e14e93a96d9a9867f3fcc5f72d",
+    "before-Reef-300-actors.png": "4a21db66645fe556541f3caf02bb47315567b7be74b928634438daa05eedeecb",
+    "after-Reef-300-actors.png": "4a21db66645fe556541f3caf02bb47315567b7be74b928634438daa05eedeecb",
+    "before-Forest-300-beauty.png": "6d021242af6f02fbc9d1e981f5f1e4e31bf8373883232d27c26bd704f7d99a2b",
+    "after-Forest-300-beauty.png": "e9fdc88232e8c6bd800ab744c242e6f40e34dd23e967ab1db12dcf577c64b3d5",
+    "before-Forest-300-actors.png": "1e880b431f0bd28e87e33c8252fb054e61bab262cae423ea24d2567ae57d1117",
+    "after-Forest-300-actors.png": "1e880b431f0bd28e87e33c8252fb054e61bab262cae423ea24d2567ae57d1117",
+    "determinism-Forest-300.png": "e9fdc88232e8c6bd800ab744c242e6f40e34dd23e967ab1db12dcf577c64b3d5",
+    "regression-828.png": "f8e65f77bf2656bec7fe4851fef3b0cdf2cfe165f58d0e63cd29b3b2dc38f709"
+  },
+  "determinism": "after-Forest-300-beauty.png rendered again in a separate process: identical sha256 (e9fdc882…).",
+  "regression": "The four Before stills were rendered again after the variety changes and match the captures taken before them byte-for-byte, so a film that does not set options.variety renders exactly as before. Film frame 828 of CaCungThuClean re-rendered after the variety export matches the stored baseline still (f8e65f77…). The four actor masks are identical Before and After. Suite: 63/63 pass.",
+  "timing": {
+    "method": "24 frames (300-323) of the Forest set rendered as a JPEG sequence, Before then After, two passes",
+    "beforeSeconds": [18.71, 6.63],
+    "afterSeconds": [14.34, 5.90],
+    "note": "The first pass carries bundling and browser start-up. In the warm pass the two variants are within 0.7 s of each other, with After the faster of the two, so the variety cost sits below the noise floor of this measurement."
+  }
+}

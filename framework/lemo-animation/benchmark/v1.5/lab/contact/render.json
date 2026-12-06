@@ -1,0 +1,25 @@
+{
+  "lab": "benchmark/v1.5/lab/contact",
+  "baselineCommit": "7eb089654bde99c35829150b1f452f62e312c319",
+  "film": "films/ca-cung-thu (read-only)",
+  "browser": "Microsoft Edge 158.0.4370.61 (Chromium)",
+  "renderer": "ANGLE Metal (--gl=angle)",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "stillFrames": [0],
+  "camera": "macro {target:[0,-.05,-.4],offset:[.9,.75,2.4],fov:34}",
+  "subject": "sphere r=.34 on platform; castShadow off to isolate the decal",
+  "difference": "CaCungContactAfter adds ContactShadow {radius:.78,opacity:.42,inner:.1}; everything else identical",
+  "commands": {
+    "beforeStill": "npx remotion still benchmark/v1.5/lab/contact/root.jsx CaCungContactBefore out/studio-before.png --frame=0 --gl=angle --browser-executable=\"<edge>\"",
+    "afterStill": "npx remotion still benchmark/v1.5/lab/contact/root.jsx CaCungContactAfter out/studio-after.png --frame=0 --gl=angle --browser-executable=\"<edge>\"",
+    "filmRegression": "npx remotion still ../../films/ca-cung-thu/root.jsx CaCungThuClean out/film-regress-<frame>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\""
+  },
+  "sha256": {
+    "studio-before.png": "95dee44be13f1cdf23306ecdde00c1e52aa6f6e60a3f85bff153d7abe26562b6",
+    "studio-after.png": "70ad2ee4a02b0358f166b13fa91edf86e357cebae39df6ff25ee34fcf3fd2a6c",
+    "film-regress-300.png": "343f0a498bb8668d88f2cc3bd31a68b0c1c3bc2e3c04b8a858a4206e2874b6a6",
+    "film-regress-1000.png": "0344a15daa885259f96a0d0bc9af8d909cca5e4033f913c8ba8a691c84922335"
+  },
+  "regression": "Film frames 300 and 1000 match the stored baseline stills byte-for-byte when options.palette/contactShadows are absent."
+}

@@ -1,0 +1,1006 @@
+{
+  "far": 24,
+  "bands": [
+    {
+      "start": 8.5,
+      "range": 5,
+      "strength": 0.22,
+      "color": "#cfe6dc"
+    },
+    {
+      "start": 13.5,
+      "range": 6,
+      "strength": 0.42,
+      "color": "#a9cbbb"
+    }
+  ],
+  "threshold": 2,
+  "border": 2,
+  "frames": [
+    {
+      "frame": 150,
+      "layers": {
+        "environment": {
+          "pixels": 1557143,
+          "changedPx": 1388038,
+          "changedShare": 0.8914,
+          "meanLumaDelta": 18.301,
+          "maxChannelDelta": 49
+        },
+        "environmentClear": {
+          "pixels": 694500,
+          "changedPx": 535276,
+          "changedShare": 0.7707,
+          "meanLumaDelta": 19.21,
+          "maxChannelDelta": 49
+        },
+        "actors": {
+          "pixels": 57855,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "actorBorder": {
+          "pixels": 3154,
+          "changedPx": 320,
+          "changedShare": 0.1015,
+          "meanLumaDelta": 1.027,
+          "maxChannelDelta": 20
+        },
+        "props": {
+          "pixels": 3002,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "propBorder": {
+          "pixels": 747,
+          "changedPx": 11,
+          "changedShare": 0.0147,
+          "meanLumaDelta": 0.125,
+          "maxChannelDelta": 16
+        },
+        "sky": {
+          "pixels": 451699,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "formulaResidual": {
+        "pixels": 694500,
+        "meanAbs": 0.558,
+        "p99": 1.09,
+        "above8": 4203,
+        "maxAbs": 49.42
+      },
+      "depthBuckets": [
+        {
+          "depth": [
+            8,
+            9
+          ],
+          "pixels": 118115,
+          "changedShare": 0,
+          "meanLumaDelta": 0.103,
+          "predictedLumaDelta": 0.102,
+          "expectedHaze": 0.001
+        },
+        {
+          "depth": [
+            9,
+            10
+          ],
+          "pixels": 118693,
+          "changedShare": 0.5752,
+          "meanLumaDelta": 2.236,
+          "predictedLumaDelta": 2.442,
+          "expectedHaze": 0.0244
+        },
+        {
+          "depth": [
+            10,
+            11
+          ],
+          "pixels": 105627,
+          "changedShare": 1,
+          "meanLumaDelta": 6.48,
+          "predictedLumaDelta": 7.472,
+          "expectedHaze": 0.0789
+        },
+        {
+          "depth": [
+            11,
+            12
+          ],
+          "pixels": 102291,
+          "changedShare": 1,
+          "meanLumaDelta": 11.439,
+          "predictedLumaDelta": 13.164,
+          "expectedHaze": 0.1403
+        },
+        {
+          "depth": [
+            12,
+            13
+          ],
+          "pixels": 126921,
+          "changedShare": 0.9997,
+          "meanLumaDelta": 15.818,
+          "predictedLumaDelta": 18.11,
+          "expectedHaze": 0.1982
+        },
+        {
+          "depth": [
+            13,
+            14
+          ],
+          "pixels": 180560,
+          "changedShare": 0.9995,
+          "meanLumaDelta": 19.32,
+          "predictedLumaDelta": 21.108,
+          "expectedHaze": 0.2201
+        },
+        {
+          "depth": [
+            14,
+            15
+          ],
+          "pixels": 293313,
+          "changedShare": 0.9999,
+          "meanLumaDelta": 23.546,
+          "predictedLumaDelta": 23.859,
+          "expectedHaze": 0.2412
+        },
+        {
+          "depth": [
+            15,
+            16
+          ],
+          "pixels": 123048,
+          "changedShare": 0.9987,
+          "meanLumaDelta": 26.342,
+          "predictedLumaDelta": 27.279,
+          "expectedHaze": 0.3013
+        },
+        {
+          "depth": [
+            16,
+            17
+          ],
+          "pixels": 113305,
+          "changedShare": 0.999,
+          "meanLumaDelta": 28.666,
+          "predictedLumaDelta": 30.765,
+          "expectedHaze": 0.3866
+        },
+        {
+          "depth": [
+            17,
+            18
+          ],
+          "pixels": 98300,
+          "changedShare": 0.9987,
+          "meanLumaDelta": 27.485,
+          "predictedLumaDelta": 31.948,
+          "expectedHaze": 0.4655
+        },
+        {
+          "depth": [
+            18,
+            19
+          ],
+          "pixels": 101927,
+          "changedShare": 0.9999,
+          "meanLumaDelta": 28.181,
+          "predictedLumaDelta": 32.134,
+          "expectedHaze": 0.5163
+        },
+        {
+          "depth": [
+            19,
+            20
+          ],
+          "pixels": 33140,
+          "changedShare": 0.9999,
+          "meanLumaDelta": 27.23,
+          "predictedLumaDelta": 32.766,
+          "expectedHaze": 0.5457
+        },
+        {
+          "depth": [
+            20,
+            21
+          ],
+          "pixels": 7897,
+          "changedShare": 1,
+          "meanLumaDelta": 24.739,
+          "predictedLumaDelta": 30.553,
+          "expectedHaze": 0.5476
+        },
+        {
+          "depth": [
+            21,
+            22
+          ],
+          "pixels": 8814,
+          "changedShare": 0.9998,
+          "meanLumaDelta": 23.952,
+          "predictedLumaDelta": 29.767,
+          "expectedHaze": 0.5476
+        },
+        {
+          "depth": [
+            22,
+            23
+          ],
+          "pixels": 11142,
+          "changedShare": 0.9996,
+          "meanLumaDelta": 22.568,
+          "predictedLumaDelta": 28.204,
+          "expectedHaze": 0.5476
+        },
+        {
+          "depth": [
+            23,
+            24
+          ],
+          "pixels": 10161,
+          "changedShare": 1,
+          "meanLumaDelta": 24.086,
+          "predictedLumaDelta": 27.361,
+          "expectedHaze": 0.5476
+        },
+        {
+          "depth": [
+            24,
+            25
+          ],
+          "pixels": 3889,
+          "changedShare": 1,
+          "meanLumaDelta": 24.107,
+          "predictedLumaDelta": 26.269,
+          "expectedHaze": 0.5476
+        }
+      ],
+      "nearFieldPixels": 0,
+      "nearFieldChangedPx": 0,
+      "predictedVsMeasuredCorrelation": 0.9879
+    },
+    {
+      "frame": 300,
+      "layers": {
+        "environment": {
+          "pixels": 1613455,
+          "changedPx": 905902,
+          "changedShare": 0.5615,
+          "meanLumaDelta": 8.342,
+          "maxChannelDelta": 38
+        },
+        "environmentClear": {
+          "pixels": 1388900,
+          "changedPx": 682394,
+          "changedShare": 0.4913,
+          "meanLumaDelta": 6.715,
+          "maxChannelDelta": 38
+        },
+        "actors": {
+          "pixels": 123423,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "actorBorder": {
+          "pixels": 3694,
+          "changedPx": 423,
+          "changedShare": 0.1145,
+          "meanLumaDelta": 0.83,
+          "maxChannelDelta": 14
+        },
+        "props": {
+          "pixels": 185,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "propBorder": {
+          "pixels": 137,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "sky": {
+          "pixels": 332706,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "formulaResidual": {
+        "pixels": 1388900,
+        "meanAbs": 0.376,
+        "p99": 1.09,
+        "above8": 3419,
+        "maxAbs": 43.79
+      },
+      "depthBuckets": [
+        {
+          "depth": [
+            4,
+            5
+          ],
+          "pixels": 83567,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "predictedLumaDelta": 0,
+          "expectedHaze": 0
+        },
+        {
+          "depth": [
+            5,
+            6
+          ],
+          "pixels": 152689,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "predictedLumaDelta": 0,
+          "expectedHaze": 0
+        },
+        {
+          "depth": [
+            6,
+            7
+          ],
+          "pixels": 134066,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "predictedLumaDelta": 0,
+          "expectedHaze": 0
+        },
+        {
+          "depth": [
+            7,
+            8
+          ],
+          "pixels": 140085,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "predictedLumaDelta": 0,
+          "expectedHaze": 0
+        },
+        {
+          "depth": [
+            8,
+            9
+          ],
+          "pixels": 107512,
+          "changedShare": 0,
+          "meanLumaDelta": 0.093,
+          "predictedLumaDelta": 0.093,
+          "expectedHaze": 0.0009
+        },
+        {
+          "depth": [
+            9,
+            10
+          ],
+          "pixels": 171722,
+          "changedShare": 0.4856,
+          "meanLumaDelta": 2.283,
+          "predictedLumaDelta": 2.28,
+          "expectedHaze": 0.0222
+        },
+        {
+          "depth": [
+            10,
+            11
+          ],
+          "pixels": 268504,
+          "changedShare": 0.9999,
+          "meanLumaDelta": 8.67,
+          "predictedLumaDelta": 8.719,
+          "expectedHaze": 0.0808
+        },
+        {
+          "depth": [
+            11,
+            12
+          ],
+          "pixels": 146747,
+          "changedShare": 0.9985,
+          "meanLumaDelta": 15.98,
+          "predictedLumaDelta": 16.161,
+          "expectedHaze": 0.1422
+        },
+        {
+          "depth": [
+            12,
+            13
+          ],
+          "pixels": 142141,
+          "changedShare": 0.9992,
+          "meanLumaDelta": 21.371,
+          "predictedLumaDelta": 21.431,
+          "expectedHaze": 0.197
+        },
+        {
+          "depth": [
+            13,
+            14
+          ],
+          "pixels": 91399,
+          "changedShare": 0.9956,
+          "meanLumaDelta": 20.187,
+          "predictedLumaDelta": 22.313,
+          "expectedHaze": 0.2196
+        },
+        {
+          "depth": [
+            14,
+            15
+          ],
+          "pixels": 110695,
+          "changedShare": 0.9955,
+          "meanLumaDelta": 19.196,
+          "predictedLumaDelta": 21.198,
+          "expectedHaze": 0.244
+        },
+        {
+          "depth": [
+            15,
+            16
+          ],
+          "pixels": 38324,
+          "changedShare": 0.9995,
+          "meanLumaDelta": 20.808,
+          "predictedLumaDelta": 24.114,
+          "expectedHaze": 0.2998
+        },
+        {
+          "depth": [
+            16,
+            17
+          ],
+          "pixels": 9607,
+          "changedShare": 1,
+          "meanLumaDelta": 21.41,
+          "predictedLumaDelta": 25.327,
+          "expectedHaze": 0.378
+        },
+        {
+          "depth": [
+            17,
+            18
+          ],
+          "pixels": 5263,
+          "changedShare": 1,
+          "meanLumaDelta": 23.243,
+          "predictedLumaDelta": 29.685,
+          "expectedHaze": 0.4611
+        },
+        {
+          "depth": [
+            18,
+            19
+          ],
+          "pixels": 3746,
+          "changedShare": 1,
+          "meanLumaDelta": 25.527,
+          "predictedLumaDelta": 31.957,
+          "expectedHaze": 0.5225
+        },
+        {
+          "depth": [
+            19,
+            20
+          ],
+          "pixels": 4534,
+          "changedShare": 1,
+          "meanLumaDelta": 24.159,
+          "predictedLumaDelta": 29.946,
+          "expectedHaze": 0.5464
+        }
+      ],
+      "nearFieldPixels": 510407,
+      "nearFieldChangedPx": 0,
+      "predictedVsMeasuredCorrelation": 0.9922
+    },
+    {
+      "frame": 780,
+      "layers": {
+        "environment": {
+          "pixels": 1743108,
+          "changedPx": 1051636,
+          "changedShare": 0.6033,
+          "meanLumaDelta": 8.193,
+          "maxChannelDelta": 42
+        },
+        "environmentClear": {
+          "pixels": 675462,
+          "changedPx": 401817,
+          "changedShare": 0.5949,
+          "meanLumaDelta": 6.896,
+          "maxChannelDelta": 42
+        },
+        "actors": {
+          "pixels": 8569,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "actorBorder": {
+          "pixels": 1786,
+          "changedPx": 294,
+          "changedShare": 0.1646,
+          "meanLumaDelta": 1.576,
+          "maxChannelDelta": 18
+        },
+        "props": {
+          "pixels": 10441,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "propBorder": {
+          "pixels": 1493,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "sky": {
+          "pixels": 308203,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "formulaResidual": {
+        "pixels": 675462,
+        "meanAbs": 0.6,
+        "p99": 1.18,
+        "above8": 3110,
+        "maxAbs": 57.66
+      },
+      "depthBuckets": [
+        {
+          "depth": [
+            7,
+            8
+          ],
+          "pixels": 328088,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "predictedLumaDelta": 0,
+          "expectedHaze": 0
+        },
+        {
+          "depth": [
+            8,
+            9
+          ],
+          "pixels": 272488,
+          "changedShare": 0.0004,
+          "meanLumaDelta": 0.133,
+          "predictedLumaDelta": 0.133,
+          "expectedHaze": 0.0011
+        },
+        {
+          "depth": [
+            9,
+            10
+          ],
+          "pixels": 182963,
+          "changedShare": 0.514,
+          "meanLumaDelta": 2.302,
+          "predictedLumaDelta": 2.415,
+          "expectedHaze": 0.0208
+        },
+        {
+          "depth": [
+            10,
+            11
+          ],
+          "pixels": 272055,
+          "changedShare": 1,
+          "meanLumaDelta": 8.32,
+          "predictedLumaDelta": 8.546,
+          "expectedHaze": 0.0745
+        },
+        {
+          "depth": [
+            11,
+            12
+          ],
+          "pixels": 245832,
+          "changedShare": 0.9999,
+          "meanLumaDelta": 14.022,
+          "predictedLumaDelta": 15.233,
+          "expectedHaze": 0.1427
+        },
+        {
+          "depth": [
+            12,
+            13
+          ],
+          "pixels": 199454,
+          "changedShare": 0.9989,
+          "meanLumaDelta": 17.508,
+          "predictedLumaDelta": 19.838,
+          "expectedHaze": 0.1956
+        },
+        {
+          "depth": [
+            13,
+            14
+          ],
+          "pixels": 170491,
+          "changedShare": 0.9951,
+          "meanLumaDelta": 18.367,
+          "predictedLumaDelta": 20.313,
+          "expectedHaze": 0.219
+        },
+        {
+          "depth": [
+            14,
+            15
+          ],
+          "pixels": 34660,
+          "changedShare": 0.996,
+          "meanLumaDelta": 18.832,
+          "predictedLumaDelta": 21.949,
+          "expectedHaze": 0.2372
+        },
+        {
+          "depth": [
+            15,
+            16
+          ],
+          "pixels": 5461,
+          "changedShare": 0.9995,
+          "meanLumaDelta": 20.401,
+          "predictedLumaDelta": 23.934,
+          "expectedHaze": 0.3048
+        },
+        {
+          "depth": [
+            16,
+            17
+          ],
+          "pixels": 6366,
+          "changedShare": 0.9292,
+          "meanLumaDelta": 20.698,
+          "predictedLumaDelta": 26.766,
+          "expectedHaze": 0.3835
+        },
+        {
+          "depth": [
+            17,
+            18
+          ],
+          "pixels": 7232,
+          "changedShare": 0.9932,
+          "meanLumaDelta": 21.271,
+          "predictedLumaDelta": 26.968,
+          "expectedHaze": 0.466
+        },
+        {
+          "depth": [
+            18,
+            19
+          ],
+          "pixels": 10570,
+          "changedShare": 0.9978,
+          "meanLumaDelta": 24.342,
+          "predictedLumaDelta": 29.654,
+          "expectedHaze": 0.5226
+        },
+        {
+          "depth": [
+            19,
+            20
+          ],
+          "pixels": 6074,
+          "changedShare": 1,
+          "meanLumaDelta": 28.351,
+          "predictedLumaDelta": 32.747,
+          "expectedHaze": 0.5448
+        }
+      ],
+      "nearFieldPixels": 328088,
+      "nearFieldChangedPx": 0,
+      "predictedVsMeasuredCorrelation": 0.995
+    },
+    {
+      "frame": 1000,
+      "layers": {
+        "environment": {
+          "pixels": 1633728,
+          "changedPx": 1326570,
+          "changedShare": 0.812,
+          "meanLumaDelta": 14.952,
+          "maxChannelDelta": 41
+        },
+        "environmentClear": {
+          "pixels": 545820,
+          "changedPx": 545818,
+          "changedShare": 1,
+          "meanLumaDelta": 22.257,
+          "maxChannelDelta": 41
+        },
+        "actors": {
+          "pixels": 36523,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "actorBorder": {
+          "pixels": 1574,
+          "changedPx": 72,
+          "changedShare": 0.0457,
+          "meanLumaDelta": 0.276,
+          "maxChannelDelta": 15
+        },
+        "props": {
+          "pixels": 3867,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        },
+        "propBorder": {
+          "pixels": 886,
+          "changedPx": 13,
+          "changedShare": 0.0147,
+          "meanLumaDelta": 0.062,
+          "maxChannelDelta": 9
+        },
+        "sky": {
+          "pixels": 397022,
+          "changedPx": 0,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "maxChannelDelta": 0
+        }
+      },
+      "formulaResidual": {
+        "pixels": 545820,
+        "meanAbs": 0.685,
+        "p99": 1.7,
+        "above8": 4747,
+        "maxAbs": 58.42
+      },
+      "depthBuckets": [
+        {
+          "depth": [
+            7,
+            8
+          ],
+          "pixels": 91151,
+          "changedShare": 0,
+          "meanLumaDelta": 0,
+          "predictedLumaDelta": 0,
+          "expectedHaze": 0
+        },
+        {
+          "depth": [
+            8,
+            9
+          ],
+          "pixels": 147402,
+          "changedShare": 0,
+          "meanLumaDelta": 0.079,
+          "predictedLumaDelta": 0.089,
+          "expectedHaze": 0.0009
+        },
+        {
+          "depth": [
+            9,
+            10
+          ],
+          "pixels": 146796,
+          "changedShare": 0.5353,
+          "meanLumaDelta": 2.003,
+          "predictedLumaDelta": 2.303,
+          "expectedHaze": 0.0241
+        },
+        {
+          "depth": [
+            10,
+            11
+          ],
+          "pixels": 123054,
+          "changedShare": 1,
+          "meanLumaDelta": 6.705,
+          "predictedLumaDelta": 7.638,
+          "expectedHaze": 0.0807
+        },
+        {
+          "depth": [
+            11,
+            12
+          ],
+          "pixels": 161737,
+          "changedShare": 0.9996,
+          "meanLumaDelta": 11.431,
+          "predictedLumaDelta": 12.884,
+          "expectedHaze": 0.1391
+        },
+        {
+          "depth": [
+            12,
+            13
+          ],
+          "pixels": 330661,
+          "changedShare": 0.9998,
+          "meanLumaDelta": 20.329,
+          "predictedLumaDelta": 20.727,
+          "expectedHaze": 0.1947
+        },
+        {
+          "depth": [
+            13,
+            14
+          ],
+          "pixels": 173595,
+          "changedShare": 0.9996,
+          "meanLumaDelta": 22.515,
+          "predictedLumaDelta": 23.261,
+          "expectedHaze": 0.2196
+        },
+        {
+          "depth": [
+            14,
+            15
+          ],
+          "pixels": 151903,
+          "changedShare": 0.9996,
+          "meanLumaDelta": 22.201,
+          "predictedLumaDelta": 23.786,
+          "expectedHaze": 0.2461
+        },
+        {
+          "depth": [
+            15,
+            16
+          ],
+          "pixels": 90167,
+          "changedShare": 0.9985,
+          "meanLumaDelta": 22.948,
+          "predictedLumaDelta": 26.106,
+          "expectedHaze": 0.307
+        },
+        {
+          "depth": [
+            16,
+            17
+          ],
+          "pixels": 133054,
+          "changedShare": 0.9999,
+          "meanLumaDelta": 24.338,
+          "predictedLumaDelta": 27.56,
+          "expectedHaze": 0.3798
+        },
+        {
+          "depth": [
+            17,
+            18
+          ],
+          "pixels": 39480,
+          "changedShare": 1,
+          "meanLumaDelta": 26.372,
+          "predictedLumaDelta": 30.983,
+          "expectedHaze": 0.457
+        },
+        {
+          "depth": [
+            18,
+            19
+          ],
+          "pixels": 8967,
+          "changedShare": 1,
+          "meanLumaDelta": 24.343,
+          "predictedLumaDelta": 30.727,
+          "expectedHaze": 0.5192
+        },
+        {
+          "depth": [
+            19,
+            20
+          ],
+          "pixels": 8259,
+          "changedShare": 1,
+          "meanLumaDelta": 25.166,
+          "predictedLumaDelta": 31.648,
+          "expectedHaze": 0.5465
+        },
+        {
+          "depth": [
+            20,
+            21
+          ],
+          "pixels": 9487,
+          "changedShare": 1,
+          "meanLumaDelta": 24.849,
+          "predictedLumaDelta": 30.113,
+          "expectedHaze": 0.5476
+        },
+        {
+          "depth": [
+            21,
+            22
+          ],
+          "pixels": 12224,
+          "changedShare": 0.9998,
+          "meanLumaDelta": 23.91,
+          "predictedLumaDelta": 28.797,
+          "expectedHaze": 0.5476
+        },
+        {
+          "depth": [
+            22,
+            23
+          ],
+          "pixels": 5366,
+          "changedShare": 1,
+          "meanLumaDelta": 25.635,
+          "predictedLumaDelta": 28.732,
+          "expectedHaze": 0.5476
+        }
+      ],
+      "nearFieldPixels": 91151,
+      "nearFieldChangedPx": 0,
+      "predictedVsMeasuredCorrelation": 0.9911
+    }
+  ],
+  "files": {
+    "before-150.png": "e997bf440e219ecba2137ad3459faa8d3e1e66984e7f5712d0f6d472a19ca2a9",
+    "after-150.png": "3846550e39ff59b8cedcdf1dac482d51f46bc3b70176717b3b8e587b5f02abe6",
+    "depth-150.png": "82c9dc638375602fc8d6b87fd5e4111285a0afddb28a4018eb1c51181cf991bf",
+    "actors-150.png": "d27d4bae4d987bbc85542f738313452b11cfec347252522c8082817fad3c20e9",
+    "props-150.png": "ae71c51b57a3f3ca2dccb7f441a62fca6efad81b0c014234867eef3880bfed97",
+    "transparent-150.png": "04e74df193db3e84824fda2db619f65e35ca2b9096109769d9258b6d35d4bf41",
+    "before-300.png": "343f0a498bb8668d88f2cc3bd31a68b0c1c3bc2e3c04b8a858a4206e2874b6a6",
+    "after-300.png": "4a5b1943c9fc22ca89db5ec5a7c3afa3d98351041e40ac01643ad586e58c9bcf",
+    "depth-300.png": "f5ec221db721c00fa73fc15844c69008cf8053093a402f925a9be01cd9f34253",
+    "actors-300.png": "07e56f1ca669618df47cc3e352ee9309591c18bea394f2f547f711a1562b89e6",
+    "props-300.png": "84915a5868535c278c3f778ed51aae57985a22352e940c77ebfa38fa58bf5bb7",
+    "transparent-300.png": "e2c76bd511a3e900b08dd4746466a74505d783701fc3090ae0e2e9da00254b11",
+    "before-780.png": "6f9c4b25045b0e3a6d14c8449ff28965cc03fc88c3a2d2a1d9534b9603a943ab",
+    "after-780.png": "413d08565b055364a7c7957a775f079bee472d9ae091a2870d5f3853a49f8bd6",
+    "depth-780.png": "a8d183e4167e5bf0805891d3592405899b3fc0c324c899808dc0868888371e4a",
+    "actors-780.png": "a236a5d78d49399cabd048eab555bc5e1e976bf5af23e89c5d9d09dd5476a40a",
+    "props-780.png": "674738048b322e378d4b65c350ad9a8c54fc977deff71eebb55a5737ce417e53",
+    "transparent-780.png": "924dae0de99af968defd4467d107de1e3d6bd0a350307a525e0bcf744f7ebf25",
+    "before-1000.png": "0344a15daa885259f96a0d0bc9af8d909cca5e4033f913c8ba8a691c84922335",
+    "after-1000.png": "0f962288060686d5e16463e94778da91e411c05395c4b6228179eabdcde5bd41",
+    "depth-1000.png": "6725c93347ffd9c04baf94265f3aeb9449fa52a2b933c785d5ec63998269c943",
+    "actors-1000.png": "6378732ce4e8d3e73d2e69e1f15a70e47c22c72cb90b46fd5045dff2c2f8638f",
+    "props-1000.png": "3905445b9b7d52b042c8e0b6eee435dbed55fa726ef1ccf555f8c0509dda50b6",
+    "transparent-1000.png": "e87c05b061e537d6716b13ad5e5d6da3291ec2e74a0e36281ef7f9cfb4475092"
+  },
+  "controls": {
+    "actorsChangedPx": 0,
+    "propsChangedPx": 0,
+    "skyChangedPx": 0,
+    "nearFieldChangedPx": 0
+  },
+  "borders": {
+    "actorBorderPx": 10208,
+    "actorBorderChangedPx": 1109,
+    "propBorderPx": 3263,
+    "propBorderChangedPx": 24
+  },
+  "environmentChangedPx": 4672146
+}

@@ -1,0 +1,110 @@
+{
+  "lab": "benchmark/v1.5/lab/kingfisher-rig",
+  "baselineCommit": "7eb089654bde99c35829150b1f452f62e312c319",
+  "film": "none (standalone lab; no film scene used)",
+  "browser": "Microsoft Edge 158.0.4370.61 (Chromium)",
+  "renderer": "ANGLE Metal (--gl=angle)",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "stillFrames": [
+    0
+  ],
+  "views": {
+    "side": {
+      "target": [
+        0.05,
+        -0.05,
+        0
+      ],
+      "position": [
+        0.05,
+        -0.05,
+        8
+      ],
+      "fov": 30
+    },
+    "threeQuarter": {
+      "target": [
+        0.05,
+        -0.05,
+        0
+      ],
+      "position": [
+        4.6,
+        1.5,
+        6.4
+      ],
+      "fov": 30
+    },
+    "front": {
+      "target": [
+        0,
+        -0.05,
+        0
+      ],
+      "position": [
+        7.6,
+        0.6,
+        0
+      ],
+      "fov": 30
+    },
+    "top": {
+      "target": [
+        0.05,
+        0,
+        0
+      ],
+      "position": [
+        0.05,
+        8,
+        0.01
+      ],
+      "fov": 30
+    }
+  },
+  "subject": "Bói cá (Alcedo atthis) hoàn chỉnh: thân quét tiết diện, đầu SDF, cánh gập/xòe theo spread, đuôi, chân IK bám cành",
+  "poses": {
+    "perch": "sampleCharacter(boi, perch, frame 0, perchAxis [1,0,0])",
+    "bob": "sampleCharacter(boi, bob, frame 0, perchAxis [1,0,0])",
+    "dive": "sampleCharacter(boi, dive, progress .42, from [0,0,0] to [1.1,-3.2,0])",
+    "hover": "sampleCharacter(boi, hover, frame 3)"
+  },
+  "clip": {
+    "frames": 120,
+    "firstFrame": "element-000.jpeg",
+    "lastFrame": "element-119.jpeg",
+    "digestOfFrameHashes": "cc0ecf8a4ab8deb3a1603252dd6c29abf9b08f3062e6542f1d305574a8cb1989"
+  },
+  "commands": {
+    "still": "npx remotion still ./benchmark/v1.5/lab/kingfisher-rig/root.jsx <CompositionId> benchmark/v1.5/lab/kingfisher-rig/out/<CompositionId>.png --frame=0 --gl=angle --browser-executable=\"<edge>\"",
+    "clip": "npx remotion render ./benchmark/v1.5/lab/kingfisher-rig/root.jsx RigClip benchmark/v1.5/lab/kingfisher-rig/out/clip --sequence --image-format=jpeg --jpeg-quality=90 --scale=0.5 --muted --gl=angle --browser-executable=\"<edge>\"",
+    "measure": "node benchmark/v1.5/poc/12-rig/analyze.mjs"
+  },
+  "sha256": {
+    "RigDiveSide.png": "bb206b8b1d0ba98b7916ed6f5b22fecab707422d7f3dc08ff3c0d89907b1b214",
+    "RigDiveThreeQuarter.png": "782978d2b7debadcefed1a7efd8a2bb6d1b63231dea02832e553e2ca5851c320",
+    "RigHoverSide.png": "8b85ece1d5b6b54f77933e3d75c2ba1d239f56faa8e52a451fc09c78e3930044",
+    "RigHoverThreeQuarter.png": "b2a84617cd12830ce8228c71cc0780ea05f0074b9388a03a562d0abce9a009b4",
+    "RigHoverTop.png": "447474cb47ed781cdeda4adb161b47771281beb2e13539791d8d0af6a73e7274",
+    "RigMaskSide.png": "326c9e3f13c79846a935e8e1c23b7495e4201c00b5ef2b0b88f19bd00c8ef380",
+    "RigMaskThreeQuarter.png": "d3249a03970108969f488f03581854d039c1067ac2304923423cf2841e4442f0",
+    "RigPerchFront.png": "6b125b2abc5f2ba8d4270399af939f0de68c471ef8722642b138dcacd09e0aaa",
+    "RigPerchSide.png": "878a315c29aeb7cfc5d6924582301774c78e1526c771008a3525d4c727448e7e",
+    "RigPerchThreeQuarter.png": "bced6b4349f81f338f6529efa5eb4b237934f6ccb1c0fa06cbd9471f1f4e9578",
+    "RigPerchTop.png": "b62f1990f2e3401e5c20f4a3e0ffd338a86ceaafefc4b3454e959be7d033d781",
+    "RigSheet.png": "a35c4a1d4c3bfb8f0831fbbac0a56f0b8fcf108560c05891372196e571f4ac1a"
+  },
+  "determinism": "Pose digest lặp lại trùng nhau (evidence-rig.json); hình học dựng hai lần cho cùng hash (tests/kingfisher.test.mjs).",
+  "regression": "Frame 828 của CaCungThuClean render lại sau toàn bộ thay đổi của CP3-F khớp baseline byte-for-byte (f8e65f77…). Suite: 72/72 pass.",
+  "nonRegression": {
+    "revision": "boi-1.3",
+    "date": "2026-12-06",
+    "stills": 12,
+    "matched": 12,
+    "note": "Render lại cả 12 still của lab rig bằng boi-1.3 (thêm gaze, quay mình trên không, liền mạch rời cành – bám lại); sha256 của từng file trùng bảng `sha256` ở trên. Kiểm tra lại 2026-12-07. Suite: 78/78 pass, tests/kingfisher.test.mjs 15/15 pass."
+  }
+}

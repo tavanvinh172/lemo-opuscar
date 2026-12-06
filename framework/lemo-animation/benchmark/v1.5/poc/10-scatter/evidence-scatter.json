@@ -1,0 +1,441 @@
+{
+  "generated": "2026-12-06T13:04:33.678Z",
+  "baseline": "7eb0896",
+  "note": "Luminance and chroma are sRGB 0-255. Salience is the actor core minus the ring around it. The actor core is the actor mask eroded by 3 px, which removes the anti-aliased rim where the actor blends with whatever stands behind it; the ring is the band 4 to 16 px outside the mask. Variety changes only environment options, so a change inside the core would mean the actor itself moved.",
+  "sets": {
+    "Mangrove": {
+      "frames": {
+        "300": {
+          "environment": {
+            "before": {
+              "pixels": 1918198,
+              "meanLuma": 127.97,
+              "stdLuma": 22.95,
+              "meanChroma": 40.91,
+              "localContrast": 0.658,
+              "distinctColours": 403
+            },
+            "after": {
+              "pixels": 1918198,
+              "meanLuma": 127.22,
+              "stdLuma": 22.69,
+              "meanChroma": 40.75,
+              "localContrast": 0.634,
+              "distinctColours": 391
+            },
+            "deltaStdLuma": -0.26,
+            "deltaLocalContrast": -0.024,
+            "deltaDistinctColours": -12
+          },
+          "actor": {
+            "before": {
+              "pixels": 121598,
+              "meanLuma": 142.6,
+              "stdLuma": 33.11,
+              "meanChroma": 32.5,
+              "localContrast": 1.36,
+              "distinctColours": 180
+            },
+            "after": {
+              "pixels": 121598,
+              "meanLuma": 142.6,
+              "stdLuma": 33.11,
+              "meanChroma": 32.5,
+              "localContrast": 1.36,
+              "distinctColours": 180
+            }
+          },
+          "ring": {
+            "before": {
+              "pixels": 20987,
+              "meanLuma": 127.79,
+              "stdLuma": 15.08,
+              "meanChroma": 34.34,
+              "localContrast": 1.072,
+              "distinctColours": 113
+            },
+            "after": {
+              "pixels": 20987,
+              "meanLuma": 129.81,
+              "stdLuma": 14.01,
+              "meanChroma": 36.05,
+              "localContrast": 0.868,
+              "distinctColours": 124
+            }
+          },
+          "salience": {
+            "before": {
+              "luminance": 14.81,
+              "chroma": -1.84,
+              "absoluteLuminance": 14.81
+            },
+            "after": {
+              "luminance": 12.79,
+              "chroma": -3.55,
+              "absoluteLuminance": 12.79
+            },
+            "deltaAbsoluteLuminance": -2.02
+          },
+          "controls": {
+            "actorCore": {
+              "pixels": 121598,
+              "changedPx": 0,
+              "meanLumaDelta": 0,
+              "maxAbsLumaDelta": 0
+            },
+            "environment": {
+              "pixels": 1918198,
+              "changedPx": 585648,
+              "meanLumaDelta": -2.43,
+              "maxAbsLumaDelta": 104.18
+            }
+          }
+        },
+        "1000": {
+          "environment": {
+            "before": {
+              "pixels": 2026298,
+              "meanLuma": 134.55,
+              "stdLuma": 20.75,
+              "meanChroma": 38.24,
+              "localContrast": 0.663,
+              "distinctColours": 357
+            },
+            "after": {
+              "pixels": 2026298,
+              "meanLuma": 134,
+              "stdLuma": 20.59,
+              "meanChroma": 38.11,
+              "localContrast": 0.654,
+              "distinctColours": 357
+            },
+            "deltaStdLuma": -0.16,
+            "deltaLocalContrast": -0.009,
+            "deltaDistinctColours": 0
+          },
+          "actor": {
+            "before": {
+              "pixels": 36405,
+              "meanLuma": 151.49,
+              "stdLuma": 33.85,
+              "meanChroma": 33.57,
+              "localContrast": 1.874,
+              "distinctColours": 118
+            },
+            "after": {
+              "pixels": 36405,
+              "meanLuma": 151.49,
+              "stdLuma": 33.85,
+              "meanChroma": 33.57,
+              "localContrast": 1.874,
+              "distinctColours": 118
+            }
+          },
+          "ring": {
+            "before": {
+              "pixels": 6927,
+              "meanLuma": 123.78,
+              "stdLuma": 11.26,
+              "meanChroma": 31.63,
+              "localContrast": 0.813,
+              "distinctColours": 57
+            },
+            "after": {
+              "pixels": 6927,
+              "meanLuma": 121.74,
+              "stdLuma": 12.81,
+              "meanChroma": 29.98,
+              "localContrast": 0.697,
+              "distinctColours": 45
+            }
+          },
+          "salience": {
+            "before": {
+              "luminance": 27.71,
+              "chroma": 1.94,
+              "absoluteLuminance": 27.71
+            },
+            "after": {
+              "luminance": 29.75,
+              "chroma": 3.59,
+              "absoluteLuminance": 29.75
+            },
+            "deltaAbsoluteLuminance": 2.04
+          },
+          "controls": {
+            "actorCore": {
+              "pixels": 36405,
+              "changedPx": 0,
+              "meanLumaDelta": 0,
+              "maxAbsLumaDelta": 0
+            },
+            "environment": {
+              "pixels": 2026298,
+              "changedPx": 675465,
+              "meanLumaDelta": -1.63,
+              "maxAbsLumaDelta": 77.96
+            }
+          }
+        }
+      },
+      "structure": {
+        "before": {
+          "count": 15,
+          "sizeMean": 0.877,
+          "sizeP10": 0.686,
+          "sizeMedian": 0.825,
+          "sizeP90": 1.199,
+          "medianNearestNeighbour": 0.654,
+          "occupiedCells": 11,
+          "distinctShapes": 1,
+          "distinctPalettes": 1,
+          "leanMax": 0
+        },
+        "after": {
+          "count": 15,
+          "sizeMean": 0.898,
+          "sizeP10": 0.62,
+          "sizeMedian": 0.782,
+          "sizeP90": 1.389,
+          "medianNearestNeighbour": 0.423,
+          "occupiedCells": 10,
+          "distinctShapes": 2,
+          "distinctPalettes": 3,
+          "leanMax": 0.174
+        }
+      }
+    },
+    "Reef": {
+      "frames": {
+        "300": {
+          "environment": {
+            "before": {
+              "pixels": 1776145,
+              "meanLuma": 133.1,
+              "stdLuma": 14.74,
+              "meanChroma": 54.27,
+              "localContrast": 0.498,
+              "distinctColours": 372
+            },
+            "after": {
+              "pixels": 1776145,
+              "meanLuma": 132.56,
+              "stdLuma": 14.74,
+              "meanChroma": 54.16,
+              "localContrast": 0.492,
+              "distinctColours": 351
+            },
+            "deltaStdLuma": 0,
+            "deltaLocalContrast": -0.006,
+            "deltaDistinctColours": -21
+          },
+          "actor": {
+            "before": {
+              "pixels": 249923,
+              "meanLuma": 123.17,
+              "stdLuma": 44.77,
+              "meanChroma": 102.55,
+              "localContrast": 1.345,
+              "distinctColours": 451
+            },
+            "after": {
+              "pixels": 249923,
+              "meanLuma": 123.17,
+              "stdLuma": 44.77,
+              "meanChroma": 102.55,
+              "localContrast": 1.345,
+              "distinctColours": 451
+            }
+          },
+          "ring": {
+            "before": {
+              "pixels": 29434,
+              "meanLuma": 128.16,
+              "stdLuma": 17.59,
+              "meanChroma": 40.63,
+              "localContrast": 1.645,
+              "distinctColours": 224
+            },
+            "after": {
+              "pixels": 29434,
+              "meanLuma": 126.42,
+              "stdLuma": 17.48,
+              "meanChroma": 40.08,
+              "localContrast": 1.613,
+              "distinctColours": 223
+            }
+          },
+          "salience": {
+            "before": {
+              "luminance": -4.99,
+              "chroma": 61.92,
+              "absoluteLuminance": 4.99
+            },
+            "after": {
+              "luminance": -3.25,
+              "chroma": 62.47,
+              "absoluteLuminance": 3.25
+            },
+            "deltaAbsoluteLuminance": -1.74
+          },
+          "controls": {
+            "actorCore": {
+              "pixels": 249923,
+              "changedPx": 0,
+              "meanLumaDelta": 0,
+              "maxAbsLumaDelta": 0
+            },
+            "environment": {
+              "pixels": 1776145,
+              "changedPx": 234039,
+              "meanLumaDelta": -4.07,
+              "maxAbsLumaDelta": 73.75
+            }
+          }
+        }
+      },
+      "structure": {
+        "before": {
+          "count": 21,
+          "sizeMean": 0.978,
+          "sizeP10": 0.658,
+          "sizeMedian": 0.965,
+          "sizeP90": 1.276,
+          "medianNearestNeighbour": 1.185,
+          "occupiedCells": 21,
+          "distinctShapes": 1,
+          "distinctPalettes": 1,
+          "leanMax": 0
+        },
+        "after": {
+          "count": 21,
+          "sizeMean": 0.904,
+          "sizeP10": 0.606,
+          "sizeMedian": 0.897,
+          "sizeP90": 1.291,
+          "medianNearestNeighbour": 0.764,
+          "occupiedCells": 19,
+          "distinctShapes": 2,
+          "distinctPalettes": 3,
+          "leanMax": 0.198
+        }
+      }
+    },
+    "Forest": {
+      "frames": {
+        "300": {
+          "environment": {
+            "before": {
+              "pixels": 1835474,
+              "meanLuma": 112.57,
+              "stdLuma": 25.79,
+              "meanChroma": 45.68,
+              "localContrast": 0.498,
+              "distinctColours": 355
+            },
+            "after": {
+              "pixels": 1835474,
+              "meanLuma": 113.66,
+              "stdLuma": 25.41,
+              "meanChroma": 46,
+              "localContrast": 0.5,
+              "distinctColours": 365
+            },
+            "deltaStdLuma": -0.38,
+            "deltaLocalContrast": 0.002,
+            "deltaDistinctColours": 10
+          },
+          "actor": {
+            "before": {
+              "pixels": 169497,
+              "meanLuma": 143.42,
+              "stdLuma": 21.63,
+              "meanChroma": 70.99,
+              "localContrast": 1.152,
+              "distinctColours": 604
+            },
+            "after": {
+              "pixels": 169497,
+              "meanLuma": 143.42,
+              "stdLuma": 21.63,
+              "meanChroma": 70.99,
+              "localContrast": 1.152,
+              "distinctColours": 604
+            }
+          },
+          "ring": {
+            "before": {
+              "pixels": 42017,
+              "meanLuma": 84.9,
+              "stdLuma": 30.21,
+              "meanChroma": 44.41,
+              "localContrast": 1.061,
+              "distinctColours": 119
+            },
+            "after": {
+              "pixels": 42017,
+              "meanLuma": 85.6,
+              "stdLuma": 30.73,
+              "meanChroma": 44.92,
+              "localContrast": 1.093,
+              "distinctColours": 120
+            }
+          },
+          "salience": {
+            "before": {
+              "luminance": 58.52,
+              "chroma": 26.58,
+              "absoluteLuminance": 58.52
+            },
+            "after": {
+              "luminance": 57.82,
+              "chroma": 26.07,
+              "absoluteLuminance": 57.82
+            },
+            "deltaAbsoluteLuminance": -0.7
+          },
+          "controls": {
+            "actorCore": {
+              "pixels": 169497,
+              "changedPx": 0,
+              "meanLumaDelta": 0,
+              "maxAbsLumaDelta": 0
+            },
+            "environment": {
+              "pixels": 1835474,
+              "changedPx": 300806,
+              "meanLumaDelta": 6.64,
+              "maxAbsLumaDelta": 72.2
+            }
+          }
+        }
+      },
+      "structure": {
+        "before": {
+          "count": 24,
+          "sizeMean": 0.984,
+          "sizeP10": 0.658,
+          "sizeMedian": 1.028,
+          "sizeP90": 1.276,
+          "medianNearestNeighbour": 1.101,
+          "occupiedCells": 22,
+          "distinctShapes": 2,
+          "distinctPalettes": 2,
+          "leanMax": 0
+        },
+        "after": {
+          "count": 24,
+          "sizeMean": 0.893,
+          "sizeP10": 0.577,
+          "sizeMedian": 0.897,
+          "sizeP90": 1.291,
+          "medianNearestNeighbour": 0.887,
+          "occupiedCells": 20,
+          "distinctShapes": 3,
+          "distinctPalettes": 3,
+          "leanMax": 0.198
+        }
+      }
+    }
+  }
+}

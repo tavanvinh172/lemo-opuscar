@@ -1,0 +1,152 @@
+{
+  "generated": "2026-12-06",
+  "source": "lab/splash/out",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "camera": {
+    "target": [
+      0,
+      0.07,
+      0
+    ],
+    "position": [
+      0,
+      0.44,
+      2.3
+    ],
+    "fov": 34
+  },
+  "waterlineY": 1052.7,
+  "note": "Mask stills render the same geometry white on black; heightPx = waterlineY - topY of the silhouette.",
+  "frames": {
+    "3": {
+      "age": 0.125,
+      "before": {
+        "area": 41086,
+        "components": 14,
+        "largest": 8159,
+        "bbox": [
+          196,
+          694,
+          521,
+          300
+        ],
+        "topY": 694,
+        "bottomY": 993,
+        "heightPx": 358.7
+      },
+      "after": {
+        "area": 132704,
+        "components": 6,
+        "largest": 121056,
+        "bbox": [
+          196,
+          694,
+          666,
+          360
+        ],
+        "topY": 694,
+        "bottomY": 1053,
+        "heightPx": 358.7
+      },
+      "areaGain": 91618,
+      "heightGain": 0
+    },
+    "9": {
+      "age": 0.375,
+      "before": {
+        "area": 15335,
+        "components": 15,
+        "largest": 2307,
+        "bbox": [
+          6,
+          444,
+          1008,
+          771
+        ],
+        "topY": 444,
+        "bottomY": 1214,
+        "heightPx": 608.7
+      },
+      "after": {
+        "area": 162441,
+        "components": 23,
+        "largest": 149783,
+        "bbox": [
+          6,
+          444,
+          1008,
+          771
+        ],
+        "topY": 444,
+        "bottomY": 1214,
+        "heightPx": 608.7
+      },
+      "areaGain": 147106,
+      "heightGain": 0
+    },
+    "16": {
+      "age": 0.667,
+      "before": {
+        "area": 186,
+        "components": 1,
+        "largest": 186,
+        "bbox": [
+          252,
+          842,
+          15,
+          16
+        ],
+        "topY": 842,
+        "bottomY": 857,
+        "heightPx": 210.7
+      },
+      "after": {
+        "area": 142105,
+        "components": 11,
+        "largest": 142092,
+        "bbox": [
+          105,
+          788,
+          876,
+          339
+        ],
+        "topY": 788,
+        "bottomY": 1126,
+        "heightPx": 264.7
+      },
+      "areaGain": 141919,
+      "heightGain": 54
+    },
+    "22": {
+      "age": 0.917,
+      "before": {
+        "area": 0,
+        "components": 0,
+        "largest": 0,
+        "bbox": null,
+        "topY": null,
+        "bottomY": null,
+        "heightPx": 0
+      },
+      "after": {
+        "area": 101510,
+        "components": 6,
+        "largest": 101504,
+        "bbox": [
+          82,
+          892,
+          921,
+          255
+        ],
+        "topY": 892,
+        "bottomY": 1146,
+        "heightPx": 160.7
+      },
+      "areaGain": 101510,
+      "heightGain": null
+    }
+  }
+}

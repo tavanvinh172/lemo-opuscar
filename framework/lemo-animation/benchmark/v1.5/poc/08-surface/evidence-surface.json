@@ -1,0 +1,177 @@
+{
+  "generated": "2026-12-06",
+  "source": "lab/surface/out",
+  "method": "before = film frame, variants = the same frame with WaterSurfaceFx added (after = default settings, CausticOnly = fresnel 0, FresnelOnly = caustic 0), footprint = white disc of the overlay plane. A pixel counts as changed when any channel differs by more than 2. Control = every pixel outside the footprint.",
+  "frames": {
+    "780": {
+      "time": 32.5,
+      "footprint": {
+        "areaPx": 198326,
+        "components": 1,
+        "bbox": [
+          0,
+          1033,
+          1080,
+          214
+        ],
+        "sha256": "6c5e92ba0049e538613eef4b2e21c526e55906ebf34ff4e9b6a643dfd2fd7048"
+      },
+      "before": {
+        "sha256": "6f9c4b25045b0e3a6d14c8449ff28965cc03fc88c3a2d2a1d9534b9603a943ab"
+      },
+      "variants": {
+        "after": {
+          "effect": {
+            "changedPx": 170223,
+            "coverage": 0.8583,
+            "meanLumaDelta": 18.288,
+            "brightShare": 0.6945,
+            "maxLumaDelta": 162.7,
+            "bbox": [
+              0,
+              1035,
+              1080,
+              205
+            ]
+          },
+          "control": {
+            "pixels": 1875274,
+            "changedPx": 0,
+            "meanLumaDelta": 0,
+            "maxChannelDelta": 0
+          },
+          "sha256": "6a20c9fbc7e6d1381de3123b094cba7c4caddd2073a0ec5b37b870b92a2e8e9f"
+        },
+        "CausticOnly": {
+          "effect": {
+            "changedPx": 75836,
+            "coverage": 0.3824,
+            "meanLumaDelta": 8.99,
+            "brightShare": 0.1894,
+            "maxLumaDelta": 157.2,
+            "bbox": [
+              0,
+              1035,
+              1080,
+              204
+            ]
+          },
+          "control": {
+            "pixels": 1875274,
+            "changedPx": 0,
+            "meanLumaDelta": 0,
+            "maxChannelDelta": 0
+          },
+          "sha256": "81fb8e0f654b78987930ff6e52c77afc7e07e767f727a89faf06be3864b58f89"
+        },
+        "FresnelOnly": {
+          "effect": {
+            "changedPx": 164345,
+            "coverage": 0.8287,
+            "meanLumaDelta": 9.708,
+            "brightShare": 0.6127,
+            "maxLumaDelta": 22.6,
+            "bbox": [
+              18,
+              1039,
+              1062,
+              191
+            ]
+          },
+          "control": {
+            "pixels": 1875274,
+            "changedPx": 0,
+            "meanLumaDelta": 0,
+            "maxChannelDelta": 0
+          },
+          "sha256": "2363f61aee849c0195f31bde06e16dd07697ec20089fd103e89c3227f8f13c70"
+        }
+      }
+    },
+    "1000": {
+      "time": 41.667,
+      "footprint": {
+        "areaPx": 60803,
+        "components": 1,
+        "bbox": [
+          548,
+          968,
+          532,
+          138
+        ],
+        "sha256": "91866345992510c437ba2a79a6a89313ca9f0972a2c7afd654179f5ee9a7d244"
+      },
+      "before": {
+        "sha256": "0344a15daa885259f96a0d0bc9af8d909cca5e4033f913c8ba8a691c84922335"
+      },
+      "variants": {
+        "after": {
+          "effect": {
+            "changedPx": 51304,
+            "coverage": 0.8438,
+            "meanLumaDelta": 15.768,
+            "brightShare": 0.6435,
+            "maxLumaDelta": 152.6,
+            "bbox": [
+              579,
+              972,
+              501,
+              130
+            ]
+          },
+          "control": {
+            "pixels": 2012797,
+            "changedPx": 0,
+            "meanLumaDelta": 0,
+            "maxChannelDelta": 0
+          },
+          "sha256": "c98849a04d03d3b1e230b4ec0769b1f4db3188d51ce0878eb5db73aec68fe0d8"
+        },
+        "CausticOnly": {
+          "effect": {
+            "changedPx": 19534,
+            "coverage": 0.3213,
+            "meanLumaDelta": 7.263,
+            "brightShare": 0.1671,
+            "maxLumaDelta": 150.4,
+            "bbox": [
+              584,
+              972,
+              496,
+              130
+            ]
+          },
+          "control": {
+            "pixels": 2012797,
+            "changedPx": 0,
+            "meanLumaDelta": 0,
+            "maxChannelDelta": 0
+          },
+          "sha256": "ce5e90849d335f9e9d41811be67739fb1888a9c91a7d6635194ced3757ff5997"
+        },
+        "FresnelOnly": {
+          "effect": {
+            "changedPx": 49460,
+            "coverage": 0.8134,
+            "meanLumaDelta": 8.782,
+            "brightShare": 0.5799,
+            "maxLumaDelta": 19.9,
+            "bbox": [
+              590,
+              973,
+              490,
+              123
+            ]
+          },
+          "control": {
+            "pixels": 2012797,
+            "changedPx": 0,
+            "meanLumaDelta": 0,
+            "maxChannelDelta": 0
+          },
+          "sha256": "bf10dd65a45d8b3d54ba90904ccbb6fb26f515ee3c3e476af971948e1b118ac0"
+        }
+      }
+    }
+  }
+}

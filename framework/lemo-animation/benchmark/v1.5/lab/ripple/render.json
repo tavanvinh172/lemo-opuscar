@@ -1,0 +1,34 @@
+{
+  "lab": "benchmark/v1.5/lab/ripple",
+  "baselineCommit": "7eb089654bde99c35829150b1f452f62e312c319",
+  "film": "films/ca-cung-thu (read-only)",
+  "browser": "Microsoft Edge 158.0.4370.61 (Chromium)",
+  "renderer": "ANGLE Metal (--gl=angle)",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "stillFrames": [812, 828, 838],
+  "clipFrames": [795, 843],
+  "camera": "film shot 31–35 s (tracking {target:[1.21,flyY-.07,.195],offset:[.32,.36,3.2],fov:36})",
+  "subject": "film scene ca-cung-thu with Props replaced by RippleAction (leaf + WaterRipples)",
+  "difference": "before = film CaCungThuClean with RippleRings (3 ringGeometry meshes); after = lab CaCungRippleAfter with WaterRipples shader, events at 33.42/33.74/34.06 s",
+  "commands": {
+    "beforeStill": "npx remotion still ../../films/ca-cung-thu/root.jsx CaCungThuClean benchmark/v1.5/lab/ripple/out/before-<frame>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\"",
+    "afterStill": "npx remotion still ./benchmark/v1.5/lab/ripple/root.jsx CaCungRippleAfter benchmark/v1.5/lab/ripple/out/after-<frame>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\"",
+    "beforeClip": "npx remotion render ../../films/ca-cung-thu/root.jsx CaCungThuClean benchmark/v1.5/lab/ripple/out/before-clip.mp4 --frames=795-843 --gl=angle --browser-executable=\"<edge>\"",
+    "afterClip": "npx remotion render ./benchmark/v1.5/lab/ripple/root.jsx CaCungRippleAfter benchmark/v1.5/lab/ripple/out/after-clip.mp4 --frames=795-843 --gl=angle --browser-executable=\"<edge>\"",
+    "measure": "node benchmark/v1.5/poc/05-ripple/analyze.mjs"
+  },
+  "sha256": {
+    "before-812.png": "ab68a8aa496c2375a532f82135402fdf765531aae41fbc5946ec4638e0814077",
+    "before-828.png": "f8e65f77bf2656bec7fe4851fef3b0cdf2cfe165f58d0e63cd29b3b2dc38f709",
+    "before-838.png": "e796e092c5eacec6ed2b5a9c713f76f094e0d602d810e3bef63adda4bcce1785",
+    "after-812.png": "82251c6ac001ed8d20156be4e0c90217f9dcacf7cb46ff2b3d92a550dc12f469",
+    "after-828.png": "5e5d42e3e43c284280c375e9bbdff52a466a492e0e48b9c708dbac1b87b6e6be",
+    "after-838.png": "96b8890aceb6d63be7065c780a043e57bc0f1bdd2fdfa5d0cf8a95d004a39651",
+    "before-clip.mp4": "b024ca08758ec268a0681666e57fe545673e12b3695445d85ff35dc7cb0f6dc9",
+    "after-clip.mp4": "b2e17477d90b56aab809137d251d906c245af13f2a588ab460fa3742bd3d5931"
+  },
+  "determinism": "after-828.png rendered twice in separate processes: identical sha256 (5e5d42e3…).",
+  "regression": "Film frames 300, 828 and 1000 re-rendered after the WaterRipples change match the stored baseline stills byte-for-byte (343f0a49…, f8e65f77…, 0344a15d…).",
+  "clip": "49 frames (795–843), 2.04 s, h264 1080x1920 24 fps"
+}

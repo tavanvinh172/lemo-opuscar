@@ -1,5 +1,5 @@
-import React,{useEffect,useMemo} from 'react';
-import {DoubleSide,MeshToonMaterial} from 'three';
+import React,{useContext,useEffect,useMemo} from 'react';
+import {Color,DoubleSide,MeshToonMaterial,Vector2} from 'three';
 import {createCelPaint} from './materials.jsx';
 import {createHullInk} from './outline.jsx';
 
@@ -11,11 +11,22 @@ const finishSettings={
   sand:{frequency:55,grain:.10},
 };
 
-function createMatteSurface({color='#fff',type='clay',doubleSided=false,vertexColors=true}){
+/** Depth bands for the environment materials below; null keeps the standard fog only. */
+export const DepthHazeContext=React.createContext(null);
+
+const hazeFragment=`
+  #ifdef USE_FOG
+    float hazeNear = hazeStrengths.x * smoothstep(hazeStarts.x, hazeStarts.x + hazeRanges.x, vFogDepth);
+    float hazeFar = hazeStrengths.y * smoothstep(hazeStarts.y, hazeStarts.y + hazeRanges.y, vFogDepth);
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, hazeColorNear, hazeNear);
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, hazeColorFar, hazeFar);
+  #endif`;
+
+function createMatteSurface({color='#fff',type='clay',doubleSided=false,vertexColors=true,haze=null}){
   const {frequency,grain}=finishSettings[type];
   const material=new MeshToonMaterial({color,vertexColors});
   if(doubleSided)material.side=DoubleSide;
-  material.customProgramCacheKey=()=>`lemo-matte-finish-${type}`;
+  material.customProgramCacheKey=()=>`lemo-matte-finish-${type}${haze?'-haze':''}`;
   material.onBeforeCompile=shader=>{
     shader.uniforms.fiberFrequency={value:frequency};
     shader.uniforms.fiberStrength={value:grain};
@@ -31,14 +42,30 @@ function createMatteSurface({color='#fff',type='clay',doubleSided=false,vertexCo
       float footprint = length(fwidth(p));
       float detailFade = 1.0 - smoothstep(0.14, 2.2, footprint);
       diffuseColor.rgb *= 1.0 + fiberStrength * (broad * 0.72 + fine * 0.28 * detailFade);`);
+    if(haze){
+      const near=haze[0],far=haze[1];
+      // The haze mixes after colorspace_fragment, so the band colours are handed over already display-encoded.
+      shader.uniforms.hazeStarts={value:new Vector2(near.start,far?far.start:1e6)};
+      shader.uniforms.hazeRanges={value:new Vector2(near.range,far?far.range:1)};
+      shader.uniforms.hazeStrengths={value:new Vector2(near.strength,far?far.strength:0)};
+      shader.uniforms.hazeColorNear={value:new Color(near.color).convertLinearToSRGB()};
+      shader.uniforms.hazeColorFar={value:new Color(far?far.color:near.color).convertLinearToSRGB()};
+      shader.fragmentShader=`uniform vec2 hazeStarts;
+        uniform vec2 hazeRanges;
+        uniform vec2 hazeStrengths;
+        uniform vec3 hazeColorNear;
+        uniform vec3 hazeColorFar;
+        `+shader.fragmentShader.replace('#include <fog_fragment>','#include <fog_fragment>'+hazeFragment);
+    }
   };
   return material;
 }
 
 export function useMatteSurface(options){
   const {color,type,doubleSided,vertexColors}=options;
-  const material=useMemo(()=>createMatteSurface({color,type,doubleSided,vertexColors}),
-    [color,type,doubleSided,vertexColors]);
+  const haze=useContext(DepthHazeContext);
+  const material=useMemo(()=>createMatteSurface({color,type,doubleSided,vertexColors,haze}),
+    [color,type,doubleSided,vertexColors,haze]);
   useEffect(()=>()=>material.dispose(),[material]);
   return material;
 }

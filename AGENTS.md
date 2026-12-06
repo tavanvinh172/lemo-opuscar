@@ -21,7 +21,7 @@ Khi yêu cầu là phim hoạt hình 3D, bắt đầu ở [Lemo Animation Framew
 
 1. Chốt phong cách, nội dung, định dạng và lựa chọn narration.
 2. Từ gốc repo chạy `node framework/lemo-animation/tools/registry.mjs <tên-loài>`. Dò tên Việt, tên khoa học hoặc ID. Các mục hiện có gồm Mơ (`mo`), Cam (`cam`), Lá (`la`) và Kẹp (`kep`).
-3. Đối chiếu Character Registry và Environment Registry. Xem các behavior, điểm tương tác, camera và Production Profile trước khi dựng.
+3. Đối chiếu Character Registry và Environment Registry. Xem các behavior, điểm tương tác, camera và Production Profile trước khi dựng. Tra [Technical Knowledge Library](framework/lemo-animation/knowledge/README.md) theo bài toán trước khi viết code; kỹ thuật chưa có thẻ là kỹ thuật chưa đo.
 4. Dùng lại tài sản phù hợp qua public API. Chỉ tạo model, rig, hành vi hoặc môi trường mới nếu thư viện chưa đáp ứng đề bài. Đưa tài sản và cải tiến dùng chung vào framework với revision và kiểm thử.
 5. Viết treatment và dựng phim theo [workflow 3D](framework/lemo-animation/WORKFLOW.md). Tạo production lock và thực hiện Quality Gates. Ghi Technical Pass, Agent Review và Human Art Approval theo đúng bằng chứng và phạm vi.
 6. Bàn giao bản xuất cùng manifest, log và hướng dẫn dựng lại. Chạy lại regression bị ảnh hưởng trước khi chốt revision.

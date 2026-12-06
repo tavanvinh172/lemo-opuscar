@@ -1,0 +1,34 @@
+{
+  "lab": "benchmark/v1.5/lab/kingfisher",
+  "baselineCommit": "7eb089654bde99c35829150b1f452f62e312c319",
+  "film": "none (standalone lab; no film scene used)",
+  "browser": "Microsoft Edge 158.0.4370.61 (Chromium)",
+  "renderer": "ANGLE Metal (--gl=angle)",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "stillFrames": [0],
+  "views": {
+    "side": {"target": [0.02, -0.04, 0], "position": [0.02, -0.04, 4.7], "fov": 30},
+    "threeQuarter": {"target": [0.02, -0.04, 0], "position": [2.62, 0.86, 3.6], "fov": 32}
+  },
+  "subject": "kingfisher head (original VT proportions): skull ellipsoid + round-cone beak + capsule neck, one pigment function for all variants",
+  "difference": "HeadParts = sphere + 2 closedSweep + 2 cap spheres; HeadSdf = surfaceNets over the smooth-min of the same primitives at cell .02; HeadSdfFine = same at cell .008. Mask compositions render the same geometry in white on black for silhouette and crease measurement.",
+  "commands": {
+    "still": "npx remotion still ./benchmark/v1.5/lab/kingfisher/root.jsx <CompositionId> benchmark/v1.5/lab/kingfisher/out/<CompositionId>.png --frame=0 --gl=angle --browser-executable=\"<edge>\"",
+    "build": "node benchmark/v1.5/poc/06-sdf/build.mjs",
+    "measure": "node benchmark/v1.5/poc/06-sdf/analyze.mjs"
+  },
+  "sha256": {
+    "HeadPartsSide.png": "c8b3a3bbfc1f3f05228bacb50a9ee9b44a089689accda39459668f0a04647af3",
+    "HeadSdfSide.png": "4bb56c4b1e621b2892f8da0443aa48ceaf95625176735aba6c0e392d2d50e086",
+    "HeadSdfFineSide.png": "9a4d140a639216e65bc3f50f9d284d5b0202c0afc4b36e1e62dab893c8c457b6",
+    "HeadPartsThreeQuarter.png": "889b6301aa35aa28d21979b5cf34e2cb61a5b66988f5c31dcc82d9cc69f59215",
+    "HeadSdfThreeQuarter.png": "112780cdbc1d737a725bcbc217fe23a18b227b55093261def88becde81f2f188",
+    "HeadSdfFineThreeQuarter.png": "39691308da19d68e1565e6f9be42aff5791b85fd95ced3c9c60f8442e8d62768",
+    "HeadPartsMask.png": "f3728b1c201029e51b455f696bc008c7d4a9049911981098d89f75fdbc62cae0",
+    "HeadSdfMask.png": "f5e48153bff8924524031aa3f882e8d5f90ec10640fc5b8db7eefe72946fbcd5",
+    "HeadSdfFineMask.png": "6ca08d55e9eff83518a6dfbc8a7e487e929b01d0b2eae371fe0a05dd34fc9b35"
+  },
+  "determinism": "HeadSdfFineSide.png rendered twice more in separate processes after the shape fix: identical sha256 (9a4d140a…), matching the stored still. Geometry hashes in poc/06-sdf/evidence-build.json are stable across runs.",
+  "regression": "Film frame 828 of CaCungThuClean re-rendered after adding the runtime/index.jsx sdf export matches the stored baseline still byte-for-byte (f8e65f77…). Suite: 42/42 pass."
+}

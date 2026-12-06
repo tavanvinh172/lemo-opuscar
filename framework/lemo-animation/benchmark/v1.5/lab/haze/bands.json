@@ -1,0 +1,6 @@
+{
+  "bands": [
+    {"start": 8.5, "range": 5, "strength": 0.22, "color": "#cfe6dc"},
+    {"start": 13.5, "range": 6, "strength": 0.42, "color": "#a9cbbb"}
+  ]
+}

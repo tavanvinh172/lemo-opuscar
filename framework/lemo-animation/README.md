@@ -15,6 +15,7 @@ Bộ tiêu chuẩn và mã dùng lại cho sản xuất nhân vật 3D VT Clips.
 - [Phim kiểm chứng dùng Cam từ registry](../../films/cam-hai-quy/README.md) có lời dẫn, sáu góc và hồ sơ kỹ thuật.
 
 - [API production và ví dụ](API.md).
+- [Technical Knowledge Library](knowledge/README.md) tra cứu theo bài toán: API, ví dụ chạy được, test bảo vệ, lỗi thường gặp, nguồn và license.
 - [Bàn giao v1.3](DELIVERY-v1.3.md), [changelog](CHANGELOG.md) và [Production Test 002](../../films/la-hai-huong/README.md).
 
 - [Bàn giao v1.4](DELIVERY-v1.4.md) và [Visual Reference Library](benchmark/v1.4/README.md).

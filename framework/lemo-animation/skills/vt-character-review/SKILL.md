@@ -5,6 +5,8 @@ description: Rà soát nhân vật hoặc cảnh 3D VT Clips theo Quality Gates 
 
 Mở [chuẩn](../../STANDARD.md) và [phiếu mỹ thuật](../../ART-STYLE-BIBLE.md). Với Character Manifest chạy `tools/validate.mjs`. Với phim chạy `tools/validate-production.mjs`, kiểm production lock, revision, scope và nguồn gốc bằng chứng. So SHA trong cùng môi trường. Với GPU hoặc Chromium khác, dùng `tools/compare-visual.py` và ghi ngưỡng trước khi so. Kiểm mốc đầu, chuyển hành vi và cuối ở cùng cấu hình. Nếu có dấu hiệu xuyên mặt, nêu pose, cặp phần và phạm vi phép đo.
 
+Tra [Technical Knowledge Library](../../knowledge/README.md) theo bài toán của cảnh đang rà để biết test bảo vệ và lỗi thường gặp của kỹ thuật đó. Ghi rõ khi một kỹ thuật chưa có test bảo vệ, và không coi thẻ là nguồn duyệt mỹ thuật.
+
 Xem clip không nhãn và không tiếng trước khi đọc tên hành vi. Ghi điều thực sự nhìn thấy ở từng mốc. Xem thêm cận cảnh và ảnh thu nhỏ để phân biệt lỗi thiết kế với lỗi camera. Kiểm hỗ trợ kể chuyện qua hành động, đạo cụ và hệ quả. Với vai phụ có mặt, xác nhận hình khối và mức hoàn thiện cạnh vai chính.
 
 Báo Technical Pass, Agent Review và Human Art Approval riêng. Ghi rõ phạm vi hình học, phiên bản hệ điều hành, GPU, Chromium và giới hạn chưa kiểm. Chỉ ghi `approved` khi có quyết định của người duyệt cho đúng revision, nguồn, scope và tài liệu đã duyệt.

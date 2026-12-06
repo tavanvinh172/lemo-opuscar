@@ -1,0 +1,78 @@
+{
+  "proof": "v1.5 PoC 02 - two-bone IK and toe curl",
+  "baseline": {
+    "commit": "7eb089654bde99c35829150b1f452f62e312c319",
+    "reference": [
+      "A05",
+      "A06"
+    ]
+  },
+  "method": {
+    "seed": 20261206,
+    "frames": 240,
+    "speeds": [
+      0.5,
+      1
+    ],
+    "directions": [
+      1,
+      -1
+    ],
+    "surfaces": [
+      "tilted-branch",
+      "rough-ground",
+      "water-edge"
+    ],
+    "toeLengths": [
+      0.055,
+      0.05,
+      0.045
+    ],
+    "curl": 0.55
+  },
+  "metrics": {
+    "solves": 2880,
+    "maxEndError": 1.7772239894833365e-16,
+    "maxKneeStep": 0.01067530356053116,
+    "maxToeLengthError": 6.938893903907228e-17,
+    "maxReach": 0.9687385027292847,
+    "clamped": 0,
+    "minPolePerpendicular": 0.35379747469112294,
+    "nonFinite": 0
+  },
+  "timing": {
+    "ms": 7.5545,
+    "perSolveUs": 2.6230902777777776
+  },
+  "checks": {
+    "reachableTargets": {
+      "clamped": 0,
+      "maxError": 1.7772239894833365e-16,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "finite": {
+      "nonFinite": 0,
+      "pass": true
+    },
+    "continuity": {
+      "maxKneeStep": 0.01067530356053116,
+      "tolerance": 0.08,
+      "pass": true
+    },
+    "poleSide": {
+      "minPerpendicular": 0.35379747469112294,
+      "tolerance": 1e-9,
+      "pass": true
+    },
+    "toeLengths": {
+      "maxError": 6.938893903907228e-17,
+      "tolerance": 1e-12,
+      "pass": true
+    },
+    "determinism": {
+      "repeatIdentical": true,
+      "pass": true
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "generated": "2026-12-06T10:30:28.192Z",
+  "lab": "benchmark/v1.5/lab/contact",
+  "frame": 0,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "camera": "macro {target:[0,-.05,-.4],offset:[.9,.75,2.4],fov:34}",
+  "subject": "sphere r=.34 on platform, castShadow off; ContactShadow r=.78 opacity=.42 inner=.1",
+  "note": "ROI luminance in sRGB 0-255. Positive/negative deltaLuminance = after minus before.",
+  "regions": {
+    "sphere": {
+      "roi": [
+        430,
+        640,
+        220,
+        180
+      ],
+      "before": {
+        "mean": [
+          200.49,
+          167.52,
+          91.64
+        ],
+        "luminance": 169.05,
+        "chroma": 108.85
+      },
+      "after": {
+        "mean": [
+          200.49,
+          167.52,
+          91.64
+        ],
+        "luminance": 169.05,
+        "chroma": 108.85
+      },
+      "deltaLuminance": 0
+    },
+    "haloLeft": {
+      "roi": [
+        220,
+        1360,
+        180,
+        90
+      ],
+      "before": {
+        "mean": [
+          112,
+          121,
+          69
+        ],
+        "luminance": 115.33,
+        "chroma": 52
+      },
+      "after": {
+        "mean": [
+          79.09,
+          88.67,
+          51.55
+        ],
+        "luminance": 83.95,
+        "chroma": 37.11
+      },
+      "deltaLuminance": -31.38
+    },
+    "haloRight": {
+      "roi": [
+        700,
+        1380,
+        180,
+        90
+      ],
+      "before": {
+        "mean": [
+          112,
+          121,
+          69
+        ],
+        "luminance": 115.33,
+        "chroma": 52
+      },
+      "after": {
+        "mean": [
+          82.43,
+          91.95,
+          53.33
+        ],
+        "luminance": 87.14,
+        "chroma": 38.62
+      },
+      "deltaLuminance": -28.19
+    },
+    "haloFront": {
+      "roi": [
+        430,
+        1400,
+        220,
+        70
+      ],
+      "before": {
+        "mean": [
+          112,
+          121,
+          69
+        ],
+        "luminance": 115.33,
+        "chroma": 52
+      },
+      "after": {
+        "mean": [
+          78.82,
+          88.4,
+          51.41
+        ],
+        "luminance": 83.7,
+        "chroma": 36.99
+      },
+      "deltaLuminance": -31.63
+    },
+    "sky": {
+      "roi": [
+        500,
+        80,
+        200,
+        120
+      ],
+      "before": {
+        "mean": [
+          147,
+          173,
+          110.31
+        ],
+        "luminance": 162.95,
+        "chroma": 62.69
+      },
+      "after": {
+        "mean": [
+          147,
+          173,
+          110.31
+        ],
+        "luminance": 162.95,
+        "chroma": 62.69
+      },
+      "deltaLuminance": 0
+    }
+  }
+}

@@ -10,9 +10,12 @@ Dùng `node tools/registry.mjs <tên-loài>` để tìm model và hành vi. [API
 | `kep` | Kẹp · vai bọ cạp hoàng đế | `kep-v3.1` | `Idle`, `Explore`, `Inspect`, `Walk`, `Retreat`, `Hide`, `Defensive`, `Feed` |
 | `archer` | Cung · Toxotes jaculatrix | `archer-1.0` | `glide`, `watch`, `brace`, `shoot`, `intercept`, `recover` |
 | `leafFly` | Ruồi Lá · Diptera morphotype | `leaf-fly-1.0` | `perch`, `alert`, `flutter`, `tumble`, `float` |
+| `boi` | Bói · Alcedo atthis | `boi-1.2` | `perch`, `bob`, `dive`, `hover`, `fly`, `beat`, `swallow` |
 
 Model Mơ và Cam được tạo ở runtime. Thân GLB của Lá và hai mức polygon có từ Kẹp nằm cùng mã rig trong `runtime/characters/`. Các GLB pose tĩnh ở `examples/*/out/` phục vụ xem mẫu. Kẹp dùng model Grab3D và vật liệu B. Chi tiết nguồn và quyền sử dụng có trong [CREDITS](../../films/bo-cap-hoang-de/remotion-poc/CREDITS).
 
 Hồ sơ lịch sử mô tả việc duyệt hướng mỹ thuật Mơ, Cam và Lá ở baseline 1.1 và vật liệu B của Kẹp V3. Xem [ghi nhận phạm vi](benchmark/v1.3/historical-art-records.json). Revision chuyển động hiện tại, phim mới và những tư thế phát sinh dùng bằng chứng riêng.
 
 Cung và Ruồi Lá là asset nguyên gốc v1.4. [Hồ sơ tạo hình](../../films/ca-cung-thu/DESIGN.md) · [Bảng character showcase](benchmark/v1.4/characters.jpg).
+
+Bói là asset nguyên gốc v1.5: sọ – mỏ – cổ dựng bằng SDF, thân/cánh/đuôi/chân bằng tham số, 40.812 tam giác. `boi-1.1` thêm `fly`, `beat`, `swallow` và tính liền mạch ở ranh giới hành vi (chân rời cành khi lao, bám lại khi đáp); `boi-1.2` thêm `gaze`, góc cộng của đầu cho tư thế mỏ chúc xuống và ngắm mồi. `dive` và `hover` không truyền `perch`, và mọi hành vi không truyền `gaze`, cho pose y hệt `boi-1.0`. Chưa dùng trong phim nào và chưa có Human Art Approval. [Bằng chứng đo](benchmark/v1.5/poc/12-rig/PROOF.md) · [Ví dụ](examples/v1.5/kingfisher.jsx). `tools/registry.mjs` tra thêm theo `aliases` trong `revisions.json`, nên `bói cá` và `kingfisher` cũng ra `boi`; các nhân vật cũ chưa có `aliases`.

@@ -1,0 +1,38 @@
+{
+  "Mangrove": {
+    "clump": 0.55,
+    "sizeSkew": 0.45,
+    "tufts": {
+      "shapes": ["strap", "strap", "blade"],
+      "palettes": [["#214e48", "#8cb48b"], ["#1c463c", "#a3bf7c"], ["#2b5b4f", "#7fa887"]],
+      "densities": [0.64, 0.82, 0.5],
+      "lean": 0.18
+    },
+    "leaves": 0.16,
+    "objects": 0.12
+  },
+  "Reef": {
+    "clump": 0.5,
+    "sizeSkew": 0.45,
+    "tufts": {
+      "shapes": ["strap", "blade", "strap"],
+      "palettes": [["#214e48", "#8cb48b"], ["#2c6358", "#a9c98f"], ["#1a4541", "#7aa98d"]],
+      "densities": [0.82, 0.7, 0.95],
+      "lean": 0.2
+    },
+    "leaves": 0.16,
+    "objects": 0.12
+  },
+  "Forest": {
+    "clump": 0.5,
+    "sizeSkew": 0.45,
+    "tufts": {
+      "shapes": ["blade", "broad", "blade", "strap"],
+      "palettes": [["#244c42", "#77aa77"], ["#183e32", "#7d9d50"], ["#2f5a44", "#8fb46c"]],
+      "densities": [0.9, 0.75, 1],
+      "lean": 0.2
+    },
+    "leaves": 0.16,
+    "objects": 0.12
+  }
+}

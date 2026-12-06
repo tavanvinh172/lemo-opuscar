@@ -1,0 +1,71 @@
+{
+  "lab": "benchmark/v1.5/lab/haze",
+  "baselineCommit": "7eb089654bde99c35829150b1f452f62e312c319",
+  "film": "films/ca-cung-thu-1.0 (scene and camera reused; Props replaced by the lab's own leaf, which reproduces the film's leaf byte-for-byte)",
+  "browser": "Microsoft Edge 158.0.4370.61 (Chromium)",
+  "renderer": "ANGLE Metal (--gl=angle)",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "stillFrames": [150, 300, 780, 1000],
+  "haze": {
+    "source": "benchmark/v1.5/lab/haze/bands.json",
+    "bands": [
+      {"start": 8.5, "range": 5, "strength": 0.22, "color": "#cfe6dc"},
+      {"start": 13.5, "range": 6, "strength": 0.42, "color": "#a9cbbb"}
+    ],
+    "note": "Band starts come from the depth stills: the environment spans 4-25 m and the actors sit at 8.8-13 m, so both bands overlap the actor depth on purpose. The separation is by material family, not by depth."
+  },
+  "depthProbe": {"far": 24, "encoding": "rgb = 0.98 * clamp(viewDepth / far, 0, 1); white background = sky"},
+  "compositions": {
+    "CaCungHazeBefore": "film scene with the lab leaf, no haze",
+    "CaCungHazeAfter": "the same with options.haze",
+    "CaCungHazeDepth": "environment only, every opaque mesh replaced by the depth probe (transparent meshes hidden)",
+    "CaCungHazeAll": "environment + actors + props, same depth probe",
+    "CaCungHazeActors": "actors white over black environment geometry (occlusion kept)",
+    "CaCungHazeProps": "the leaf prop white over black environment geometry",
+    "CaCungHazeTransparent": "transparent meshes white over black opaque geometry"
+  },
+  "commands": {
+    "still": "npx remotion still ./benchmark/v1.5/lab/haze/root.jsx <CompositionId> benchmark/v1.5/lab/haze/out/<name>-<frame>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\"",
+    "filmStill": "npx remotion still ../../films/ca-cung-thu/root.jsx CaCungThuClean benchmark/v1.5/lab/haze/out/<name>.png --frame=<frame> --gl=angle --browser-executable=\"<edge>\"",
+    "measure": "node benchmark/v1.5/poc/09-haze/analyze.mjs",
+    "timing": "npx remotion render ./benchmark/v1.5/lab/haze/root.jsx <CaCungHazeBefore|CaCungHazeAfter> <out> --sequence --image-format=jpeg --frames=150-173 --gl=angle --browser-executable=\"<edge>\""
+  },
+  "sha256": {
+    "before-150.png": "e997bf440e219ecba2137ad3459faa8d3e1e66984e7f5712d0f6d472a19ca2a9",
+    "before-300.png": "343f0a498bb8668d88f2cc3bd31a68b0c1c3bc2e3c04b8a858a4206e2874b6a6",
+    "before-780.png": "6f9c4b25045b0e3a6d14c8449ff28965cc03fc88c3a2d2a1d9534b9603a943ab",
+    "before-1000.png": "0344a15daa885259f96a0d0bc9af8d909cca5e4033f913c8ba8a691c84922335",
+    "after-150.png": "3846550e39ff59b8cedcdf1dac482d51f46bc3b70176717b3b8e587b5f02abe6",
+    "after-300.png": "4a5b1943c9fc22ca89db5ec5a7c3afa3d98351041e40ac01643ad586e58c9bcf",
+    "after-780.png": "413d08565b055364a7c7957a775f079bee472d9ae091a2870d5f3853a49f8bd6",
+    "after-1000.png": "0f962288060686d5e16463e94778da91e411c05395c4b6228179eabdcde5bd41",
+    "depth-150.png": "82c9dc638375602fc8d6b87fd5e4111285a0afddb28a4018eb1c51181cf991bf",
+    "depth-300.png": "f5ec221db721c00fa73fc15844c69008cf8053093a402f925a9be01cd9f34253",
+    "depth-780.png": "a8d183e4167e5bf0805891d3592405899b3fc0c324c899808dc0868888371e4a",
+    "depth-1000.png": "6725c93347ffd9c04baf94265f3aeb9449fa52a2b933c785d5ec63998269c943",
+    "actors-150.png": "d27d4bae4d987bbc85542f738313452b11cfec347252522c8082817fad3c20e9",
+    "actors-300.png": "07e56f1ca669618df47cc3e352ee9309591c18bea394f2f547f711a1562b89e6",
+    "actors-780.png": "a236a5d78d49399cabd048eab555bc5e1e976bf5af23e89c5d9d09dd5476a40a",
+    "actors-1000.png": "6378732ce4e8d3e73d2e69e1f15a70e47c22c72cb90b46fd5045dff2c2f8638f",
+    "props-150.png": "ae71c51b57a3f3ca2dccb7f441a62fca6efad81b0c014234867eef3880bfed97",
+    "props-300.png": "84915a5868535c278c3f778ed51aae57985a22352e940c77ebfa38fa58bf5bb7",
+    "props-780.png": "674738048b322e378d4b65c350ad9a8c54fc977deff71eebb55a5737ce417e53",
+    "props-1000.png": "3905445b9b7d52b042c8e0b6eee435dbed55fa726ef1ccf555f8c0509dda50b6",
+    "transparent-150.png": "04e74df193db3e84824fda2db619f65e35ca2b9096109769d9258b6d35d4bf41",
+    "transparent-300.png": "e2c76bd511a3e900b08dd4746466a74505d783701fc3090ae0e2e9da00254b11",
+    "transparent-780.png": "924dae0de99af968defd4467d107de1e3d6bd0a350307a525e0bcf744f7ebf25",
+    "transparent-1000.png": "e87c05b061e537d6716b13ad5e5d6da3291ec2e74a0e36281ef7f9cfb4475092",
+    "determinism-780.png": "413d08565b055364a7c7957a775f079bee472d9ae091a2870d5f3853a49f8bd6",
+    "film-1000.png": "0344a15daa885259f96a0d0bc9af8d909cca5e4033f913c8ba8a691c84922335",
+    "regression-828.png": "f8e65f77bf2656bec7fe4851fef3b0cdf2cfe165f58d0e63cd29b3b2dc38f709"
+  },
+  "determinism": "after-780.png rendered again in a separate process: identical sha256 (413d0856…).",
+  "regression": "Film frame 828 of CaCungThuClean re-rendered after the haze export matches the stored baseline still byte-for-byte (f8e65f77…). The lab's before-1000.png is the film's own frame 1000 (0344a15d…), and before-780.png matches the surface lab's before-780 (6f9c4b25…), so the lab scene is the film scene. Suite: 54/54 pass.",
+  "timing": {
+    "method": "24 frames (150-173) rendered as a JPEG sequence, alternating Before/After, four passes",
+    "beforeSeconds": [13.89, 8.42, 5.83, 4.74],
+    "afterSeconds": [12.51, 6.25, 4.72, 4.95],
+    "note": "The two variants are indistinguishable: the spread between passes is larger than the difference between variants, so the haze cost sits below the noise floor of this measurement."
+  }
+}

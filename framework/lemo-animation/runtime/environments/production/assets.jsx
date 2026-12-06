@@ -3,6 +3,7 @@ import {Color,DoubleSide,Matrix4,Object3D,Vector3} from 'three';
 import {useMatteSurface} from '../../art/surface.jsx';
 import {useGeometry} from '../assets/geometry.jsx';
 import {leafGeometry,reliefGeometry,stoneGeometry,woodGeometry} from './surfaces.mjs';
+import {leafTints} from './variety.mjs';
 import {seededRandom,windAt} from './layout.mjs';
 
 const leafColors=['#254d38','#8cab62'];
@@ -20,17 +21,17 @@ export function ReliefTerrain({bounds,heightAt,palette,seed=0,position}){
   return <mesh position={position} geometry={geometry} material={material} receiveShadow dispose={null}/>;
 }
 
-export function ErodedRock({position,rotation=noRotation,scale=1,seed=0,palette=stoneColors,form,detail=3}){
+export function ErodedRock({position,rotation=noRotation,scale=1,seed=0,palette=stoneColors,form,detail=3,color}){
   const geometry=useGeometry(()=>stoneGeometry({seed,palette,detail,profile:form}),[seed,palette,detail,form]);
-  const material=useMatteSurface({type:'stone'});
+  const material=useMatteSurface({type:'stone',color});
   return <mesh position={position} rotation={rotation} scale={scale} geometry={geometry} material={material}
     castShadow receiveShadow dispose={null}/>;
 }
 
 export function OrganicWood({points=rootPoints,radii=rootRadii,palette=barkColors,seed=0,time=0,wind=0,
-  position,rotation=noRotation,scale=1,finish='bark',roughness=1}){
+  position,rotation=noRotation,scale=1,finish='bark',roughness=1,color}){
   const geometry=useGeometry(()=>woodGeometry({points,radii,palette,seed,roughness}),[points,radii,palette,seed,roughness]);
-  const material=useMatteSurface({type:finish});
+  const material=useMatteSurface({type:finish,color});
   return <mesh geometry={geometry} material={material} position={position} scale={scale}
     rotation={[rotation[0],rotation[1],rotation[2]+.024*windAt(time,seed,wind)]}
     castShadow receiveShadow dispose={null}/>;
@@ -44,11 +45,12 @@ export function CanopyLeaf({position,rotation=noRotation,scale=1,shape='blade',p
 }
 
 export function Foliage({position,rotation=noRotation,scale=1,shape='blade',palette=leafColors,seed=0,time=0,
-  wind=1,density=1,spread=1,variant='rosette',castShadow=false}){
+  wind=1,density=1,spread=1,variant='rosette',castShadow=false,vary=0}){
   const count=Math.max(0,Math.min(56,Math.round((variant==='canopy'?22:11)*density)));
   const geometry=useGeometry(()=>leafGeometry({shape,palette,seed}),[shape,palette,seed]);
   const material=useMatteSurface({type:'leaf',doubleSided:true});
   const mesh=useRef();
+  const tints=useMemo(()=>vary>0?leafTints(count,seed,vary):null,[count,seed,vary]);
   const leaves=useMemo(()=>{
     const random=seededRandom(seed);
     return Array.from({length:count},(_,i)=>{
@@ -61,6 +63,7 @@ export function Foliage({position,rotation=noRotation,scale=1,shape='blade',pale
   useLayoutEffect(()=>{
     if(!mesh.current)return;
     const matrix=new Object3D();
+    const tint=new Color();
     leaves.forEach(({base,angles,length},i)=>{
       matrix.position.set(...base);
       matrix.rotation.set(angles[0]+.125*windAt(time,seed+i*.42,wind),angles[1],
@@ -68,9 +71,11 @@ export function Foliage({position,rotation=noRotation,scale=1,shape='blade',pale
       matrix.scale.set(length,length,length);
       matrix.updateMatrix();
       mesh.current.setMatrixAt(i,matrix.matrix);
+      if(tints)mesh.current.setColorAt(i,tint.setRGB(...tints[i]));
     });
     mesh.current.instanceMatrix.needsUpdate=true;
-  },[leaves,time,seed,wind]);
+    if(mesh.current.instanceColor)mesh.current.instanceColor.needsUpdate=true;
+  },[leaves,time,seed,wind,tints]);
   if(!count)return null;
   return <group position={position} rotation={rotation} scale={scale}>
     <instancedMesh key={count} ref={mesh} args={[geometry,material,count]} castShadow={castShadow}
@@ -79,7 +84,7 @@ export function Foliage({position,rotation=noRotation,scale=1,shape='blade',pale
 }
 
 export function SoftCoral({position,rotation=noRotation,scale=1,seed=0,palette=['#734668','#e8a797'],
-  density=1,time=0,shape='fan'}){
+  density=1,time=0,shape='fan',color}){
   const branches=useMemo(()=>{
     const random=seededRandom(seed);
     return Array.from({length:Math.min(18,Math.max(1,Math.round(10*density)))},(_,i)=>{
@@ -90,15 +95,15 @@ export function SoftCoral({position,rotation=noRotation,scale=1,seed=0,palette=[
   },[seed,shape,density]);
   return <group position={position} rotation={rotation} scale={scale}>
     {branches.map(({points,x,y,z},i)=><group key={i} rotation={[.08*windAt(time,seed+i),0,.085*windAt(time,seed+i*.5)]}>
-      <OrganicWood points={points} radii={coralRadii} palette={palette} seed={seed+i}/>
-      {i%2===0&&<CoralTwig tip={[x,y,z]} palette={palette} side={i%4===0?-1:1}/>}
+      <OrganicWood points={points} radii={coralRadii} palette={palette} seed={seed+i} color={color}/>
+      {i%2===0&&<CoralTwig tip={[x,y,z]} palette={palette} side={i%4===0?-1:1} color={color}/>}
     </group>)}
   </group>;
 }
 
-function CoralTwig({tip:[x,y,z],palette,side}){
+function CoralTwig({tip:[x,y,z],palette,side,color}){
   const points=useMemo(()=>[[x*.76,y*.70,z*.8],[x+.13*side,y*.82,z+.04],[x+.17*side,y*.91,z+.04]],[x,y,z,side]);
-  return <OrganicWood points={points} radii={twigRadii} palette={palette}/>;
+  return <OrganicWood points={points} radii={twigRadii} palette={palette} color={color}/>;
 }
 
 export function DriftParticles({bounds=[9,3,6],center=[0,0,-1],seed=0,density=1,tint='#cde3bb',time=0}){

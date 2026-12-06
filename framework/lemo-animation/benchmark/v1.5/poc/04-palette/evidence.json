@@ -1,0 +1,293 @@
+{
+  "generated": "2026-12-06T10:01:32.812Z",
+  "baseline": "7eb0896",
+  "note": "ROI luminance in sRGB 0-255; salience = fish luminance minus adjacent water luminance.",
+  "frames": [
+    {
+      "frame": 300,
+      "sky": {
+        "roi": [
+          680,
+          730,
+          100,
+          80
+        ],
+        "before": {
+          "mean": [
+            127.22,
+            162.89,
+            140.37
+          ],
+          "luminance": 153.68,
+          "chroma": 35.67
+        },
+        "after": {
+          "mean": [
+            125.96,
+            160.87,
+            138.29
+          ],
+          "luminance": 151.82,
+          "chroma": 34.92
+        },
+        "deltaLuminance": -1.86
+      },
+      "canopy": {
+        "roi": [
+          700,
+          100,
+          100,
+          80
+        ],
+        "before": {
+          "mean": [
+            83.87,
+            111.24,
+            71.51
+          ],
+          "luminance": 102.56,
+          "chroma": 39.73
+        },
+        "after": {
+          "mean": [
+            86,
+            111.66,
+            69.06
+          ],
+          "luminance": 103.13,
+          "chroma": 42.6
+        },
+        "deltaLuminance": 0.57
+      },
+      "sand": {
+        "roi": [
+          700,
+          1300,
+          200,
+          120
+        ],
+        "before": {
+          "mean": [
+            119.91,
+            130.91,
+            86.24
+          ],
+          "luminance": 125.35,
+          "chroma": 44.67
+        },
+        "after": {
+          "mean": [
+            113.13,
+            122.8,
+            76.03
+          ],
+          "luminance": 117.37,
+          "chroma": 46.76
+        },
+        "deltaLuminance": -7.98
+      },
+      "fish": {
+        "roi": [
+          300,
+          960,
+          200,
+          70
+        ],
+        "before": {
+          "mean": [
+            142.77,
+            162.03,
+            129.04
+          ],
+          "luminance": 155.55,
+          "chroma": 32.98
+        },
+        "after": {
+          "mean": [
+            142.77,
+            162.03,
+            129.04
+          ],
+          "luminance": 155.55,
+          "chroma": 32.98
+        },
+        "deltaLuminance": 0
+      },
+      "surround": {
+        "roi": [
+          900,
+          950,
+          120,
+          80
+        ],
+        "before": {
+          "mean": [
+            115.15,
+            137.66,
+            104.36
+          ],
+          "luminance": 130.47,
+          "chroma": 33.29
+        },
+        "after": {
+          "mean": [
+            110.8,
+            131.92,
+            97.54
+          ],
+          "luminance": 124.95,
+          "chroma": 34.38
+        },
+        "deltaLuminance": -5.52
+      },
+      "salience": {
+        "before": 25.08,
+        "after": 30.6,
+        "delta": 5.52
+      }
+    },
+    {
+      "frame": 1000,
+      "sky": {
+        "roi": [
+          380,
+          20,
+          160,
+          80
+        ],
+        "before": {
+          "mean": [
+            141,
+            179,
+            159
+          ],
+          "luminance": 169.48,
+          "chroma": 38
+        },
+        "after": {
+          "mean": [
+            198,
+            211,
+            172
+          ],
+          "luminance": 205.42,
+          "chroma": 39
+        },
+        "deltaLuminance": 35.94
+      },
+      "canopy": {
+        "roi": [
+          650,
+          220,
+          120,
+          100
+        ],
+        "before": {
+          "mean": [
+            110.29,
+            141.39,
+            105.97
+          ],
+          "luminance": 132.22,
+          "chroma": 35.42
+        },
+        "after": {
+          "mean": [
+            128.62,
+            151.5,
+            108.32
+          ],
+          "luminance": 143.52,
+          "chroma": 43.18
+        },
+        "deltaLuminance": 11.3
+      },
+      "sand": {
+        "roi": [
+          450,
+          1500,
+          250,
+          150
+        ],
+        "before": {
+          "mean": [
+            124.51,
+            139.07,
+            97.77
+          ],
+          "luminance": 132.99,
+          "chroma": 41.31
+        },
+        "after": {
+          "mean": [
+            118.77,
+            132.93,
+            89.31
+          ],
+          "luminance": 126.77,
+          "chroma": 43.62
+        },
+        "deltaLuminance": -6.22
+      },
+      "fish": {
+        "roi": [
+          870,
+          1100,
+          150,
+          150
+        ],
+        "before": {
+          "mean": [
+            140.93,
+            159.29,
+            125.51
+          ],
+          "luminance": 152.95,
+          "chroma": 33.78
+        },
+        "after": {
+          "mean": [
+            139.86,
+            157.69,
+            123.68
+          ],
+          "luminance": 151.45,
+          "chroma": 34.01
+        },
+        "deltaLuminance": -1.5
+      },
+      "surround": {
+        "roi": [
+          620,
+          1120,
+          120,
+          120
+        ],
+        "before": {
+          "mean": [
+            119.57,
+            142.34,
+            109.29
+          ],
+          "luminance": 135.12,
+          "chroma": 33.05
+        },
+        "after": {
+          "mean": [
+            115.66,
+            137.46,
+            103.01
+          ],
+          "luminance": 130.34,
+          "chroma": 34.45
+        },
+        "deltaLuminance": -4.78
+      },
+      "salience": {
+        "before": 17.83,
+        "after": 21.11,
+        "delta": 3.28
+      }
+    }
+  ]
+}

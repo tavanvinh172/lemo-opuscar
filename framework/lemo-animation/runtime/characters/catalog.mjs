@@ -3,6 +3,9 @@ import {fishBehaviors} from './clownfish/behaviors.mjs';
 import {perchBehaviors} from './panther-chameleon/behaviors.mjs';
 import {behaviors as kepModes,sampleBehavior as sampleKep} from './kep/behaviors.mjs';
 import {archerBehaviors} from './archerfish/behaviors.mjs';
+import {archerLandmarks} from './archerfish/landmarks.mjs';
+import {kingfisherBehaviors} from './kingfisher/behaviors.mjs';
+import {kingfisherLandmarks} from './kingfisher/landmarks.mjs';
 import {flyBehaviors} from './leaf-fly/behaviors.mjs';
 import revisions from './revisions.json' with {type:'json'};
 
@@ -14,10 +17,11 @@ const kepBehaviors=Object.fromEntries(Object.keys(kepModes).map(mode=>[mode,({fr
   return {...state,detail};
 }]));
 
-const implementations={mo:snakeBehaviors,cam:fishBehaviors,la:perchBehaviors,kep:kepBehaviors,archer:archerBehaviors,leafFly:flyBehaviors};
+const implementations={mo:snakeBehaviors,cam:fishBehaviors,la:perchBehaviors,kep:kepBehaviors,archer:archerBehaviors,leafFly:flyBehaviors,boi:kingfisherBehaviors};
+const landmarkSolvers={archer:archerLandmarks,boi:kingfisherLandmarks};
 export const characterCatalog=Object.freeze(Object.fromEntries(Object.entries(revisions).map(([id,metadata])=>[id,
   Object.freeze({...metadata,id,assets:Object.freeze({runtime:Object.freeze({format:'r3f',animated:true,component:id})}),
-    behaviors:Object.freeze(implementations[id])})])));
+    landmarks:landmarkSolvers[id],behaviors:Object.freeze(implementations[id])})])));
 
 export function getCharacter(id){
   if(!Object.hasOwn(characterCatalog,id))throw new Error('Unknown character: '+id);
@@ -34,5 +38,8 @@ export function sampleCharacter(id,{behavior,frame=0,fps=24,progress,params={},d
     throw new Error('Invalid character sampling time or speed');
   }
   const resolved=progress??(id==='cam'&&duration===undefined?undefined:Math.min(1,frame/(duration??fps*2)));
-  return {id,behavior,pose:profile.behaviors[behavior]({frame,fps,progress:resolved,params:{duration,...params}})};
+  const pose=profile.behaviors[behavior]({frame,fps,progress:resolved,params:{duration,...params}});
+  const sample={id,behavior,pose};
+  if(profile.landmarks)sample.landmarks=profile.landmarks(pose);
+  return sample;
 }

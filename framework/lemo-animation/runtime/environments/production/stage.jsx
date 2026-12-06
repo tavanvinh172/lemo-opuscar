@@ -5,6 +5,9 @@ import {Branch} from '../assets/branch.jsx';
 import {Shelter} from '../assets/shelter.jsx';
 import {ReliefTerrain,ErodedRock,OrganicWood,Foliage,SoftCoral,DriftParticles,TideSurface,FlowAnemone} from './assets.jsx';
 import {habitatScatter} from './layout.mjs';
+import {objectTint,scatterVariety} from './variety.mjs';
+import {DepthHaze} from './haze.jsx';
+import {ContactShadow} from '../contact.jsx';
 
 const palettes={
   reef:['#6b8270','#b3ae85','#b8ceb0'],
@@ -16,6 +19,7 @@ const palettes={
 const garden=['#244c42','#77aa77'], kelp=['#214e48','#8cb48b'], canopy=['#183e32','#7d9d50'];
 const nearWood=['#3d3531','#916e50'], distantWood=['#456355','#98a47c'];
 const reefColors=['#426b68','#a7b495'], tankStone=['#574f45','#9a8b6c'];
+const mangroveDefaults={canopy,kelp,nearWood,distantWood,contactColor:'#173b37'};
 const seaColors=[['#70526c','#ecb1a6'],['#8a584b','#e8a46f'],['#366e6b','#a4c7a0']];
 const defaultPerch=createBranch({points:[[-4,-.61,.2],[-2,-.44,0],[0,-.41,0],[2,-.29,-.18],[4,-.18,-.4]],radius:.17});
 const foreBranch=[[-2.5,0,0],[-1.5,.14,.16],[-.45,.47,.23],[.30,.81,.32]];
@@ -48,10 +52,13 @@ const mangroveRadii=[.16,.12,.068,.022];
 
 function planted(environment,options,set){
   const {heightAt,focus}=environment;
-  const {seed=16,density=1}=options;
-  return habitatScatter({seed,density,quantity:set.quantity,bounds:set.bounds,heightAt,
-    focus:[focus[0],focus[2]],clearance:set.clearance??1.12});
+  const {seed=16,density=1,variety}=options;
+  const placements=habitatScatter({seed,density,quantity:set.quantity,bounds:set.bounds,heightAt,
+    focus:[focus[0],focus[2]],clearance:set.clearance??1.12,clump:variety?.clump??0,sizeSkew:variety?.sizeSkew??0});
+  return variety?.tufts?scatterVariety(placements,{seed,...variety.tufts}):placements;
 }
+const tintOf=(options,seed)=>options.variety?.objects?objectTint(seed,options.variety.objects):undefined;
+const leafVary=options=>options.variety?.leaves??0;
 const forestPatches={quantity:24,bounds:[-5.7,5.7,-7.5,-.76]};
 const reefPatches={quantity:21,bounds:[-6.1,6.1,-7.42,-.9]};
 const tankPatches={quantity:12,bounds:[-2.8,2.8,-1.78,1.31],clearance:1.05};
@@ -61,20 +68,21 @@ function ReefGarden({environment,options,time,reactivity}){
   const tufts=useMemo(()=>planted(environment,options,reefPatches),[environment,options]);
   return <>
     {reefBoulders.map(([x,z,w,h,d],i)=><ErodedRock key={i} position={[x,environment.heightAt(x,z)+h*.38,z]}
-      scale={[w,h,d]} rotation={[0,i*.39,.14]} seed={i+6} palette={reefColors}/>)}
-    {tufts.map((item,i)=><Foliage key={i} {...item} shape="strap" scale={item.scale*.92}
-      palette={kelp} density={.82} time={time} wind={1.21}/>)}
+      scale={[w,h,d]} rotation={[0,i*.39,.14]} seed={i+6} palette={reefColors} color={tintOf(options,i+6)}/>)}
+    {tufts.map((item,i)=><Foliage key={i} {...item} shape={item.shape??'strap'} scale={item.scale*.92}
+      palette={item.palette??kelp} density={item.density??.82} time={time} wind={1.21} vary={leafVary(options)}/>)}
     {reefCorals.map(([x,z,scale],i)=><SoftCoral key={i} seed={i+16} position={[x,environment.heightAt(x,z),z]}
       scale={scale} palette={seaColors[i%3]} density={i>3?.50:.74} rotation={[0,i*.43,.15]}
-      time={time} shape={i%2?'fan':'cluster'}/>)}
-    <ErodedRock position={environment.anchors.reefStone} scale={[.85,.44,.77]} palette={reefColors} seed={71}/>
+      time={time} shape={i%2?'fan':'cluster'} color={tintOf(options,i+16)}/>)}
+    <ErodedRock position={environment.anchors.reefStone} scale={[.85,.44,.77]} palette={reefColors} seed={71}
+      color={tintOf(options,71)}/>
     <FlowAnemone position={environment.anchors.shelter} time={time} reactivity={reactivity} scale={1.04}/>
     <DriftParticles bounds={[11,3.4,8]} center={[0,.40,-2]} time={time} seed={options.seed??8}/>
     <TideSurface position={environment.anchors.water} time={time} opacity={.32}/>
   </>;
 }
 
-function Tree({x,z,w,lean,seed,heightAt}){
+function Tree({x,z,w,lean,seed,heightAt,color}){
   const y=heightAt(x,z);
   const points=useMemo(()=>[[0,0,0],[.18,.85,.12],[lean*.46,2.4,-.12],[lean,5.6,-.42]],[lean]);
   const roots=useMemo(()=>Array.from({length:3},(_,i)=>{
@@ -84,26 +92,32 @@ function Tree({x,z,w,lean,seed,heightAt}){
   const trunkRadii=useMemo(()=>[w*1.5,w,w*.72,w*.48],[w]);
   const footRadii=useMemo(()=>[w*.67,w*.48,.012],[w]);
   return <group position={[x,y,z]}>
-    <OrganicWood points={points} radii={trunkRadii} palette={z<-4?distantWood:nearWood} seed={seed}/>
-    {roots.map((points,index)=><OrganicWood key={index} points={points} radii={footRadii} seed={seed+index}/>)}
+    <OrganicWood points={points} radii={trunkRadii} palette={z<-4?distantWood:nearWood} seed={seed} color={color}/>
+    {roots.map((points,index)=><OrganicWood key={index} points={points} radii={footRadii} seed={seed+index}
+      color={color}/>)}
   </group>;
 }
 
 function Ravine({environment,options,time}){
   const tufts=useMemo(()=>planted(environment,options,forestPatches),[environment,options]);
   return <>
-    {trunks.map((tree,i)=><Tree key={tree.x} {...tree} seed={i} heightAt={environment.heightAt}/>)}
-    {tufts.map((item,i)=><Foliage key={i} {...item} shape={i%3?'blade':'broad'} palette={i%4?garden:canopy}
-      time={time} wind={.83} density={.9}/>)}
+    {trunks.map((tree,i)=><Tree key={tree.x} {...tree} seed={i} heightAt={environment.heightAt}
+      color={tintOf(options,i)}/>)}
+    {tufts.map((item,i)=><Foliage key={i} {...item} shape={item.shape??(i%3?'blade':'broad')}
+      palette={item.palette??(i%4?garden:canopy)} density={item.density??.9}
+      time={time} wind={.83} vary={leafVary(options)}/>)}
     {crowns.map((point,i)=><Foliage key={i} position={point} shape="broad" scale={[1.3,1.43,1.24]}
-      variant="canopy" spread={1.32} palette={canopy} time={time} wind={.72} seed={18+i} castShadow={i<3}/>)}
+      variant="canopy" spread={1.32} palette={canopy} time={time} wind={.72} seed={18+i} castShadow={i<3}
+      vary={leafVary(options)}/>)}
     <Branch surface={options.branch??defaultPerch} color="#a58057"/>
     <OrganicWood points={foreBranch} radii={foreRadii} position={[-1.78,-.46,-.89]} rotation={[.1,0,.23]}
-      time={time} wind={.48}/>
-    <Foliage position={[-2.47,.37,1.07]} scale={1.38} shape="broad" time={time} wind={.54} seed={45}/>
-    <Foliage position={[2.65,-.23,.86]} scale={1.37} shape="broad" time={time} wind={.60} seed={52}/>
-    <ErodedRock position={[-1.5,-1.14,-1.43]} scale={[1.15,.55,.62]} seed={19}/>
-    <ErodedRock position={[2.2,-1.14,-.67]} scale={[.78,.36,.52]} seed={21}/>
+      time={time} wind={.48} color={tintOf(options,7)}/>
+    <Foliage position={[-2.47,.37,1.07]} scale={1.38} shape="broad" time={time} wind={.54} seed={45}
+      vary={leafVary(options)}/>
+    <Foliage position={[2.65,-.23,.86]} scale={1.37} shape="broad" time={time} wind={.60} seed={52}
+      vary={leafVary(options)}/>
+    <ErodedRock position={[-1.5,-1.14,-1.43]} scale={[1.15,.55,.62]} seed={19} color={tintOf(options,19)}/>
+    <ErodedRock position={[2.2,-1.14,-.67]} scale={[.78,.36,.52]} seed={21} color={tintOf(options,21)}/>
   </>;
 }
 
@@ -150,15 +164,27 @@ function Room({environment,options,time,tank}){
 
 function Mangrove({environment,options,time}){
   const tufts=useMemo(()=>planted(environment,options,rootPatches),[environment,options]);
+  const palette={...mangroveDefaults,...options.palette};
   return <>
-    {roots.map((points,i)=><OrganicWood key={i} points={points} radii={rootRadii} palette={i>3?distantWood:nearWood} seed={41+i}/>)}
-    <OrganicWood points={mangroveTwig} radii={mangroveRadii} palette={nearWood} seed={32}/>
+    {roots.map((points,i)=><OrganicWood key={i} points={points} radii={rootRadii} palette={i>3?palette.distantWood:palette.nearWood}
+      seed={41+i} color={tintOf(options,41+i)}/>)}
+    <OrganicWood points={mangroveTwig} radii={mangroveRadii} palette={palette.nearWood} seed={32}
+      color={tintOf(options,32)}/>
     {crowns.map((p,i)=><Foliage key={i} position={[p[0],p[1]+.17,p[2]-.27]} scale={1.30} variant="canopy"
-      shape="broad" spread={1.1} seed={74+i} palette={canopy} time={time} wind={.64}/>)}
-    {tufts.map((item,i)=><Foliage key={i} {...item} shape="strap" palette={kelp} time={time}
-      wind={.67} density={.64}/>)}
-    <ErodedRock position={[-2.64,-1.74,-.52]} scale={[.91,.52,.72]} palette={reefColors} seed={61}/>
-    <ErodedRock position={[2.11,-1.94,-.27]} scale={[1.35,.73,.82]} palette={reefColors} seed={24}/>
+      shape="broad" spread={1.1} seed={74+i} palette={palette.canopy} time={time} wind={.64}
+      vary={leafVary(options)}/>)}
+    {tufts.map((item,i)=><Foliage key={i} {...item} shape={item.shape??'strap'} palette={item.palette??palette.kelp}
+      time={time} wind={.67} density={item.density??.64} vary={leafVary(options)}/>)}
+    <ErodedRock position={[-2.64,-1.74,-.52]} scale={[.91,.52,.72]} palette={reefColors} seed={61}
+      color={tintOf(options,61)}/>
+    <ErodedRock position={[2.11,-1.94,-.27]} scale={[1.35,.73,.82]} palette={reefColors} seed={24}
+      color={tintOf(options,24)}/>
+    {options.contactShadows&&<>
+      <ContactShadow position={[-2.64,0,-.52]} radius={.66} opacity={.32} color={palette.contactColor} heightAt={environment.heightAt}/>
+      <ContactShadow position={[2.11,0,-.27]} radius={.94} opacity={.34} color={palette.contactColor} heightAt={environment.heightAt}/>
+      {roots.map((points,i)=>{const foot=points[points.length-1];return <ContactShadow key={'foot'+i}
+        position={[foot[0],0,foot[2]]} radius={.22} opacity={.24} color={palette.contactColor} heightAt={environment.heightAt}/>;})}
+    </>}
     <DriftParticles bounds={[11,1.90,8]} center={[0,-1.15,-1.6]} time={time} seed={options.seed??22} density={.78}/>
     <TideSurface position={environment.anchors.water} size={[18,16]} time={time} opacity={options.waterOpacity??.36}/>
   </>;
@@ -170,7 +196,9 @@ export function ProductionEnvironment({environment,options,time,reactivity}){
   const Set=productionSets[theme];
   return <>
     <fogExp2 attach="fog" args={[background,fog]}/>
-    {theme!=='tank'&&<ReliefTerrain bounds={floorBounds} heightAt={heightAt} palette={palettes[theme]} seed={options.seed??0}/>}
-    <Set environment={environment} options={options} time={time} reactivity={reactivity} tank={theme==='tank'}/>
+    <DepthHaze haze={options.haze}>
+      {theme!=='tank'&&<ReliefTerrain bounds={floorBounds} heightAt={heightAt} palette={options.palette?.terrain??palettes[theme]} seed={options.seed??0}/>}
+      <Set environment={environment} options={options} time={time} reactivity={reactivity} tank={theme==='tank'}/>
+    </DepthHaze>
   </>;
 }
