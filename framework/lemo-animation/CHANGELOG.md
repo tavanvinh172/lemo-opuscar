@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.1 · 2026-12-07
+
+- Thêm ứng viên `boi-art` với ba mẫu studio, cánh phủ nhiều hàng lông, đầu/cổ SDF và chân cập nhật buffer.
+- Đóng BOI-06/07 trên revision thử trong ngưỡng v1.5.
+- Thêm `mangrove-dappled`, các cụm tán normal cong và lớp nước, bọt, dải sáng theo frame.
+- Thêm checkpoint độc lập có phạm vi duyệt và bằng chứng khóa nguồn. Cập nhật thư viện tham chiếu và Agent Skills.
+- Xuất bảng chim, A/B môi trường và motion preview 10 giây. Director’s Cut đang chờ duyệt mỹ thuật.
+
 ## 1.4.0 · 2026-12-06
 
 - Thêm các set rạn, rừng, bể, phòng và rừng ngập mặn với asset hữu cơ có seed, điểm tương tác và tám preset sáng.

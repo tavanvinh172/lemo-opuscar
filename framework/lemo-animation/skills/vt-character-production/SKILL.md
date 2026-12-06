@@ -16,3 +16,5 @@ Chạy Quality Gates và xuất MP4, production lock, báo cáo và log sản xu
 Dùng [Visual Reference Library](../../benchmark/v1.4/README.md) để chọn một mẫu đạt và một lỗi cần tránh. Chọn preset ánh sáng, phân lớp tiền/trung/hậu cảnh, đo silhouette nhân vật chính và vai phụ. Xem animatic, pose giới hạn và đoạn tương tác tắt chữ/tiếng trước bản xuất. Ghi lỗi, cách sửa và tiêu chí nghiệm thu theo [Visual QA](../../benchmark/v1.4/DEFECTS.md).
 
 Sau phim, phân loại film-specific, reusable và framework-level. Chỉ đưa kết quả dùng lại vào đúng registry, art, behavior, environment hoặc QA. Bổ sung API, test và changelog.
+
+Với bản sửa mỹ thuật, thử các phương án ở cùng camera, ánh sáng và pose. Xem thêm clip sạch 1× trước khi quyết định chất lượng chuyển động. Khi người dùng yêu cầu checkpoint, chỉ dựng ảnh và clip thử, gắn bằng chứng khóa nguồn với từng phạm vi nhân vật, môi trường và chuyển động. Chỉ tiếp tục phim sau khi có quyết định thực tế trên đủ phạm vi. [Art checkpoint](../../QUALITY-ASSURANCE.md#art-checkpoint-độc-lập).

@@ -8,11 +8,12 @@ export const terrainProfiles=Object.freeze({
   indoor:()=>-.87,
 });
 
-const make=(label,theme,background,fog,lighting,focus,floorBounds,anchors)=>Object.freeze({
+const make=(label,theme,background,fog,lighting,focus,floorBounds,anchors,artDirection)=>Object.freeze({
   label,theme,background,fog,lighting,focus:Object.freeze(focus),
   heightAt:terrainProfiles[theme],floorBounds:Object.freeze(floorBounds),
   anchors:Object.freeze(Object.fromEntries(Object.entries(anchors).map(([k,v])=>[k,Object.freeze(v)]))),
   production:true,
+  ...(artDirection?{artDirection}:{}),
 });
 export const productionEnvironments=Object.freeze({
   'reef-garden':make('Vườn rạn nông','reef','#4a9a9d',.075,'underwater',[-.55,-.12,0],[24,20],
@@ -23,6 +24,8 @@ export const productionEnvironments=Object.freeze({
     {shelter:[.92,-.68,-.44],dish:[-1.51,-.68,.20],surface:[0,-.78,0]}),
   'mangrove-tide':make('Bìa rừng ngập mặn','mangrove','#9bbbae',.062,'golden-hour',[.18,.18,0],[25,23],
     {water:[0,0,0],perch:[.92,1.49,0],root:[2.5,-.54,-1.7]}),
+  'mangrove-dappled':make('Rừng ngập mặn · vệt nắng','mangrove','#9cbaac',.057,'golden-hour',[.18,.75,0],[25,23],
+    {water:[0,0,0],perch:[-.92,1.43,0],root:[2.5,-.54,-1.7]},'dappled'),
   'indoor-studio':make('Phòng sáng cửa sổ','indoor','#c3c8ae',.028,'indoor',[0,-.33,0],[9,8],
     {cabinet:[0,-1,0],window:[1.2,1.75,-4.2]}),
 });

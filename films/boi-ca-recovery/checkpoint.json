@@ -1,0 +1,11 @@
+{
+  "title": "Bói cá · checkpoint mỹ thuật",
+  "revision": "boi-ca-art-checkpoint-0.1",
+  "cast": [{"id":"boi-art"},{"id":"boi"},{"id":"archer"}],
+  "environment": "mangrove-dappled",
+  "environmentAssets": ["branch","canopyCluster","fresnelWaterline","contactFoam","underwaterShaft"],
+  "profile": "shorts",
+  "narration": false,
+  "files": {"entry":"preview.jsx"},
+  "sourceFiles": ["studio.jsx","motion.mjs","TREATMENT.md"]
+}

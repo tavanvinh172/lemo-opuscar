@@ -1,0 +1,156 @@
+{
+  "geometryThreshold": 1e-10,
+  "degenerateLegacy": 36,
+  "degenerateArt": 0,
+  "invalidArt": 0,
+  "featherCases": 90,
+  "minFeatherArea": 0.000005520353387568841,
+  "reach": {
+    "limit": 0.28500000000000003,
+    "frames": 1728,
+    "planted": 1119,
+    "legacyBeyond": 57,
+    "artBeyond": 0,
+    "maxLegacyGap": 0.2865772677633771,
+    "maxArtGap": 0.2849999999000004,
+    "anchorDrift": 0
+  },
+  "preview": {
+    "catchGap": 0,
+    "touchdownGrip": 1,
+    "plantedPreviewPoses": 122,
+    "previewBeyond": 0,
+    "waterEvents": [
+      {
+        "time": 2.4634047137584996,
+        "center": [
+          0.5234715465441838,
+          0,
+          0.1994251717791652
+        ]
+      },
+      {
+        "time": 2.970474629193486,
+        "center": [
+          1.678085287555998,
+          0,
+          1.117722974629773
+        ]
+      }
+    ],
+    "transitions": {
+      "step": 0.00001,
+      "unit": "scene units/second",
+      "checks": [
+        {
+          "time": 1.985,
+          "velocityGap": 0.00021248806022368906
+        },
+        {
+          "time": 2.19,
+          "velocityGap": 0.00005318127209943368
+        },
+        {
+          "time": 2.26,
+          "velocityGap": 0.0004466894816219009
+        },
+        {
+          "time": 2.46,
+          "velocityGap": 0.0005485361429206064
+        },
+        {
+          "time": 2.75,
+          "velocityGap": 0.00026238255931994623
+        },
+        {
+          "time": 3.06,
+          "velocityGap": 0.0002443289432497145
+        },
+        {
+          "time": 6.6,
+          "velocityGap": 0.000059865498159166563
+        },
+        {
+          "time": 6.88,
+          "velocityGap": 0.00007949859401451625
+        },
+        {
+          "time": 7.04,
+          "velocityGap": 0.00007842209104325093
+        },
+        {
+          "time": 8.5,
+          "velocityGap": 0
+        },
+        {
+          "time": 8.86,
+          "velocityGap": 0
+        }
+      ]
+    },
+    "seekFrames": [
+      207,
+      66,
+      164,
+      23,
+      66,
+      207
+    ]
+  },
+  "performance": {
+    "node": "v26.13.1",
+    "arch": "arm64",
+    "headBuildMs": 120.66712499999994,
+    "legacyFootGeometriesPerUpdate": 10,
+    "recoveryFootGeometriesPerUpdate": 0,
+    "legacyWingTriangles": 396,
+    "artWingTriangles": 8496,
+    "samples": 144,
+    "profile": [
+      {
+        "name": "legacy feet: allocate, generate and dispose",
+        "medianMsPerPose": 0.21253211805555555,
+        "runs": [
+          0.20904253472222223,
+          0.21045688194444445,
+          0.21253211805555555,
+          0.21661313194444454,
+          0.33661256250000016
+        ]
+      },
+      {
+        "name": "recovery feet: update fixed buffers",
+        "medianMsPerPose": 0.12155265972222216,
+        "runs": [
+          0.12123668749999991,
+          0.1215306736111109,
+          0.12155265972222216,
+          0.12196701388888877,
+          0.12783362500000017
+        ]
+      },
+      {
+        "name": "legacy wings: update both buffers",
+        "medianMsPerPose": 0.12726418055555497,
+        "runs": [
+          0.12311921527777751,
+          0.12629745138888915,
+          0.12726418055555497,
+          0.12826244444444435,
+          0.12833246527777772
+        ]
+      },
+      {
+        "name": "recovery wings: update both buffers",
+        "medianMsPerPose": 0.693773722222223,
+        "runs": [
+          0.6932693888888887,
+          0.693532118055556,
+          0.693773722222223,
+          0.6954221666666661,
+          0.70926967361111
+        ]
+      }
+    ]
+  }
+}

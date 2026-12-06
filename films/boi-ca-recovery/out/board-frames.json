@@ -1,0 +1,254 @@
+[
+  {
+    "id": "BoiEnvironmentAB",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "frames": 6,
+    "backend": "angle",
+    "concurrency": [
+      1,
+      3
+    ],
+    "environment": {
+      "platform": "darwin",
+      "release": "25.5.0",
+      "arch": "arm64",
+      "browser": "HeadlessChrome/158.0.8127.36",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+    },
+    "sourceFingerprint": "f2cad532a766361aeb17d76a9f1ee02d9eb49fd1c3fad264ed810ca396bc1d18",
+    "bundleSeconds": 8.446492625000001,
+    "wallSeconds": 20.707224584,
+    "samples": [
+      {
+        "frame": 0,
+        "direct": "4f7778ffbbad49c0397ca79f8c1b53f22d05d6d41c277dbe4d8942cb4cdec58f",
+        "sequential": "4f7778ffbbad49c0397ca79f8c1b53f22d05d6d41c277dbe4d8942cb4cdec58f",
+        "parallel": "4f7778ffbbad49c0397ca79f8c1b53f22d05d6d41c277dbe4d8942cb4cdec58f"
+      },
+      {
+        "frame": 1,
+        "direct": "26d6f57381444a4b1edd845ec0d0319046efbf645eafe29d763b7c7c45f699c8",
+        "sequential": "26d6f57381444a4b1edd845ec0d0319046efbf645eafe29d763b7c7c45f699c8",
+        "parallel": "26d6f57381444a4b1edd845ec0d0319046efbf645eafe29d763b7c7c45f699c8"
+      },
+      {
+        "frame": 2,
+        "direct": "d32e577c856f8c365ceaa0de576a0f27b27365cf4faed00a1266590f194875bf",
+        "sequential": "d32e577c856f8c365ceaa0de576a0f27b27365cf4faed00a1266590f194875bf",
+        "parallel": "d32e577c856f8c365ceaa0de576a0f27b27365cf4faed00a1266590f194875bf"
+      },
+      {
+        "frame": 3,
+        "direct": "4025fad37f714c07e4ca867d058b8633d2950324eb206b86a43f5974bea8a9b0",
+        "sequential": "4025fad37f714c07e4ca867d058b8633d2950324eb206b86a43f5974bea8a9b0",
+        "parallel": "4025fad37f714c07e4ca867d058b8633d2950324eb206b86a43f5974bea8a9b0"
+      },
+      {
+        "frame": 4,
+        "direct": "1e9359b902be19186b1ca789a1d4cd70be31f8589ba84ae81c5531081c62cf66",
+        "sequential": "1e9359b902be19186b1ca789a1d4cd70be31f8589ba84ae81c5531081c62cf66",
+        "parallel": "1e9359b902be19186b1ca789a1d4cd70be31f8589ba84ae81c5531081c62cf66"
+      },
+      {
+        "frame": 5,
+        "direct": "9e8c96cafe8575bae9a68b7ad74d9336c645201812cee0253fd2aead561096c7",
+        "sequential": "9e8c96cafe8575bae9a68b7ad74d9336c645201812cee0253fd2aead561096c7",
+        "parallel": "9e8c96cafe8575bae9a68b7ad74d9336c645201812cee0253fd2aead561096c7"
+      }
+    ]
+  },
+  {
+    "id": "BoiStudio-perch",
+    "width": 1440,
+    "height": 960,
+    "fps": 24,
+    "frames": 4,
+    "backend": "angle",
+    "concurrency": [
+      1,
+      3
+    ],
+    "environment": {
+      "platform": "darwin",
+      "release": "25.5.0",
+      "arch": "arm64",
+      "browser": "HeadlessChrome/158.0.8127.36",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+    },
+    "sourceFingerprint": "f2cad532a766361aeb17d76a9f1ee02d9eb49fd1c3fad264ed810ca396bc1d18",
+    "bundleSeconds": 10.52345225,
+    "wallSeconds": 20.174778749999998,
+    "samples": [
+      {
+        "frame": 0,
+        "direct": "7aee0044b6272325a353b21f6d18d9b1ec5dcbc56a92c766c60893fc4285200c",
+        "sequential": "7aee0044b6272325a353b21f6d18d9b1ec5dcbc56a92c766c60893fc4285200c",
+        "parallel": "7aee0044b6272325a353b21f6d18d9b1ec5dcbc56a92c766c60893fc4285200c"
+      },
+      {
+        "frame": 1,
+        "direct": "67f99c8d4f85f7c334549d45be001551d4e21ffcec4d1d49cdccf538b99c59f2",
+        "sequential": "67f99c8d4f85f7c334549d45be001551d4e21ffcec4d1d49cdccf538b99c59f2",
+        "parallel": "67f99c8d4f85f7c334549d45be001551d4e21ffcec4d1d49cdccf538b99c59f2"
+      },
+      {
+        "frame": 2,
+        "direct": "83b67a4711380d0d8c333fe3d235351bd1629146b36f1224850dc5ce0f1bbb6e",
+        "sequential": "83b67a4711380d0d8c333fe3d235351bd1629146b36f1224850dc5ce0f1bbb6e",
+        "parallel": "83b67a4711380d0d8c333fe3d235351bd1629146b36f1224850dc5ce0f1bbb6e"
+      },
+      {
+        "frame": 3,
+        "direct": "8b6418204daac9d890dd067e9e468c386b10b3e9be0a1da0c6c25f2f1a950021",
+        "sequential": "8b6418204daac9d890dd067e9e468c386b10b3e9be0a1da0c6c25f2f1a950021",
+        "parallel": "8b6418204daac9d890dd067e9e468c386b10b3e9be0a1da0c6c25f2f1a950021"
+      }
+    ]
+  },
+  {
+    "id": "BoiStudio-side",
+    "width": 1440,
+    "height": 960,
+    "fps": 24,
+    "frames": 4,
+    "backend": "angle",
+    "concurrency": [
+      1,
+      3
+    ],
+    "environment": {
+      "platform": "darwin",
+      "release": "25.5.0",
+      "arch": "arm64",
+      "browser": "HeadlessChrome/158.0.8127.36",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+    },
+    "sourceFingerprint": "f2cad532a766361aeb17d76a9f1ee02d9eb49fd1c3fad264ed810ca396bc1d18",
+    "bundleSeconds": 10.379886957999998,
+    "wallSeconds": 18.908457291,
+    "samples": [
+      {
+        "frame": 0,
+        "direct": "a75b1547f7535bc24bac17f8ef4880e0f36973a782393650089cfa184063e5de",
+        "sequential": "a75b1547f7535bc24bac17f8ef4880e0f36973a782393650089cfa184063e5de",
+        "parallel": "a75b1547f7535bc24bac17f8ef4880e0f36973a782393650089cfa184063e5de"
+      },
+      {
+        "frame": 1,
+        "direct": "73934e1485008b4118b5191c31be75de0d26ebc98494bd2a82b98bd0703584a9",
+        "sequential": "73934e1485008b4118b5191c31be75de0d26ebc98494bd2a82b98bd0703584a9",
+        "parallel": "73934e1485008b4118b5191c31be75de0d26ebc98494bd2a82b98bd0703584a9"
+      },
+      {
+        "frame": 2,
+        "direct": "85bc429f9abfd46c7f89eaffac014fe67433233733796950fbb6f2ac0a992e65",
+        "sequential": "85bc429f9abfd46c7f89eaffac014fe67433233733796950fbb6f2ac0a992e65",
+        "parallel": "85bc429f9abfd46c7f89eaffac014fe67433233733796950fbb6f2ac0a992e65"
+      },
+      {
+        "frame": 3,
+        "direct": "48b9c2c4005934a25da6ed787b0fb2f2c1249b2c4d50deae326709cbf12aa419",
+        "sequential": "48b9c2c4005934a25da6ed787b0fb2f2c1249b2c4d50deae326709cbf12aa419",
+        "parallel": "48b9c2c4005934a25da6ed787b0fb2f2c1249b2c4d50deae326709cbf12aa419"
+      }
+    ]
+  },
+  {
+    "id": "BoiStudio-wing",
+    "width": 1440,
+    "height": 960,
+    "fps": 24,
+    "frames": 4,
+    "backend": "angle",
+    "concurrency": [
+      1,
+      3
+    ],
+    "environment": {
+      "platform": "darwin",
+      "release": "25.5.0",
+      "arch": "arm64",
+      "browser": "HeadlessChrome/158.0.8127.36",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+    },
+    "sourceFingerprint": "f2cad532a766361aeb17d76a9f1ee02d9eb49fd1c3fad264ed810ca396bc1d18",
+    "bundleSeconds": 1.9353578750000002,
+    "wallSeconds": 10.291662540999999,
+    "samples": [
+      {
+        "frame": 0,
+        "direct": "c9da114d677d239d880e8ec8ce3d3a6a3efccb0324aad5971c5d7fadb5d8a27d",
+        "sequential": "c9da114d677d239d880e8ec8ce3d3a6a3efccb0324aad5971c5d7fadb5d8a27d",
+        "parallel": "c9da114d677d239d880e8ec8ce3d3a6a3efccb0324aad5971c5d7fadb5d8a27d"
+      },
+      {
+        "frame": 1,
+        "direct": "3b1d2e62b2f685d9cba2dd69d6a173f5b064a86576aa04123e27e8b4a330f788",
+        "sequential": "3b1d2e62b2f685d9cba2dd69d6a173f5b064a86576aa04123e27e8b4a330f788",
+        "parallel": "3b1d2e62b2f685d9cba2dd69d6a173f5b064a86576aa04123e27e8b4a330f788"
+      },
+      {
+        "frame": 2,
+        "direct": "5c8b34bbb316a8808210b5766129b144e710b21693702026b4247172efefe885",
+        "sequential": "5c8b34bbb316a8808210b5766129b144e710b21693702026b4247172efefe885",
+        "parallel": "5c8b34bbb316a8808210b5766129b144e710b21693702026b4247172efefe885"
+      },
+      {
+        "frame": 3,
+        "direct": "eb369e865275ed52d45c322d8a526bcec26a60b91cb6490154efec2aa2bd3868",
+        "sequential": "eb369e865275ed52d45c322d8a526bcec26a60b91cb6490154efec2aa2bd3868",
+        "parallel": "eb369e865275ed52d45c322d8a526bcec26a60b91cb6490154efec2aa2bd3868"
+      }
+    ]
+  },
+  {
+    "id": "BoiStudio-grip",
+    "width": 1440,
+    "height": 960,
+    "fps": 24,
+    "frames": 4,
+    "backend": "angle",
+    "concurrency": [
+      1,
+      3
+    ],
+    "environment": {
+      "platform": "darwin",
+      "release": "25.5.0",
+      "arch": "arm64",
+      "browser": "HeadlessChrome/158.0.8127.36",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+    },
+    "sourceFingerprint": "f2cad532a766361aeb17d76a9f1ee02d9eb49fd1c3fad264ed810ca396bc1d18",
+    "bundleSeconds": 0.93833625,
+    "wallSeconds": 8.546261291999999,
+    "samples": [
+      {
+        "frame": 0,
+        "direct": "545667ce7cc3a77104c989b88b1755b7180b6818c72c2db6f159bfcfb27b29bb",
+        "sequential": "545667ce7cc3a77104c989b88b1755b7180b6818c72c2db6f159bfcfb27b29bb",
+        "parallel": "545667ce7cc3a77104c989b88b1755b7180b6818c72c2db6f159bfcfb27b29bb"
+      },
+      {
+        "frame": 1,
+        "direct": "e9c86042ea8804f3957b118c46d011cbfce12b400e494f8276fafbc0f77d3552",
+        "sequential": "e9c86042ea8804f3957b118c46d011cbfce12b400e494f8276fafbc0f77d3552",
+        "parallel": "e9c86042ea8804f3957b118c46d011cbfce12b400e494f8276fafbc0f77d3552"
+      },
+      {
+        "frame": 2,
+        "direct": "6f38ea79b6b1fd59f45ee480de443cf06a859249e3e67f73d49a0e381cd6b399",
+        "sequential": "6f38ea79b6b1fd59f45ee480de443cf06a859249e3e67f73d49a0e381cd6b399",
+        "parallel": "6f38ea79b6b1fd59f45ee480de443cf06a859249e3e67f73d49a0e381cd6b399"
+      },
+      {
+        "frame": 3,
+        "direct": "32ee4e1592e03db041366373f599affddb9f391e7ca203f4457e114da3068800",
+        "sequential": "32ee4e1592e03db041366373f599affddb9f391e7ca203f4457e114da3068800",
+        "parallel": "32ee4e1592e03db041366373f599affddb9f391e7ca203f4457e114da3068800"
+      }
+    ]
+  }
+]

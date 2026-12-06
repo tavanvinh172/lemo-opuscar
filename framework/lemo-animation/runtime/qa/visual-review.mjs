@@ -62,3 +62,28 @@ export function inspectVisualReview(report,lock){
   }
   return issues;
 }
+
+export const artCheckpointCriteria=Object.freeze([
+  'characterAppeal','silhouette','organicGeometry','materialQuality','lighting','environmentComposition',
+  'animationNaturalness','interactionBelievability','cinematography','visualStorytelling',
+]);
+export const artCheckpointScopes=Object.freeze(['character','environment','motion']);
+
+export function inspectArtCheckpoint(report,lock){
+  if(report?.schema!=='lemo-art-checkpoint/1'||report.revision!==lock.revision||
+    report.sourceFingerprint!==lock.sourceFingerprint||!words(report.reviewer)){
+    return ['Art checkpoint must match the source lock and identify the agent reviewer'];
+  }
+  const criteria=artCheckpointCriteria.filter(id=>{
+    const item=report.criteria?.[id];
+    return !['reviewed','needs-changes','unverified'].includes(item?.status)||!words(item.observation)||
+      !Array.isArray(item.evidence)||!item.evidence.length||!item.evidence.every(words);
+  });
+  const decisions=artCheckpointScopes.filter(id=>{
+    const scope=report.human?.[id];
+    return !scope||!['pending','changes-requested','approved'].includes(scope.status)||
+      (scope.status==='approved'&&!words(scope.evidence));
+  });
+  return [...criteria.map(id=>'Missing art assessment: '+id),
+    ...decisions.map(id=>'Missing scoped decision: '+id)];
+}

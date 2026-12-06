@@ -28,6 +28,8 @@ Khi yêu cầu là phim hoạt hình 3D, bắt đầu ở [Lemo Animation Framew
 7. Theo Art Style Bible v1.4, xem bảng nhân vật chính/phụ, showcase môi trường, animatic hoặc cut points, keyframes và clip tắt chữ/tiếng trước khi render cuối. Ghi lỗi theo taxonomy và so Visual Reference Library.
 8. Cuối phim ghi Post-production Review, phân loại film-specific, reusable và framework-level. Chuyển bài học dùng chung vào đúng module cùng API và test.
 
+Khi người dùng yêu cầu duyệt mỹ thuật trước, dùng [Art Checkpoint](framework/lemo-animation/QUALITY-ASSURANCE.md#art-checkpoint-độc-lập) với ảnh cùng camera và clip sạch 1×. Chỉ dựng bản phim đầy đủ sau khi nhân vật, môi trường và chuyển động đã có quyết định thực tế cho đúng revision. Dùng [Visual Reference v1.5.1](framework/lemo-animation/benchmark/v1.5.1/REFERENCES.md) để đối chiếu cánh, nước và nhịp Cá cung thủ.
+
 ## Current local production preference
 
 - **Narration is temporarily disabled for the user's films.** Until the user explicitly asks to turn it back on, skip all TTS, voice API/key prompts, voice dependency installs and speech-to-text checks. Keep the VieNeu integration available for later.

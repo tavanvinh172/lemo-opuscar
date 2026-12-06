@@ -4,6 +4,7 @@ import {perchBehaviors} from './panther-chameleon/behaviors.mjs';
 import {behaviors as kepModes,sampleBehavior as sampleKep} from './kep/behaviors.mjs';
 import {archerBehaviors} from './archerfish/behaviors.mjs';
 import {archerLandmarks} from './archerfish/landmarks.mjs';
+import {kingfisherArtBehaviors} from './kingfisher/recovery-pose.mjs';
 import {kingfisherBehaviors} from './kingfisher/behaviors.mjs';
 import {kingfisherLandmarks} from './kingfisher/landmarks.mjs';
 import {flyBehaviors} from './leaf-fly/behaviors.mjs';
@@ -17,8 +18,8 @@ const kepBehaviors=Object.fromEntries(Object.keys(kepModes).map(mode=>[mode,({fr
   return {...state,detail};
 }]));
 
-const implementations={mo:snakeBehaviors,cam:fishBehaviors,la:perchBehaviors,kep:kepBehaviors,archer:archerBehaviors,leafFly:flyBehaviors,boi:kingfisherBehaviors};
-const landmarkSolvers={archer:archerLandmarks,boi:kingfisherLandmarks};
+const implementations={mo:snakeBehaviors,cam:fishBehaviors,la:perchBehaviors,kep:kepBehaviors,archer:archerBehaviors,leafFly:flyBehaviors,boi:kingfisherBehaviors,'boi-art':kingfisherArtBehaviors};
+const landmarkSolvers={archer:archerLandmarks,boi:kingfisherLandmarks,'boi-art':kingfisherLandmarks};
 export const characterCatalog=Object.freeze(Object.fromEntries(Object.entries(revisions).map(([id,metadata])=>[id,
   Object.freeze({...metadata,id,assets:Object.freeze({runtime:Object.freeze({format:'r3f',animated:true,component:id})}),
     landmarks:landmarkSolvers[id],behaviors:Object.freeze(implementations[id])})])));

@@ -37,3 +37,8 @@ export {contactFalloff,contactBlob,tintShadow} from './environments/contact.mjs'
 export {BackdropGradient} from './art/backdrop.jsx';
 export {archerLandmarks} from './characters/archerfish/landmarks.mjs';
 export {kingfisherLandmarks} from './characters/kingfisher/landmarks.mjs';
+
+export {CanopyCluster} from './environments/production/canopy-cluster.jsx';
+export {FresnelWaterline,ContactFoam,UnderwaterShaft} from './vfx/waterline.jsx';
+export {constrainTwoContacts} from './interaction/stance.mjs';
+export {kingfisherLooks} from './characters/kingfisher/art-model.mjs';

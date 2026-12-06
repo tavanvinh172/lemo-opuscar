@@ -1,4 +1,4 @@
-# Lemo Animation Framework v1.4
+# Lemo Animation Framework v1.5.1
 
 Bộ tiêu chuẩn và mã dùng lại cho sản xuất nhân vật 3D VT Clips. Nền chính là Remotion + Three.js + React Three Fiber. Đầu mối pipeline cũ tiếp tục phục vụ tương thích và đối chiếu.
 
@@ -20,6 +20,7 @@ Bộ tiêu chuẩn và mã dùng lại cho sản xuất nhân vật 3D VT Clips.
 
 - [Bàn giao v1.4](DELIVERY-v1.4.md) và [Visual Reference Library](benchmark/v1.4/README.md).
 - [Production Test 003 · Cá Cung](../../films/ca-cung-thu/README.md).
+- [Checkpoint Bói cá v1.5.1](../../films/boi-ca-recovery/README.md), [audit v1.5](benchmark/v1.5.1/AUDIT.md) và [ảnh đối chiếu](benchmark/v1.5.1/REFERENCES.md).
 
 ## Khởi động
 

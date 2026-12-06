@@ -1,6 +1,6 @@
 # Technical Knowledge Library · Lemo Animation Framework
 
-Ngày: 2026-12-06. Phiên bản: v1.5. Baseline đo: `7eb0896`.
+Ngày: 2026-12-06. Phiên bản: v1.5, có bổ sung v1.5.1. Baseline đo: `7eb0896`.
 
 Thư viện này tra cứu theo **bài toán**, không theo file. Mỗi thẻ trả lời sáu câu theo cùng một thứ tự:
 
@@ -21,7 +21,7 @@ Thư viện này tra cứu theo **bài toán**, không theo file. Mỗi thẻ tr
 
 | # | Bài toán | Thẻ | Bằng chứng |
 | --- | --- | --- | --- |
-| 01 | Dựng một loài chim mới (đầu, mỏ, cánh, chân bám cành) | [01-chim.md](01-chim.md) | PoC 12, `lab/kingfisher-rig` |
+| 01 | Dựng một loài chim mới (đầu, mỏ, cánh, chân bám cành) | [01-chim.md](01-chim.md) | PoC 12, [Phục hồi cánh v1.5.1](../benchmark/v1.5.1/AUDIT.md) |
 | 02 | Chân chạm đúng điểm và không trượt, ngón cuộn quanh vật | [02-chan-khop-ik.md](02-chan-khop-ik.md) | PoC 02, PoC 12 |
 | 03 | Khối hữu cơ liền mạch, không nếp gấp ở khớp | [03-dung-hinh-sdf.md](03-dung-hinh-sdf.md) | PoC 06, PoC 12 |
 | 04 | Cá bơi, ngắm mục tiêu, phun nước | [04-tao-ca.md](04-tao-ca.md) | Baseline v1.3/v1.4, PoC 01 |

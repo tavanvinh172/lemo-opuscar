@@ -5,13 +5,14 @@ import Chameleon from './panther-chameleon.jsx';
 import {ArticulatedKep} from './kep/asset.jsx';
 import Archerfish from './archerfish/actor.jsx';
 import LeafFly from './leaf-fly/actor.jsx';
+import KingfisherArt from './kingfisher/art-actor.jsx';
 import Kingfisher from './kingfisher/actor.jsx';
 import {getCharacter,sampleCharacter} from './catalog.mjs';
 
 export {characterCatalog,getCharacter,sampleCharacter} from './catalog.mjs';
 const Kep=({pose})=><ArticulatedKep pose={pose.pose} detail={pose.detail} scale={.0105}
   position={[pose.distance,0,0]} heading={pose.heading}/>;
-const actors={mo:Snake,cam:Fish,la:Chameleon,kep:Kep,archer:Archerfish,leafFly:LeafFly,boi:Kingfisher};
+const actors={mo:Snake,cam:Fish,la:Chameleon,kep:Kep,archer:Archerfish,leafFly:LeafFly,boi:Kingfisher,'boi-art':KingfisherArt};
 
 export function RuntimeCharacter({sample,position=[0,0,0],rotation=[0,0,0],scale=1}){
   const entry=getCharacter(sample?.id);

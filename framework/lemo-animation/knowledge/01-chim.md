@@ -58,6 +58,12 @@ Tham số hành vi và tên landmark: [API.md § Bói cá](../API.md). `sampleCh
 - **Truyền `gaze` cho `perch` mà quên `dive` và `fly`.** Khi cắt `perch` → `dive` → `fly` → `perch`, `gaze` phải đi cùng `perch`, `perchAxis` và `clock`; nếu không, đầu chim nhả góc ở đúng frame cắt. `gaze` mặc định 0 nên bỏ qua nó vẫn cho pose `boi-motion-1.1`.
 - **Mong `target` của `beat` đưa mỏ tới đúng điểm.** `target` chỉ giải độ cao của mỏ; vị trí ngang do `lean` quyết định (mỏ luôn cách thân ~1,06 đơn vị về phía trước), nên cành phải chạy dọc trục ngắm của chim thì mỏ mới ở trên cành.
 
+## Mẫu lông v1.5.1
+
+Ưu tiên thử ba hình ở cùng camera và ánh sáng. Đăng ký `boi-art` qua API, source `art-model.mjs` cho SDF đầu, `feathers.mjs` cho hàng lông, `recovery-pose.mjs` và `art-feet.mjs` cho chân. Cạnh trong của lông phủ vai phải đi vào thân trong các tư thế; gốc và ngọn vane giữ bề rộng hữu hạn. Dùng `follow` tính cùng frame để trễ đầu lông ở phần ngoài. Khi bám, chiếu gốc thân vào giao hai vùng với của hông và kiểm cả hai chân. Dùng lại buffer nếu topology giữa hai frame giữ nguyên.
+
+Đừng dùng số mặt để kết luận silhouette. Chạy `tests/art-recovery.test.mjs` rồi xem mẫu xòe và clip sạch. [Audit kỹ thuật A04](../benchmark/v1.5.1/AUDIT.md) · [Ví dụ render](../../../films/boi-ca-recovery/README.md).
+
 ## Nguồn và license
 
 | Kỹ thuật | Nguồn | License | Trạng thái |

@@ -1,0 +1,36 @@
+{
+  "id": "BoiCostRecovery",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frames": 36,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "sourceFingerprint": "f2cad532a766361aeb17d76a9f1ee02d9eb49fd1c3fad264ed810ca396bc1d18",
+  "bundleSeconds": 3.2981160839999997,
+  "wallSeconds": 5.564986084,
+  "samples": [
+    {
+      "frame": 12,
+      "direct": "c0d7b66259d3eecabd5e2c5b93113dc1151fdc10a213fc9fd25c42543da941ee",
+      "sequential": "c0d7b66259d3eecabd5e2c5b93113dc1151fdc10a213fc9fd25c42543da941ee",
+      "parallel": "c0d7b66259d3eecabd5e2c5b93113dc1151fdc10a213fc9fd25c42543da941ee"
+    }
+  ],
+  "mediaRender": {
+    "codec": "h264",
+    "crf": 17,
+    "concurrency": 6
+  },
+  "filmSeconds": 2.3947190419999997
+}

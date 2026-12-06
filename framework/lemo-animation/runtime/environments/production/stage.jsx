@@ -1,4 +1,5 @@
 import React,{useMemo} from 'react';
+import {DappledMangrove} from './mangrove-art.jsx';
 import {StagePaint} from '../../art/materials.jsx';
 import {createBranch} from '../branch.mjs';
 import {Branch} from '../assets/branch.jsx';
@@ -165,12 +166,13 @@ function Room({environment,options,time,tank}){
 function Mangrove({environment,options,time}){
   const tufts=useMemo(()=>planted(environment,options,rootPatches),[environment,options]);
   const palette={...mangroveDefaults,...options.palette};
+  const art=environment.artDirection==='dappled';
   return <>
-    {roots.map((points,i)=><OrganicWood key={i} points={points} radii={rootRadii} palette={i>3?palette.distantWood:palette.nearWood}
+    {art?<DappledMangrove time={time} waterAnchor={environment.anchors.water} submerged={options.waterView==='below'}/>:roots.map((points,i)=><OrganicWood key={i} points={points} radii={rootRadii} palette={i>3?palette.distantWood:palette.nearWood}
       seed={41+i} color={tintOf(options,41+i)}/>)}
-    <OrganicWood points={mangroveTwig} radii={mangroveRadii} palette={palette.nearWood} seed={32}
-      color={tintOf(options,32)}/>
-    {crowns.map((p,i)=><Foliage key={i} position={[p[0],p[1]+.17,p[2]-.27]} scale={1.30} variant="canopy"
+    {!options.hideDefaultPerch&&<OrganicWood points={mangroveTwig} radii={mangroveRadii} palette={palette.nearWood} seed={32}
+      color={tintOf(options,32)}/>}
+    {!art&&crowns.map((p,i)=><Foliage key={i} position={[p[0],p[1]+.17,p[2]-.27]} scale={1.30} variant="canopy"
       shape="broad" spread={1.1} seed={74+i} palette={palette.canopy} time={time} wind={.64}
       vary={leafVary(options)}/>)}
     {tufts.map((item,i)=><Foliage key={i} {...item} shape={item.shape??'strap'} palette={item.palette??palette.kelp}
@@ -186,7 +188,7 @@ function Mangrove({environment,options,time}){
         position={[foot[0],0,foot[2]]} radius={.22} opacity={.24} color={palette.contactColor} heightAt={environment.heightAt}/>;})}
     </>}
     <DriftParticles bounds={[11,1.90,8]} center={[0,-1.15,-1.6]} time={time} seed={options.seed??22} density={.78}/>
-    <TideSurface position={environment.anchors.water} size={[18,16]} time={time} opacity={options.waterOpacity??.36}/>
+    {!art&&<TideSurface position={environment.anchors.water} size={[18,16]} time={time} opacity={options.waterOpacity??.36}/>}
   </>;
 }
 

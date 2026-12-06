@@ -1,0 +1,170 @@
+[
+  {
+    "film": "boi-ca",
+    "baselineEnvironment": {
+      "platform": "darwin",
+      "release": "25.5.0",
+      "arch": "arm64",
+      "browser": "Edg/158.0.4370.61",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+    },
+    "localRender": {
+      "id": "BoiCa",
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "frames": 1728,
+      "backend": "angle",
+      "concurrency": [
+        1,
+        3
+      ],
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "bundleSeconds": 4.992153125,
+      "wallSeconds": 12.279256417,
+      "samples": [
+        {
+          "frame": 120,
+          "direct": "4e35a81d217008d37b730fc632f9b54ee01ee72608464541762976faefd2d297",
+          "sequential": "4e35a81d217008d37b730fc632f9b54ee01ee72608464541762976faefd2d297",
+          "parallel": "4e35a81d217008d37b730fc632f9b54ee01ee72608464541762976faefd2d297",
+          "historicalDirect": "4e35a81d217008d37b730fc632f9b54ee01ee72608464541762976faefd2d297"
+        },
+        {
+          "frame": 662,
+          "direct": "c2ce160871a60cc53c3be03274f773a38bb6e187b8d97ba20b07c7843c1ad9f1",
+          "sequential": "c2ce160871a60cc53c3be03274f773a38bb6e187b8d97ba20b07c7843c1ad9f1",
+          "parallel": "c2ce160871a60cc53c3be03274f773a38bb6e187b8d97ba20b07c7843c1ad9f1",
+          "historicalDirect": "c2ce160871a60cc53c3be03274f773a38bb6e187b8d97ba20b07c7843c1ad9f1"
+        },
+        {
+          "frame": 1373,
+          "direct": "094af376712cfb869c5b0e41832f92a85293b29f53e058b0ac92e1d3c85340d6",
+          "sequential": "094af376712cfb869c5b0e41832f92a85293b29f53e058b0ac92e1d3c85340d6",
+          "parallel": "094af376712cfb869c5b0e41832f92a85293b29f53e058b0ac92e1d3c85340d6",
+          "historicalDirect": "094af376712cfb869c5b0e41832f92a85293b29f53e058b0ac92e1d3c85340d6"
+        }
+      ]
+    },
+    "existingMediaSha256": "d4e971ed00def6c2ea72768682153d40de31b31a0341aeb07f23ae74cd4138f3",
+    "existingMediaMatchesRecordedSha256": true
+  },
+  {
+    "film": "ca-cung-thu",
+    "baselineEnvironment": {
+      "platform": "darwin",
+      "release": "25.5.0",
+      "arch": "arm64",
+      "browser": "HeadlessChrome/158.0.8127.36",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+    },
+    "localRender": {
+      "id": "CaCungThu",
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "frames": 1152,
+      "backend": "angle",
+      "concurrency": [
+        1,
+        3
+      ],
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "bundleSeconds": 4.531270917,
+      "wallSeconds": 10.563662584,
+      "samples": [
+        {
+          "frame": 0,
+          "direct": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027",
+          "sequential": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027",
+          "parallel": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027",
+          "historicalDirect": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027"
+        },
+        {
+          "frame": 662,
+          "direct": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201",
+          "sequential": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201",
+          "parallel": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201",
+          "historicalDirect": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201"
+        },
+        {
+          "frame": 1108,
+          "direct": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045",
+          "sequential": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045",
+          "parallel": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045",
+          "historicalDirect": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045"
+        }
+      ]
+    },
+    "existingMediaSha256": "3353f025381b32de196624b30d9851cbf2d80713047b85a02117343d83ba9111",
+    "existingMediaMatchesRecordedSha256": true
+  },
+  {
+    "film": "la-hai-huong",
+    "baselineEnvironment": {
+      "platform": "darwin",
+      "release": "25.5.0",
+      "arch": "arm64",
+      "browser": "HeadlessChrome/158.0.8127.36",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+    },
+    "localRender": {
+      "id": "LaHaiHuong",
+      "width": 1080,
+      "height": 1920,
+      "fps": 24,
+      "frames": 1152,
+      "backend": "angle",
+      "concurrency": [
+        1,
+        3
+      ],
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "bundleSeconds": 7.5331857499999995,
+      "wallSeconds": 14.970586041999999,
+      "samples": [
+        {
+          "frame": 0,
+          "direct": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c",
+          "sequential": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c",
+          "parallel": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c",
+          "historicalDirect": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c"
+        },
+        {
+          "frame": 552,
+          "direct": "a339ee5d8bf68f3a301e5f40f296498b9e20c557a855f53c1226fba76c3326ee",
+          "sequential": "a339ee5d8bf68f3a301e5f40f296498b9e20c557a855f53c1226fba76c3326ee",
+          "parallel": "a339ee5d8bf68f3a301e5f40f296498b9e20c557a855f53c1226fba76c3326ee",
+          "historicalDirect": "a339ee5d8bf68f3a301e5f40f296498b9e20c557a855f53c1226fba76c3326ee"
+        },
+        {
+          "frame": 1085,
+          "direct": "4b1613a606df3f07358a4ab1da47aecec9e9c59bf0bfbeed6a0b3fec4526fe81",
+          "sequential": "4b1613a606df3f07358a4ab1da47aecec9e9c59bf0bfbeed6a0b3fec4526fe81",
+          "parallel": "4b1613a606df3f07358a4ab1da47aecec9e9c59bf0bfbeed6a0b3fec4526fe81",
+          "historicalDirect": "4b1613a606df3f07358a4ab1da47aecec9e9c59bf0bfbeed6a0b3fec4526fe81"
+        }
+      ]
+    },
+    "existingMediaSha256": "b16a8046503983d928287dc975122cb6f594a1e002be5215e4189e3f394a9425",
+    "existingMediaMatchesRecordedSha256": true
+  }
+]

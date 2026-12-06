@@ -31,3 +31,11 @@ Hướng cành, cạnh đá hoặc mặt nước dẫn mắt tới hành động
 7. Sửa lỗi rồi đối chiếu revision cuối. Ghi Technical Pass, Agent Visual Review và Human Art Approval riêng.
 
 Dùng [danh mục lỗi](benchmark/v1.4/DEFECTS.md), ghi mức độ, mốc, quan sát và điều kiện sửa. Quyết định của người dùng gắn với revision và scope đã duyệt.
+
+## Checkpoint phục hồi mỹ thuật v1.5.1
+
+Giữ camera, pose và ánh sáng khi chọn tạo hình. Xem ba góc toàn thân–nghiêng–cánh xòe cùng crop điểm bám trước khi đo tam giác. Đối với chim, đọc lớp bao vai nối vào thân, hàng lông thứ cấp và ngọn lông sơ cấp trên silhouette. Giữ mắt, mỏ và mảng sắc đặc trưng đọc được ở 230 px. Dùng SDF cho chỗ cần chuyển tiếp hữu cơ, vane riêng cho mép cần phân tách.
+
+Giữ đường mỏ, con mồi và mép nước dễ đọc qua cut. Dùng tán gần lót viền, các cụm nhỏ và hạ tương phản ở xa. Giữ khoảng thở phía thân sẽ đi vào. Khi đi qua mặt nước, tách hai vùng qua palette, độ sâu và ánh sáng. Mỗi hiệu ứng phải giúp đọc hành động hoặc định vị môi trường.
+
+Dùng Cá cung thủ v1.4 làm mẫu nhịp. Xem clip sạch 1× và tự mô tả hành động, điểm tác động và kết quả. Chỉ sau đó đọc QA kỹ thuật. Với phim có checkpoint, gắn ảnh, clip và quyết định của người dùng cho từng phạm vi nhân vật, môi trường và chuyển động vào cùng fingerprint. [Đối chiếu Bói cá v1.5.1](benchmark/v1.5.1/REFERENCES.md).

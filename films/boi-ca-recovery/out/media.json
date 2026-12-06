@@ -1,0 +1,14 @@
+{
+  "sha256": "d39206cde48714a7fbd4b5a75102ce1964150d08247e3beab24832dd10564294",
+  "decoded": true,
+  "blackSegmentsAtLeast120ms": [],
+  "video": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24.0,
+    "frames": 240,
+    "duration": 10.0
+  },
+  "sourceFingerprint": "f2cad532a766361aeb17d76a9f1ee02d9eb49fd1c3fad264ed810ca396bc1d18"
+}

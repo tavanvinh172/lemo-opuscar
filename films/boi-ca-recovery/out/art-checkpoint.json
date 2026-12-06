@@ -1,0 +1,104 @@
+{
+  "schema": "lemo-art-checkpoint/1",
+  "revision": "boi-ca-art-checkpoint-0.1",
+  "sourceFingerprint": "f2cad532a766361aeb17d76a9f1ee02d9eb49fd1c3fad264ed810ca396bc1d18",
+  "reviewer": "Codex",
+  "criteria": {
+    "characterAppeal": {
+      "status": "reviewed",
+      "observation": "B giữ điểm nhìn mạnh ở mắt và tương phản tông ngực–lưng; A và C là lựa chọn còn mở.",
+      "evidence": [
+        "character-sheet.jpg"
+      ]
+    },
+    "silhouette": {
+      "status": "reviewed",
+      "observation": "Ở góc trên đọc được vai–thứ cấp–sơ cấp. Góc đầu clip mỏ sát mép và đôi lúc ngọn cánh ra khỏi crop.",
+      "evidence": [
+        "character-sheet.jpg",
+        "motion-board.jpg",
+        "boi-ca-preview.mp4"
+      ]
+    },
+    "organicGeometry": {
+      "status": "reviewed",
+      "observation": "SDF nối đầu, cổ và mỏ. Crop chân cho thấy bàn chân đặt lên nhánh; model dùng proxy cho độ bám.",
+      "evidence": [
+        "character-sheet.jpg"
+      ]
+    },
+    "materialQuality": {
+      "status": "reviewed",
+      "observation": "Màu lì, gờ lông và họa tiết đầu giữ hiệu quả ở studio. Kiểm tiếp ánh sáng trên bản hoàn chỉnh sau khi duyệt.",
+      "evidence": [
+        "character-sheet.jpg",
+        "environment-ab.jpg"
+      ]
+    },
+    "lighting": {
+      "status": "reviewed",
+      "observation": "Góc qua nước B có sáng ấm ở xa. Góc dưới nước xanh lạnh, vẫn thấy ngực và cá.",
+      "evidence": [
+        "environment-ab.jpg",
+        "boi-ca-preview.mp4"
+      ]
+    },
+    "environmentComposition": {
+      "status": "reviewed",
+      "observation": "Tán gần bao góc, rễ giữa và cụm xa giảm sắc. Camera dưới nước chừa vùng tiếp xúc thoáng.",
+      "evidence": [
+        "environment-ab.jpg",
+        "motion-board.jpg"
+      ]
+    },
+    "animationNaturalness": {
+      "status": "reviewed",
+      "observation": "Có dồn thân, bật và gập cánh, ngọn lông theo sau, hãm trước đáp. Chuyển động xác định tại từng khung.",
+      "evidence": [
+        "boi-ca-preview.mp4",
+        "motion-board.jpg"
+      ]
+    },
+    "interactionBelievability": {
+      "status": "reviewed",
+      "observation": "Nhìn thấy mỏ chạm cá và cá trở về cùng mỏ. Nuốt dùng hàm và co mẫu cá; thiếu mô phỏng mô mềm.",
+      "evidence": [
+        "boi-ca-preview.mp4",
+        "motion-board.jpg"
+      ]
+    },
+    "cinematography": {
+      "status": "reviewed",
+      "observation": "Qua mặt nước ở góc ngang, cắt dưới nước để đọc mồi và đưa mắt về cành khi đáp.",
+      "evidence": [
+        "boi-ca-preview.mp4",
+        "motion-board.jpg"
+      ]
+    },
+    "visualStorytelling": {
+      "status": "reviewed",
+      "observation": "Chuỗi nhìn–lao–ngậm–trở về–nuốt đọc được trên mốc sạch. Clip là trích đoạn kiểm hành động.",
+      "evidence": [
+        "boi-ca-preview.mp4",
+        "motion-board.jpg"
+      ]
+    }
+  },
+  "mediaSha256": {
+    "character-sheet.jpg": "6278302527467bd3776a9444263f2826e3697975c9c819e23d14e1eb168fded7",
+    "environment-ab.jpg": "707d3de3df970cdb1018267b82b701fd5b906f8db528872a06696e6f0babd626",
+    "boi-ca-preview.mp4": "d39206cde48714a7fbd4b5a75102ce1964150d08247e3beab24832dd10564294",
+    "motion-board.jpg": "a0060178a82dc59faf9718489b338ff5959068c74c4dfbe636abf90363103b47"
+  },
+  "human": {
+    "character": {
+      "status": "pending"
+    },
+    "environment": {
+      "status": "pending"
+    },
+    "motion": {
+      "status": "pending"
+    }
+  }
+}

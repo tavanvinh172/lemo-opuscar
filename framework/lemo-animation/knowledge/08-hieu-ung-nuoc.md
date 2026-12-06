@@ -52,3 +52,8 @@ Tất cả export từ `runtime/index.jsx`. Chữ ký và tham số: [API.md](..
 | Tia nước, giọt, gợn đơn | Lemo tự viết | — | Baseline v1.3/v1.4; PoC 03 |
 
 Bằng chứng: [PoC 03](../benchmark/v1.5/poc/03-water/PROOF.md), [PoC 05](../benchmark/v1.5/poc/05-ripple/PROOF.md), [PoC 07](../benchmark/v1.5/poc/07-splash/PROOF.md), [PoC 08](../benchmark/v1.5/poc/08-surface/PROOF.md).
+
+
+## Đường nước v1.5.1
+
+Dùng `FresnelWaterline` để đổi sắc hai mặt. Lấy giao điểm mỏ hoặc vật chạm nước với y của mặt nước theo timeline, rồi dùng cùng mốc cho `ContactFoam`, gợn và giọt. Dùng `UnderwaterShaft` làm dải sáng cách điệu ở giữa và xa. Các component này chạy theo frame, không đo độ sâu từ GPU nên bọt chỉ có phạm vi gần mốc contact. [API](../API.md) · [Đối chiếu](../benchmark/v1.5.1/AUDIT.md).

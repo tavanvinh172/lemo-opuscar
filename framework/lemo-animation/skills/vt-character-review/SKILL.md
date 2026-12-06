@@ -1,6 +1,6 @@
 ---
 name: vt-character-review
-description: Rà soát nhân vật hoặc cảnh 3D VT Clips theo Quality Gates của Lemo Animation Framework v1.3, tách verdict kỹ thuật và mỹ thuật. Dùng khi có manifest, clip hoặc mốc cần duyệt.
+description: Rà soát nhân vật hoặc cảnh 3D VT Clips theo Quality Gates của Lemo Animation Framework, tách verdict kỹ thuật và mỹ thuật. Dùng khi có manifest, clip hoặc mốc cần duyệt.
 ---
 
 Mở [chuẩn](../../STANDARD.md) và [phiếu mỹ thuật](../../ART-STYLE-BIBLE.md). Với Character Manifest chạy `tools/validate.mjs`. Với phim chạy `tools/validate-production.mjs`, kiểm production lock, revision, scope và nguồn gốc bằng chứng. So SHA trong cùng môi trường. Với GPU hoặc Chromium khác, dùng `tools/compare-visual.py` và ghi ngưỡng trước khi so. Kiểm mốc đầu, chuyển hành vi và cuối ở cùng cấu hình. Nếu có dấu hiệu xuyên mặt, nêu pose, cặp phần và phạm vi phép đo.
@@ -12,3 +12,5 @@ Xem clip không nhãn và không tiếng trước khi đọc tên hành vi. Ghi 
 Báo Technical Pass, Agent Review và Human Art Approval riêng. Ghi rõ phạm vi hình học, phiên bản hệ điều hành, GPU, Chromium và giới hạn chưa kiểm. Chỉ ghi `approved` khi có quyết định của người duyệt cho đúng revision, nguồn, scope và tài liệu đã duyệt.
 
 Mở [Visual Reference Library](../../benchmark/v1.4/README.md) và [taxonomy](../../benchmark/v1.4/DEFECTS.md). Ghi bảy mốc review trong Visual QA của phim. Với mẫu có sự cố, giữ ảnh trước và sau. Báo rõ frame, pose, severity và phạm vi đo. Technical Pass không suy ra mỹ thuật đã được duyệt.
+
+Dùng [Visual Reference v1.5.1](../../benchmark/v1.5.1/REFERENCES.md) cho chim, bố cục qua mặt nước và so nhịp với Cá cung thủ. Chấm các tiêu chí bằng quan sát ở khung hoặc thời điểm cụ thể. Dùng `validate-art-checkpoint.mjs` khi phim cần duyệt trước render. Chế độ `--require-approval` kiểm ba scope bằng quyết định của người dùng và khóa nguồn.

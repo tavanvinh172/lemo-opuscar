@@ -53,3 +53,8 @@ Set nước hoặc rừng ngập mặn phải có độ sâu, tách được nh�
 | Biến thiên màu theo từng lá và hệ số màu vật thể (L02) | Lemo tự viết | — | Adopt; PoC 10 đạt một phần |
 
 Các mục E02, E03, E05, E08, E09 trong TRANSFER-MATRIX còn ở cột "Chưa" nên chưa viết vào thẻ này. Bằng chứng: [PoC 04](../benchmark/v1.5/poc/04-palette/PROOF.md), [PoC 09](../benchmark/v1.5/poc/09-haze/PROOF.md), [PoC 10](../benchmark/v1.5/poc/10-scatter/PROOF.md).
+
+
+## Rừng ngập mặn v1.5.1
+
+Cụm tán có seed, normal cong, màu và kích thước giảm theo chiều sâu. Giữ góc máy và pose khi đổi set. Đặt mảng sáng ở vị trí tách mỏ và cánh, tránh đặt thân rễ ngay qua con mồi. Có mặc định `mangrove-dappled` và tùy chọn `waterView:'below'` cho các shot dưới nước. [So sánh A/B và nguồn kỹ thuật](../benchmark/v1.5.1/REFERENCES.md).

@@ -17,3 +17,9 @@
 - **Khác GPU, OS hoặc Chromium**. Giữ kiểm SHA bên trong mỗi môi trường rồi so ảnh giữa hai môi trường theo ngưỡng định trước. `python3 tools/compare-visual.py ref.png candidate.png --rmse .015 --fraction .01 --pixel-threshold 16` báo RMSE chuẩn hóa và tỷ lệ pixel lệch hơn 16/255 ở ít nhất một kênh. Cần Pillow. Đây là ngưỡng khởi điểm cho frame bằng kích thước. Xem thêm mép, vùng tiếp xúc và bố cục khó. Kết quả visual tolerance không thay thế SHA trong cùng môi trường.
 
 Technical Pass dựa vào build và bằng chứng đo. Agent Review ghi các mốc đã xem cùng giới hạn. Human Art Approval yêu cầu quyết định của người có thẩm quyền, revision nguồn, phạm vi và bằng chứng. Xem [hợp đồng release](API.md#phiên-bản-và-phát-hành).
+
+## Art checkpoint độc lập
+
+Với phim có checkpoint trước render đầy đủ, dùng `tools/validate-art-checkpoint.mjs` trên manifest và báo cáo mỹ thuật. Schema `lemo-art-checkpoint/1` ghi nhận 10 tiêu chí, người rà, mã băm của ảnh/clip và fingerprint của revision. Trạng thái `reviewed` là agent đã xem ở phạm vi được ghi. Các mục `needs-changes` phải được xử lý trước bản đầy đủ. Kiểm từ công cụ là tính toàn vẹn hồ sơ.
+
+`--require-approval` chỉ cho qua khi ba scope `character`, `environment` và `motion` có quyết định thực tế của người dùng. Mỗi quyết định gắn với reviewer, ngày, scope, revision, source fingerprint và hash bằng chứng người dùng đã duyệt. Scope `character` thêm mã mẫu. Sau khi đổi hình ảnh hoặc thời điểm giải quyết hành động, cập nhật fingerprint rồi duyệt phần bị ảnh hưởng. Quy trình này độc lập với Technical Pass của validator production.

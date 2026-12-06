@@ -11,7 +11,7 @@ import {getProductionProfile,frameCamera} from '../runtime/film/profiles.mjs';
 import {triangleAreas} from '../runtime/qa/geometry.mjs';
 
 test('registry discovers legacy and new characters and versioned behavior contracts',()=>{
-  assert.deepEqual(Object.keys(characterCatalog),['mo','cam','la','kep','archer','leafFly','boi']);
+  assert.deepEqual(Object.keys(characterCatalog),['mo','cam','la','kep','archer','leafFly','boi','boi-art']);
   for(const actor of Object.values(characterCatalog)){
     for(const key of ['name','species','revision','modelRevision','rigRevision','behaviorRevision']){
       assert.equal(typeof actor[key],'string');

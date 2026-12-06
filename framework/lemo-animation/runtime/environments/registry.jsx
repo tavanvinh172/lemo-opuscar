@@ -1,4 +1,5 @@
 import React from 'react';
+import {mangroveArtLight} from './production/mangrove-art.jsx';
 import {StagePaint} from '../art/materials.jsx';
 import {getEnvironment,configureEnvironment} from './catalog.mjs';
 import {getLightingPreset} from '../art/presets.mjs';
@@ -17,6 +18,7 @@ export {getEnvironment,environments} from './catalog.mjs';
 export {Terrain,Stones,Rock} from './assets/index.jsx';
 export function environmentLight(id,preset){
   const {lighting,theme}=getEnvironment(id);
+  if(!preset&&id==='mangrove-dappled')return mangroveArtLight;
   return preset||lighting?getLightingPreset(preset??lighting):lightProfiles[theme];
 }
 const reefDecor=[[-4.3,-2],[-3.1,-2.9],[.11,-3.50],[1.62,-2.54],[3.86,-1.4],[4.55,-2.43],[-5.4,-.74],[3.5,-4.4]];

@@ -267,3 +267,22 @@ const view={target:bird.landmarks.body,position:[0,0,8],fov:30};
 - Bàn chân bám theo `perchAxis` với khoảng cách 0,23 đơn vị; IK hai xương không kẹp trong 48 khung của `bob` trên cả hai trục cành, cũng không kẹp trong `dive`, `fly`, `beat` và `swallow` khi có `perch`.
 - Ví dụ chạy được: [examples/v1.5/kingfisher.jsx](examples/v1.5/kingfisher.jsx) (perch → bob → hover → dive, camera bám landmark `body`) và [examples/v1.5/kingfisher-landmarks.mjs](examples/v1.5/kingfisher-landmarks.mjs) (đo từ landmark, chạy bằng Node).
 - Bằng chứng: [benchmark/v1.5/poc/12-rig](benchmark/v1.5/poc/12-rig/PROOF.md), [render.json](benchmark/v1.5/lab/kingfisher-rig/render.json) cho `boi-1.0`; `fly`, `beat`, `swallow`, tính liền mạch ở ranh giới hành vi và `gaze` có bằng chứng là 5 test trong `tests/kingfisher.test.mjs` (bộ 77/77 pass). Render lại `RigPerchSide`, `RigDiveSide`, `RigHoverSide` bằng `boi-1.2` khớp sha256 của `boi-1.0` byte-for-byte. Chưa có ảnh hay phim nào dùng các hành vi mới.
+
+## Hình Bói cá và rừng ngập mặn v1.5.1
+
+`boi-art` (`boi-art-0.1`) là ứng viên mỹ thuật. Mẫu `'A'`, `'B'`, hoặc `'C'` được chọn bằng `params.art`. `kingfisherLooks` công bố palette và tên ba mẫu. Giữ các tham số công khai của Bói như `perch`, `perchAxis`, `gaze`, `clock` và các landmark như `beakTip`, `footLeft`. Pose của revision mới dùng `spread` 0–1, `flap` theo radian, `follow` −1…1 để trễ pha ngọn lông và `gape` theo radian cho phần hàm dưới. Timeline tùy chỉnh có thể tính bốn kênh này theo frame. Giữ ID `boi` cho bản khóa 72 giây.
+
+```jsx
+const sample = sampleCharacter('boi-art', {behavior:'perch', frame, fps,
+  params:{art:'B', perch, perchAxis, gaze:-0.22}});
+<RuntimeCharacter sample={sample}/>;
+<Environment id="mangrove-dappled" frame={frame} fps={fps}
+  options={{waterView:'below', hideDefaultPerch:true}}/>;
+<ContactFoam origin={contactPoint} age={frame/fps-contactTime} radius={0.26}/>;
+```
+
+- `constrainTwoContacts(position, [leftCenter,rightCenter], reach)` trả điểm gần nhất tới `position` thỏa tầm với hai chân bám. Center là vị trí chân trừ offset hông đã xoay. Hai center xa hơn hai lần tầm với phát sinh lỗi. Có thể dùng cho pose hai chân trụ của loài khác.
+- `mangrove-dappled` có preset `environmentLight(id)`; `waterView:'below'` đổi phông, palette bãi bồi và cường độ dải sáng. Kết hợp palette/fog theo shot. `hideDefaultPerch` dùng khi cảnh có cành riêng với collider/landmark.
+- `CanopyCluster` dùng `position, scale, seed, count, palette, spread, time, shade`. Tán chuyển nhẹ theo `time`; vị trí lá lặp chính xác theo seed. `FresnelWaterline` dùng `origin, size, time, opacity, shallow, lower, glint` (kích thước theo đơn vị cảnh).
+- `ContactFoam` dùng `origin, age, radius, color`; age theo giây. `UnderwaterShaft` dùng `position, angle, width, length, opacity`. Bọt và vệt sáng được đặt theo cảnh, chưa đọc depth buffer.
+- Lệnh `node tools/validate-art-checkpoint.mjs checkpoint.json out/art-checkpoint.json --require-approval` kiểm bản duyệt trước khi tiếp tục. Tài liệu tái tạo: [Bói cá v1.5.1](../../films/boi-ca-recovery/README.md).

@@ -20,3 +20,5 @@ Các cặp trước/sau dùng cùng camera. Set v1.4 có ánh sáng, seed và b�
 ## Tiêu chí
 
 Giữ hai dấu nhận diện ở 230 px cao. Chất liệu lì có bảng riêng theo loài. Bóng xác định điểm bám. Đọc được tiền cảnh, vùng hành động và hậu cảnh trong một shot. Xem hành vi khi tắt chữ/tiếng và xem crop ở mép viền, chỗ giao, crop sau cut. Ghi lỗi bằng [taxonomy](DEFECTS.md) cùng mốc và tiêu chí sửa.
+
+[Bổ sung v1.5.1](../v1.5.1/REFERENCES.md) so cánh Bói, hệ tầng qua mặt nước và chuỗi hành động tắt chữ.

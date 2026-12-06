@@ -1,0 +1,23 @@
+{
+  "issue": "The legacy grip still had a shadow/color delta on seek from the preceding variant",
+  "frameBeforeIndependentMount": {
+    "frame": 3,
+    "direct": "32ee4e1592e03db041366373f599affddb9f391e7ca203f4457e114da3068800",
+    "sequential": "265e8a3cbdcefec01ea183b11f10c2e5f06d08464158087dc21d7763a426e224",
+    "parallel": "32ee4e1592e03db041366373f599affddb9f391e7ca203f4457e114da3068800"
+  },
+  "frameAfterIndependentMount": {
+    "frame": 3,
+    "direct": "32ee4e1592e03db041366373f599affddb9f391e7ca203f4457e114da3068800",
+    "sequential": "32ee4e1592e03db041366373f599affddb9f391e7ca203f4457e114da3068800",
+    "parallel": "32ee4e1592e03db041366373f599affddb9f391e7ca203f4457e114da3068800"
+  },
+  "maxPixelChannelThresholdDiagnostic": 16,
+  "measuredRGBNormalizedRMSEBeforeFix": 7.438180982433368e-05,
+  "rgbPixelsOverThresholdBeforeFix": 3,
+  "resolution": [
+    1440,
+    960
+  ],
+  "sameEnvironmentAcceptance": "exact SHA; no tolerance applied"
+}
