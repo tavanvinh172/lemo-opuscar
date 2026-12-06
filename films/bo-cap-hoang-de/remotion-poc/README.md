@@ -1,5 +1,9 @@
 # Thử nghiệm Remotion cho VT Clips
 
+## Pipeline 3D của VT Clips
+
+Remotion + Three.js + React Three Fiber là pipeline chính cho các phim hoạt hình 3D mới. Bản [Animation Quality & Cinematography](education/README.md) có phim giáo dục 27 giây, Behavior System, Camera Library và ghi nhận kiểm tra kỹ thuật. Các entry point POC và pipeline cũ phục vụ tương thích và đối chiếu.
+
 ## Rigging & Animation POC
 
 `out/rigging-poc/kep-vao-hang.mp4` là phim thử 240 frame, 24 fps, 1080 × 1920. Kẹp dùng GLB chi tiết của V3 và vật liệu B. Cảnh mở bằng góc toàn nhìn qua kính, cắt ở frame 91 sang góc thấp để thấy chân bước và càng thăm dò cửa hang. Âm thanh tiếng nền và tiếng chạm đất được tạo từ frame chân tiếp đất. Phim có chữ tiếng Việt và không có lời dẫn.

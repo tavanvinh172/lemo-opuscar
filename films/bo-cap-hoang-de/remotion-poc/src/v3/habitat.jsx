@@ -75,7 +75,8 @@ function corkGeometry(profile) {
     const angle = Math.PI*j/across;
     const groove = Math.sin(angle*22+Math.sin(u*3)*2);
     const color = new Color(inner ? '#664433' : groove < -.52 ? '#8e583f' : '#b47b50');
-    color.lerp(new Color(inner ? '#9f6446' : '#d3a46d'), (inner ? .30 : .28) + .18*Math.sin(j*.51+i*.11));
+    const scar = profile.rugged ? .15*Math.cos(i*.85+j*.49)*Math.cos(j*.76-i*.29) : 0;
+    color.lerp(new Color(inner ? '#9f6446' : '#d3a46d'), (inner ? .30 : .28) + .18*Math.sin(j*.51+i*.11)+scar);
     return {position:corkPoint(u,angle,inner,0,profile), color};
   };
   for (const inner of [false,true]) {
@@ -103,7 +104,8 @@ const reviewHide = {mouth:.94,length:1.20,height:.59,radius:.67,z:-.35};
 function corkPoint(u, angle, inner = false, lift = 0, profile = reviewHide) {
   const groove = Math.sin(angle*22+Math.sin(u*3)*2);
   const tooth = .015*Math.sin(angle*46.23) + .042*Math.sin(angle*10.31);
-  const gap = (inner ? .003 : .105 + .021*groove + .018*Math.sin(angle*41+2*u)) + lift;
+  const rough = profile.rugged ? .024*Math.sin(u*30+angle*19)*Math.sin(u*15-angle*8)+.026*Math.sin(angle*13+u*8) : 0;
+  const gap = (inner ? .003 : .105 + .021*groove + .018*Math.sin(angle*41+2*u)+rough) + lift;
   return [
     profile.mouth + profile.length*u + tooth*(1-u)**3,
     Math.sin(angle)*(profile.height+gap)*(1+.065*Math.sin(u*5)),
@@ -111,7 +113,7 @@ function corkPoint(u, angle, inner = false, lift = 0, profile = reviewHide) {
   ];
 }
 
-function Hide({profile = reviewHide}) {
+function Hide({profile = reviewHide, cutaway = false}) {
   const geometry = useMemo(() => corkGeometry(profile), [profile]);
   const backing = useMemo(() => {
     if (!profile.backing) return null;
@@ -142,13 +144,15 @@ function Hide({profile = reviewHide}) {
     return result;
   }, [profile]);
   return <>
-    <mesh geometry={geometry} receiveShadow castShadow><StagePaint side={DoubleSide} vertexColors /></mesh>
+    <mesh geometry={geometry} receiveShadow castShadow={!cutaway}>
+      <StagePaint side={DoubleSide} vertexColors transparent={cutaway} opacity={cutaway ? .27 : 1} depthWrite={!cutaway} />
+    </mesh>
     {backing && <mesh geometry={backing} castShadow receiveShadow>
       <StagePaint color="#51392d" side={DoubleSide} />
     </mesh>}
-    <lineSegments geometry={seams}>
+    {!cutaway&&<lineSegments geometry={seams}>
       <lineBasicMaterial color="#79492f" transparent opacity={.49} />
-    </lineSegments>
+    </lineSegments>}
   </>;
 }
 
@@ -253,11 +257,11 @@ function Room() {
   </>;
 }
 
-export function Habitat({exterior, hide, floorChips}) {
+export function Habitat({exterior, hide, floorChips, substrate, hideCutaway = false}) {
   return <>
     <Room />
-    <Substrate floorChips={floorChips} />
-    <Hide profile={hide} />
+    {substrate ?? <Substrate floorChips={floorChips} />}
+    <Hide profile={hide} cutaway={hideCutaway} />
     <WaterDish />
     <Glass exterior={exterior} />
   </>;

@@ -1,0 +1,65 @@
+{
+  "bundleMs": 1499,
+  "resolution": "1080 × 1920",
+  "backend": "Chromium ANGLE",
+  "benchmark": [
+    {
+      "name": "Character",
+      "concurrency": 3,
+      "frames": 24,
+      "seconds": 1.217,
+      "framesPerSecond": 19.72
+    },
+    {
+      "name": "Terrarium",
+      "concurrency": 3,
+      "frames": 24,
+      "seconds": 1.386,
+      "framesPerSecond": 17.32
+    },
+    {
+      "name": "Terrarium + props",
+      "concurrency": 3,
+      "frames": 24,
+      "seconds": 1.382,
+      "framesPerSecond": 17.37
+    }
+  ],
+  "consistency": [
+    {
+      "frame": 0,
+      "direct": "95a48e7c6d271814a1e76ddb225b843a9835ab3d3a7341ed3c211a5f97768a50",
+      "sequence": "95a48e7c6d271814a1e76ddb225b843a9835ab3d3a7341ed3c211a5f97768a50",
+      "parallel": "95a48e7c6d271814a1e76ddb225b843a9835ab3d3a7341ed3c211a5f97768a50",
+      "same": true
+    },
+    {
+      "frame": 91,
+      "direct": "60fdca2ddce6c04ee473df3c240b67d22588de5a3d080d243f1052dfdce7a260",
+      "sequence": "60fdca2ddce6c04ee473df3c240b67d22588de5a3d080d243f1052dfdce7a260",
+      "parallel": "60fdca2ddce6c04ee473df3c240b67d22588de5a3d080d243f1052dfdce7a260",
+      "same": true
+    },
+    {
+      "frame": 267,
+      "direct": "0062d7d14697b1582346dcab3a9cb4fb3bcf0be44bcd99d1197141775dd6d165",
+      "sequence": "0062d7d14697b1582346dcab3a9cb4fb3bcf0be44bcd99d1197141775dd6d165",
+      "parallel": "0062d7d14697b1582346dcab3a9cb4fb3bcf0be44bcd99d1197141775dd6d165",
+      "same": true
+    },
+    {
+      "frame": 459,
+      "direct": "6bdae3673191c7544245df38841051aa9e1f64dca3b2d62fd4336c2bf9310a39",
+      "sequence": "6bdae3673191c7544245df38841051aa9e1f64dca3b2d62fd4336c2bf9310a39",
+      "parallel": "6bdae3673191c7544245df38841051aa9e1f64dca3b2d62fd4336c2bf9310a39",
+      "same": true
+    },
+    {
+      "frame": 605,
+      "direct": "fbec8bcc715132eecc42c73118c545ea6d80bd74e146c5a68505259945501913",
+      "sequence": "fbec8bcc715132eecc42c73118c545ea6d80bd74e146c5a68505259945501913",
+      "parallel": "fbec8bcc715132eecc42c73118c545ea6d80bd74e146c5a68505259945501913",
+      "same": true
+    }
+  ]
+}

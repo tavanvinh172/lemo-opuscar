@@ -13,7 +13,10 @@
     "audio:poc": "node src/rig/film/audio.mjs",
     "render:poc": "remotion render src/rig/film/root.jsx KepVaoHang out/rigging-poc/kep-vao-hang.mp4 --gl=angle --crf=17",
     "render:joints": "remotion render src/rig/review.jsx KepJointPilot out/rigging-poc/doi-chieu-khop.mp4 --gl=angle",
-    "check:poc": "node src/rig/check.mjs"
+    "check:poc": "node src/rig/check.mjs",
+    "studio:education": "remotion studio src/education/root.jsx",
+    "audio:education": "node src/education/audio.mjs",
+    "render:education": "remotion render src/education/root.jsx DungChoBoCapAnLucNay out/education/dung-cho-bo-cap-an-luc-nay.mp4 --gl=angle --crf=17"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",
