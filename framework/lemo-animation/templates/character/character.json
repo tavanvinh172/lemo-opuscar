@@ -1,0 +1,15 @@
+{
+  "standard": "1.0",
+  "id": "character-id",
+  "name": "",
+  "species": {"scientific": "", "common": "", "references": []},
+  "roles": [],
+  "assets": [],
+  "behaviors": [],
+  "shots": [],
+  "render": {"fps": 24, "width": 1080, "height": 1920, "frames": 216, "backend": "angle", "anchors": [0, 108, 215]},
+  "files": {"model": "", "sheet": "", "film": "", "log": "", "frameReport": ""},
+  "checks": [],
+  "review": {"technical": "pending", "art": "pending"},
+  "gates": {}
+}

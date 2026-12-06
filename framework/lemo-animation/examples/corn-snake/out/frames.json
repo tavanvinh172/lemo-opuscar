@@ -1,0 +1,34 @@
+{
+  "id": "CornSnakePilot",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frames": 216,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "bundleSeconds": 0.85369575,
+  "wallSeconds": 4.378684708,
+  "samples": [
+    {
+      "frame": 0,
+      "direct": "dac312d52730f381b43dd16e8082eada1968aa22868f4e991d928058e6ad76d7",
+      "sequential": "dac312d52730f381b43dd16e8082eada1968aa22868f4e991d928058e6ad76d7",
+      "parallel": "dac312d52730f381b43dd16e8082eada1968aa22868f4e991d928058e6ad76d7"
+    },
+    {
+      "frame": 94,
+      "direct": "e44178609a2650e9b505ba3d27a97e5a77e1c8e7558e5f55cbe4fa069f56bf32",
+      "sequential": "e44178609a2650e9b505ba3d27a97e5a77e1c8e7558e5f55cbe4fa069f56bf32",
+      "parallel": "e44178609a2650e9b505ba3d27a97e5a77e1c8e7558e5f55cbe4fa069f56bf32"
+    },
+    {
+      "frame": 215,
+      "direct": "4bff93e0e44e164655cc8dc0d8fc80b491e674bc581f7a116e1bcac370ce5514",
+      "sequential": "4bff93e0e44e164655cc8dc0d8fc80b491e674bc581f7a116e1bcac370ce5514",
+      "parallel": "4bff93e0e44e164655cc8dc0d8fc80b491e674bc581f7a116e1bcac370ce5514"
+    }
+  ]
+}

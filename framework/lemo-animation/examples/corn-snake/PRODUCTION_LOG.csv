@@ -1,0 +1,11 @@
+stage,started,ended,elapsed_seconds,kind,change,evidence
+Framework,2026-12-06T03:00:32+00:00,2026-12-06T03:03:19+00:00,167,implementation,"Chuẩn, gate, validator, template, skill và hồi cứu",../../STANDARD.md
+Brief và nghiên cứu,2026-12-06T03:03:19+00:00,2026-12-06T03:04:00+00:00,41,implementation,"Viết treatment, đối chiếu ba nguồn loài, kiểm skill",TREATMENT.md
+Mesh và chuyển động,2026-12-06T03:04:00+00:00,2026-12-06T03:04:55+00:00,55,implementation,"Tiết diện, hoa văn, đầu, tuyến bò và pose",model.mjs
+"Look, sân khấu và GLB",2026-12-06T03:04:55+00:00,2026-12-06T03:06:16+00:00,81,implementation,"Dàn cảnh, xuất GLB và dựng character sheet",root.jsx
+Xem bảng mẫu và đo rig,2026-12-06T03:06:16+00:00,2026-12-06T03:08:47+00:00,151,verification,"Kiểm topology, thử Chromium, xử lý timeout và Mach port",out/geometry.json
+Chỉnh tạo hình,2026-12-06T03:08:47+00:00,2026-12-06T03:09:11+00:00,24,art revision,"Bo mũi, bổ sung hàm, chỉnh lề bảng mẫu",out/character-sheet.png
+Render bản xem,2026-12-06T03:09:11+00:00,2026-12-06T03:10:05+00:00,54,verification,Kết xuất MP4 và so ba chế độ render,out/frames.json
+Đọc hành vi và đo hình chiếu,2026-12-06T03:10:05+00:00,2026-12-06T03:10:23+00:00,18,verification,Phát hiện cửa trú nằm ngoài khung cận,REVIEW.md
+Chỉnh camera và render cuối,2026-12-06T03:10:23+00:00,2026-12-06T03:11:31+00:00,68,cinematography revision,Hai cỡ cảnh cho thấy cửa trú; render và decode lại,out/pilot.mp4
+Nghiệm thu và log,2026-12-06T03:11:31+00:00,2026-12-06T03:12:40+00:00,69,verification,"GLTFLoader, validator, kiểm từ chối hash giả và release thiếu duyệt mỹ thuật",REVIEW.md

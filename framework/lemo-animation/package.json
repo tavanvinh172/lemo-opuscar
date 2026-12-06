@@ -1,0 +1,23 @@
+{
+  "name": "lemo-animation-framework",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "evidence": "node tools/render-evidence.mjs",
+    "studio:pilot": "remotion studio examples/corn-snake/root.jsx",
+    "render:pilot": "remotion render examples/corn-snake/root.jsx CornSnakePilot examples/corn-snake/out/pilot.mp4 --gl=angle --crf=17",
+    "sheet:pilot": "remotion still examples/corn-snake/root.jsx CornSnakeSheet examples/corn-snake/out/character-sheet.png --gl=angle",
+    "evidence:pilot": "node tools/render-evidence.mjs examples/corn-snake/root.jsx CornSnakePilot examples/corn-snake/out 0,94,215"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.0.0",
+    "@remotion/cli": "4.0.543",
+    "@remotion/three": "4.0.543",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.543",
+    "three": "^0.183.0"
+  }
+}

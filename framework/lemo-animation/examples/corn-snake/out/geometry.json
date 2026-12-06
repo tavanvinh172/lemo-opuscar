@@ -1,0 +1,77 @@
+{
+  "pass": true,
+  "frames": 216,
+  "triangles": 71840,
+  "boundaryOrNonmanifoldEdges": 0,
+  "thresholds": {
+    "floor": 0,
+    "maxLengthChange": 0.025,
+    "bodyGap": 0.015
+  },
+  "minimumClearance": 0.013000000268220901,
+  "maxRelativeLengthChange": 0.007482122406549552,
+  "minimumNonAdjacentCenterEnvelopeGap": 0.12321780879608078,
+  "visit": [
+    {
+      "frame": 0,
+      "head": [
+        -0.4796405364184548,
+        0.02668,
+        0.4501409286874437
+      ],
+      "tongue": 0,
+      "distance": 4.9
+    },
+    {
+      "frame": 72,
+      "head": [
+        0.5079677826031191,
+        0.02668,
+        -0.10955595214173396
+      ],
+      "tongue": 0,
+      "distance": 6.049082962891167
+    },
+    {
+      "frame": 94,
+      "head": [
+        0.5088630863112313,
+        0.14268,
+        -0.09715950036277682
+      ],
+      "tongue": 0.6333333333333337,
+      "distance": 6.05
+    },
+    {
+      "frame": 120,
+      "head": [
+        0.5088630863112313,
+        0.14268,
+        -0.11897502454106833
+      ],
+      "tongue": 0.10000000000000142,
+      "distance": 6.05
+    },
+    {
+      "frame": 144,
+      "head": [
+        0.5088630863112313,
+        0.02668,
+        -0.10975431310050378
+      ],
+      "tongue": 0,
+      "distance": 6.05
+    },
+    {
+      "frame": 215,
+      "head": [
+        1.8166385271657401,
+        0.02668,
+        -0.1297420113912575
+      ],
+      "tongue": 0,
+      "distance": 7.36
+    }
+  ],
+  "scope": "Floor check uses all body surface vertices. Self proximity uses 113 centerline samples, excluding 11 adjacent samples per side. Eye parts, tongue and background are inspected separately."
+}

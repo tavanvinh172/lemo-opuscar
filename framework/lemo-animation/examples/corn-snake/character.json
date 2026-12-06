@@ -1,0 +1,183 @@
+{
+  "standard": "1.0",
+  "id": "mo-corn-snake",
+  "name": "Mơ",
+  "species": {
+    "scientific": "Pantherophis guttatus",
+    "common": "Rắn ngô",
+    "references": [
+      {
+        "title": "Florida Museum — Red Cornsnake",
+        "url": "https://www.floridamuseum.ufl.edu/florida-snake-id/snake/red-cornsnake/",
+        "trait": "Dấu mũi giáo trên đầu và caro bụng."
+      },
+      {
+        "title": "Smithsonian National Zoo — Eastern corn snake",
+        "url": "https://nationalzoo.si.edu/animals/eastern-corn-snake",
+        "trait": "Dáng thuôn với đốm lưng đỏ viền tối."
+      },
+      {
+        "title": "NC Wildlife — Corn Snake",
+        "url": "https://www.ncwildlife.gov/species/corn-snake",
+        "trait": "Tiết diện bụng bẹt, đốm bên nhỏ."
+      }
+    ]
+  },
+  "roles": [
+    {
+      "name": "Mơ",
+      "kind": "lead",
+      "lookEvidence": "out/character-sheet.png"
+    }
+  ],
+  "assets": [
+    {
+      "path": "out/mo-ran-ngo.glb",
+      "origin": "Mesh, pattern và các mặt mắt viết mới trong ví dụ này.",
+      "author": "VT Clips · pilot Lemo Animation Framework",
+      "rights": "Tài sản nguyên gốc của dự án VT Clips, không nhúng tài sản từ ảnh tham chiếu.",
+      "changes": "Đầu có tiết diện riêng, vẽ màu theo bề mặt, mắt nhúng trong GLB tĩnh. Runtime deform riêng.",
+      "sha256": "fbdfc1e54af3720d54d2d0db0771da90a9e0ce18866701f794004caa9e616228"
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "Bò thăm dò",
+      "visibleCues": [
+        "Dáng S thay đổi khi thân đi qua đường cong",
+        "Đầu tiến cùng trục thân"
+      ]
+    },
+    {
+      "name": "Dừng đánh hơi",
+      "visibleCues": [
+        "Đầu dừng rồi nhấc lên",
+        "Lưỡi chẻ đưa ra hai nhịp"
+      ]
+    },
+    {
+      "name": "Chui vào",
+      "visibleCues": [
+        "Đầu hạ và tiến",
+        "Mái che dần đầu và cổ"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 72,
+      "camera": "dolly",
+      "purpose": "Đọc cả thân và đường tiến."
+    },
+    {
+      "start": 72,
+      "end": 144,
+      "camera": "macro",
+      "purpose": "Thấy nhịp lưỡi và cửa trú trong một khung."
+    },
+    {
+      "start": 144,
+      "end": 216,
+      "camera": "tracking",
+      "purpose": "Đọc đoạn đầu và cổ lần lượt khuất."
+    }
+  ],
+  "render": {
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "frames": 216,
+    "backend": "angle",
+    "anchors": [
+      0,
+      94,
+      215
+    ]
+  },
+  "files": {
+    "model": "out/mo-ran-ngo.glb",
+    "sheet": "out/character-sheet.png",
+    "film": "out/pilot.mp4",
+    "log": "PRODUCTION_LOG.csv",
+    "frameReport": "out/frames.json"
+  },
+  "checks": [
+    {
+      "report": "out/geometry.json",
+      "metric": "boundaryOrNonmanifoldEdges",
+      "op": "eq",
+      "limit": 0
+    },
+    {
+      "report": "out/geometry.json",
+      "metric": "minimumClearance",
+      "op": "gte",
+      "limit": 0
+    },
+    {
+      "report": "out/geometry.json",
+      "metric": "maxRelativeLengthChange",
+      "op": "lte",
+      "limit": 0.025
+    },
+    {
+      "report": "out/geometry.json",
+      "metric": "minimumNonAdjacentCenterEnvelopeGap",
+      "op": "gte",
+      "limit": 0.015
+    }
+  ],
+  "review": {
+    "technical": "pass",
+    "art": "agent-reviewed"
+  },
+  "gates": {
+    "G0": {
+      "status": "pass",
+      "evidence": [
+        "TREATMENT.md"
+      ]
+    },
+    "G1": {
+      "status": "pass",
+      "evidence": [
+        "ANATOMY.md",
+        "model.mjs"
+      ]
+    },
+    "G2": {
+      "status": "pass",
+      "evidence": [
+        "out/character-sheet.png"
+      ]
+    },
+    "G3": {
+      "status": "pass",
+      "evidence": [
+        "out/pilot.mp4",
+        "out/geometry.json"
+      ]
+    },
+    "G4": {
+      "status": "pass",
+      "evidence": [
+        "out/pilot.mp4",
+        "TREATMENT.md"
+      ]
+    },
+    "G5": {
+      "status": "pass",
+      "evidence": [
+        "out/frames.json"
+      ]
+    },
+    "G6": {
+      "status": "pass",
+      "evidence": [
+        "PRODUCTION_LOG.csv",
+        "REVIEW.md"
+      ]
+    }
+  }
+}
