@@ -18,7 +18,7 @@ def number(low, high):
 PAGING = {"limit": number(1, 25), "offset": number(0, 5000)}
 QUERY = {"query": string(), **PAGING}
 FILTERS = {"anatomy": choice(taxonomy()["anatomy"]), "species": string(150),
-           "status": choice({"indexed", "candidate", "verified", "stale", "experimental", "draft", "deprecated", "rejected", "superseded"}),
+           "status": choice({"indexed", "historical", "candidate", "verified", "stale", "experimental", "draft", "deprecated", "rejected", "superseded"}),
            "revision": string(160)}
 IDENTITY = {"id": string(160)}
 RECORD_FILTER = {"query": string(), "production": string(160), "history": {"type": "boolean"}, **PAGING}

@@ -256,6 +256,37 @@ def catalog_entries(root):
     return out, edges
 
 
+def historical_entries(db, catalog):
+    current = {row[0] for row in catalog}
+    evidence = {}
+    links = []
+    for row in db.execute("SELECT id,path,metadata FROM entry WHERE kind IN ('lock','transfer') ORDER BY path"):
+        metadata = json.loads(row["metadata"])
+        if row["id"].endswith("TRANSFER-MATRIX.md"):
+            for item in metadata.get("research_sources", []):
+                ident = "research:" + item["id"]
+                evidence[ident] = (ident, "research_source", item["technique"], row["path"], item["commit"],
+                                   "indexed", "", encode({"provenance": "extracted", **item}))
+            continue
+        for actor in metadata.get("characters", []):
+            if not isinstance(actor, dict) or not isinstance(actor.get("revision"), str) or not actor.get("id"):
+                continue
+            ident = "revision:" + actor["revision"]
+            if ident not in current:
+                evidence.setdefault(ident, (ident, "character_revision", actor["revision"], row["path"],
+                    actor["revision"], "historical", "", encode({"provenance": "production_lock", **actor})))
+            links.append(("character:" + actor["id"], "has_revision", ident))
+            links.append((row["id"], "locks_character_revision", ident))
+        environment = metadata.get("environment")
+        if isinstance(environment, dict) and isinstance(environment.get("revision"), str) and environment.get("id"):
+            ident = "environment_revision:" + environment["revision"]
+            evidence.setdefault(ident, (ident, "environment_revision", environment["revision"], row["path"],
+                environment["revision"], "historical", "", encode({"provenance": "production_lock", **environment})))
+            links.append(("environment:" + environment["id"], "has_revision", ident))
+            links.append((row["id"], "locks_environment_revision", ident))
+    return list(evidence.values()), links
+
+
 def historical_checksum(root, commit, path):
     result = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{path}"],
                             capture_output=True, timeout=15, check=False)
@@ -299,7 +330,7 @@ def sync(db, root, rebuild=False):
                        " commit_sha=excluded.commit_sha, dirty=excluded.dirty",
                        (path, checksum, commits.get(path), int(path in dirty or path not in commits)))
             db.execute("DELETE FROM entry WHERE path=? AND kind NOT IN ('character','character_revision','behavior','model','rig',"
-                       "'environment','prop','lighting','camera','profile','runtime_revision')", (path,))
+                       "'environment','environment_revision','prop','lighting','camera','profile','runtime_revision','research_source')", (path,))
             row = file_entry(path, body, data)
             db.execute("INSERT INTO entry VALUES (?,?,?,?,?,?,?,?)", row)
             counts["updated" if old else "added"] += 1
@@ -326,12 +357,15 @@ def sync(db, root, rebuild=False):
         removed = set(prior) - set(files)
         db.executemany("DELETE FROM source WHERE path=?", ((p,) for p in removed))
         rows, edges = catalog_entries(root)
+        historical_rows, historical_edges = historical_entries(db, rows)
+        rows.extend(historical_rows)
+        edges.extend(historical_edges)
         expected_catalog = {row[0] for row in rows}
         for row in rows:
             db.execute("INSERT INTO entry VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET "
-                       "title=excluded.title, path=excluded.path, revision=excluded.revision, metadata=excluded.metadata "
+                       "title=excluded.title, path=excluded.path, revision=excluded.revision, status=excluded.status, metadata=excluded.metadata "
                        "WHERE entry.title<>excluded.title OR entry.path<>excluded.path OR "
-                       "entry.revision IS NOT excluded.revision OR entry.metadata<>excluded.metadata", row)
+                       "entry.revision IS NOT excluded.revision OR entry.status<>excluded.status OR entry.metadata<>excluded.metadata", row)
         for row in db.execute("SELECT id FROM entry WHERE id NOT LIKE 'file:%' AND id NOT LIKE 'K-%' AND id NOT LIKE 'production:%'").fetchall():
             if row["id"] not in expected_catalog:
                 db.execute("DELETE FROM entry WHERE id=?", (row["id"],))
@@ -343,6 +377,9 @@ def sync(db, root, rebuild=False):
             for ref in metadata.get("references", []):
                 if ref in by_path and by_path[ref] != ident:
                     desired.add((ident, "references", by_path[ref]))
+            if row["kind"] == "knowledge":
+                for source in metadata.get("research_ids", []):
+                    desired.add((ident, "references_research", "research:" + source))
             if row["kind"] == "production":
                 for actor in metadata.get("cast", []):
                     if isinstance(actor, dict):
