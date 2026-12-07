@@ -1,0 +1,120 @@
+{
+  "schema": "lemo-art-checkpoint/1",
+  "revision": "r01",
+  "sourceFingerprint": "f9b89f30906e8d5e12eda60718c2d062c40921f0ff2219c6951a4b3bcc532435",
+  "reviewer": "Codex",
+  "criteria": {
+    "characterAppeal": {
+      "status": "reviewed",
+      "observation": "A cam gạch, B hồng kem với đốm mận, C vàng mật và đầu thon.",
+      "evidence": [
+        "character-a.png",
+        "character-b.png",
+        "character-c.png"
+      ]
+    },
+    "silhouette": {
+      "status": "reviewed",
+      "observation": "Góc trên thấy đầu và đuôi thuôn, F100 thấy cổ nâng nhịp riêng với thân.",
+      "evidence": [
+        "character-a.png",
+        "frame-100.png"
+      ]
+    },
+    "organicGeometry": {
+      "status": "reviewed",
+      "observation": "Thân liên tục, ô bụng đọc được ở cảnh nâng cổ và vòng cành.",
+      "evidence": [
+        "frame-100.png",
+        "frame-200.png"
+      ]
+    },
+    "materialQuality": {
+      "status": "reviewed",
+      "observation": "Phản sáng nhỏ ở mắt. Vảy mặt lưng và ống da cũ khác chất liệu.",
+      "evidence": [
+        "character-b.png",
+        "frame-281.png",
+        "frame-335.png"
+      ]
+    },
+    "lighting": {
+      "status": "reviewed",
+      "observation": "Cùng phòng ngày và đêm. Cửa cong xác lập hướng sáng.",
+      "evidence": [
+        "environment.png"
+      ]
+    },
+    "environmentComposition": {
+      "status": "reviewed",
+      "observation": "Cùng vị trí đạo cụ qua góc toàn. Góc trên cho thấy nắp mở, bát, hang, cành và hộp.",
+      "evidence": [
+        "environment.png",
+        "storyboard-2.jpg"
+      ]
+    },
+    "animationNaturalness": {
+      "status": "reviewed",
+      "observation": "Sóng thân truyền, cổ nâng trước, cuộn thu đầu. Bắt đầu bám cành đã giảm bước nhảy tại F139.",
+      "evidence": [
+        "motion-preview.mp4",
+        "motion-review.jpg"
+      ]
+    },
+    "interactionBelievability": {
+      "status": "reviewed",
+      "observation": "Vòng thân ôm cành. Cảnh thử lột để lại ống da. Chuyển tiếp cọ–lộn và mép da sẽ được tinh chỉnh trong bản phim.",
+      "evidence": [
+        "motion-preview.mp4",
+        "frame-170.png",
+        "frame-281.png",
+        "frame-335.png"
+      ]
+    },
+    "cinematography": {
+      "status": "reviewed",
+      "observation": "Máy dưới mép lưới khi leo. Cận gờ da ở F281, mở khung F282.",
+      "evidence": [
+        "frame-200.png",
+        "frame-281.png",
+        "frame-282.png"
+      ]
+    },
+    "visualStorytelling": {
+      "status": "reviewed",
+      "observation": "Clip sạch minh họa năm hành động. Storyboard bố trí 11 cảnh cho phim 107 giây.",
+      "evidence": [
+        "motion-preview.mp4",
+        "storyboard-1.jpg",
+        "storyboard-2.jpg"
+      ]
+    }
+  },
+  "human": {
+    "character": {
+      "status": "pending"
+    },
+    "environment": {
+      "status": "pending"
+    },
+    "motion": {
+      "status": "pending"
+    }
+  },
+  "mediaSha256": {
+    "character-a.png": "ffea592f3265984f739aac96ad55bdacffca2338f5038b474606c3d93f07af84",
+    "character-b.png": "2e127650021784f819530b2b68f1b69a6d3d38aad42ef5b103122a29019a44e1",
+    "character-c.png": "9daef051cd2086b184e32e1d458bd852793ef6b06641d152bd7dc1e05251b145",
+    "environment.png": "a2d34c93db7bc4358aed25c143568c37c88e1be17cdc649dfd286f737224044a",
+    "frame-100.png": "23c573d87ee03e483147160d88302f4839d5d16f99bfe40bcf322816acb26d7c",
+    "frame-170.png": "e9f982ce21a66043ab8c8222f7c5d0ba34a3359c3a1da889dbe76c76b67290a2",
+    "frame-200.png": "96839a917d655fbf816464e2946e9f3d4272e3c47d81c2477278f47aa68db243",
+    "frame-281.png": "2493548076146d4562756f6a2e24500fadedc6d788895957e7f1d76eec2f4a50",
+    "frame-282.png": "52b04ff72b83741b4ba2f054682f78350079b83bbd34a8a113af9640b2f96961",
+    "frame-335.png": "8b27c7cc8e5044c241c15efaf1309d79477800c8c39e2d588f59e61105ae0978",
+    "motion-preview.mp4": "2aeacccfa5e4655210ade817865fb142a7664a9f075936223bff42154157f770",
+    "motion-review.jpg": "1d1871ac1fdf6fd45e994ba5ca56bba335a6f64c79361d232b66b1dff48272bd",
+    "storyboard-1.jpg": "a97995649b8b5bbac331b0a74d7fa82bcc367e10eae487507b54a50650616868",
+    "storyboard-2.jpg": "fca71c37f27aced5a7ac014d83567eddb55f56d45e378c7c394fd9d64a2fa1ce"
+  }
+}

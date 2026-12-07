@@ -1,0 +1,23 @@
+{
+  "schema": "lemo-production/2",
+  "title": "Đôi mắt màu sương",
+  "revision": "r01",
+  "stage": "art-checkpoint",
+  "cast": [{"id": "mo", "asset": "runtime", "baseline": "mo-1.2", "behaviors": ["crawl", "inspect", "shelter"]}],
+  "environment": "terrarium-studio",
+  "environmentDesign": "Cửa vòm r01, set phim dựng riêng, dùng asset cành, vỏ bần, nền và tán lá",
+  "environmentAssets": ["branch", "shelter", "terrain", "foliage"],
+  "profile": "shorts",
+  "narration": true,
+  "render": {"width": 1080, "height": 1920, "fps": 24, "frames": 336, "backend": "angle", "anchors": [0, 81, 100, 119, 170, 200, 201, 240, 249, 281, 282, 286, 335]},
+  "shots": [
+    {"start": 0, "end": 82, "camera": "tracking", "purpose": "Đọc thân truyền sóng từ đầu đến đuôi trong lúc bò."},
+    {"start": 82, "end": 119, "camera": "closeUp", "purpose": "Đọc cổ ngẩng và lưỡi thăm dò, thân sau còn trụ."},
+    {"start": 119, "end": 201, "camera": "medium", "purpose": "Thấy thân lần lượt vòng cành và đuôi theo sau."},
+    {"start": 201, "end": 249, "camera": "topDown", "purpose": "Đọc đường cuộn và khoảng hở giữa hai vòng thân."},
+    {"start": 249, "end": 282, "camera": "closeUp", "purpose": "Thấy mõm cọ và mép da lộn."},
+    {"start": 282, "end": 336, "camera": "reveal", "purpose": "Cho thấy ống da ở lại khi rắn rời đi."}
+  ],
+  "files": {"entry": "root.jsx"},
+  "sourceFiles": ["TREATMENT.md", "../../framework/lemo-animation/runtime/characters/corn-snake.jsx"]
+}

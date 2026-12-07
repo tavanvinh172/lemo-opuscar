@@ -1,0 +1,286 @@
+{
+  "sourceFingerprint": "f9b89f30906e8d5e12eda60718c2d062c40921f0ff2219c6951a4b3bcc532435",
+  "frames": 336,
+  "thresholds": {
+    "floor": 0,
+    "maxLengthChange": 0.025,
+    "bodyGap": 0.015
+  },
+  "results": {
+    "baselineRig": true,
+    "bodyMesh": true,
+    "sleeveMesh": true,
+    "floor": true,
+    "tank": true,
+    "branchMainCylinder": true
+  },
+  "rig": {
+    "minimumClearance": 0.010718007571995258,
+    "maxRelativeLengthChange": 0.01675538396758869,
+    "minimumNonAdjacentCenterEnvelopeGap": 0.03836570328545372
+  },
+  "floor": 0.010616092011332512,
+  "lowerGlassBound": 0.10328986167907717,
+  "mainBranch": 0.0031672539868370098,
+  "mainBranchSamples": [
+    139,
+    150,
+    159,
+    171,
+    187,
+    199
+  ],
+  "maxHeadStep": 0.09243222744180032,
+  "boundaryOrNonmanifoldEdges": 0,
+  "meshes": [
+    {
+      "frame": 0,
+      "action": "crawl",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.784389520965409e-8,
+        "maximumArea": 0.00003900821689274701,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 81,
+      "action": "crawl",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.78408873336458e-8,
+        "maximumArea": 0.00003900369179549623,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 100,
+      "action": "inspect",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.78394103171451e-8,
+        "maximumArea": 0.000040140056494658,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 119,
+      "action": "climb",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.779710905158231e-8,
+        "maximumArea": 0.00003649901384822122,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 139,
+      "action": "climb",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.784316798896819e-8,
+        "maximumArea": 0.00004941588121470873,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 150,
+      "action": "climb",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 6.353610836948505e-8,
+        "maximumArea": 0.00008202758618524866,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 159,
+      "action": "climb",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 3.314991279020404e-8,
+        "maximumArea": 0.00004363840784223449,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 171,
+      "action": "climb",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.783504526066115e-8,
+        "maximumArea": 0.000053554610806215024,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 187,
+      "action": "climb",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.783982327836358e-8,
+        "maximumArea": 0.0000457904328619047,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 199,
+      "action": "climb",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.784242243534322e-8,
+        "maximumArea": 0.00004359032647828617,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 200,
+      "action": "climb",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.78381535343387e-8,
+        "maximumArea": 0.0000435388496131645,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 201,
+      "action": "coil",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 3.869890978892889e-9,
+        "maximumArea": 0.000038998670243706085,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 240,
+      "action": "coil",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.780661752270799e-8,
+        "maximumArea": 0.0000390212502416096,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 249,
+      "action": "shed",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.789943082024191e-8,
+        "maximumArea": 0.00004500377418724505,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 266,
+      "action": "shed",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 1.0641196981431075e-8,
+        "maximumArea": 0.00005029381098286959,
+        "threshold": 1e-9
+      },
+      "sleeve": {
+        "faces": 11520,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 0.000002016421838925122,
+        "maximumArea": 0.0002047090699591005,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 286,
+      "action": "shed",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.781821934074958e-8,
+        "maximumArea": 0.000038940056307762364,
+        "threshold": 1e-9
+      },
+      "sleeve": {
+        "faces": 11520,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 0.000004715776509494538,
+        "maximumArea": 0.00037861517546461507,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 305,
+      "action": "shed",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.784406315010049e-8,
+        "maximumArea": 0.00003827196927784692,
+        "threshold": 1e-9
+      },
+      "sleeve": {
+        "faces": 11520,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 0.000002440749743438992,
+        "maximumArea": 0.000280145456130912,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "frame": 335,
+      "action": "shed",
+      "body": {
+        "faces": 93392,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 8.780999613476059e-8,
+        "maximumArea": 0.0000386415171456833,
+        "threshold": 1e-9
+      },
+      "sleeve": {
+        "faces": 11520,
+        "belowMinimum": 0,
+        "invalid": 0,
+        "minimumArea": 0.0000019536262052271165,
+        "maximumArea": 0.000240000805882225,
+        "threshold": 1e-9
+      }
+    }
+  ],
+  "scope": "Lưới phương án A qua mọi frame cho nền phẳng y=0 và biên bể; khoảng cách với cành chính từ mỗi vertex thứ ba ở 6 frame, đo 240 đoạn tâm cành; tự giao là proxy 113 mặt cắt của Mơ, không phải giao tam giác; chưa xác nhận các nhánh nhỏ, đạo cụ theo toàn cảnh phim và mọi va chạm da cũ."
+}

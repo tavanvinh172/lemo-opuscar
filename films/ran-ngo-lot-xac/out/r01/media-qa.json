@@ -1,0 +1,14 @@
+{
+  "sourceFingerprint": "f9b89f30906e8d5e12eda60718c2d062c40921f0ff2219c6951a4b3bcc532435",
+  "decoded": true,
+  "sha256": "2aeacccfa5e4655210ade817865fb142a7664a9f075936223bff42154157f770",
+  "video": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "frames": 336,
+    "duration": 14,
+    "audioStreams": 0
+  }
+}
