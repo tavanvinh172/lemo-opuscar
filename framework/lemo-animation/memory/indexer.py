@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 
 from store import BASELINE, FRAMEWORK, HERE, digest, encode, integrity, scoped, transaction
 
+INDEX_FORMAT = "1"
 TEXT = {".md", ".mjs", ".js", ".jsx", ".py", ".csv", ".json", ".txt", ".glsl"}
 MEDIA = {".glb", ".gltf", ".blend", ".png", ".jpg", ".jpeg", ".webp", ".mp4", ".wav", ".mov"}
 FILM_MANIFESTS = {"production.json", "checkpoint.json", "benchmark.json", "production-lock.json", "source-lock.json", "art-checkpoint.json"}
@@ -305,6 +306,8 @@ def sync(db, root, rebuild=False):
     else:
         tracked_baseline_changes = set()
     with transaction(db):
+        format_record = db.execute("SELECT value FROM setting WHERE key='index_format'").fetchone()
+        rebuild = rebuild or format_record is None or format_record["value"] != INDEX_FORMAT
         prior = {row["path"]: row for row in db.execute("SELECT * FROM source")}
         if rebuild:
             prior_dependencies = {(r["origin"], r["path"]): r["checksum"]
@@ -394,7 +397,7 @@ def sync(db, root, rebuild=False):
         db.executemany("INSERT INTO link VALUES (?,?,?)", sorted(desired - existing))
         fts = update_fts(db)
         db.executemany("INSERT INTO setting VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
-                       [("head", head), ("baseline", BASELINE), ("fts5", str(int(fts)))])
+                       [("head", head), ("baseline", BASELINE), ("fts5", str(int(fts))), ("index_format", INDEX_FORMAT)])
     return {"head": head, "baseline": BASELINE, "added": counts["added"], "updated": counts["updated"],
             "deleted": len(removed), "sources": len(files), "entries": len(entries), "fts5": fts}
 

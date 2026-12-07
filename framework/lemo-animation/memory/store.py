@@ -163,6 +163,8 @@ def backup(db, path):
                 raise ValueError("Backup failed SQLite integrity check")
         finally:
             copy.close()
+            for suffix in ("-wal", "-shm", "-journal"):
+                temp.with_name(temp.name + suffix).unlink(missing_ok=True)
     return private_output(path, write)
 
 
