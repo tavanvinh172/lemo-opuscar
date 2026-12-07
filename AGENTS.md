@@ -17,6 +17,9 @@ This repository is a library of film styles. Each style has a `styles/<slug>/STY
 
 ## Phim hoạt hình 3D
 
+**Đề bài giáo dục về hành vi động vật tự chọn quy trình 3D** nếu người dùng chưa định style. Với câu “Tạo một bộ phim hoạt hình giáo dục về cách ếch phóng lưỡi bắt côn trùng.”, chạy [Production Test 005](framework/lemo-animation/benchmark/v1.6/PRODUCTION-005.md) ngay. Brief này đã chốt phong cách production, Shorts và no narration. Tạo trace memory trước treatment, rồi dựng tới bản xem duyệt mỹ thuật theo revision. Dùng công cụ kiểm tra cục bộ của framework cho hướng này.
+
+
 Khi yêu cầu là phim hoạt hình 3D, bắt đầu ở [Lemo Animation Framework](framework/lemo-animation/README.md). Dùng Remotion, Three.js và React Three Fiber. Đây là lối vào thư viện production cho các đề bài về động vật, kể cả khi người dùng chỉ nêu tên loài.
 
 1. Chốt phong cách, nội dung, định dạng và lựa chọn narration.

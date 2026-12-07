@@ -1,4 +1,6 @@
-# Lemo Animation Framework v1.5.1
+# Lemo Animation Framework v1.6
+
+Với đề bài hành vi động vật, mặc định dùng quy trình 3D và bắt đầu từ [Memory workflow](memory/README.md#vòng-đời-sản-xuất) để chuẩn bị dữ liệu trước treatment. [Production Test 005](benchmark/v1.6/PRODUCTION-005.md) dùng prompt ngắn về ếch phóng lưỡi và bàn giao checkpoint có ảnh, clip cùng trace thực tế.
 
 Bộ tiêu chuẩn và mã dùng lại cho sản xuất nhân vật 3D VT Clips. Nền chính là Remotion + Three.js + React Three Fiber. Đầu mối pipeline cũ tiếp tục phục vụ tương thích và đối chiếu.
 
