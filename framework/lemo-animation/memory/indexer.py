@@ -13,7 +13,7 @@ from store import BASELINE, FRAMEWORK, HERE, digest, encode, integrity, scoped, 
 
 TEXT = {".md", ".mjs", ".js", ".jsx", ".py", ".csv", ".json", ".txt", ".glsl"}
 MEDIA = {".glb", ".gltf", ".blend", ".png", ".jpg", ".jpeg", ".webp", ".mp4", ".wav", ".mov"}
-FILM_MANIFESTS = {"production.json", "checkpoint.json", "benchmark.json", "production-lock.json"}
+FILM_MANIFESTS = {"production.json", "checkpoint.json", "benchmark.json", "production-lock.json", "source-lock.json", "art-checkpoint.json"}
 ROOT_DOCS = {"AGENTS.md", "CLAUDE.md", "DIRECTOR.md", "TECHNIQUE.md", "LICENSE", "REUSE.toml"}
 SENSITIVE_NAMES = {"credentials", "credential", "secrets", "secret", "token", "tokens", "api-keys"}
 EXCLUDED = {"node_modules", "__pycache__", "tmp", "scratch", ".lemo-memory", "voices"}
@@ -82,6 +82,7 @@ def source_paths(root):
                 if not inside_framework and rel not in tracked and not (
                     Path(rel).parent == scope.relative_to(root)
                     or name in FILM_MANIFESTS
+                    or (path.suffix.lower() in MEDIA and path.is_relative_to(scope / "out"))
                     or name.startswith(("QA", "POST-PRODUCTION", "PRODUCTION_LOG", "visual-review", "geometry-qa", "media", "frames"))
                 ):
                     continue
