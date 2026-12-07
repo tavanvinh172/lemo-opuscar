@@ -1,7 +1,9 @@
 import hashlib
 import json
 import os
+import re
 import sqlite3
+import subprocess
 import tempfile
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -48,6 +50,21 @@ def scoped(root, relative):
     if not result.resolve().is_relative_to(root.resolve()):
         raise ValueError("Symlink leaves repository scope")
     return result
+
+
+def evidence_digest(root, reference):
+    """Digest evidence by content, either in the working tree or pinned as path@commit."""
+    if not isinstance(reference, str) or not reference:
+        raise ValueError("Expected an evidence reference")
+    path, separator, commit = reference.rpartition("@")
+    if separator and re.fullmatch(r"[0-9a-f]{7,40}", commit):
+        if not path.startswith((FRAMEWORK + "/", "films/")):
+            raise ValueError("Evidence path outside framework or film scopes")
+        result = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{path}"],
+                                capture_output=True, timeout=15, check=False)
+        return hashlib.sha256(result.stdout).hexdigest() if result.returncode == 0 else None
+    target = scoped(root, reference)
+    return digest(target) if target.is_file() else None
 
 
 @contextmanager

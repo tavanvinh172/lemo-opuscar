@@ -1,0 +1,200 @@
+{
+  "index": {
+    "head": "4b39eae50c1d0cf632f4e767d191a2d197d3f39c",
+    "baseline": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+    "added": 1427,
+    "updated": 0,
+    "deleted": 0,
+    "sources": 1427,
+    "entries": 1602,
+    "fts5": true
+  },
+  "seeded_records": 15,
+  "briefs": [
+    {
+      "id": "chameleon-gaze",
+      "brief": "Tắc kè hoa bám cành rừng ẩm, mắt đổi hướng theo ruồi bay quanh.",
+      "anatomy": [],
+      "knowledge": [
+        "K-06",
+        "K-02"
+      ],
+      "asset_techniques": [],
+      "assets": {
+        "character": [
+          "character:la",
+          "character:leafFly"
+        ],
+        "behavior": [
+          "behavior:la:focus",
+          "behavior:la:observe",
+          "behavior:la:settle",
+          "behavior:la:step-perch",
+          "behavior:leafFly:alert",
+          "behavior:leafFly:float",
+          "behavior:leafFly:flutter",
+          "behavior:leafFly:perch",
+          "behavior:leafFly:tumble"
+        ],
+        "environment": [
+          "environment:tropical-perch",
+          "environment:canopy-ravine"
+        ],
+        "utility": [],
+        "prop": []
+      },
+      "knowledge_gaps": [],
+      "closed_gaps": [],
+      "preventive_controls": [
+        "DEF-v151-dynamic-geometry",
+        "DEF-v151-ground-contact"
+      ],
+      "related_experiences": [
+        "EXP-v151-dynamic-geometry",
+        "EXP-v151-ground-contact"
+      ],
+      "tests": [
+        "framework/lemo-animation/tests/art-recovery.test.mjs",
+        "framework/lemo-animation/tests/behavior.test.mjs",
+        "framework/lemo-animation/tests/interaction.test.mjs",
+        "framework/lemo-animation/tests/kingfisher.test.mjs",
+        "framework/lemo-animation/tests/multiple-actors.jsx",
+        "framework/lemo-animation/tests/v1.4.test.mjs"
+      ],
+      "retrieval": {
+        "knowledge_ids": [
+          "K-02",
+          "K-06"
+        ],
+        "elapsed_ms": 5.215,
+        "context_bytes": 4550
+      }
+    },
+    {
+      "id": "snake-branch",
+      "brief": "Rắn trườn trên cành nghiêng, đầu ngóc lên nhìn mồi.",
+      "anatomy": [
+        "serpentine"
+      ],
+      "knowledge": [],
+      "asset_techniques": [],
+      "assets": {
+        "character": [
+          "character:mo"
+        ],
+        "behavior": [
+          "behavior:mo:crawl",
+          "behavior:mo:inspect",
+          "behavior:mo:shelter"
+        ],
+        "environment": [],
+        "utility": [],
+        "prop": [],
+        "environment_candidates": [
+          "environment:tropical-perch"
+        ]
+      },
+      "knowledge_gaps": [],
+      "closed_gaps": [],
+      "preventive_controls": [],
+      "related_experiences": [],
+      "tests": [],
+      "retrieval": {
+        "knowledge_ids": [],
+        "elapsed_ms": 5.021,
+        "context_bytes": 2
+      }
+    },
+    {
+      "id": "scorpion-night",
+      "brief": "Bò cạp đi săn trên nền đá, giơ đuôi khi gặp kẻ thù.",
+      "anatomy": [],
+      "knowledge": [],
+      "asset_techniques": [],
+      "assets": {
+        "character": [
+          "character:kep"
+        ],
+        "behavior": [
+          "behavior:kep:Defensive",
+          "behavior:kep:Explore",
+          "behavior:kep:Feed",
+          "behavior:kep:Hide",
+          "behavior:kep:Idle",
+          "behavior:kep:Inspect",
+          "behavior:kep:Retreat",
+          "behavior:kep:Walk"
+        ],
+        "environment": [],
+        "utility": [],
+        "prop": []
+      },
+      "knowledge_gaps": [],
+      "closed_gaps": [],
+      "preventive_controls": [],
+      "related_experiences": [],
+      "tests": [],
+      "retrieval": {
+        "knowledge_ids": [],
+        "elapsed_ms": 4.905,
+        "context_bytes": 2
+      }
+    },
+    {
+      "id": "jumping-spider",
+      "brief": "Nhện nhảy vồ ruồi trên lá.",
+      "anatomy": [],
+      "knowledge": [],
+      "asset_techniques": [],
+      "assets": {
+        "character": [
+          "character:leafFly"
+        ],
+        "behavior": [
+          "behavior:leafFly:alert",
+          "behavior:leafFly:float",
+          "behavior:leafFly:flutter",
+          "behavior:leafFly:perch",
+          "behavior:leafFly:tumble"
+        ],
+        "environment": [],
+        "utility": [],
+        "prop": []
+      },
+      "knowledge_gaps": [],
+      "closed_gaps": [],
+      "preventive_controls": [],
+      "related_experiences": [],
+      "tests": [],
+      "retrieval": {
+        "knowledge_ids": [],
+        "elapsed_ms": 4.88,
+        "context_bytes": 2
+      }
+    },
+    {
+      "id": "octopus-reef",
+      "brief": "Bạch tuộc đổi màu khi bám đá ngầm.",
+      "anatomy": [],
+      "knowledge": [],
+      "asset_techniques": [],
+      "assets": {
+        "character": [],
+        "behavior": [],
+        "environment": [],
+        "utility": [],
+        "prop": []
+      },
+      "knowledge_gaps": [],
+      "closed_gaps": [],
+      "preventive_controls": [],
+      "related_experiences": [],
+      "tests": [],
+      "retrieval": {
+        "knowledge_ids": [],
+        "elapsed_ms": 4.73,
+        "context_bytes": 2
+      }
+    }
+  ]
+}

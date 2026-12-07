@@ -1,6 +1,6 @@
 # Technical Knowledge Library · Lemo Animation Framework
 
-Ngày: 2026-12-06. Phiên bản: v1.5, có bổ sung v1.5.1. Baseline đo: `7eb0896`.
+Ngày: 2026-12-07. Phiên bản: v1.6. Baseline đo: `7eb0896`; thẻ 12 đo trên revision `ech-phong-luoi-r5`.
 
 Thư viện này tra cứu theo **bài toán**, không theo file. Mỗi thẻ trả lời sáu câu theo cùng một thứ tự:
 
@@ -32,6 +32,7 @@ Thư viện này tra cứu theo **bài toán**, không theo file. Mỗi thẻ tr
 | 09 | Một nhân vật tác động lên nhân vật khác theo bốn nhịp | [09-tuong-tac-hai-nhan-vat.md](09-tuong-tac-hai-nhan-vat.md) | PoC 01, phim 003 |
 | 10 | Chọn máy theo mục đích kể chuyện và đo được chủ thể | [10-camera-dien-anh.md](10-camera-dien-anh.md) | PoC 11 |
 | 11 | Đưa landmark 3D lên lớp giải thích 2D, tắt được khi xem diễn xuất | [11-do-hoa-giai-thich.md](11-do-hoa-giai-thich.md) | Baseline v1.4, PoC 11 |
+| 12 | Động vật lưỡng cư phóng lưỡi, giữ mồi và bám cành | [12-luong-cu.md](12-luong-cu.md) | Production Test 005 |
 
 Bằng chứng nằm ở [benchmark/v1.5](../benchmark/v1.5/README.md); quyết định chuyển giao và license nằm ở [TRANSFER-MATRIX.md](../benchmark/v1.5/TRANSFER-MATRIX.md).
 

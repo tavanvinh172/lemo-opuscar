@@ -17,13 +17,13 @@ This repository is a library of film styles. Each style has a `styles/<slug>/STY
 
 ## Phim hoạt hình 3D
 
-**Đề bài giáo dục về hành vi động vật tự chọn quy trình 3D** nếu người dùng chưa định style. Với câu “Tạo một bộ phim hoạt hình giáo dục về cách ếch phóng lưỡi bắt côn trùng.”, chạy [Production Test 005](framework/lemo-animation/benchmark/v1.6/PRODUCTION-005.md) ngay. Brief này đã chốt phong cách production, Shorts và no narration. Tạo trace memory trước treatment, rồi dựng tới bản xem duyệt mỹ thuật theo revision. Dùng công cụ kiểm tra cục bộ của framework cho hướng này.
+**Đề bài giáo dục về hành vi động vật tự chọn quy trình 3D** nếu người dùng chưa định style. Khi đề bài trùng một hồ sơ benchmark đã có trong `framework/lemo-animation/benchmark/`, chạy hồ sơ đó; nếu chưa có, lập hồ sơ mới theo cùng cấu trúc. Tạo trace memory trước treatment, rồi dựng tới bản xem duyệt mỹ thuật theo revision. Dùng công cụ kiểm tra cục bộ của framework cho hướng này.
 
 
 Khi yêu cầu là phim hoạt hình 3D, bắt đầu ở [Lemo Animation Framework](framework/lemo-animation/README.md). Dùng Remotion, Three.js và React Three Fiber. Đây là lối vào thư viện production cho các đề bài về động vật, kể cả khi người dùng chỉ nêu tên loài.
 
 1. Chốt phong cách, nội dung, định dạng và lựa chọn narration.
-2. Từ gốc repo chạy `node framework/lemo-animation/tools/registry.mjs <tên-loài>`. Dò tên Việt, tên khoa học hoặc ID. Các mục hiện có gồm Mơ (`mo`), Cam (`cam`), Lá (`la`) và Kẹp (`kep`).
+2. Từ gốc repo chạy `node framework/lemo-animation/tools/registry.mjs <tên-loài>`. Dò tên Việt, tên khoa học hoặc ID; danh sách hiện hành nằm trong [Character Registry](framework/lemo-animation/CHARACTER-REGISTRY.md).
 3. Đối chiếu Character Registry và Environment Registry. Xem các behavior, điểm tương tác, camera và Production Profile trước khi dựng. Tra [Technical Knowledge Library](framework/lemo-animation/knowledge/README.md) theo bài toán trước khi viết code; kỹ thuật chưa có thẻ là kỹ thuật chưa đo.
 4. Dùng lại tài sản phù hợp qua public API. Chỉ tạo model, rig, hành vi hoặc môi trường mới nếu thư viện chưa đáp ứng đề bài. Đưa tài sản và cải tiến dùng chung vào framework với revision và kiểm thử.
 5. Viết treatment và dựng phim theo [workflow 3D](framework/lemo-animation/WORKFLOW.md). Tạo production lock và thực hiện Quality Gates. Ghi Technical Pass, Agent Review và Human Art Approval theo đúng bằng chứng và phạm vi.
@@ -44,7 +44,7 @@ python3 framework/lemo-animation/memory/cli.py seed
 python3 framework/lemo-animation/memory/cli.py prepare <film-id> <revision> "<đề bài>" --output films/<film-id>/production-context.json
 ```
 
-Đọc trace trước khi lập Production Plan. Ghi lựa chọn, áp dụng, loại trừ, QA và kết quả vào đúng trace; sau phim ghi lỗi và kinh nghiệm có bằng chứng. Nếu memory gặp lỗi, ghi rõ và tiếp tục với Registry, Knowledge Library và tài liệu trong Git. Duyệt mỹ thuật vẫn cần quyết định của người dùng theo scope. Với Production Test 005, xem [hồ sơ checkpoint](framework/lemo-animation/benchmark/v1.6/PRODUCTION-005.md) để biết định dạng và bằng chứng bàn giao.
+Đọc trace trước khi lập Production Plan. Ghi lựa chọn, áp dụng, loại trừ, QA và kết quả vào đúng trace; sau phim ghi lỗi và kinh nghiệm có bằng chứng. Nếu memory gặp lỗi, ghi rõ và tiếp tục với Registry, Knowledge Library và tài liệu trong Git. Duyệt mỹ thuật vẫn cần quyết định của người dùng theo scope. Khi đề bài trùng một hồ sơ benchmark đã có, đọc hồ sơ đó để biết định dạng và bằng chứng bàn giao.
 
 ## Current local production preference
 

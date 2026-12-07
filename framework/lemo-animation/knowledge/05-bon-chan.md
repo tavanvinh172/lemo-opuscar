@@ -46,3 +46,5 @@ Cùng một `surface` tạo hình cành và cung cấp tâm, bán kính, tiếp 
 ## Nguồn và license
 
 Hành vi, rig và bộ giải chân của Lá là **Lemo tự viết**; `la-body.glb` là tài sản nội bộ của framework. Không có chuyển giao từ repo ngoài cho nhóm bốn chân. Kỹ thuật IK dùng chung và nguồn của nó nằm ở [Thẻ 02](02-chan-khop-ik.md).
+
+Kiểm lại 2026-12-07: `tests/behavior.test.mjs` đổi khi đăng ký ếch cây (thêm `treeFrog` vào danh sách catalog). Kỹ thuật của thẻ không đổi; `npm test` đạt 95/95.

@@ -48,3 +48,5 @@ Mặc định: `radius` 0,155, `up` `[0,1,0]`, `Branch` `color` `#977052`, `deta
 ## Nguồn và license
 
 `createBranch`, `Branch` và `Stem` là **Lemo tự viết**; không có chuyển giao từ repo ngoài. Kỹ thuật IK dùng chung nằm ở [Thẻ 02](02-chan-khop-ik.md).
+
+Kiểm lại 2026-12-07: `tests/behavior.test.mjs` đổi khi đăng ký ếch cây (thêm `treeFrog` vào danh sách catalog). Kỹ thuật của thẻ không đổi; `npm test` đạt 95/95.

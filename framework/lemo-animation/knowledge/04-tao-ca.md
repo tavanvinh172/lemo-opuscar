@@ -44,3 +44,5 @@ Cá cần thân – đuôi – vây chuyển động đồng bộ, mắt và m�
 ## Nguồn và license
 
 Hành vi cá, landmark và mặt tương tác là **Lemo tự viết** từ v1.3/v1.4; không có chuyển giao từ repo ngoài. Landmark được tách thành API công khai ở v1.5 và đo parity với phim 003 trong [PoC 01](../benchmark/v1.5/poc/01-landmarks/PROOF.md).
+
+Kiểm lại 2026-12-07: `runtime/index.jsx` đổi khi đăng ký ếch cây. Kỹ thuật của thẻ không đổi; `npm test` đạt 95/95.

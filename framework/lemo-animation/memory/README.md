@@ -13,6 +13,28 @@ python3 framework/lemo-animation/memory/cli.py verify
 
 `sync` đọc source và cập nhật theo checksum. `verify` báo file mới, mất, thay đổi nguồn, thẻ có dependency đổi và chênh lệch giữa lịch sử khóa với checkout hiện tại. `verify --strict` trả mã lỗi nếu có drift. So baseline ở commit được ghi trong hồ sơ cũ. `rebuild` giữ bản ghi vận hành. Sau khi sửa runtime, đọc các thẻ và test được nêu trong báo cáo, chạy test và cập nhật chứng cứ của thẻ trước khi dùng lại. Lọc `--status stale` để kiểm toán thẻ đang chờ kiểm lại. Dùng `get` để mở một đoạn tối đa 5.000 ký tự và kiểm hồ sơ tại đường dẫn đi kèm.
 
+## Taxonomy và evidence
+
+Truy xuất không có điều kiện riêng cho từng đề bài. Mọi alias, quan hệ kỹ thuật và yêu cầu tương thích nằm trong [taxonomy.json](taxonomy.json):
+
+| Khóa | Dùng để |
+| --- | --- |
+| `anatomy`, `negations` | Suy ra loài từ câu hỏi và loại trừ loài bị phủ định |
+| `topics` | Câu hỏi → thẻ kiến thức, có scope theo loài |
+| `knowledge` | Phạm vi loài của từng thẻ và `covers` để đóng khoảng trống đã có thẻ |
+| `gaps` | Câu hỏi → khoảng trống; khoảng trống đã có thẻ phủ được báo trong `closed_gaps` |
+| `compatibility` | Con mồi theo loài săn mồi, gợi ý môi trường, giới hạn mở rộng hành vi |
+| `characters`, `environments`, `relationships` | Alias tài sản và cạnh kỹ thuật |
+| `defect_categories`, `defect_category_aliases` | Danh mục lỗi theo taxonomy hình ảnh của framework |
+| `retrieval` | Ngưỡng token phân biệt và alias chung chung |
+
+Phạm vi loài lọc cứng tài sản (nhân vật, hành vi, môi trường) nhưng chỉ cộng điểm cho thẻ kiến thức, vì thẻ mô tả kỹ thuật chuyển được giữa các loài. `prepare` còn nối `uses_technique` từ tài sản đã chọn, nên kỹ thuật mà rig hoặc hành vi dùng vẫn xuất hiện dù đề bài không nêu tên nó.
+
+Evidence được ghi theo content hash. Đường dẫn dạng `path@<commit>` ghim evidence vào một revision Git, nên bằng chứng lịch sử vẫn kiểm được sau khi file trong cây làm việc đã đổi. `verify` phân biệt `changed` với `missing`.
+
+Dữ liệu riêng tư (DB, backup, export, trace vận hành, phản hồi người dùng) mặc định nằm ngoài repo public: DB ở `.lemo-memory/` đã được Git ignore, còn backup và export chỉ ghi vào đường dẫn người dùng chỉ định.
+
+
 ## Vòng đời sản xuất
 
 1. Kiểm tra `status`, chạy `sync` và `seed`. Tạo context bằng `prepare <film-id> <revision> "<yêu cầu>" --output films/<film-id>/production-context.json`. Dùng kết quả để chọn asset revision, API, lỗi đã biết, test, khoảng trống và hướng nghiên cứu. Đọc sở thích theo scope bằng `call get_user_preferences`. Giữ phản hồi riêng trong DB cá nhân. Nếu SQLite không hoạt động, ghi nguồn đã tra từ Registry và Knowledge Library.

@@ -3,8 +3,8 @@ import re
 import uuid
 
 from indexer import SECRET, git
-from retrieval import ASSETS, analyze, get, search, search_records
-from store import digest, encode, scoped, timestamp, transaction
+from retrieval import cards, get, search, search_records, taxonomy
+from store import encode, evidence_digest, timestamp, transaction
 
 STATUSES = {"draft", "candidate", "experimental", "verified", "deprecated", "superseded", "rejected"}
 KINDS = {
@@ -17,8 +17,6 @@ KINDS = {
     "test_evidence": {"test", "result", "evidence"},
     "proposal": {"problem", "scope", "evidence", "proposed_changes"},
 }
-CATEGORIES = set("anatomy silhouette geometry rigging animation contact rendering material lighting environment camera "
-                 "storytelling performance workflow".split())
 SCOPES = {"film-specific", "species-specific", "reusable", "framework-level"}
 STAGES = {"decision", "applied", "excluded", "defect", "qa", "result", "consolidation", "metric"}
 COUNTERS = {"revisions", "defects", "repeated_defects", "user_interventions", "reused_assets", "reused_techniques",
@@ -32,6 +30,15 @@ def identifier(value):
     if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9:._/-]{0,159}", value):
         raise ValueError("Invalid ID or revision")
     return value
+
+
+def defect_category(value):
+    data = taxonomy()
+    if value in data["defect_categories"]:
+        return value
+    if value in data["defect_category_aliases"]:
+        return data["defect_category_aliases"][value]
+    raise ValueError("Unknown defect category")
 
 
 def check_data(data):
@@ -51,14 +58,15 @@ def check_paths(root, paths, must_exist=False):
     if not isinstance(paths, list) or len(paths) > 30:
         raise ValueError("Expected a bounded list of repository-relative paths")
     snapshots = {}
-    for path in paths:
-        if not isinstance(path, str) or not path.startswith(("framework/lemo-animation/", "films/")):
+    for reference in paths:
+        base = reference.rpartition("@")[0] or reference if isinstance(reference, str) else ""
+        if not base.startswith(("framework/lemo-animation/", "films/")):
             raise ValueError("Evidence path outside framework or film scopes")
-        target = scoped(root, path)
-        if target.is_file():
-            snapshots[path] = digest(target)
+        value = evidence_digest(root, reference)
+        if value:
+            snapshots[reference] = value
         elif must_exist:
-            raise ValueError(f"Missing evidence path: {path}")
+            raise ValueError(f"Missing evidence path: {reference}")
     return snapshots
 
 
@@ -92,6 +100,8 @@ def record(db, root, kind, id, revision, data, production=None, status="candidat
     missing = KINDS[kind] - data.keys()
     if missing:
         raise ValueError("Missing fields: " + ", ".join(sorted(missing)))
+    if kind == "defect":
+        data = {**data, "category": defect_category(data["category"])}
     if kind in {"experience", "defect", "feedback", "production_result", "test_evidence"} and not production:
         raise ValueError("Production ID is required")
     if kind == "feedback":
@@ -103,8 +113,6 @@ def record(db, root, kind, id, revision, data, production=None, status="candidat
         if any(not isinstance(data[field], str) or not data[field].strip()
                for field in ("feedback", "evidence_reference", "aspect", "date")):
             raise ValueError("Feedback needs a quote, source reference, aspect and date")
-    if kind == "defect" and data["category"] not in CATEGORIES:
-        raise ValueError("Unknown defect category")
     if kind == "proposal" and (status == "verified" or data["scope"] not in SCOPES):
         raise ValueError("A proposal must have a valid scope and cannot publish verified knowledge")
     if kind == "production_result":
@@ -138,7 +146,7 @@ def record(db, root, kind, id, revision, data, production=None, status="candidat
                     or not data.get("evidence") or not data.get("root_cause")):
                 raise ValueError("Verification requires same-revision passing test evidence, root cause, tests and evidence files")
             proof_data = json.loads(proof["data"])
-            if not all(scoped(root, path).is_file() and digest(scoped(root, path)) == checksum
+            if not all(evidence_digest(root, path) == checksum
                        for path, checksum in proof_data["evidence_sha256"].items()):
                 raise ValueError("Test evidence has changed")
             if kind == "experience" and not data["successful_solution"]:
@@ -180,58 +188,98 @@ def preventive(db, query, limit=5):
     } for row in relevant["results"]]}
 
 
+def follow(db, ident, relation, seen):
+    found = []
+    for row in db.execute("SELECT origin,target FROM link WHERE relation=? AND (origin=? OR target=?) "
+                          "ORDER BY origin,target", (relation, ident, ident)):
+        other = row["target"] if row["origin"] == ident else row["origin"]
+        if other in seen:
+            continue
+        seen.add(other)
+        try:
+            item = get(db, other)
+        except ValueError:
+            continue
+        found.append({key: item[key] for key in ("id", "title", "path", "revision", "status")})
+    return found
+
+
 def prepare(db, root, query, production, revision, anatomy=None, limit=5):
     identifier(production)
     identifier(revision)
     if not db.execute("SELECT value FROM setting WHERE key='head'").fetchone():
         raise ValueError("Run memory sync before preparing a production")
+    data = taxonomy()
+    compatibility = data["compatibility"]
     km = search(db, query, anatomy=anatomy, limit=limit)
     assets = {}
     for kind in ("character", "behavior", "environment", "utility", "prop"):
         asset_filter = anatomy if kind == "character" else None
         assets[kind] = search(db, query, (kind,), anatomy=asset_filter, limit=limit)["results"]
     gaps = list(km["gaps"])
-    if "tongue-projection" in gaps or "arthropod" in km["anatomy"]:
-        assets["prey"] = search(db, "Ruồi Lá", ("character",), limit=2)["results"]
-    if "amphibian" in gaps:
-        assets["character"] = [item for item in assets["character"]
-                               if "amphibian" in item.get("classification", {}).get("anatomy", [])]
-        assets["environment_candidates"] = search(db, "tropical forest mangrove", ("environment",), limit=3)["results"]
+    inferred = set(km["anatomy"])
+    prey_anatomy = []
+    for key in sorted(inferred & set(compatibility["prey_by_anatomy"])):
+        prey_anatomy.extend(compatibility["prey_by_anatomy"][key])
+    prey = []
+    for target in dict.fromkeys(prey_anatomy):
+        # Only prey the brief actually names; incidental token overlap is not a candidate.
+        prey.extend(item for item in search(db, query, ("character",), anatomy=target, method="metadata",
+                                            limit=compatibility["prey_limit"])["results"]
+                    if item["score"] >= compatibility["prey_min_score"])
+    if prey:
+        assets["prey"] = list({item["id"]: item for item in prey}.values())[:compatibility["prey_limit"]]
+    elif prey_anatomy:
+        gaps.append("prey-asset")
+    hints = [compatibility["environment_hints"][key] for key in sorted(inferred & set(compatibility["environment_hints"]))]
+    if hints:
+        assets["environment_candidates"] = search(db, " ".join(hints), ("environment",),
+                                                  limit=compatibility["environment_limit"])["results"]
     if assets["character"]:
         for item in assets["character"][:2]:
-            known = get(db, "revision:" + item["revision"])["relationships"]
-            assets["behavior"].extend(get(db, edge["target"]) for edge in known if edge["relation"] == "supports_behavior"
-                                      and edge["target"].rsplit(":", 1)[-1] in {"fly", "dive", "hover", "perch"})
-        assets["behavior"] = list({row["id"]: row for row in assets["behavior"]}.values())[:12]
-    if not assets["character"] and km["anatomy"]:
-        gaps.append("compatible-character")
-    experiences = search_records(db, query, "experience", limit=limit)["results"]
-    controls = preventive(db, query, limit)["results"]
-    relevant_knowledge = {item["id"] for item in km["results"]}
-    refs = search(db, query, ("visual_reference", "production"), limit=4)["results"]
-    if "avian" in km["anatomy"] or "tongue-projection" in gaps:
-        for ident in ("production:boi-ca-directors-cut", "production:ca-cung-thu",
-                      "file:framework/lemo-animation/benchmark/directors-cut/README.md"):
             try:
-                item = get(db, ident)
+                known = get(db, "revision:" + item["revision"])["relationships"]
             except ValueError:
                 continue
-            refs.append({key: item[key] for key in ("id", "title", "path", "revision", "status")})
-    tests = sorted({test for item in km["results"] for test in item.get("tests", [])} |
+            assets["behavior"].extend(get(db, edge["target"]) for edge in known if edge["relation"] == "supports_behavior")
+        assets["behavior"] = list({row["id"]: row for row in assets["behavior"]}.values())[:compatibility["behavior_limit"]]
+    if not assets["character"] and km["anatomy"]:
+        gaps.append("compatible-character")
+    # Selected assets declare the techniques they are built on; the brief need not name them.
+    asset_techniques = []
+    origins = [item["id"] for item in assets["character"] + assets["behavior"]]
+    for origin in origins:
+        targets = [row["target"] for row in db.execute(
+            "SELECT target FROM link WHERE origin=? AND relation='uses_technique' ORDER BY target", (origin,))]
+        asset_techniques.extend(cards(db, [target for target in targets if target not in {item["id"] for item in km["results"]}
+                                           and target not in {item["id"] for item in asset_techniques}]))
+    knowledge = km["results"] + asset_techniques
+    experiences = search_records(db, query, "experience", limit=limit)["results"]
+    controls = preventive(db, query, limit)["results"]
+    relevant_knowledge = {item["id"] for item in knowledge}
+    refs = search(db, query, ("visual_reference", "production"), limit=4)["results"]
+    seen = {item["id"] for item in refs}
+    for ident in sorted(relevant_knowledge):
+        for demonstrated in follow(db, ident, "demonstrated_in", seen):
+            refs.append(demonstrated)
+            refs.extend(follow(db, demonstrated["id"], "visual_reference", seen))
+    tests = sorted({test for item in knowledge for test in item.get("tests", [])} |
                    {test for item in controls for test in item["tests"]})
     trace = {
         "trace_id": uuid.uuid4().hex, "created": timestamp(), "production": production, "revision": revision,
         "source_commit": git(root, "rev-parse", "HEAD").strip(),
         "index_commit": db.execute("SELECT value FROM setting WHERE key='head'").fetchone()[0],
-        "query": query, "anatomy": km["anatomy"], "knowledge": km["results"], "assets": assets,
+        "query": query, "anatomy": km["anatomy"], "knowledge": knowledge, "assets": assets,
+        "asset_techniques": [item["id"] for item in asset_techniques],
         "related_experiences": [{k: item[k] for k in ("id", "revision", "status")} |
                                 {"problem": item["data"]["problem"], "constraints": item["data"]["constraints"]}
                                 for item in experiences],
         "preventive_controls": controls, "tests": tests, "knowledge_gaps": sorted(set(gaps)),
+        "closed_gaps": km.get("closed_gaps", []),
         "visual_references": list({r["id"]: r for r in refs}.values()),
         "private_feedback_available": db.execute("SELECT EXISTS(SELECT 1 FROM current_record WHERE kind='feedback')").fetchone()[0] == 1,
         "retrieval": {"knowledge_ids": sorted(relevant_knowledge), "elapsed_ms": km["elapsed_ms"],
-                      "context_bytes": km["context_bytes"]},
+                      "context_bytes": km["context_bytes"] + sum(len(encode(item)) for item in asset_techniques)},
     }
     # Private feedback stays in the profile rather than being copied into a committable receipt.
     with transaction(db):

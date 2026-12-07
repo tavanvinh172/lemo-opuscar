@@ -42,3 +42,4 @@ export {CanopyCluster} from './environments/production/canopy-cluster.jsx';
 export {FresnelWaterline,ContactFoam,UnderwaterShaft} from './vfx/waterline.jsx';
 export {constrainTwoContacts} from './interaction/stance.mjs';
 export {kingfisherLooks} from './characters/kingfisher/art-model.mjs';
+export {treeFrogLooks,treeFrogPalette} from './characters/tree-frog/art-model.mjs';

@@ -82,6 +82,19 @@
         "kingfisher",
         "bói cá"
       ]
+    },
+    "treeFrog": {
+      "anatomy": [
+        "amphibian"
+      ],
+      "aliases": [
+        "ếch",
+        "frog",
+        "ếch cây",
+        "tree frog",
+        "lưỡng cư",
+        "amphibian"
+      ]
     }
   },
   "relationships": [
@@ -144,6 +157,41 @@
       "K-08",
       "uses_technique",
       "file:framework/lemo-animation/runtime/interaction/water-contact.mjs"
+    ],
+    [
+      "K-02",
+      "demonstrated_in",
+      "production:ech-phong-luoi"
+    ],
+    [
+      "K-09",
+      "demonstrated_in",
+      "production:ech-phong-luoi"
+    ],
+    [
+      "K-10",
+      "demonstrated_in",
+      "production:ech-phong-luoi"
+    ],
+    [
+      "K-12",
+      "demonstrated_in",
+      "production:ech-phong-luoi"
+    ],
+    [
+      "behavior:treeFrog:strike",
+      "uses_technique",
+      "K-12"
+    ],
+    [
+      "behavior:treeFrog:strike",
+      "uses_technique",
+      "K-09"
+    ],
+    [
+      "behavior:treeFrog:stand",
+      "uses_technique",
+      "K-02"
     ]
   ],
   "topics": [
@@ -449,6 +497,30 @@
         "K-10"
       ],
       "anatomy": []
+    },
+    {
+      "aliases": [
+        "ếch",
+        "frog",
+        "toad",
+        "lưỡng cư",
+        "amphibian",
+        "phóng lưỡi",
+        "tongue projection",
+        "tongue strike",
+        "tongue biomechanics",
+        "lưỡi ếch",
+        "frog tongue",
+        "bám cành ẩm"
+      ],
+      "knowledge": [
+        "K-12",
+        "K-09",
+        "K-10"
+      ],
+      "anatomy": [
+        "amphibian"
+      ]
     }
   ],
   "anatomy": {
@@ -513,6 +585,138 @@
       "tongue biomechanics",
       "lưỡi ếch"
     ]
+  },
+  "knowledge": {
+    "K-01": {
+      "anatomy": [
+        "avian"
+      ],
+      "covers": []
+    },
+    "K-02": {
+      "anatomy": [],
+      "covers": []
+    },
+    "K-03": {
+      "anatomy": [],
+      "covers": []
+    },
+    "K-04": {
+      "anatomy": [
+        "aquatic"
+      ],
+      "covers": []
+    },
+    "K-05": {
+      "anatomy": [
+        "quadruped"
+      ],
+      "covers": []
+    },
+    "K-06": {
+      "anatomy": [],
+      "covers": []
+    },
+    "K-07": {
+      "anatomy": [
+        "aquatic"
+      ],
+      "covers": []
+    },
+    "K-08": {
+      "anatomy": [
+        "aquatic"
+      ],
+      "covers": []
+    },
+    "K-09": {
+      "anatomy": [],
+      "covers": []
+    },
+    "K-10": {
+      "anatomy": [],
+      "covers": []
+    },
+    "K-11": {
+      "anatomy": [],
+      "covers": []
+    },
+    "K-12": {
+      "anatomy": [
+        "amphibian"
+      ],
+      "covers": [
+        "amphibian",
+        "tongue-projection"
+      ]
+    }
+  },
+  "negations": {
+    "avian": [
+      "không cánh",
+      "không có cánh",
+      "không biết bay",
+      "wingless",
+      "non avian",
+      "without wings"
+    ]
+  },
+  "retrieval": {
+    "distinctive_token_length": 5,
+    "generic_aliases": [
+      "mồi",
+      "prey"
+    ]
+  },
+  "compatibility": {
+    "prey_by_anatomy": {
+      "amphibian": [
+        "arthropod"
+      ],
+      "reptile": [
+        "arthropod"
+      ],
+      "avian": [
+        "aquatic",
+        "arthropod"
+      ],
+      "aquatic": [
+        "arthropod"
+      ]
+    },
+    "environment_hints": {
+      "amphibian": "tropical forest humid branch",
+      "avian": "mangrove",
+      "aquatic": "shallow reef",
+      "reptile": "tropical forest",
+      "serpentine": "tropical forest"
+    },
+    "prey_limit": 2,
+    "prey_min_score": 20,
+    "environment_limit": 3,
+    "behavior_limit": 12
+  },
+  "defect_categories": [
+    "anatomy",
+    "silhouette",
+    "geometry",
+    "material",
+    "texture",
+    "lighting",
+    "composition",
+    "animation",
+    "contact",
+    "camera",
+    "environment",
+    "support",
+    "story",
+    "rigging",
+    "rendering",
+    "performance",
+    "workflow"
+  ],
+  "defect_category_aliases": {
+    "storytelling": "story"
   },
   "environments": {
     "tropical-perch": [

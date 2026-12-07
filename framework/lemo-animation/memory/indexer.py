@@ -7,9 +7,10 @@ import sqlite3
 import subprocess
 import unicodedata
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path, PurePosixPath
 
-from store import BASELINE, FRAMEWORK, HERE, digest, encode, integrity, scoped, transaction
+from store import BASELINE, FRAMEWORK, HERE, digest, encode, evidence_digest, integrity, scoped, transaction
 
 INDEX_FORMAT = "1"
 TEXT = {".md", ".mjs", ".js", ".jsx", ".py", ".csv", ".json", ".txt", ".glsl"}
@@ -30,6 +31,16 @@ SECRET = re.compile(
 def fold(text):
     return "".join(ch for ch in unicodedata.normalize("NFKD", text.lower().replace("đ", "d"))
                    if not unicodedata.combining(ch))
+
+
+@lru_cache(maxsize=4)
+def _taxonomy(base, mtime):
+    return json.loads((Path(base) / "taxonomy.json").read_text(encoding="utf-8"))
+
+
+def load_taxonomy(root=None):
+    base = Path(root) / FRAMEWORK / "memory" if root is not None else HERE
+    return _taxonomy(str(base), (base / "taxonomy.json").stat().st_mtime_ns)
 
 
 def words(text):
@@ -170,7 +181,7 @@ def data_for(path, body):
     return {}
 
 
-def file_entry(path, body, data):
+def file_entry(path, body, data, root=None):
     name = PurePosixPath(path).name
     kind = kind_for(path, data)
     title = next(iter(re.findall(r"^#\s+(.+)$", body, re.M)), None) or data.get("title") or name
@@ -182,6 +193,7 @@ def file_entry(path, body, data):
         entry_id = "K-" + name[:2]
         headings = re.split(r"^##\s+", body, flags=re.M)[1:]
         sections = {fold(part.split("\n", 1)[0]): part.partition("\n")[2].strip() for part in headings}
+        metadata["classification"] = load_taxonomy(root)["knowledge"].get(entry_id, {})
         metadata["summary"] = sections.get("van de", "")[:400]
         metadata["limitations"] = sections.get("loi thuong gap", "")[:900]
         metadata["license_and_source"] = sections.get("nguon va license", "")[:600]
@@ -219,7 +231,7 @@ def catalog_entries(root):
     catalog = json.loads(subprocess.check_output(["node", str(root / FRAMEWORK / "memory/catalog.mjs")], timeout=30))
     out = []
     edges = []
-    taxonomy = json.loads((root / FRAMEWORK / "memory/taxonomy.json").read_text(encoding="utf-8"))
+    taxonomy = load_taxonomy(root)
     def add(identifier, kind, title, path, metadata):
         out.append((identifier, kind, title, f"{FRAMEWORK}/{path}", metadata.get("revision"),
                     "indexed", "", encode({"provenance": "extracted", **metadata})))
@@ -335,7 +347,7 @@ def sync(db, root, rebuild=False):
                        (path, checksum, commits.get(path), int(path in dirty or path not in commits)))
             db.execute("DELETE FROM entry WHERE path=? AND kind NOT IN ('character','character_revision','behavior','model','rig',"
                        "'environment','environment_revision','prop','lighting','camera','profile','runtime_revision','research_source')", (path,))
-            row = file_entry(path, body, data)
+            row = file_entry(path, body, data, root)
             db.execute("INSERT INTO entry VALUES (?,?,?,?,?,?,?,?)", row)
             counts["updated" if old else "added"] += 1
             for ref in json.loads(row[-1])["references"]:
@@ -389,7 +401,14 @@ def sync(db, root, rebuild=False):
                     if isinstance(actor, dict):
                         desired.add((ident, "uses_character_revision", f"revision:{actor.get('baseline')}"))
                 desired.add((ident, "uses_environment", "environment:" + str(metadata.get("environment"))))
-        taxonomy = json.loads((root / FRAMEWORK / "memory/taxonomy.json").read_text(encoding="utf-8"))
+        taxonomy = load_taxonomy(root)
+        # Taxonomy owns knowledge classification; refresh it even when the card file is unchanged.
+        for row in db.execute("SELECT id,metadata FROM entry WHERE kind='knowledge'").fetchall():
+            metadata = json.loads(row["metadata"])
+            classification = taxonomy["knowledge"].get(row["id"], {})
+            if metadata.get("classification") != classification:
+                metadata["classification"] = classification
+                db.execute("UPDATE entry SET metadata=? WHERE id=?", (encode(metadata), row["id"]))
         desired.update(tuple(edge) for edge in taxonomy.get("relationships", []))
         desired = {edge for edge in desired if edge[0] in entries and edge[2] in entries}
         existing = {tuple(row) for row in db.execute("SELECT * FROM link")}
@@ -469,8 +488,10 @@ def verify(db, root):
     for row in db.execute("SELECT id, revision, data FROM current_record WHERE status='verified' "
                           "AND kind IN ('experience','defect','test_evidence')"):
         for path, expected in json.loads(row["data"]).get("evidence_sha256", {}).items():
-            if checksum(path) != expected:
-                stale_experiences.append({"id": row["id"], "revision": row["revision"], "path": path})
+            value = evidence_digest(root, path)
+            if value != expected:
+                stale_experiences.append({"id": row["id"], "revision": row["revision"], "path": path,
+                                          "reason": "changed" if value else "missing"})
     return {"integrity_errors": integrity(db), "stale_operational_evidence": stale_experiences, "new_sources": sorted(set(source_paths(root)) - sources.keys()),
             "changed_sources": sorted(changed), "missing_sources": sorted(missing), "stale": stale, "lock_drift": drift,
             "unresolved_references": [dict(row) for row in db.execute(

@@ -53,6 +53,8 @@ Tất cả export từ `runtime/index.jsx`. Chữ ký và tham số: [API.md](..
 
 Bằng chứng: [PoC 03](../benchmark/v1.5/poc/03-water/PROOF.md), [PoC 05](../benchmark/v1.5/poc/05-ripple/PROOF.md), [PoC 07](../benchmark/v1.5/poc/07-splash/PROOF.md), [PoC 08](../benchmark/v1.5/poc/08-surface/PROOF.md).
 
+Kiểm lại 2026-12-07: `runtime/index.jsx` đổi khi đăng ký ếch cây. Kỹ thuật của thẻ không đổi; `npm test` đạt 95/95.
+
 
 ## Đường nước v1.5.1
 

@@ -5,6 +5,10 @@
 - Thêm Lemo Memory cục bộ, chỉ mục SQLite/FTS5, truy xuất song ngữ, CLI và MCP.
 - Lưu trace theo revision, lỗi, kỹ thuật đã áp dụng và bằng chứng QA. Giữ hồ sơ phản hồi riêng.
 - Thêm benchmark retrieval, kịch bản thử giữa phiên tách biệt và quy trình backup/restore.
+- Đăng ký ếch cây `tree-frog-1.0` trong Character Registry, tách `model.mjs`, `art-model.mjs`, `rig.mjs`, `behaviors.mjs` và `actor.jsx`; thêm thẻ 12 về phóng lưỡi, giữ mồi và bám cành.
+- Hoàn tất bộ nhớ: alias, quan hệ kỹ thuật, tương thích con mồi và danh mục lỗi nằm trong `taxonomy.json`; evidence lịch sử ghim theo revision Git hoặc content hash; dữ liệu riêng tư, DB, backup và trace vận hành ở ngoài repo public.
+- Sửa ba lỗi truy xuất: classification của thẻ được nạp lại khi taxonomy đổi, `prepare` nối `uses_technique` từ tài sản đã chọn, và con mồi chỉ nhận tài sản mà đề bài nêu tên.
+- Thẻ kiến thức không còn bị lọc cứng theo loài vì mô tả kỹ thuật chuyển được giữa các loài; tài sản vẫn lọc cứng. Đo lại benchmark A và thêm benchmark cold-start D.
 
 ## Director’s Cut · 2026-12-07
 

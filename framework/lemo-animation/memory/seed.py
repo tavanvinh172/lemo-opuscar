@@ -1,6 +1,17 @@
 """Import reproducible learning records supported by v1.5.1 production evidence."""
+import subprocess
+
 from learning import record
-from store import FRAMEWORK as F
+from store import BASELINE, FRAMEWORK as F
+
+
+def pinned(root, path):
+    """Historical evidence is pinned to the baseline revision when it exists there."""
+    if not path.startswith(F + "/"):
+        return path
+    result = subprocess.run(["git", "-C", str(root), "show", f"{BASELINE}:{path}"],
+                            capture_output=True, timeout=15, check=False)
+    return f"{path}@{BASELINE}" if result.returncode == 0 else path
 
 RECOVERY = "films/boi-ca-recovery"
 DIRECTOR = "films/boi-ca-directors-cut"
@@ -88,20 +99,21 @@ def seed(db, root):
         prior = db.execute("SELECT version FROM current_record WHERE id=? AND kind=?", (id, kind)).fetchone()
         if prior and prior["version"] > 1:
             return {"id": id, "version": prior["version"], "unchanged": True}
-        return record(db, root, kind, id, data=data, **args)
+        return record(db, root, kind, id, data=data, version=prior["version"] if prior else None, **args)
 
     for item in HISTORICAL:
         slug, production, revision = (item[key] for key in ("slug", "production", "revision"))
         proof = "QA-v151-" + slug
+        evidence = [pinned(root, path) for path in item["evidence"]]
         # The verified seed points only at checked-in reports and named existing regression tests.
         args = {"production": production, "revision": revision, "status": "verified"}
         outcomes.append(put("test_evidence", proof, data={
-            "test": item["tests"][0], "result": "pass", "evidence": item["evidence"], "tests": item["tests"],
-            "provenance": "v1.5.1 baseline reports", "baseline": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+            "test": item["tests"][0], "result": "pass", "evidence": evidence, "tests": item["tests"],
+            "provenance": "v1.5.1 baseline reports", "baseline": BASELINE,
         }, **args))
         shared = {
             "problem": item["problem"], "symptoms": item["symptoms"], "root_cause": item["cause"],
-            "evidence": item["evidence"], "source_files": item["paths"], "tests": item["tests"],
+            "evidence": evidence, "source_files": item["paths"], "tests": item["tests"],
             "knowledge_ids": [item["knowledge"]], "test_evidence_id": proof, "provenance": "curated_from_v1.5.1",
             "species": item["species"], "constraints": item["constraint"],
         }

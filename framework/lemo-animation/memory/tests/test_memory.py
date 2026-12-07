@@ -153,13 +153,24 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(len(seeded["records"]), 15)
         self.assertTrue(all(row["unchanged"] for row in seed(self.db, self.root)["records"]))
         trace = prepare(self.db, self.root, "Ếch phóng lưỡi bắt côn trùng", "frog", "r1")
-        self.assertIn("tongue-projection", trace["knowledge_gaps"])
-        self.assertIn("K-09", trace["retrieval"]["knowledge_ids"])
-        self.assertTrue(trace["assets"]["prey"])
-        self.assertFalse(trace["assets"]["character"])
+        self.assertEqual(trace["knowledge_gaps"], [])
+        self.assertIn("tongue-projection", trace["closed_gaps"])
+        self.assertIn("K-12", trace["retrieval"]["knowledge_ids"])
+        self.assertEqual(trace["asset_techniques"], ["K-02"])
+        self.assertIn("K-02", trace["retrieval"]["knowledge_ids"])
+        self.assertEqual([item["id"] for item in trace["assets"]["prey"]], ["character:leafFly"])
+        self.assertIn("character:treeFrog", [item["id"] for item in trace["assets"]["character"]])
+        self.assertIn("environment:tropical-perch", [item["id"] for item in trace["assets"]["environment_candidates"]])
+        bird = prepare(self.db, self.root, "Chim bói cá lao xuống nước bắt cá", "bird", "r1")
+        self.assertIn("K-01", bird["retrieval"]["knowledge_ids"])
+        self.assertNotIn("K-12", bird["retrieval"]["knowledge_ids"])
+        vague = prepare(self.db, self.root, "ếch phóng lưỡi", "frog-vague", "r1")
+        self.assertIn("prey-asset", vague["knowledge_gaps"])
+        named = prepare(self.db, self.root, "Phim về ếch phóng lưỡi bắt ruồi", "frog-named", "r1")
+        self.assertEqual([item["id"] for item in named["assets"]["prey"]], ["character:leafFly"])
         receipt = trace["trace_id"]
-        event(self.db, self.root, receipt, "applied", {"ids": ["K-09"], "reason": "Timed act sequence"}, "one")
-        self.assertEqual(analytics(self.db, "frog")["results"][0]["knowledge_applied"], ["K-09"])
+        event(self.db, self.root, receipt, "applied", {"ids": ["K-12"], "reason": "Timed tongue strike"}, "one")
+        self.assertEqual(analytics(self.db, "frog")["results"][0]["knowledge_applied"], ["K-12"])
         self.assertEqual(len(trace_report(self.db, receipt)["events"]), 1)
         with self.assertRaisesRegex(ValueError, "outside"):
             event(self.db, self.root, receipt, "qa", {"evidence": ["../private"], "result": "pass"})
@@ -169,6 +180,49 @@ class MemoryTests(unittest.TestCase):
             invoke(self.db, self.root, "sync_repository", {}, writes=False)
         with self.assertRaises(ValueError):
             invoke(self.db, self.root, "search_knowledge", {"query": "something", "limit": 700})
+
+    def test_evidence_pinned_by_revision(self):
+        sync(self.db, self.root)
+        commit = subprocess.check_output(["git", "-C", str(self.root), "rev-parse", "HEAD"], text=True).strip()
+        card = "framework/lemo-animation/knowledge/09-tuong-tac-hai-nhan-vat.md"
+        record(self.db, self.root, "test_evidence", "pinned", "r1",
+               {"test": "pin", "result": "pass", "evidence": [f"{card}@{commit}"]},
+               production="fixture", status="verified")
+        record(self.db, self.root, "test_evidence", "tracked", "r1",
+               {"test": "track", "result": "pass", "evidence": [card]}, production="fixture", status="verified")
+        path = self.source / "knowledge/09-tuong-tac-hai-nhan-vat.md"
+        original = path.read_bytes()
+        self.addCleanup(path.write_bytes, original)
+        path.write_bytes(original + b"\nChanged after verification.\n")
+        report = verify(self.db, self.root)["stale_operational_evidence"]
+        self.assertEqual([(row["id"], row["reason"]) for row in report], [("tracked", "changed")])
+        with self.assertRaisesRegex(ValueError, "Missing evidence path"):
+            record(self.db, self.root, "test_evidence", "absent", "r1",
+                   {"test": "absent", "result": "pass", "evidence": [card + "@" + "0" * 40]},
+                   production="fixture", status="verified")
+
+    def test_taxonomy_classification_refresh(self):
+        sync(self.db, self.root)
+        self.assertEqual(get(self.db, "K-02")["metadata"]["classification"]["covers"], [])
+        taxonomy = self.source / "memory/taxonomy.json"
+        original = taxonomy.read_text(encoding="utf-8")
+        self.addCleanup(taxonomy.write_text, original, encoding="utf-8")
+        data = json.loads(original)
+        data["knowledge"]["K-02"]["covers"] = ["grip"]
+        taxonomy.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        sync(self.db, self.root)
+        self.assertEqual(get(self.db, "K-02")["metadata"]["classification"]["covers"], ["grip"])
+
+    def test_defect_categories_follow_taxonomy(self):
+        sync(self.db, self.root)
+        base = {"problem": "p", "symptoms": "s", "preventive_controls": "c",
+                "tests": ["framework/lemo-animation/tests/interaction.test.mjs"]}
+        record(self.db, self.root, "defect", "composition", "r1", {**base, "category": "composition"}, production="fixture")
+        record(self.db, self.root, "defect", "legacy", "r1", {**base, "category": "storytelling"}, production="fixture")
+        stored = {row["id"]: row["data"]["category"] for row in search_records(self.db, kind="defect")["results"]}
+        self.assertEqual(stored, {"composition": "composition", "legacy": "story"})
+        with self.assertRaisesRegex(ValueError, "Unknown defect category"):
+            record(self.db, self.root, "defect", "unknown", "r1", {**base, "category": "nonsense"}, production="fixture")
 
     def test_mcp_protocol(self):
         def request(id, method, params):

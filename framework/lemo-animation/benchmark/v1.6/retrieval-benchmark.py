@@ -22,6 +22,7 @@ def evaluate(db, cases, method):
         kind = options.pop("kind", "knowledge")
         forbidden = set(options.pop("forbidden", []))
         gaps = set(options.pop("gaps", []))
+        closed = set(options.pop("closed", []))
         result = search(db, query, (kind,), method=method, limit=K, **options)
         actual = [item["id"] for item in result["results"]]
         positions = [i + 1 for i, item in enumerate(actual) if item in expected]
@@ -34,6 +35,7 @@ def evaluate(db, cases, method):
             "wrong_revision": sum(item["revision"] != options["revision"] for item in result["results"]) if "revision" in options else 0,
             "forbidden": sorted(forbidden & set(actual)),
             "gaps_missing": sorted(gaps - set(result["gaps"])),
+            "closed_missing": sorted(closed - set(result["closed_gaps"])),
             "latency_ms": result["elapsed_ms"], "context_bytes": result["context_bytes"],
         })
     positive = [row for row in details if row["expected"]]
@@ -48,6 +50,7 @@ def evaluate(db, cases, method):
         "wrong_revision_count": sum(row["wrong_revision"] for row in details),
         "forbidden_count": sum(len(row["forbidden"]) for row in details),
         "missing_gap_count": sum(len(row["gaps_missing"]) for row in details),
+        "missing_closed_count": sum(len(row["closed_missing"]) for row in details),
         "median_ms": statistics.median(latency), "p95_ms": latency[int(.95 * (len(latency) - 1))],
         "median_context_bytes": statistics.median(row["context_bytes"] for row in details),
         "cases": details,

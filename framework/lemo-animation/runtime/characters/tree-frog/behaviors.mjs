@@ -1,34 +1,22 @@
 import {heldAnchor, heldReaction} from '../../interaction/held-anchor.mjs';
 import {pointBetween} from '../../interaction/acting.mjs';
+import {eyeCenter, jawHinge, jawLength, jawPoint, headPoint, rest} from './rig.mjs';
 
-export const strikeTiming = {anticipate: 42, open: 60, launch: 64, contact: 67, retract: 68, enter: 72, close: 75, recover: 104};
+// Beat sheet in frames at the behaviour's own 24 fps. A film may sample fractional frames to
+// slow the strike down without changing any beat.
+export const strikeTiming = Object.freeze({
+  anticipate: 42, open: 60, launch: 64, contact: 67, retract: 68, enter: 72, close: 75, recover: 104,
+});
 export const fps = 24;
 export const flyScale = .43;
-export const flyGrip = [-.02, .13, .015];
-export const target = [1.17, .27, .04];
-export const jawHinge = [.02, .24, 0];
-export const jawLength = .51;
-export const rest = [-.94, -.36];
-export const torsoPivot = [-.34, .24, 0];
-export const neckPivot = [-.02, .30, 0];
-export const eyeCenter = [.133, .51, 0];
+export const flyGrip = Object.freeze([-.02, .13, .015]);
+export const target = Object.freeze([1.17, .27, .04]);
 
 const smooth = (a, b, f) => {
   const u = Math.max(0, Math.min(1, (f - a) / (b - a)));
   return u * u * (3 - 2 * u);
 };
 const bump = (a, peak, b, f) => smooth(a, peak, f) * (1 - smooth(peak, b, f));
-
-export function rotateAbout(point, pivot, angle) {
-  const c = Math.cos(angle), s = Math.sin(angle);
-  const dx = point[0] - pivot[0], dy = point[1] - pivot[1];
-  return [pivot[0] + dx * c - dy * s, pivot[1] + dx * s + dy * c, point[2] ?? 0];
-}
-
-// Frog-local point to outer body space, following torso pitch and head pitch.
-export const torsoPoint = (point, pose) => rotateAbout(point, torsoPivot, pose.pitch ?? 0);
-export const headPoint = (point, pose) => torsoPoint(rotateAbout(point, neckPivot, pose.head ?? 0), pose);
-export const jawPoint = (point, pose) => headPoint(rotateAbout(point, jawHinge, pose.angle ?? 0), pose);
 
 export function frogStrike(frame) {
   const t = strikeTiming;
@@ -92,3 +80,14 @@ export function frogStrike(frame) {
     showFly: frame < t.enter,
     contact: frame >= t.contact && frame < t.enter};
 }
+
+// The art profile travels in the pose so a film can select a coat through the public API.
+export const treeFrogBehaviors = Object.freeze({
+  strike: ({frame, params = {}}) => ({...frogStrike(frame), art: params.look ?? 'moss'}),
+  // Presentation pose for a model sheet: the body rests on a flat stand, with no branch offset,
+  // no gaze shift, no throat pulse and no tongue.
+  stand: ({frame, params = {}}) => ({
+    ...frogStrike(frame), x: -.65, y: -.36, footX: 0, footY: 0, gaze: [0, 0], blink: 0, throat: 1,
+    eyePress: 0, showTongue: false, showFly: false, art: params.look ?? 'moss',
+  }),
+});
