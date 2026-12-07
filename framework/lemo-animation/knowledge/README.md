@@ -35,6 +35,8 @@ Thư viện này tra cứu theo **bài toán**, không theo file. Mỗi thẻ tr
 
 Bằng chứng nằm ở [benchmark/v1.5](../benchmark/v1.5/README.md); quyết định chuyển giao và license nằm ở [TRANSFER-MATRIX.md](../benchmark/v1.5/TRANSFER-MATRIX.md).
 
+Các thẻ 01, 07, 08, 09 và 10 có phần kiểm chứng trong [Bói cá · Director’s Cut](../../../films/boi-ca-directors-cut/README.md). Đối chiếu cùng [hai mẫu mỹ thuật](../benchmark/directors-cut/README.md).
+
 ## Quy tắc thêm hoặc sửa thẻ
 
 - Một thẻ chỉ mô tả kỹ thuật **đã đo hoặc đã chạy trong repo**. Kỹ thuật mới ở cột "Chưa" của TRANSFER-MATRIX chưa được viết thẻ.

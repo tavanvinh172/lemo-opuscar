@@ -18,18 +18,29 @@ void main(){
   float line=smoothstep(.96,.998,crest)*quiet*falloff;
   vec3 water=mix(shallow,glint,.48*edge+.28*line);
   if(ray.y<0.0) water=mix(lower,glint,.28*edge+.16*line);
+  #ifdef CINEMATIC_WATER
+    float reflected=.5+.5*sin(p.x*.58+sin(p.y*.95+phase*.31)*.82);
+    float streaks=pow(max(0.,sin(p.y*8.+sin(p.x*1.8-phase*.67)+phase*1.2)),12.);
+    float facing=smoothstep(.02,.43,abs(ray.y));
+    vec3 depthTint=mix(shallow,lower,.64+reflected*.23);
+    water=mix(water,depthTint,.46*facing);
+    water=mix(water,glint,streaks*reflected*falloff*(ray.y>0.0?.38:.22));
+    gl_FragColor=vec4(water,waterOpacity*(.37+.46*edge+.38*line+.15*streaks));
+  #else
   gl_FragColor=vec4(water,waterOpacity*(.20+.64*edge+.52*line));
+  #endif
   #include <colorspace_fragment>
 }`;
 
 export function FresnelWaterline({origin=[0,0,0],size=[20,19],time=0,opacity=.48,
-  shallow='#438d82',lower='#276d75',glint='#c9edcb'}){
+  shallow='#438d82',lower='#276d75',glint='#c9edcb',cinematic=false}){
   const uniforms=useMemo(()=>({phase:{value:0},waterOpacity:{value:opacity},
     shallow:{value:new Color(shallow)},lower:{value:new Color(lower)},glint:{value:new Color(glint)}}),
   [shallow,lower,glint,opacity]);
   useLayoutEffect(()=>{uniforms.phase.value=time;},[time,uniforms]);
+  const defines=useMemo(()=>cinematic?{CINEMATIC_WATER:1}:{},[cinematic]);
   return <mesh position={origin} rotation={[-Math.PI/2,0,0]} renderOrder={7} frustumCulled={false}>
-    <planeGeometry args={size}/><shaderMaterial uniforms={uniforms} vertexShader={vertex}
+    <planeGeometry args={size}/><shaderMaterial uniforms={uniforms} vertexShader={vertex} defines={defines}
       fragmentShader={fragment} side={DoubleSide} transparent depthWrite={false}/>
   </mesh>;
 }

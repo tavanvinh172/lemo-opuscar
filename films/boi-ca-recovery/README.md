@@ -1,6 +1,6 @@
 # Bói cá · Checkpoint mỹ thuật v1.5.1
 
-Ba mẫu **A Mực ngọc**, **B Lam sông** và **C Cobalt gốm** cùng bốn góc studio. Mẫu B là lựa chọn thử của agent cho clip, chờ quyết định của người dùng. Rừng ngập mặn A/B dùng cùng cảnh, mốc thời gian và camera; B là gói thay đổi đồng thời bố cục, ánh sáng và nước.
+Ba mẫu **A Mực ngọc**, **B Lam sông** và **C Cobalt gốm** cùng bốn góc studio. Người dùng đã duyệt mẫu B Lam sông trong clip và yêu cầu tiếp tục [Director’s Cut](../boi-ca-directors-cut/README.md). Rừng ngập mặn A/B dùng cùng cảnh, mốc thời gian và camera. B là gói thay đổi đồng thời bố cục, ánh sáng và nước.
 
 - [Character sheet](out/character-sheet.jpg)
 - [Môi trường A/B](out/environment-ab.jpg)
@@ -40,4 +40,4 @@ node framework/lemo-animation/tools/validate-art-checkpoint.mjs \
   films/boi-ca-recovery/checkpoint.json films/boi-ca-recovery/out/art-checkpoint.json
 ```
 
-Thêm `--require-approval` để kiểm cổng trước Director’s Cut. Cổng hiện đang chờ ba quyết định về mẫu chim, bối cảnh và chuyển động thử. Lựa chọn ưu tiên sau duyệt là phim 35–45 giây, lấy câu hỏi để dẫn thẳng vào hành động, rồi cho thấy mồi đã được bắt và đưa về cành. Bản 72 giây tiếp tục là đối chứng lịch sử.
+Chạy kiểm chứng ở checkout `67b6ca5` với clip gốc và hồ sơ quyết định cập nhật. Mẫu B và chuyển động preview có quyết định đã ghi. Phạm vi duyệt A/B môi trường riêng còn pending. Theo chỉ đạo tiếp tục, Director’s Cut dùng môi trường trong clip, kể trong 36 giây. Bản 72 giây là đối chứng lịch sử.

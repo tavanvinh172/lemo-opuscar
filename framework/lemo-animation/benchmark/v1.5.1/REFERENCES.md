@@ -11,3 +11,5 @@
 [Bảng nhân vật](../../../../films/boi-ca-recovery/out/character-sheet.jpg) · [Môi trường A/B](../../../../films/boi-ca-recovery/out/environment-ab.jpg) · [Khung chuyển động](../../../../films/boi-ca-recovery/out/motion-board.jpg) · [Cá cung thủ](../../../../films/ca-cung-thu/out/interaction-review.jpg)
 
 Kiểm ở 230 px trước khi mở ảnh gốc. Nếu viền đang che mắt, lông xòe thành dải rời hoặc hình dung đường mồi đòi hỏi caption, sửa tạo hình, rig hoặc cách đặt máy trước. Phiên bản này dùng làm bằng chứng thử và đối chiếu.
+
+Mẫu B Lam sông đã được người dùng duyệt tạo hình. Bói v1.5.1 và Cá cung thủ v1.4 được chọn làm cặp mẫu mỹ thuật cho sản phẩm sau. [Mốc xem và phạm vi](../directors-cut/README.md).

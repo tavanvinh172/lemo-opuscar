@@ -1,0 +1,156 @@
+{
+  "id": "BoiDirectorsCut",
+  "width": 1080,
+  "height": 1920,
+  "fps": 24,
+  "frames": 864,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "sourceFingerprint": "57943a1179cbd59d5c05738fc01601116991a14cb47f1d551375b531618f4a4e",
+  "bundleSeconds": 10.40698025,
+  "wallSeconds": 53.164022792,
+  "samples": [
+    {
+      "frame": 0,
+      "direct": "9f317fd31138bfde6adfae769bf8cd025a153f3b6a1cbf2effdc941fb45f6745",
+      "sequential": "9f317fd31138bfde6adfae769bf8cd025a153f3b6a1cbf2effdc941fb45f6745",
+      "parallel": "9f317fd31138bfde6adfae769bf8cd025a153f3b6a1cbf2effdc941fb45f6745"
+    },
+    {
+      "frame": 34,
+      "direct": "449a38430353c38d535d895c81f896e0b39a1778213a849bb17f6997d0067d5a",
+      "sequential": "449a38430353c38d535d895c81f896e0b39a1778213a849bb17f6997d0067d5a",
+      "parallel": "449a38430353c38d535d895c81f896e0b39a1778213a849bb17f6997d0067d5a"
+    },
+    {
+      "frame": 145,
+      "direct": "0667f977e7d4649cf61003f9c330b0c5389b2786f239a9afc5f49e871ea73787",
+      "sequential": "0667f977e7d4649cf61003f9c330b0c5389b2786f239a9afc5f49e871ea73787",
+      "parallel": "0667f977e7d4649cf61003f9c330b0c5389b2786f239a9afc5f49e871ea73787"
+    },
+    {
+      "frame": 240,
+      "direct": "748bee408b6da01c2121e6498f038a8e794fc71c8410960399385557ceb3a5ed",
+      "sequential": "748bee408b6da01c2121e6498f038a8e794fc71c8410960399385557ceb3a5ed",
+      "parallel": "748bee408b6da01c2121e6498f038a8e794fc71c8410960399385557ceb3a5ed"
+    },
+    {
+      "frame": 350,
+      "direct": "445f6cd9eae2d9e899bd299b20421dbac99414f1918a33a51a29d3d1c266be2d",
+      "sequential": "445f6cd9eae2d9e899bd299b20421dbac99414f1918a33a51a29d3d1c266be2d",
+      "parallel": "445f6cd9eae2d9e899bd299b20421dbac99414f1918a33a51a29d3d1c266be2d"
+    },
+    {
+      "frame": 378,
+      "direct": "89b6a246c16698154038830023a03ba21e296b380fb590219489438804db1847",
+      "sequential": "89b6a246c16698154038830023a03ba21e296b380fb590219489438804db1847",
+      "parallel": "89b6a246c16698154038830023a03ba21e296b380fb590219489438804db1847"
+    },
+    {
+      "frame": 389,
+      "direct": "c956305d2c97361acd5a5deb3df40f6ca524383d1a852291157d9cb719316039",
+      "sequential": "c956305d2c97361acd5a5deb3df40f6ca524383d1a852291157d9cb719316039",
+      "parallel": "c956305d2c97361acd5a5deb3df40f6ca524383d1a852291157d9cb719316039"
+    },
+    {
+      "frame": 399,
+      "direct": "82f8f3780e63e8cfb0051ad82c83e5cba6c1833780edf3d76da459bd6da2a1a2",
+      "sequential": "82f8f3780e63e8cfb0051ad82c83e5cba6c1833780edf3d76da459bd6da2a1a2",
+      "parallel": "82f8f3780e63e8cfb0051ad82c83e5cba6c1833780edf3d76da459bd6da2a1a2"
+    },
+    {
+      "frame": 408,
+      "direct": "f6498c59bf59ed271e19fe2c14e71e4a849a0a82fc83827ed79e14efedbc79e5",
+      "sequential": "f6498c59bf59ed271e19fe2c14e71e4a849a0a82fc83827ed79e14efedbc79e5",
+      "parallel": "f6498c59bf59ed271e19fe2c14e71e4a849a0a82fc83827ed79e14efedbc79e5"
+    },
+    {
+      "frame": 423,
+      "direct": "655a0be4e15d0178b436ac9807a3fe373276bb154dce22d503cca495b2bf0d7d",
+      "sequential": "655a0be4e15d0178b436ac9807a3fe373276bb154dce22d503cca495b2bf0d7d",
+      "parallel": "655a0be4e15d0178b436ac9807a3fe373276bb154dce22d503cca495b2bf0d7d"
+    },
+    {
+      "frame": 433,
+      "direct": "1611394cd2c531f5081e3519b638ff980bfcc4d358e1fe72a1f8f93aa2cc4f33",
+      "sequential": "1611394cd2c531f5081e3519b638ff980bfcc4d358e1fe72a1f8f93aa2cc4f33",
+      "parallel": "1611394cd2c531f5081e3519b638ff980bfcc4d358e1fe72a1f8f93aa2cc4f33"
+    },
+    {
+      "frame": 468,
+      "direct": "7ad3f25701b2f1cc0d0e99b8ee157483de81940edae0a3f627277a2a0c1bec4e",
+      "sequential": "7ad3f25701b2f1cc0d0e99b8ee157483de81940edae0a3f627277a2a0c1bec4e",
+      "parallel": "7ad3f25701b2f1cc0d0e99b8ee157483de81940edae0a3f627277a2a0c1bec4e"
+    },
+    {
+      "frame": 499,
+      "direct": "9a8788e4577994333d25ae06ee254c875dec3b18c114fa0855625dd7dcffc091",
+      "sequential": "9a8788e4577994333d25ae06ee254c875dec3b18c114fa0855625dd7dcffc091",
+      "parallel": "9a8788e4577994333d25ae06ee254c875dec3b18c114fa0855625dd7dcffc091"
+    },
+    {
+      "frame": 540,
+      "direct": "30da7e6729d3dc0adcaab54c6bf6cfe1dad9ed7587a909f50e694f374661c5c0",
+      "sequential": "30da7e6729d3dc0adcaab54c6bf6cfe1dad9ed7587a909f50e694f374661c5c0",
+      "parallel": "30da7e6729d3dc0adcaab54c6bf6cfe1dad9ed7587a909f50e694f374661c5c0"
+    },
+    {
+      "frame": 575,
+      "direct": "1c56472b1ad82dafcbf9e0e20db56dffc987e1396d933ee7a44605855ca12220",
+      "sequential": "1c56472b1ad82dafcbf9e0e20db56dffc987e1396d933ee7a44605855ca12220",
+      "parallel": "1c56472b1ad82dafcbf9e0e20db56dffc987e1396d933ee7a44605855ca12220"
+    },
+    {
+      "frame": 580,
+      "direct": "634e664a5d4d094310afedd6f101e21d651751b9f142c842c41c7eb13e3e75ff",
+      "sequential": "634e664a5d4d094310afedd6f101e21d651751b9f142c842c41c7eb13e3e75ff",
+      "parallel": "634e664a5d4d094310afedd6f101e21d651751b9f142c842c41c7eb13e3e75ff"
+    },
+    {
+      "frame": 640,
+      "direct": "33242582bcb7c12a8560c93f3ff257030cf6a6801f3bd025479b40fa0fe06ad4",
+      "sequential": "33242582bcb7c12a8560c93f3ff257030cf6a6801f3bd025479b40fa0fe06ad4",
+      "parallel": "33242582bcb7c12a8560c93f3ff257030cf6a6801f3bd025479b40fa0fe06ad4"
+    },
+    {
+      "frame": 675,
+      "direct": "c6f630ad08aa53039556ef2484216f11f3d8e305eaa402316f1f1647d43baad7",
+      "sequential": "c6f630ad08aa53039556ef2484216f11f3d8e305eaa402316f1f1647d43baad7",
+      "parallel": "c6f630ad08aa53039556ef2484216f11f3d8e305eaa402316f1f1647d43baad7"
+    },
+    {
+      "frame": 727,
+      "direct": "2beb8c8e947cc036bdee72e40e18b87ce956a9cb1dd1b0e185a008b2ef2266bc",
+      "sequential": "2beb8c8e947cc036bdee72e40e18b87ce956a9cb1dd1b0e185a008b2ef2266bc",
+      "parallel": "2beb8c8e947cc036bdee72e40e18b87ce956a9cb1dd1b0e185a008b2ef2266bc"
+    },
+    {
+      "frame": 755,
+      "direct": "a3de22ee1b502ed92522cdde1b0abe043311bbe0346bd9dc725d6bae1fa6365b",
+      "sequential": "a3de22ee1b502ed92522cdde1b0abe043311bbe0346bd9dc725d6bae1fa6365b",
+      "parallel": "a3de22ee1b502ed92522cdde1b0abe043311bbe0346bd9dc725d6bae1fa6365b"
+    },
+    {
+      "frame": 863,
+      "direct": "7559bfa79fe6d6e43185bf2bdc30640bcb065cc05c29701f0383cc75af4aa234",
+      "sequential": "7559bfa79fe6d6e43185bf2bdc30640bcb065cc05c29701f0383cc75af4aa234",
+      "parallel": "7559bfa79fe6d6e43185bf2bdc30640bcb065cc05c29701f0383cc75af4aa234"
+    }
+  ],
+  "mediaRender": {
+    "codec": "h264",
+    "crf": 17,
+    "concurrency": 6
+  },
+  "filmSeconds": 17.974307500000002
+}

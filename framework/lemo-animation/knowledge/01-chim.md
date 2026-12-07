@@ -74,3 +74,11 @@ Tham số hành vi và tên landmark: [API.md § Bói cá](../API.md). `sampleCh
 | Leg IK + toe curl (A05) | threejs-procedural-animals, `c95ae493` | MIT | Reimplement trong `interaction/ik.mjs` |
 
 Bói là tài sản gốc của framework, không sao chép thiết kế nhân vật của repo nào. Hành vi tương tác (`fly`, `beat`, `swallow`, `gaze`) mới có bằng chứng là test; chưa dùng trong phim nào và chưa có Human Art Approval. Bằng chứng cho `boi-1.0`: [PoC 12](../benchmark/v1.5/poc/12-rig/PROOF.md), [render.json](../benchmark/v1.5/lab/kingfisher-rig/render.json); bằng chứng cho `boi-1.1` và `boi-1.2` là 5 test nêu trên.
+
+## Cú vòng và đáp cành của Bói
+
+Dùng `motionCurve` cho quỹ đạo có đạo hàm. Dùng vận tốc ngang và heading guide liên tục để điều khiển yaw. `flightHeading` giảm quyền điều khiển của vận tốc khi gần đứng yên và đo độ đổi hướng hai phía để tạo bank. `flightStance` tách thời điểm đặt trái/phải, giữ target tại cành khi tải đã chuyển xuống chân và cuộn ngón sau khi đặt.
+
+`flightWings` lấy chênh lệch giữa phase tại vai và phase trễ ở thân lông. Lông thứ cấp trễ 22 ms, sơ cấp 65 ms. Flex tăng theo bình phương khoảng cách từ chân lông và tắt ở dáng gập. Dùng trạng thái tuyệt đối theo thời gian để seek hoặc render song song. Tính lại bounding sphere sau biến dạng khi chọn chế độ Director’s Cut. Three dùng tâm đó để sắp thứ tự mesh opaque, kể cả khi đã tắt frustum culling. Lỗi ở frame 575 xuất hiện tại mép chân khi một render worker đi đến pose từ frame trước.
+
+[Treatment và timeline](../../../films/boi-ca-directors-cut/TREATMENT.md) · [Kiểm reach, pose và bounding sphere](../tests/directors-cut.test.mjs) · [Hình học](../../../films/boi-ca-directors-cut/out/geometry-qa.json). Lemo tự viết.

@@ -11,6 +11,6 @@
 | 3,3–6,9 s | Ngọn lông, đuôi và thân khác pha. Góc chính diện có frame cắt ngọn cánh để giữ chủ thể lớn. Hãm cánh trước khi bám. |
 | 7,0–9,3 s | Cá giữ theo mỏ, sau đó chim ngửa đầu, mở hàm và nuốt. Cá thu nhỏ vào miệng bằng pose và scale, chưa mô phỏng mô mềm. |
 
-**Human Art Approval đang chờ** trên ba phạm vi. Mẫu B dùng cho clip mới do agent chọn. Độ mềm qua mỏ, mặt nước và nhịp đổi góc vẫn cần được người dùng xem ở 1×. Kiểm chạm dùng proxy, chưa chứng minh giao mặt toàn chim/cành hoặc toàn bộ lông ở mọi pose. Shader nước thể hiện cách điệu, chưa có khúc xạ hoặc bọt theo biên toàn thân.
+**Human Art Approval** đã ghi cho tạo hình B và chuyển động preview. Quyết định duyệt A/B môi trường riêng còn pending. Director’s Cut dùng bối cảnh của clip và có hồ sơ kiểm chứng riêng. Kiểm chạm ở checkpoint dùng proxy. Shader nước thể hiện cách điệu. [QA của Director’s Cut](../boi-ca-directors-cut/QA.md)
 
 [Hồ sơ checkpoint](out/art-checkpoint.json) · [Phân tích hình học và chi phí](../../framework/lemo-animation/benchmark/v1.5.1/PERFORMANCE.md)

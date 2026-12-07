@@ -35,11 +35,18 @@ export default function KingfisherArt({pose}){
   useLayoutEffect(()=>{finish.paint.side=DoubleSide;finish.paint.needsUpdate=true;},[finish.paint]);
   const spread=pose.spread??0;
   const follow=pose.follow??0;
-  useLayoutEffect(()=>{wings.forEach(geometry=>updateFeatherWing(geometry,spread,follow));},[wings,spread,follow]);
+  const wingMotion=pose.wings;
+  useLayoutEffect(()=>{
+    wings.forEach((geometry,i)=>{
+      const cue=wingMotion?.[i];
+      updateFeatherWing(geometry,cue?.spread??spread,cue?.follow??follow,cue?.feather);
+    });
+  },[wings,spread,follow,wingMotion]);
   useLayoutEffect(()=>feet.update(pose),[feet,pose]);
   useEffect(()=>()=>{body.dispose();head.dispose();wings.forEach(geometry=>geometry.dispose());},[body,head,wings]);
   useEffect(()=>()=>{tail.dispose();feet.dispose();mouth.dispose();jaw.dispose();brow.dispose();},[tail,feet,mouth,jaw,brow]);
-  return <group position={pose.position} rotation={[0,pose.yaw,pose.pitch,'YXZ']}>
+  return <group position={pose.position} rotation={pose.bank===undefined?
+    [0,pose.yaw,pose.pitch,'YXZ']:[pose.bank,pose.yaw,pose.pitch,'YZX']}>
     <PaintedSurface geometry={body} style={finish} scale={[1,1+.014*(pose.breath??0),1]}/>
     <group position={neckPivot} rotation={[pose.headRoll??0,pose.headYaw??0,pose.headPitch??0,'YXZ']}>
       <PaintedSurface geometry={head} style={finish}/>
@@ -59,7 +66,8 @@ export default function KingfisherArt({pose}){
     </group>
     {wings.map((geometry,i)=><mesh key={sides[i]} geometry={geometry} material={finish.paint}
       position={[shoulder[0],shoulder[1],shoulder[2]*sides[i]]}
-      rotation={[-sides[i]*(pose.flap??0),0,0]} castShadow receiveShadow dispose={null} frustumCulled={false}/>)}
+      rotation={[-sides[i]*(wingMotion?.[i]?.flap??pose.flap??0),0,0]}
+      castShadow receiveShadow dispose={null} frustumCulled={false}/>)}
     <PaintedSurface geometry={tail} position={tailBase} style={finish} rotation={[0,0,pose.tailPitch??0]}
       scale={[1,.83,1+.54*(pose.tailSpread??0)]}/>
     {feet.geometries.map((geometry,i)=><mesh key={i} geometry={geometry} material={finish.paint}

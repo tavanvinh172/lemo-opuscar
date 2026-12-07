@@ -1,0 +1,484 @@
+{
+  "sourceFingerprint": "57943a1179cbd59d5c05738fc01601116991a14cb47f1d551375b531618f4a4e",
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "summary": {
+    "unitTests": 88,
+    "runner": 19,
+    "extended": 23,
+    "exactHistorical": 38,
+    "directorCutAnchors": 21,
+    "decodedFrames": 864
+  },
+  "core": {
+    "isolatedCamWithoutExamples": true,
+    "results": [
+      {
+        "name": "cam-isolated",
+        "composition": "CamHaiQuy",
+        "exit": 0,
+        "environment": {
+          "platform": "darwin",
+          "release": "25.5.0",
+          "arch": "arm64",
+          "browser": "HeadlessChrome/158.0.8127.36",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+        },
+        "comparison": [
+          {
+            "frame": 48,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 199,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 417,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 630,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 831,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 1007,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "name": "corn-snake",
+        "composition": "CornSnakePilot",
+        "exit": 0,
+        "environment": {
+          "platform": "darwin",
+          "release": "25.5.0",
+          "arch": "arm64",
+          "browser": "HeadlessChrome/158.0.8127.36",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+        },
+        "comparison": [
+          {
+            "frame": 0,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 94,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 215,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "name": "clownfish",
+        "composition": "ClownfishFilm",
+        "exit": 0,
+        "environment": {
+          "platform": "darwin",
+          "release": "25.5.0",
+          "arch": "arm64",
+          "browser": "HeadlessChrome/158.0.8127.36",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+        },
+        "comparison": [
+          {
+            "frame": 0,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 67,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 143,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "name": "panther-chameleon",
+        "composition": "ChameleonFilm",
+        "exit": 0,
+        "environment": {
+          "platform": "darwin",
+          "release": "25.5.0",
+          "arch": "arm64",
+          "browser": "HeadlessChrome/158.0.8127.36",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+        },
+        "comparison": [
+          {
+            "frame": 0,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 62,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          },
+          {
+            "frame": 143,
+            "identicalModes": true,
+            "exactHistoricalMatch": true
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "name": "multiple-actors",
+        "composition": "MultipleActors",
+        "exit": 0,
+        "environment": {
+          "platform": "darwin",
+          "release": "25.5.0",
+          "arch": "arm64",
+          "browser": "HeadlessChrome/158.0.8127.36",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+        },
+        "comparison": [
+          {
+            "frame": 0,
+            "identicalModes": true,
+            "exactHistoricalMatch": null
+          },
+          {
+            "frame": 35,
+            "identicalModes": true,
+            "exactHistoricalMatch": null
+          },
+          {
+            "frame": 71,
+            "identicalModes": true,
+            "exactHistoricalMatch": null
+          }
+        ],
+        "mismatches": []
+      },
+      {
+        "name": "kep-legacy",
+        "composition": "KepJointPilot",
+        "exit": 0,
+        "environment": {
+          "platform": "darwin",
+          "release": "25.5.0",
+          "arch": "arm64",
+          "browser": "HeadlessChrome/158.0.8127.36",
+          "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+        },
+        "comparison": [
+          {
+            "frame": 36,
+            "identicalModes": true,
+            "exactHistoricalMatch": null
+          }
+        ],
+        "mismatches": []
+      }
+    ],
+    "failures": []
+  },
+  "comparison": [
+    {
+      "name": "approved-preview",
+      "composition": "BoiMotion",
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparisons": [
+        {
+          "frame": 22,
+          "direct": "900aa63e40b101d90d8e192b9055b0020859532718480be2bee3e4e349158c2c",
+          "sequential": "900aa63e40b101d90d8e192b9055b0020859532718480be2bee3e4e349158c2c",
+          "parallel": "900aa63e40b101d90d8e192b9055b0020859532718480be2bee3e4e349158c2c",
+          "historical": "900aa63e40b101d90d8e192b9055b0020859532718480be2bee3e4e349158c2c"
+        },
+        {
+          "frame": 59,
+          "direct": "e197d826daf4a3ce5e1ba7a33a6d8f40b312865d0547afa0c9b8eaabf0ced9b3",
+          "sequential": "e197d826daf4a3ce5e1ba7a33a6d8f40b312865d0547afa0c9b8eaabf0ced9b3",
+          "parallel": "e197d826daf4a3ce5e1ba7a33a6d8f40b312865d0547afa0c9b8eaabf0ced9b3",
+          "historical": "e197d826daf4a3ce5e1ba7a33a6d8f40b312865d0547afa0c9b8eaabf0ced9b3"
+        },
+        {
+          "frame": 66,
+          "direct": "709eece46be6d2ea349676305fcb7cc97dea69dc12639841a60c9b5ff8bdd05e",
+          "sequential": "709eece46be6d2ea349676305fcb7cc97dea69dc12639841a60c9b5ff8bdd05e",
+          "parallel": "709eece46be6d2ea349676305fcb7cc97dea69dc12639841a60c9b5ff8bdd05e",
+          "historical": "709eece46be6d2ea349676305fcb7cc97dea69dc12639841a60c9b5ff8bdd05e"
+        },
+        {
+          "frame": 76,
+          "direct": "d709dd48dfd9b63772feb05a488a3aea445fedfd33abfdfbf4f18622ad7d2b46",
+          "sequential": "d709dd48dfd9b63772feb05a488a3aea445fedfd33abfdfbf4f18622ad7d2b46",
+          "parallel": "d709dd48dfd9b63772feb05a488a3aea445fedfd33abfdfbf4f18622ad7d2b46",
+          "historical": "d709dd48dfd9b63772feb05a488a3aea445fedfd33abfdfbf4f18622ad7d2b46"
+        },
+        {
+          "frame": 110,
+          "direct": "2448e592064a9fcec3caa10377d0fd1b3ecedaa3cd43490d71e002c5c28a740e",
+          "sequential": "2448e592064a9fcec3caa10377d0fd1b3ecedaa3cd43490d71e002c5c28a740e",
+          "parallel": "2448e592064a9fcec3caa10377d0fd1b3ecedaa3cd43490d71e002c5c28a740e",
+          "historical": "2448e592064a9fcec3caa10377d0fd1b3ecedaa3cd43490d71e002c5c28a740e"
+        },
+        {
+          "frame": 164,
+          "direct": "2bd61d693af8372e703090ca6294abc4ab7a737872163f90fec10c63510889f4",
+          "sequential": "2bd61d693af8372e703090ca6294abc4ab7a737872163f90fec10c63510889f4",
+          "parallel": "2bd61d693af8372e703090ca6294abc4ab7a737872163f90fec10c63510889f4",
+          "historical": "2bd61d693af8372e703090ca6294abc4ab7a737872163f90fec10c63510889f4"
+        },
+        {
+          "frame": 207,
+          "direct": "748b3d08acfefebf1c47892ad7a3db7d640691f62ac9c93f8f52e491048d91b3",
+          "sequential": "748b3d08acfefebf1c47892ad7a3db7d640691f62ac9c93f8f52e491048d91b3",
+          "parallel": "748b3d08acfefebf1c47892ad7a3db7d640691f62ac9c93f8f52e491048d91b3",
+          "historical": "748b3d08acfefebf1c47892ad7a3db7d640691f62ac9c93f8f52e491048d91b3"
+        },
+        {
+          "frame": 223,
+          "direct": "c814b8242862419e5c904ae18677daabb5fd727b4bcf6396857bcd54d8c684e6",
+          "sequential": "c814b8242862419e5c904ae18677daabb5fd727b4bcf6396857bcd54d8c684e6",
+          "parallel": "c814b8242862419e5c904ae18677daabb5fd727b4bcf6396857bcd54d8c684e6",
+          "historical": "c814b8242862419e5c904ae18677daabb5fd727b4bcf6396857bcd54d8c684e6"
+        }
+      ]
+    },
+    {
+      "name": "approved-habitat",
+      "composition": "BoiEnvironmentAB",
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparisons": [
+        {
+          "frame": 0,
+          "direct": "4f7778ffbbad49c0397ca79f8c1b53f22d05d6d41c277dbe4d8942cb4cdec58f",
+          "sequential": "4f7778ffbbad49c0397ca79f8c1b53f22d05d6d41c277dbe4d8942cb4cdec58f",
+          "parallel": "4f7778ffbbad49c0397ca79f8c1b53f22d05d6d41c277dbe4d8942cb4cdec58f",
+          "historical": "4f7778ffbbad49c0397ca79f8c1b53f22d05d6d41c277dbe4d8942cb4cdec58f"
+        },
+        {
+          "frame": 1,
+          "direct": "26d6f57381444a4b1edd845ec0d0319046efbf645eafe29d763b7c7c45f699c8",
+          "sequential": "26d6f57381444a4b1edd845ec0d0319046efbf645eafe29d763b7c7c45f699c8",
+          "parallel": "26d6f57381444a4b1edd845ec0d0319046efbf645eafe29d763b7c7c45f699c8",
+          "historical": "26d6f57381444a4b1edd845ec0d0319046efbf645eafe29d763b7c7c45f699c8"
+        },
+        {
+          "frame": 2,
+          "direct": "d32e577c856f8c365ceaa0de576a0f27b27365cf4faed00a1266590f194875bf",
+          "sequential": "d32e577c856f8c365ceaa0de576a0f27b27365cf4faed00a1266590f194875bf",
+          "parallel": "d32e577c856f8c365ceaa0de576a0f27b27365cf4faed00a1266590f194875bf",
+          "historical": "d32e577c856f8c365ceaa0de576a0f27b27365cf4faed00a1266590f194875bf"
+        },
+        {
+          "frame": 3,
+          "direct": "4025fad37f714c07e4ca867d058b8633d2950324eb206b86a43f5974bea8a9b0",
+          "sequential": "4025fad37f714c07e4ca867d058b8633d2950324eb206b86a43f5974bea8a9b0",
+          "parallel": "4025fad37f714c07e4ca867d058b8633d2950324eb206b86a43f5974bea8a9b0",
+          "historical": "4025fad37f714c07e4ca867d058b8633d2950324eb206b86a43f5974bea8a9b0"
+        },
+        {
+          "frame": 4,
+          "direct": "1e9359b902be19186b1ca789a1d4cd70be31f8589ba84ae81c5531081c62cf66",
+          "sequential": "1e9359b902be19186b1ca789a1d4cd70be31f8589ba84ae81c5531081c62cf66",
+          "parallel": "1e9359b902be19186b1ca789a1d4cd70be31f8589ba84ae81c5531081c62cf66",
+          "historical": "1e9359b902be19186b1ca789a1d4cd70be31f8589ba84ae81c5531081c62cf66"
+        },
+        {
+          "frame": 5,
+          "direct": "9e8c96cafe8575bae9a68b7ad74d9336c645201812cee0253fd2aead561096c7",
+          "sequential": "9e8c96cafe8575bae9a68b7ad74d9336c645201812cee0253fd2aead561096c7",
+          "parallel": "9e8c96cafe8575bae9a68b7ad74d9336c645201812cee0253fd2aead561096c7",
+          "historical": "9e8c96cafe8575bae9a68b7ad74d9336c645201812cee0253fd2aead561096c7"
+        }
+      ]
+    },
+    {
+      "name": "boi-ca",
+      "composition": "BoiCa",
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparisons": [
+        {
+          "frame": 120,
+          "direct": "4e35a81d217008d37b730fc632f9b54ee01ee72608464541762976faefd2d297",
+          "sequential": "4e35a81d217008d37b730fc632f9b54ee01ee72608464541762976faefd2d297",
+          "parallel": "4e35a81d217008d37b730fc632f9b54ee01ee72608464541762976faefd2d297",
+          "historical": "4e35a81d217008d37b730fc632f9b54ee01ee72608464541762976faefd2d297"
+        },
+        {
+          "frame": 662,
+          "direct": "c2ce160871a60cc53c3be03274f773a38bb6e187b8d97ba20b07c7843c1ad9f1",
+          "sequential": "c2ce160871a60cc53c3be03274f773a38bb6e187b8d97ba20b07c7843c1ad9f1",
+          "parallel": "c2ce160871a60cc53c3be03274f773a38bb6e187b8d97ba20b07c7843c1ad9f1",
+          "historical": "c2ce160871a60cc53c3be03274f773a38bb6e187b8d97ba20b07c7843c1ad9f1"
+        },
+        {
+          "frame": 1373,
+          "direct": "094af376712cfb869c5b0e41832f92a85293b29f53e058b0ac92e1d3c85340d6",
+          "sequential": "094af376712cfb869c5b0e41832f92a85293b29f53e058b0ac92e1d3c85340d6",
+          "parallel": "094af376712cfb869c5b0e41832f92a85293b29f53e058b0ac92e1d3c85340d6",
+          "historical": "094af376712cfb869c5b0e41832f92a85293b29f53e058b0ac92e1d3c85340d6"
+        }
+      ]
+    },
+    {
+      "name": "ca-cung-thu",
+      "composition": "CaCungThu",
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparisons": [
+        {
+          "frame": 0,
+          "direct": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027",
+          "sequential": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027",
+          "parallel": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027",
+          "historical": "610e760a4b2f08ecd0f7ed82a3aaedb8832292bb59fe52bdb10d131b8084b027"
+        },
+        {
+          "frame": 662,
+          "direct": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201",
+          "sequential": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201",
+          "parallel": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201",
+          "historical": "d5da546437f175eb6964d588aee450cd1dad63aeb05a7b26607f8e2f69fbd201"
+        },
+        {
+          "frame": 1108,
+          "direct": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045",
+          "sequential": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045",
+          "parallel": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045",
+          "historical": "5c21246f1856162860d88ebbd8b1433e224b1807282d17dd006b024e5534c045"
+        }
+      ]
+    },
+    {
+      "name": "la-hai-huong",
+      "composition": "LaHaiHuong",
+      "environment": {
+        "platform": "darwin",
+        "release": "25.5.0",
+        "arch": "arm64",
+        "browser": "HeadlessChrome/158.0.8127.36",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+      },
+      "comparisons": [
+        {
+          "frame": 0,
+          "direct": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c",
+          "sequential": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c",
+          "parallel": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c",
+          "historical": "7a1eecb132fd769f2e4160ba804e77657eaa4b2f48af6b187aee6c0b173ee30c"
+        },
+        {
+          "frame": 552,
+          "direct": "a339ee5d8bf68f3a301e5f40f296498b9e20c557a855f53c1226fba76c3326ee",
+          "sequential": "a339ee5d8bf68f3a301e5f40f296498b9e20c557a855f53c1226fba76c3326ee",
+          "parallel": "a339ee5d8bf68f3a301e5f40f296498b9e20c557a855f53c1226fba76c3326ee",
+          "historical": "a339ee5d8bf68f3a301e5f40f296498b9e20c557a855f53c1226fba76c3326ee"
+        },
+        {
+          "frame": 1085,
+          "direct": "4b1613a606df3f07358a4ab1da47aecec9e9c59bf0bfbeed6a0b3fec4526fe81",
+          "sequential": "4b1613a606df3f07358a4ab1da47aecec9e9c59bf0bfbeed6a0b3fec4526fe81",
+          "parallel": "4b1613a606df3f07358a4ab1da47aecec9e9c59bf0bfbeed6a0b3fec4526fe81",
+          "historical": "4b1613a606df3f07358a4ab1da47aecec9e9c59bf0bfbeed6a0b3fec4526fe81"
+        }
+      ]
+    }
+  ],
+  "oldMedia": [
+    {
+      "film": "boi-ca-recovery",
+      "file": "films/boi-ca-recovery/out/boi-ca-preview.mp4",
+      "sha256": "d39206cde48714a7fbd4b5a75102ce1964150d08247e3beab24832dd10564294",
+      "historicalMatch": true
+    },
+    {
+      "film": "boi-ca",
+      "file": "films/boi-ca/out/boi-ca.mp4",
+      "sha256": "d4e971ed00def6c2ea72768682153d40de31b31a0341aeb07f23ae74cd4138f3",
+      "historicalMatch": true
+    },
+    {
+      "film": "ca-cung-thu",
+      "file": "films/ca-cung-thu/out/ca-cung-thu.mp4",
+      "sha256": "3353f025381b32de196624b30d9851cbf2d80713047b85a02117343d83ba9111",
+      "historicalMatch": true
+    },
+    {
+      "film": "la-hai-huong",
+      "file": "films/la-hai-huong/out/la-hai-huong.mp4",
+      "sha256": "b16a8046503983d928287dc975122cb6f594a1e002be5215e4189e3f394a9425",
+      "historicalMatch": true
+    }
+  ],
+  "dynamicBoundFix": {
+    "frame": 575,
+    "width": 1080,
+    "height": 1920,
+    "before": {
+      "differentRgbPixels": 5,
+      "maximumChannelDelta": 11,
+      "exclusiveBoundingBox": [
+        403,
+        1056,
+        466,
+        1092
+      ]
+    },
+    "after": {
+      "frame": 575,
+      "direct": "1c56472b1ad82dafcbf9e0e20db56dffc987e1396d933ee7a44605855ca12220",
+      "sequential": "1c56472b1ad82dafcbf9e0e20db56dffc987e1396d933ee7a44605855ca12220",
+      "parallel": "1c56472b1ad82dafcbf9e0e20db56dffc987e1396d933ee7a44605855ca12220"
+    }
+  }
+}

@@ -57,3 +57,8 @@ Bằng chứng: [PoC 03](../benchmark/v1.5/poc/03-water/PROOF.md), [PoC 05](../b
 ## Đường nước v1.5.1
 
 Dùng `FresnelWaterline` để đổi sắc hai mặt. Lấy giao điểm mỏ hoặc vật chạm nước với y của mặt nước theo timeline, rồi dùng cùng mốc cho `ContactFoam`, gợn và giọt. Dùng `UnderwaterShaft` làm dải sáng cách điệu ở giữa và xa. Các component này chạy theo frame, không đo độ sâu từ GPU nên bọt chỉ có phạm vi gần mốc contact. [API](../API.md) · [Đối chiếu](../benchmark/v1.5.1/AUDIT.md).
+## Hiệu ứng bám mốc mỏ cắt nước
+
+Dùng `waterCrossing` tìm thời điểm và tọa độ lần vào/ra nước từ bill landmark trong hai khoảng kẹp. Cho `ContactWater` nhận cùng event với Foley. Vòng gợn tỏa từ điểm chạm, bọt mỏng sát mặt phẳng và giọt bay theo trọng lực. Chọn lực khác cho lúc lao vào và lúc bật lên. So khung trước/sau cut và giảm cường độ để không che mỏ. Hợp đồng này đo giao điểm proxy. Thay đổi hình học bề mặt nước cần cập nhật hàm giao.
+
+[Scene](../../../films/boi-ca-directors-cut/root.jsx) · [Test khoảng kẹp và hai hướng](../tests/directors-cut.test.mjs) · [Phép đo](../../../films/boi-ca-directors-cut/out/geometry-qa.json). Lemo tự viết.

@@ -14,3 +14,5 @@ Báo Technical Pass, Agent Review và Human Art Approval riêng. Ghi rõ phạm 
 Mở [Visual Reference Library](../../benchmark/v1.4/README.md) và [taxonomy](../../benchmark/v1.4/DEFECTS.md). Ghi bảy mốc review trong Visual QA của phim. Với mẫu có sự cố, giữ ảnh trước và sau. Báo rõ frame, pose, severity và phạm vi đo. Technical Pass không suy ra mỹ thuật đã được duyệt.
 
 Dùng [Visual Reference v1.5.1](../../benchmark/v1.5.1/REFERENCES.md) cho chim, bố cục qua mặt nước và so nhịp với Cá cung thủ. Chấm các tiêu chí bằng quan sát ở khung hoặc thời điểm cụ thể. Dùng `validate-art-checkpoint.mjs` khi phim cần duyệt trước render. Chế độ `--require-approval` kiểm ba scope bằng quyết định của người dùng và khóa nguồn.
+
+Ở phim bay và săn mồi, so khoảng trước/sau cut, đỉnh bank, từng lần chân nhận tải, frame mỏ cắt nước và frame cá quẫy. Đo lại chân trong tầm với, neo mồi khi quay và hai giao điểm mặt nước. Khi SHA khác ở mép lưới biến dạng, xem crop và kiểm tâm bounding sphere sau biến dạng, rồi render lại mốc lỗi đủ ba chế độ. Dùng [cặp chuẩn mỹ thuật và mốc Director’s Cut](../../benchmark/directors-cut/README.md). Gắn duyệt model hoặc preview với hồ sơ gốc của lần xem.

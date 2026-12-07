@@ -41,3 +41,9 @@ Bằng chứng đo trên phim 003 ([PoC 11](../benchmark/v1.5/poc/11-cinema/PROO
 ## Nguồn và license
 
 Thư viện máy, `composeView` và phép đo điện ảnh là **Lemo tự viết**; không có chuyển giao từ repo ngoài. Bằng chứng: [PoC 11](../benchmark/v1.5/poc/11-cinema/PROOF.md), [render.json](../benchmark/v1.5/lab/cinema/render.json).
+
+## Camera giữ được hướng vòng
+
+Đặt câu hỏi bằng hướng mắt, cho thấy đích rồi quay vào động tác chuẩn bị. Tách góc ngang mặt nước để thấy giao điểm và góc dưới nước để đọc mỏ–mồi. Khi chim xoay hướng, giữ camera cùng bên đường hành động, nhìn trước chủ thể một phần nhịp, mở phối cảnh để giữ cánh ngoài. Đưa cành vào lại trước khi chân hạ. Cắt cảnh theo vị trí cần đọc và dùng curve trong từng shot để đổi cao độ, độ mở và điểm ngắm. Xem trước/sau mỗi cut và các pose biên khi tắt chữ/âm.
+
+[Camera của phim](../../../films/boi-ca-directors-cut/camera.mjs) · [Các mốc dựng](../../../films/boi-ca-directors-cut/TREATMENT.md) · [Kiểm mốc và phạm vi shot](../tests/directors-cut.test.mjs) · [Shot sheet](../../../films/boi-ca-directors-cut/out/shot-review.jpg). Lemo tự viết.

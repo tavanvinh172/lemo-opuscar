@@ -168,7 +168,8 @@ function Mangrove({environment,options,time}){
   const palette={...mangroveDefaults,...options.palette};
   const art=environment.artDirection==='dappled';
   return <>
-    {art?<DappledMangrove time={time} waterAnchor={environment.anchors.water} submerged={options.waterView==='below'}/>:roots.map((points,i)=><OrganicWood key={i} points={points} radii={rootRadii} palette={i>3?palette.distantWood:palette.nearWood}
+    {art?<DappledMangrove time={time} waterAnchor={environment.anchors.water} submerged={options.waterView==='below'}
+      cinematicWater={options.cinematicWater}/>:roots.map((points,i)=><OrganicWood key={i} points={points} radii={rootRadii} palette={i>3?palette.distantWood:palette.nearWood}
       seed={41+i} color={tintOf(options,41+i)}/>)}
     {!options.hideDefaultPerch&&<OrganicWood points={mangroveTwig} radii={mangroveRadii} palette={palette.nearWood} seed={32}
       color={tintOf(options,32)}/>}

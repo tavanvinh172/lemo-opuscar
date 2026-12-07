@@ -1,5 +1,6 @@
 import {CatmullRomCurve3,Color,Vector3} from 'three';
 import {mix,TAU,tubeSweep} from '../../mesh.mjs';
+import {rotatePoint} from '../../interaction/landmarks.mjs';
 import {gripDirection,legSolution,toLocal} from './model.mjs';
 
 const limbRadius=u=>mix(.027,.015,u)-.003*Math.sin(Math.PI*u);
@@ -15,7 +16,7 @@ function dynamicTube(rings,sides,radius,tint,knots){
   const geometry=tubeSweep(seed,rings,sides,radius,tint);
   const center=new Vector3(),axis=new Vector3(),side=new Vector3(),normal=new Vector3();
   const directions=Array.from({length:sides},(_,i)=>[Math.cos(TAU*i/sides),Math.sin(TAU*i/sides)]);
-  return {geometry,update(points){
+  return {geometry,update(points,refreshBounds){
     points.forEach((point,i)=>curve.points[i].set(...point));
     const p=geometry.attributes.position;
     for(let i=0;i<=rings;i++){
@@ -31,6 +32,7 @@ function dynamicTube(rings,sides,radius,tint,knots){
     p.setXYZ((rings+1)*sides+1,...points.at(-1));
     p.needsUpdate=true;
     geometry.computeVertexNormals();
+    if(refreshBounds)geometry.computeBoundingSphere();
   }};
 }
 
@@ -44,11 +46,20 @@ export function createArtFeet(){
     geometries,
     update(pose){
       const direction=gripDirection(pose.gripAxis??[0,0,1],pose);
-      for(const {side,limb,toes} of sides){
-        const foot=toLocal(side===1?pose.feet.left:pose.feet.right,pose);
-        const solution=legSolution(side,foot,pose.grip??1,direction,pose.legPole);
-        limb.update([solution.root,solution.knee,solution.end]);
-        toes.forEach((tube,i)=>tube.update(solution.toes[i]));
+      for(const [i,{side,limb,toes}] of sides.entries()){
+        const target=side===1?pose.feet.left:pose.feet.right;
+        let foot=toLocal(target,pose), forward=direction;
+        if(pose.bank!==undefined){
+          const inverse=[-pose.bank,-pose.yaw,-pose.pitch];
+          foot=rotatePoint(target.map((value,j)=>value-pose.position[j]),inverse,'XZY');
+          const [x,,z]=rotatePoint(pose.gripAxes?.[i]??[0,0,1],inverse,'XZY');
+          const length=Math.hypot(x,z);
+          forward=length>1e-6?[z/length,0,-x/length]:[1,0,0];
+        }
+        const solution=legSolution(side,foot,pose.toeGrip?.[i]??pose.grip??1,forward,pose.legPole);
+        const refreshBounds=pose.bank!==undefined;
+        limb.update([solution.root,solution.knee,solution.end],refreshBounds);
+        toes.forEach((tube,i)=>tube.update(solution.toes[i],refreshBounds));
       }
     },
     dispose(){geometries.forEach(geometry=>geometry.dispose());},

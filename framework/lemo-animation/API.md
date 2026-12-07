@@ -286,3 +286,18 @@ const sample = sampleCharacter('boi-art', {behavior:'perch', frame, fps,
 - `CanopyCluster` dùng `position, scale, seed, count, palette, spread, time, shade`. Tán chuyển nhẹ theo `time`; vị trí lá lặp chính xác theo seed. `FresnelWaterline` dùng `origin, size, time, opacity, shallow, lower, glint` (kích thước theo đơn vị cảnh).
 - `ContactFoam` dùng `origin, age, radius, color`; age theo giây. `UnderwaterShaft` dùng `position, angle, width, length, opacity`. Bọt và vệt sáng được đặt theo cảnh, chưa đọc depth buffer.
 - Lệnh `node tools/validate-art-checkpoint.mjs checkpoint.json out/art-checkpoint.json --require-approval` kiểm bản duyệt trước khi tiếp tục. Tài liệu tái tạo: [Bói cá v1.5.1](../../films/boi-ca-recovery/README.md).
+
+## Chuyển động điện ảnh và tiếp xúc · Bói Director’s Cut
+
+Các entry point dưới đây nhận thời gian tính bằng giây và trả kết quả theo từng khung. Timeline và cue ở project phim.
+
+| Entry point | Hợp đồng |
+| --- | --- |
+| `runtime/interaction/motion-curve.mjs` · `motionCurve(keys)` | Mỗi key là `[time, ...channels]`. Trả sampler `time => {value, velocity}`. Hermite đơn điệu theo trục, vận tốc liên tục tại key, dừng ở hai đầu. |
+| `runtime/characters/kingfisher/flight.mjs` · `flightHeading(path,time,guide)`, `flightWings(time,cue)` | `guide` là yaw tích lũy. Trả yaw và bank có giới hạn. `cue` gồm phase radian, frequency Hz, power, fold, brake, bank, kick và wet. Trả cue trái/phải theo thứ tự rig. |
+| Cùng module · `flightStance(pose,{time,planted,axis,release,land})` | Hai target trên cành và hai cặp khoảng release/land, theo thứ tự trái/phải. Trả root trong tầm với, target và độ cuộn từng chân. `flightFrame(pose)` dùng thứ tự YZX cho bank quanh trục thân, `kingfisherBillGrip(pose,travel)` chiếu mốc trên mỏ theo cùng phép quay. |
+| `runtime/interaction/held-anchor.mjs` · `heldAnchor(anchor,localPoint,{scale,rotation,order})`, `heldReaction(age,options)` | Tính gốc vật sao cho mốc local trùng với neo thế giới. Cue quẫy cung cấp envelope, phase, swing và twist. Cá Cung có `pose.finEffort` tùy chọn để giảm vẫy vây. |
+| `runtime/interaction/water-contact.mjs` · `waterCrossing(samplePoint,start,end,{height,direction})` | Khoảng thời gian phải kẹp một lần cắt qua cao độ chỉ định. Trả `{time,center,direction}` cho cùng cue hình và Foley. |
+| `runtime/vfx/contact-water.jsx` · `ContactWater`, `WaterCaustics`, `waterCameraLight` | `ContactWater` nhận events từ crossing có thêm `strength` và `time` hiện tại. `WaterCaustics` nhận position và time. `waterCameraLight(profile,elevation,height)` trả ánh sáng hòa theo cao độ máy. Bật `cinematicWater:true` trong options của rừng ngập mặn vệt nắng để thêm phản sáng trên bề mặt. |
+
+Rig `boi-art` nhận `pose.wings`, `bank`, `toeGrip` và `gripAxes` trong biến thể chuyển động `boi-director-flight-1.0`. `pose.wings` là hai hàng `{spread,flap,follow,feather}`; `feather` gồm `primary`, `secondary`, `ripple`. Mảng lông, sắc độ và model `boi-feather-0.1` của mẫu B được giữ qua các phép biến dạng. [Ví dụ phim](../../films/boi-ca-directors-cut/README.md) · [Test](tests/directors-cut.test.mjs).

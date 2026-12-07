@@ -1,5 +1,11 @@
 # Changelog
 
+## Director’s Cut · 2026-12-07
+
+- Giữ tạo hình Bói B Lam sông đã duyệt và thêm biến thể chuyển động `boi-director-flight-1.0` với bank, lông trễ theo lớp và hai mốc đặt chân.
+- Thêm curve có đạo hàm, neo giữ mồi theo transform và giao điểm bill landmark với mặt nước. Chuyển đèn theo cao độ camera, thêm phản sáng mặt nước và caustic trong vùng hành động.
+- Tạo hồ sơ tái sử dụng và kiểm hồi quy, cập nhật Technical Knowledge Library và Agent Skills. Ghi nhận Bói v1.5.1 và Cá cung thủ v1.4 làm hai mẫu mỹ thuật.
+
 ## 1.5.1 · 2026-12-07
 
 - Thêm ứng viên `boi-art` với ba mẫu studio, cánh phủ nhiều hàng lông, đầu/cổ SDF và chân cập nhật buffer.

@@ -61,13 +61,15 @@ export function makeFeatherWing(side,look){
   return geometry;
 }
 
-export function updateFeatherWing(geometry,spread,follow){
+export function updateFeatherWing(geometry,spread,follow,featherMotion){
   const {side,wing}=geometry.userData;
   const attribute=geometry.attributes.position;
   const start=new Vector3(),tip=new Vector3(),axis=new Vector3(),normal=new Vector3(),across=new Vector3();
   let index=0;
   for(const feather of feathers){
     const distal=feather.kind==='primary';
+    const delayed=featherMotion?.[feather.kind]??0;
+    const ripple=(featherMotion?.ripple??0)*Math.sin(feather.index*.68);
     const extent=smooth(0,1,spread);
     const f=distal?smooth(0,1,spread*.92+.08*extent):extent;
     for(const [i,point] of [start,tip].entries()){
@@ -84,10 +86,11 @@ export function updateFeatherWing(geometry,spread,follow){
       const round=Math.sqrt(Math.max(.008,1-((Math.max(0,t-.66))/.34)**2));
       const width=feather.width*mix(.31,1,smooth(0,.24,t))*round;
       const arch=(feather.kind==='covert'?.016:.023)*Math.sin(Math.PI*t);
+      const flex=extent*t*t*(delayed*(distal?.11:.076)+ripple*(distal?.038:.016));
       for(let j=0;j<=columns;j++){
         const v=j*2/columns-1;
         const span=v*width*(v>0? .57:.43);
-        const crown=arch*(1-v*v);
+        const crown=arch*(1-v*v)+flex;
         attribute.setXYZ(index++,
           mix(start.x,tip.x,t)+across.x*span+normal.x*crown,
           mix(start.y,tip.y,t)+across.y*span+normal.y*crown,
@@ -97,4 +100,6 @@ export function updateFeatherWing(geometry,spread,follow){
   }
   attribute.needsUpdate=true;
   geometry.computeVertexNormals();
+  // Three also uses this center when sorting opaque meshes with culling disabled.
+  if(featherMotion)geometry.computeBoundingSphere();
 }

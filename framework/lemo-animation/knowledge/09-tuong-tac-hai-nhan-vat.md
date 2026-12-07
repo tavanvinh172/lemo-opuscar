@@ -52,3 +52,9 @@ Một nhân vật tác động lên nhân vật hoặc vật khác phải đi đ
 ## Nguồn và license
 
 Toàn bộ nhóm tương tác là **Lemo tự viết**; không có chuyển giao từ repo ngoài. `defineInteraction` là API v1.5 bọc cùng bốn nhịp của `actionPhase`. Bằng chứng: [PoC 01](../benchmark/v1.5/poc/01-landmarks/PROOF.md).
+
+## Cá bị giữ bằng mỏ
+
+Chọn một mốc trên mỏ đã theo đủ đầu và thân, và một mốc trên thân cá. `heldAnchor` trừ offset của điểm trên cá sau quay và scale để giữ điểm ngậm trong lúc đuôi quẫy. Cho đường bơi tự do kết thúc ở đúng tâm cá khi gắn. Dùng `heldReaction` cho một đợt quẫy mạnh giảm dần, nối phase ở mốc bắt và ở cú quẫy lại. Giảm `finEffort` dần để vây không vẫy đều trong cảnh bị giữ. Khi nuốt, trượt neo về gốc mỏ và giảm scale.
+
+Quan sát góc ngang để đọc cá xoay quanh điểm giữ. Kiểm sai số của mốc đã transform trong suốt thời gian giữ và kiểm bước qua thời điểm gắn. Mốc trên thân cá là proxy. [Timeline](../../../films/boi-ca-directors-cut/timeline.mjs) · [Phép kiểm](../tests/directors-cut.test.mjs) · [Hình học 344 frame giữ mồi](../../../films/boi-ca-directors-cut/out/geometry-qa.json). Lemo tự viết.

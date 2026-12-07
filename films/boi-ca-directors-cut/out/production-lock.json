@@ -1,0 +1,499 @@
+{
+  "schema": "lemo-source-lock/1",
+  "revision": "boi-ca-directors-cut-1.0",
+  "entry": "films/boi-ca-directors-cut/root.jsx",
+  "runtime": {
+    "film": "film-runtime-1.1",
+    "art": "vt-art-kit-1.3",
+    "camera": "story-cameras-1.1",
+    "profiles": "production-profiles-1.0"
+  },
+  "characters": [
+    {
+      "id": "boi-art",
+      "revision": "boi-art-0.1",
+      "modelRevision": "boi-feather-0.1",
+      "rigRevision": "boi-art-rig-0.1",
+      "behaviorRevision": "boi-art-motion-0.1",
+      "assets": [
+        "framework/lemo-animation/runtime/characters/kingfisher/art-actor.jsx",
+        "framework/lemo-animation/runtime/characters/kingfisher/art-model.mjs",
+        "framework/lemo-animation/runtime/characters/kingfisher/art-feet.mjs",
+        "framework/lemo-animation/runtime/characters/kingfisher/feathers.mjs",
+        "framework/lemo-animation/runtime/characters/kingfisher/recovery-pose.mjs"
+      ]
+    },
+    {
+      "id": "archer",
+      "revision": "archer-1.0",
+      "modelRevision": "archer-model-1.0",
+      "rigRevision": "archer-rig-1.0",
+      "behaviorRevision": "archer-motion-1.0",
+      "assets": [
+        "framework/lemo-animation/runtime/characters/archerfish/actor.jsx",
+        "framework/lemo-animation/runtime/characters/archerfish/model.mjs",
+        "framework/lemo-animation/runtime/characters/archerfish/behaviors.mjs"
+      ]
+    }
+  ],
+  "environment": {
+    "id": "mangrove-dappled",
+    "revision": "mangrove-dappled-1.0",
+    "assets": {
+      "branch": "1.1",
+      "canopyCluster": "1.0",
+      "fresnelWaterline": "1.0",
+      "contactFoam": "1.0",
+      "underwaterShaft": "1.0"
+    }
+  },
+  "packages": {
+    "@babel/parser": "7.24.1",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/bundler": "4.0.543",
+    "@remotion/renderer": "4.0.543",
+    "@remotion/three": "4.0.543",
+    "react": "19.3.1",
+    "remotion": "4.0.543",
+    "three": "0.183.2"
+  },
+  "files": [
+    {
+      "path": "films/boi-ca-directors-cut/TREATMENT.md",
+      "sha256": "cefb775bff78e7d73c4825b55f96a71196a15a70ba59a4f11139d73382f44e85"
+    },
+    {
+      "path": "films/boi-ca-directors-cut/camera.mjs",
+      "sha256": "b6023e403c60b61b93fa9fdad6c9ad10128c8f6f478ff6441027892c1b5a1a4a"
+    },
+    {
+      "path": "films/boi-ca-directors-cut/geometry.mjs",
+      "sha256": "83165d832ddf59a7dbaa3561ec76ad942f857412527b6f792801723bafaf6fb8"
+    },
+    {
+      "path": "films/boi-ca-directors-cut/production.json",
+      "sha256": "04d5be7a9e685e8b02249c10194d7f9fdfac7ffb1bf152fd2b14f146d8981b1d"
+    },
+    {
+      "path": "films/boi-ca-directors-cut/root.jsx",
+      "sha256": "8813390b55f069ae470bedff8f42d656fe027744860881ade14d8ae242096fa6"
+    },
+    {
+      "path": "films/boi-ca-directors-cut/score.py",
+      "sha256": "e6491800322b76d7b62a228dbacd0c2775b591fe1336d8d1df8b6e276becab92"
+    },
+    {
+      "path": "films/boi-ca-directors-cut/timeline.mjs",
+      "sha256": "eb9abf7557c270fd2316908ca1046b50932f53418a40a001e3bac25df25ecad2"
+    },
+    {
+      "path": "framework/lemo-animation/package-lock.json",
+      "sha256": "f917038d38c0b610c4ae13c5a47db7754bc1b141ade3cc9a7791b844148a7026"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/backdrop.jsx",
+      "sha256": "40bd91f11adf2663986590be56843126d8c2e134ce1cee4c4542c301c4f0aaf0"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/camera.jsx",
+      "sha256": "5c5b51a0617a7f41b6594ef5dac2418aa73f7666914b51beed926634bc10eac1"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/lighting.jsx",
+      "sha256": "54530c5fdb87324582129bcde1fc8da76afb364904938e99982199c4997a74e1"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/materials.jsx",
+      "sha256": "34c4484233cb7541691c3f73ccb255aa5fa6c34aec3c05bd7740c668c75d19dd"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/outline.jsx",
+      "sha256": "3dc4978ab1d555b4f557e6b1dd465946afb06e7162de7a85da1ca08b74fb5331"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/presets.mjs",
+      "sha256": "08a26a88a1a65bef29d82fb86ee1edd8913501c22e7e1eecf1541761ba4db03e"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/showcase.jsx",
+      "sha256": "0bbbadc2912728fc2ed38e75af213de0e17b7dbb699811b097d32d7ff780ebb2"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/art/surface.jsx",
+      "sha256": "e14719e247a2832568c78695d762d1ba260029d825cc3af31f383f44f9d0d704"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/cameras.mjs",
+      "sha256": "28b3a78f40a83db268a5b0d414c60485b7a42b3427466f49f9729659e8635a46"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/archerfish/actor.jsx",
+      "sha256": "0a5103ecb80ebabf23e056debc1521288eea82915c2b1cba3339c069f1269868"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/archerfish/behaviors.mjs",
+      "sha256": "6e60e113cf19cc8f141ff8758452def65328d50d0e38a0b89e59c5e85cdf5d1d"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/archerfish/landmarks.mjs",
+      "sha256": "af9072b851b638894c48ebecbc56792b3d99e51a7f5b988cdd98aa5a331d53cf"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/archerfish/model.mjs",
+      "sha256": "3f72caafc78ce0764d6d9c5bf17089732681ee8975c62d42ca5daaa37951ce02"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/catalog.mjs",
+      "sha256": "71e4a50480e27f01fbe64b57beb6a449a8ebd9181209b7f2dbf63141beff07c6"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/clownfish.jsx",
+      "sha256": "87990c28cc1d658f7af77194efdb4fc115124b3617caa8fc5a3cbc7e4b71dd66"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/clownfish/behaviors.mjs",
+      "sha256": "6c3ada2af2547f3cf8511aeb6e83f1f34fb7a4338e8766a497406fd4f3f758f4"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/clownfish/model.mjs",
+      "sha256": "bf2aff6352a969ff78d63298c8042f025bd96abc5b37467e5cce0a2380e7375f"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/corn-snake.jsx",
+      "sha256": "2d8e568bb802cc66530d8b6784737a2a7123c12e940e8cf74838e1c15cbaad9a"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/corn-snake/behaviors.mjs",
+      "sha256": "a80b29bb7be4ebd5e67d6182e877d18e175ab97688978170034286237ecd9624"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/corn-snake/model.mjs",
+      "sha256": "75594fd976509f4e471904d1e5eab13cce078fc72b8fb5626f2a1f79078c05bf"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kep/anatomy.mjs",
+      "sha256": "73c6e271216943fea2940b56441ee6c998e7f1e6fb8c6227dc4cc3cc5847d48a"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kep/asset.jsx",
+      "sha256": "86afa1c04dc3476ee7bcdef1e33614d23c568269775c46128beb0a414c016773"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kep/behaviors.mjs",
+      "sha256": "fd2d6d831ea69e3f2fe65515af43ec4b46b5835682cfb70e54dee937137a7d04"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kep/kep-48k.glb",
+      "sha256": "f7470506c2df6212a2988f54ec68a88f713d081a66eaec915dea7729d8d1e16d"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kep/materials.mjs",
+      "sha256": "c834e400fc9c25873925ac6a89bbac25b5b4b260498d04bcabd74681c566a5ea"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kep/scorpion-light.glb",
+      "sha256": "3b9f8d7df1a52d0fec6ca91d5804abbd24c82211db4eb1366ae43d97d43d2dac"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kep/solve.mjs",
+      "sha256": "9bc21b6162e7792c7bd6a02a8bdf5198dac79700a540b34c49866f87cc1bd600"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kingfisher/actor.jsx",
+      "sha256": "c3674bc02d166a3157e18a31b2f5043eaff26cce3b430ebd6e37d3efd407d3d3"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kingfisher/art-actor.jsx",
+      "sha256": "dfa093b269639fec56df69b5596697f17e5e0dfa73fde5c7f6f5c0d828062c9b"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kingfisher/art-feet.mjs",
+      "sha256": "98b07784ed7757d2d351d5be982d7c610aa2eda97ad7f8e253327c7b650b8a2c"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kingfisher/art-model.mjs",
+      "sha256": "a76711d72f882066709b9dcf59dadb742d73a74196c62c142b8fc03c2b532a65"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kingfisher/behaviors.mjs",
+      "sha256": "8dc0a759ca27875e1f84509aa1c40f932211c3abde2f609226f26d91b92553f9"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kingfisher/feathers.mjs",
+      "sha256": "ad0d6bc50b6e08a9ea6ae243a850124215892165eeeacba941b56168935b5eea"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kingfisher/flight.mjs",
+      "sha256": "0e0d78b3f5f9aca439eca3f1ee8dff5b0b2f70b85c4fe45f58a6f80bccad8d42"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kingfisher/landmarks.mjs",
+      "sha256": "9d0e817c98751e0bb3fb4cf0f618bb9027423478e0af58ac68f4bdef34aeb1c0"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kingfisher/model.mjs",
+      "sha256": "1607f8eff56d8bb74abd12b9d1e3d01a3fef2eae69825c4b47349f6c65c6aeaf"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/kingfisher/recovery-pose.mjs",
+      "sha256": "5840732d4dca3b3c597bafbe562b2ebc5effd2f1f817ae00221447221742d138"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/leaf-fly/actor.jsx",
+      "sha256": "0f57089e82fae1c7a1d112193a313b5e99f368faddda1b1d3cb1328b1a522d6c"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/leaf-fly/behaviors.mjs",
+      "sha256": "467d99a0d4c2f042335e1c726e78d4c02163fc4eb6cf568eef97f4d1933aa86e"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/leaf-fly/model.mjs",
+      "sha256": "d52d0b3beee3ef0a96940c79ec7c3a686e7189d452fba647bf792f63ea44edb3"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/panther-chameleon.jsx",
+      "sha256": "d070e929a920ea44b261611b251257e04a62a56547471dbc4ef5178367143ed5"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/panther-chameleon/behaviors.mjs",
+      "sha256": "bd80cf1a74227b2238a56f369c1714ade3bca200051e3666c2dfbbfef9dff298"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/panther-chameleon/la-body.glb",
+      "sha256": "e34b35fe53feb4808d0fb9ae18cfe9d4b0aee10d386698b85a6c85d50438165c"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/panther-chameleon/model.mjs",
+      "sha256": "02af7d82a040ec250bb52c5a87203497312e3c9413522f0b5037cee011a32d33"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/registry.jsx",
+      "sha256": "751dba8f59ba6fb03eb108d8d7148189ae689188f892c664555e6362ed04e8e0"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/characters/revisions.json",
+      "sha256": "34a09ee9282eb9aca03b006d425d60cbfb200cc21d21ada68d955783f73ced54"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/assets/anemone.jsx",
+      "sha256": "6f343d98e5846753aa2275ca7c850355838d4d1e866a55f122557b96308fc2bb"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/assets/branch.jsx",
+      "sha256": "950b5ebff4bd0712149e894cfff57575db9c1e91838ff7f61f6a94a195611dd6"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/assets/coral.jsx",
+      "sha256": "2f12728458ee3dd2cc55e6e734fdd8c8dc7135f1aac1b60351d8a6d9a0f9d841"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/assets/geometry.jsx",
+      "sha256": "4b2bc649431ff1a00b7a9944c64ff5e367580ca2a94b6696ab90246522fb43b8"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/assets/index.jsx",
+      "sha256": "50120f33228085740247387041f33490ab6fbd3a0cadc74559d9c69018f7a785"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/assets/plant.jsx",
+      "sha256": "7650632288e6dae0bc1c5ac5e4b13f251135d69d8bde52757d9e8a656015504e"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/assets/rock.jsx",
+      "sha256": "e68c91c242ce736bf77b504d181ee615a9d0568970e0544961941a3667096851"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/assets/shelter.jsx",
+      "sha256": "a206923bd5347e7bdb5bbea132bba68091caff9f91e50b715306e8898c389b2e"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/assets/terrain.jsx",
+      "sha256": "a020390d7185b2c09148517e28c3d3d3c9f423a3e7788e251c8cec30306dcc66"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/assets/water.jsx",
+      "sha256": "8a1d4640979bc039988e9040dda155dbbd611be4429a4a3be5fef3de00ab00f5"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/branch.mjs",
+      "sha256": "f6b3569e488753add97b0e1f5c0532631ce900edd9fed560fcbe9f76621c906e"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/catalog.mjs",
+      "sha256": "cea4eca0026e3b2cb488509cc61ee9b9ba97b82c6e661b6082dd895cd386b481"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/contact.jsx",
+      "sha256": "ad32a4b048360103d9679eccec398ea50b549246c8e85af57b8812ad467426e5"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/contact.mjs",
+      "sha256": "b71386426824c135976efa765890910e6f7b3dd79fcbd5522dcf60ee80d996dc"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/lighting.jsx",
+      "sha256": "916d50790c6b9365916a9ad21da0133db676da4325b4c19a929edeafdb8a8ecc"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/production/assets.jsx",
+      "sha256": "f0af7a1513ddc328e39955f0350f43618a22159530aa5380ecc2b749ad234ece"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/production/canopy-cluster.jsx",
+      "sha256": "bf31df8d6762b2052bd105d09368f093fbb960f0861d071224482baced9efe76"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/production/haze.jsx",
+      "sha256": "b726efb29612983b7953703f133ef88363721d3e78c40db26c2e056367350334"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/production/haze.mjs",
+      "sha256": "8122fd27df8e7c2e11ad2fbdf264eddc25ecc5a5d98a625565d1a12b70b154f0"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/production/layout.mjs",
+      "sha256": "fb4379bcba0a1ea34079c07e3e4a948ae68ea4f0b168dbd97f7aa00a57ca6703"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/production/mangrove-art.jsx",
+      "sha256": "430ad84b2612d3aa6c9d1997d410ff7ade84c57830ef50b8af7a3e29d3e71c70"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/production/stage.jsx",
+      "sha256": "15d50a995815f641d18c19945f66b3abbe83c1b68fc3cafd8fd357cb5af7dd09"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/production/surfaces.mjs",
+      "sha256": "24803c88abb771d3dd8acac7175e498356b06396bb0e1f04301d6b8c122ca4b0"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/production/variety.mjs",
+      "sha256": "8c7f71ffe2303b6bf88e66ac33251e5448a96da18123d5cdd76ce0fc2383ec27"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/reef.mjs",
+      "sha256": "c638097f804742b16edcad5d657d5dd7ea778e1748adba88d24cd9961f82dd01"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/environments/registry.jsx",
+      "sha256": "fa4310f39d344a2b2af6629977bb8428fbca8dc3e2adfbe644575f4d017b34ce"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/film/film.jsx",
+      "sha256": "7bd9d3ce435ae89668614f003d2204501e9c86a76c6d427dd880ac5108c911e6"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/film/graphics.jsx",
+      "sha256": "609f8def54402cc5390bceb82f9ca31c36363cb4ff3dab7ec26ab2a837b2e3c0"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/film/profiles.mjs",
+      "sha256": "669ec62f5f46e139039c38db2e15804a5621645e27b7a8f9ec50604d9d741aa2"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/film/schedule.mjs",
+      "sha256": "05034b1f8c590cf07428f947b1d9b6704cac944552f9574072a3682952ca6c77"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/film/visual-explanation.jsx",
+      "sha256": "9d6f07cae6c1d9e10f8bcb24300bdfaf9a380070b5eae2cfa66d88654fc668b2"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/index.jsx",
+      "sha256": "acf88f0c5fd8a16e995316ebcb54ce3018630fb1a510d0abfe24a9664057eaec"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/interaction/acting.mjs",
+      "sha256": "bf13da3ac3df2a6432f1a8fd13cc4db76eed951cb6831824ac538fad03ecf341"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/interaction/held-anchor.mjs",
+      "sha256": "589ca0c6f32dadd23698adfd1525be08492cdc401c995ea35c51e846c63b8d1b"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/interaction/ik.mjs",
+      "sha256": "8c0fdcbb176dc2c08a126d41281c29a9fd88af6287a030120874b9e27ef083d0"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/interaction/landmarks.mjs",
+      "sha256": "d84cef3e9d97297cef37d42a3c4b9c6de893a682b57184e1a3c90e5e44ba3b85"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/interaction/motion-curve.mjs",
+      "sha256": "c2308eaa6a21bbddbd684cf60c655d22e84789815c3352d6eff96c59940cb70d"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/interaction/sequence.mjs",
+      "sha256": "75fef6309c5d9c19758b6f786ed4659da2328438c78f9349c9b239e0afddaad8"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/interaction/stance.mjs",
+      "sha256": "9a965e907c771f178276f31d484aea638e194b04bc5ec60b5eb6846efcb51bb0"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/interaction/water-contact.mjs",
+      "sha256": "6f3c23484978160b265c3ce3855a5bf763ac35267c8e8f8b3323263e021b4409"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/mesh.mjs",
+      "sha256": "310a42fc010e2a6a70bb71b8d38ca1fca1ac27ddbcc48fac9e0b313527083e66"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/qa/geometry.mjs",
+      "sha256": "416a677c3a22f8969ace035ab88d527e3f9c99f697888099027348ea781e7784"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/revisions.mjs",
+      "sha256": "942dba43b9123f1b7b466ff697a61561911a2b46440e789031900f401a951279"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/sdf.mjs",
+      "sha256": "80d7a6a647a1ca1b836b0ef2e2d858a6abd4c6e69152ee669cd4b31e909c6fd5"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/vfx/contact-water.jsx",
+      "sha256": "11f8625ed86a50ca2c10c121133a28837f4eccd46ede9dc876696e8b5953cb18"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/vfx/ripple.mjs",
+      "sha256": "c1d4442ae03025d0062660331c5fe55bc99dd2a4ff74cb3721fb0e0eabad38d0"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/vfx/splash.jsx",
+      "sha256": "95bafe4b9688bd0e1faecc5cc1a79881cdcf06db7db04a125a9f484d706771de"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/vfx/splash.mjs",
+      "sha256": "f2f1189f2fa67820d57d1d9158720df1e12df6ebbba91269f08141ea51882ad5"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/vfx/surface.jsx",
+      "sha256": "1b42f33aa118b36ad171f04adafd590b18923b34593d49fff310fcbb95f052d6"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/vfx/surface.mjs",
+      "sha256": "acadc3f5fbe28c3ed0372538ccc92ec8fb1fe037fa40c146a84d940527aa5228"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/vfx/water.jsx",
+      "sha256": "c56c5824b74652dfd9a760cdffd5a3c68f64986d18b75a4c46bcee1abd0f051c"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/vfx/water.mjs",
+      "sha256": "d5fdce4656aa377e6e17f16a40a88f34e4078b01fe86f2a43fc4ac736761192a"
+    },
+    {
+      "path": "framework/lemo-animation/runtime/vfx/waterline.jsx",
+      "sha256": "24f41df259fb063216b3b86ee6dbe4e9091624e3a23b5d39a1de1ba8aa8868fa"
+    },
+    {
+      "path": "framework/lemo-animation/tools/production-lock.mjs",
+      "sha256": "0920fffab3fa20fbe072d0a1a91ef14f10505cd7ecf4bfc561f4b280b9661da7"
+    },
+    {
+      "path": "framework/lemo-animation/tools/source-graph.mjs",
+      "sha256": "26813dad08da0bc3ba2b7b14e716d9c7efcdc58c05439f7d3e4ff295da98710c"
+    }
+  ],
+  "sourceFingerprint": "57943a1179cbd59d5c05738fc01601116991a14cb47f1d551375b531618f4a4e"
+}

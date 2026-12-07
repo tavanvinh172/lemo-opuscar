@@ -1,0 +1,217 @@
+{
+  "schema": "lemo-production/2",
+  "title": "Bói cá · Director’s Cut",
+  "revision": "boi-ca-directors-cut-1.0",
+  "cast": [
+    {
+      "id": "boi-art",
+      "asset": "runtime",
+      "baseline": "boi-art-0.1",
+      "behaviors": [
+        "perch",
+        "fly",
+        "dive",
+        "swallow"
+      ]
+    },
+    {
+      "id": "archer",
+      "asset": "runtime",
+      "baseline": "archer-1.0",
+      "behaviors": [
+        "glide"
+      ]
+    }
+  ],
+  "environment": "mangrove-dappled",
+  "environmentAssets": [
+    "branch",
+    "canopyCluster",
+    "fresnelWaterline",
+    "contactFoam",
+    "underwaterShaft"
+  ],
+  "profile": "shorts",
+  "narration": false,
+  "audio": {
+    "kind": "synthesized-foley",
+    "lufsMin": -23,
+    "lufsMax": -15
+  },
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "frames": 864,
+    "backend": "angle",
+    "anchors": [
+      0,
+      34,
+      145,
+      240,
+      350,
+      378,
+      389,
+      399,
+      408,
+      423,
+      433,
+      468,
+      499,
+      540,
+      575,
+      580,
+      640,
+      675,
+      727,
+      755,
+      863
+    ]
+  },
+  "shots": [
+    {
+      "start": 0,
+      "end": 96,
+      "camera": "establishing",
+      "purpose": "Xác lập cành, khoảng nước và Bói."
+    },
+    {
+      "start": 96,
+      "end": 192,
+      "camera": "closeUp",
+      "purpose": "Bắt hướng nhìn xuống nước."
+    },
+    {
+      "start": 192,
+      "end": 300,
+      "camera": "pointOfView",
+      "purpose": "Thấy cá lướt qua khoảng sáng dưới mặt nước."
+    },
+    {
+      "start": 300,
+      "end": 360,
+      "camera": "medium",
+      "purpose": "Dồn trọng tâm, nhả chân và bật khỏi cành."
+    },
+    {
+      "start": 360,
+      "end": 390,
+      "camera": "cutaway",
+      "purpose": "Mỏ cắt mặt nước ở đầu đường lao."
+    },
+    {
+      "start": 390,
+      "end": 424,
+      "camera": "tracking",
+      "purpose": "Mỏ khép quanh cá, đuôi quẫy rồi chim ngẩng."
+    },
+    {
+      "start": 424,
+      "end": 504,
+      "camera": "tracking",
+      "purpose": "Trồi lên, giọt tách khỏi nước và lượn đổi hướng."
+    },
+    {
+      "start": 504,
+      "end": 600,
+      "camera": "wide",
+      "purpose": "Giữ cành và chim cùng khung khi giảm tốc, đáp."
+    },
+    {
+      "start": 600,
+      "end": 792,
+      "camera": "closeUp",
+      "purpose": "Mồi quẫy nhẹ, Bói chỉnh vị trí và nuốt."
+    },
+    {
+      "start": 792,
+      "end": 864,
+      "camera": "dolly",
+      "purpose": "Trở ra toàn cảnh sau khi chim yên."
+    }
+  ],
+  "technical": "pass",
+  "agentReview": {
+    "status": "reviewed",
+    "reviewer": "Codex",
+    "revision": "boi-ca-directors-cut-1.0"
+  },
+  "humanArtApproval": {
+    "status": "pending",
+    "checkpoint": "boi-ca-art-checkpoint-0.1",
+    "approvedScopes": [
+      "character",
+      "motion"
+    ]
+  },
+  "geometryQA": {
+    "assertions": [
+      {
+        "id": "legReach",
+        "metric": "maximum",
+        "op": "lte",
+        "limit": 0.285
+      },
+      {
+        "id": "twoFootStance",
+        "metric": "maxStanceGap",
+        "op": "lte",
+        "limit": 1e-8
+      },
+      {
+        "id": "twoFootStance",
+        "metric": "maxStanceDrift",
+        "op": "lte",
+        "limit": 1e-8
+      },
+      {
+        "id": "twoFootStance",
+        "metric": "penetration",
+        "op": "lte",
+        "limit": 1e-8
+      },
+      {
+        "id": "heldFish",
+        "metric": "maxStanceGap",
+        "op": "lte",
+        "limit": 1e-8
+      },
+      {
+        "id": "waterPlane",
+        "metric": "maxStanceGap",
+        "op": "lte",
+        "limit": 1e-8
+      },
+      {
+        "id": "featherTriangles",
+        "metric": "invalid",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "featherTriangles",
+        "metric": "belowMinimum",
+        "op": "eq",
+        "limit": 0
+      }
+    ]
+  },
+  "files": {
+    "entry": "root.jsx",
+    "treatment": "TREATMENT.md",
+    "log": "PRODUCTION_LOG.csv",
+    "review": "QA.md",
+    "shotSheet": "out/shot-review.jpg",
+    "sourceLock": "out/production-lock.json",
+    "frameEvidence": "out/frames.json",
+    "geometryEvidence": "out/geometry-qa.json",
+    "mediaEvidence": "out/media.json",
+    "visualEvidence": "out/visual-review.json",
+    "film": "out/boi-ca-directors-cut.mp4"
+  },
+  "sourceFiles": [
+    "TREATMENT.md",
+    "score.py",
+    "geometry.mjs"
+  ]
+}

@@ -58,3 +58,8 @@ Các mục E02, E03, E05, E08, E09 trong TRANSFER-MATRIX còn ở cột "Chưa" 
 ## Rừng ngập mặn v1.5.1
 
 Cụm tán có seed, normal cong, màu và kích thước giảm theo chiều sâu. Giữ góc máy và pose khi đổi set. Đặt mảng sáng ở vị trí tách mỏ và cánh, tránh đặt thân rễ ngay qua con mồi. Có mặc định `mangrove-dappled` và tùy chọn `waterView:'below'` cho các shot dưới nước. [So sánh A/B và nguồn kỹ thuật](../benchmark/v1.5.1/REFERENCES.md).
+## Chuyển máy qua mặt nước
+
+Giữ một seed bố cục và điểm cành. Khi máy xuống thấp, `waterCameraLight` hòa key sang màu lạnh trong dải cao độ quanh mặt nước. Dùng nền xanh, tăng fog bên dưới và đặt `WaterCaustics` thấp hơn đường mỏ để giữ khoảng thoáng quanh hai chủ thể. `cinematicWater` tăng tương phản vệt phản sáng và giữ mặt dưới xanh lạnh. Dựng phối cảnh bằng perspective, chừa lớp rễ giữa và tán xa còn đọc ở điện thoại. Caustic dùng mảng shader đặt dưới đường diễn, phù hợp preset đã kiểm.
+
+[Scene dùng lại](../../../films/boi-ca-directors-cut/root.jsx) · [Bảng môi trường](../../../films/boi-ca-directors-cut/out/environment-review.jpg) · [Hồi quy preset v1.5.1](../benchmark/directors-cut/REGRESSION.md). Lemo tự viết.

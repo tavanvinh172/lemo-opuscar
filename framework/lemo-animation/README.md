@@ -21,6 +21,7 @@ Bộ tiêu chuẩn và mã dùng lại cho sản xuất nhân vật 3D VT Clips.
 - [Bàn giao v1.4](DELIVERY-v1.4.md) và [Visual Reference Library](benchmark/v1.4/README.md).
 - [Production Test 003 · Cá Cung](../../films/ca-cung-thu/README.md).
 - [Checkpoint Bói cá v1.5.1](../../films/boi-ca-recovery/README.md), [audit v1.5](benchmark/v1.5.1/AUDIT.md) và [ảnh đối chiếu](benchmark/v1.5.1/REFERENCES.md).
+- [Bói cá · Director’s Cut](../../films/boi-ca-directors-cut/README.md) và [cặp mẫu mỹ thuật Bói v1.5.1, Cá cung thủ v1.4](benchmark/directors-cut/README.md).
 
 ## Khởi động
 

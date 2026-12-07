@@ -17,4 +17,6 @@ Dùng [Visual Reference Library](../../benchmark/v1.4/README.md) để chọn m�
 
 Sau phim, phân loại film-specific, reusable và framework-level. Chỉ đưa kết quả dùng lại vào đúng registry, art, behavior, environment hoặc QA. Bổ sung API, test và changelog.
 
-Với bản sửa mỹ thuật, thử các phương án ở cùng camera, ánh sáng và pose. Xem thêm clip sạch 1× trước khi quyết định chất lượng chuyển động. Khi người dùng yêu cầu checkpoint, chỉ dựng ảnh và clip thử, gắn bằng chứng khóa nguồn với từng phạm vi nhân vật, môi trường và chuyển động. Chỉ tiếp tục phim sau khi có quyết định thực tế trên đủ phạm vi. [Art checkpoint](../../QUALITY-ASSURANCE.md#art-checkpoint-độc-lập).
+Với bản sửa mỹ thuật, thử các phương án ở cùng camera, ánh sáng và pose. Xem thêm clip sạch 1× trước khi quyết định chất lượng chuyển động. Khi người dùng yêu cầu checkpoint, gắn bằng chứng khóa nguồn với từng phạm vi nhân vật, môi trường và chuyển động. Tiếp tục theo các phạm vi người dùng duyệt hoặc chỉ đạo dùng để dựng. Ghi riêng chỉ đạo sản xuất và duyệt mỹ thuật chính thức. [Art checkpoint](../../QUALITY-ASSURANCE.md#art-checkpoint-độc-lập).
+
+Với chim săn mồi, giữ model đã duyệt và xây nhịp bằng quỹ đạo có vận tốc, bank khi đổi hướng, lông thứ cấp/sơ cấp trễ theo vai và chân đặt lệch nhịp. Cho mồi xoay quanh neo trên mỏ. Dùng cùng event mỏ cắt nước cho gợn, giọt và Foley. Đối chiếu [Bói v1.5.1 và Cá cung thủ v1.4](../../benchmark/directors-cut/README.md) và tra các thẻ 01, 07, 08, 09, 10 của [Technical Knowledge Library](../../knowledge/README.md).

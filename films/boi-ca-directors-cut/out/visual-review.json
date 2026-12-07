@@ -1,0 +1,96 @@
+{
+  "schema": "lemo-visual-review/1",
+  "revision": "boi-ca-directors-cut-1.0",
+  "sourceFingerprint": "57943a1179cbd59d5c05738fc01601116991a14cb47f1d551375b531618f4a4e",
+  "reviewer": "Codex",
+  "status": "reviewed",
+  "gates": {
+    "characterSheet": {
+      "evidence": [
+        "out/character-pair.jpg"
+      ],
+      "observation": "Mẫu B giữ dáng ban đầu. Thấy mỏ, sọc cá và vây ở cỡ xuất."
+    },
+    "environmentShow": {
+      "evidence": [
+        "out/environment-review.jpg"
+      ],
+      "observation": "Khung 378, 408, 433 cho thấy tán xa, rễ ở trung cảnh và điểm cắt qua nước."
+    },
+    "animatic": {
+      "evidence": [
+        "out/animatic.jpg"
+      ],
+      "observation": "17 mốc sạch trước khi mở khoảng ở máy bắt mồi và máy quay về cành."
+    },
+    "keyframes": {
+      "evidence": [
+        "out/shot-review.jpg"
+      ],
+      "observation": "Mười shot có điểm neo, thấy mỏ cắt mặt nước, cá đổi trục, chim quay vòng và nuốt."
+    },
+    "motionClip": {
+      "evidence": [
+        "out/clean-review.mp4",
+        "out/motion-review.jpg"
+      ],
+      "observation": "Đoạn sạch từ 14 đến 31,5 giây cho phép rà chuỗi bật, chạm, quẫy, hãm và đáp."
+    },
+    "referenceMatch": {
+      "evidence": [
+        "out/character-pair.jpg",
+        "out/motion-review.jpg"
+      ],
+      "observation": "Bói giữ phân lớp lông của mẫu B. Mượn cách dồn lực và dựng hậu quả nhìn thấy từ Cá cung thủ v1.4."
+    },
+    "revisionReview": {
+      "evidence": [
+        "out/shot-review.jpg",
+        "out/frames.json"
+      ],
+      "observation": "Tại frame 575, bounding sphere được cập nhật ngay sau biến dạng. SHA ba chế độ trùng ở 21 mốc sau sửa."
+    }
+  },
+  "defects": [
+    {
+      "id": "DC-01",
+      "category": "camera",
+      "status": "fixed",
+      "severity": "moderate",
+      "observation": "Cánh ngoài sát cạnh trái ở góc vòng về cành trong animatic.",
+      "evidence": "out/animatic.jpg",
+      "remedy": "Lùi máy, tăng fov và dịch máy sang trái khi Bói vòng.",
+      "accept": "Thấy cánh và cành ở chuỗi 21–24 giây."
+    },
+    {
+      "id": "DC-02",
+      "category": "geometry",
+      "status": "fixed",
+      "severity": "minor",
+      "observation": "Frame 575 lệch 5 pixel dưới mép thân và chân khi render tuần tự.",
+      "evidence": "out/frames.json",
+      "remedy": "Tính lại vùng bao lưới biến dạng trong pose bay.",
+      "accept": "SHA frame 575 giống ở ba chế độ."
+    },
+    {
+      "id": "DC-03",
+      "category": "environment",
+      "status": "fixed",
+      "severity": "moderate",
+      "observation": "Lớp nước trong animatic ít tách khỏi nền ở góc ngang.",
+      "evidence": "out/environment-review.jpg",
+      "remedy": "Tăng phản sáng cách điệu; tái cân bằng key, fill và sương xanh phía dưới.",
+      "accept": "Đọc điểm mỏ cắt và phân biệt lớp nước theo hai camera."
+    },
+    {
+      "id": "DC-04",
+      "category": "composition",
+      "status": "open",
+      "severity": "minor",
+      "observation": "Góc dưới nước đôi lúc cắt phần cuối đuôi chim quanh mốc 16,6 giây.",
+      "evidence": "out/motion-review.jpg",
+      "remedy": "Ưu tiên khung đủ hai mốc tiếp xúc và giữ vùng quẫy của cá.",
+      "accept": "Ở 16,6–17,6 giây thấy mắt, mỏ và cá; góc trồi đọc đủ thân."
+    }
+  ]
+}

@@ -20,16 +20,17 @@ export default function Archerfish({pose}){
   useEffect(()=>()=>{body.dispose();jawLine.dispose();Object.values(membranes).forEach(geometry=>geometry.dispose());},
     [body,jawLine,membranes]);
   const tail=tailFlex(-1.085,pose.phase,pose.effort);
+  const freeFin=pose.finEffort??1;
   return <group position={pose.position} rotation={[0,pose.yaw,pose.pitch,'YXZ']}>
     <PaintedSurface geometry={body} style={finish}/>
     <PaintedSurface geometry={membranes.tail} style={{paint:finish.paint}}
       position={[-1.105,0,tail]} rotation={[.03,.45*Math.sin(pose.phase-.46)*pose.effort,0]}/>
     <PaintedSurface geometry={membranes.dorsal} style={{paint:finish.paint}} position={[-.21,.331,0]}
-      rotation={[.063*Math.sin(pose.phase),0,.034]}/>
+      rotation={[.063*Math.sin(pose.phase)*freeFin,0,.034]}/>
     <PaintedSurface geometry={membranes.anal} style={{paint:finish.paint}} position={[-.21,-.258,0]}
-      rotation={[.14*Math.sin(pose.phase-.38),0,0]}/>
+      rotation={[.14*Math.sin(pose.phase-.38)*freeFin,0,0]}/>
     {eyes.map(side=><group key={side}>
-      <group position={[.37,-.099,.161*side]} rotation={[side*.3,side*.21*Math.sin(pose.phase+side*.91),
+      <group position={[.37,-.099,.161*side]} rotation={[side*.3,side*.21*Math.sin(pose.phase+side*.91)*freeFin,
         .15+.11*Math.sin(pose.phase-.41)*pose.effort]} scale={[1,1,side]}>
         <PaintedSurface geometry={membranes.pectoral} style={{paint:finish.paint}}/>
       </group>

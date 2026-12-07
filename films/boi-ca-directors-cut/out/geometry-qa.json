@@ -1,0 +1,91 @@
+{
+  "schema": "lemo-geometry-qa/1",
+  "sourceFingerprint": "57943a1179cbd59d5c05738fc01601116991a14cb47f1d551375b531618f4a4e",
+  "modelPreservation": {
+    "look": "B",
+    "modelRevision": "boi-feather-0.1"
+  },
+  "transitions": {
+    "catchCenterDelta": 2.381315178612613e-12,
+    "surfaceCrossings": [
+      {
+        "time": 15.755290955002419,
+        "center": [
+          0.7953698630793188,
+          0,
+          0.36533621894914176
+        ],
+        "direction": "down"
+      },
+      {
+        "time": 17.29714278273168,
+        "center": [
+          1.8725089861381967,
+          0,
+          1.130417416103385
+        ],
+        "direction": "up"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "legReach",
+      "kind": "reach",
+      "scope": "Hip to IK target, both legs across all output frames",
+      "metrics": {
+        "samples": 1728,
+        "maximum": 0.2639336238797786
+      }
+    },
+    {
+      "id": "twoFootStance",
+      "kind": "contact",
+      "scope": "Solved ankle versus planted top-of-branch proxy. Toe and mesh collision excluded.",
+      "metrics": {
+        "samples": 1728,
+        "stanceSamples": 1262,
+        "penetration": 0,
+        "maxStanceGap": 2.220446049250313e-16,
+        "maxStanceDrift": 0
+      }
+    },
+    {
+      "id": "heldFish",
+      "kind": "contact",
+      "scope": "Scaled fish centerline grip proxy reprojected through fish rotation against the bill anchor. Mesh interpenetration excluded.",
+      "metrics": {
+        "samples": 344,
+        "stanceSamples": 344,
+        "penetration": 0,
+        "maxStanceGap": 4.440892098500626e-16,
+        "maxStanceDrift": 2.220446049250313e-16
+      }
+    },
+    {
+      "id": "waterPlane",
+      "kind": "contact",
+      "scope": "Bill-tip proxy at entry and exit against water-plane origins.",
+      "metrics": {
+        "samples": 2,
+        "stanceSamples": 2,
+        "penetration": 0,
+        "maxStanceGap": 1.66592628580986e-10,
+        "maxStanceDrift": 0
+      }
+    },
+    {
+      "id": "featherTriangles",
+      "kind": "triangleArea",
+      "scope": "Both feather meshes at sixteen folded, lift, wet, banked and braking poses.",
+      "metrics": {
+        "faces": 271872,
+        "invalid": 0,
+        "belowMinimum": 0,
+        "minimumArea": 0.000005462971012031977,
+        "maximumArea": 0.0007268312370387168,
+        "threshold": 1e-10
+      }
+    }
+  ]
+}

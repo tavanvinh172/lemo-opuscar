@@ -1,0 +1,11 @@
+stage,revision,evidence,decision
+checkpoint,boi-ca-art-checkpoint-0.1,../boi-ca-recovery/out/art-checkpoint.json,Human approval of B character and preview motion; B habitat carried forward for production
+treatment,boi-ca-directors-cut-1.0,TREATMENT.md,36s Shorts; Vietnamese title; no narration
+look,boi-ca-directors-cut-1.0,out/animatic.jpg,Review 17 initial 540x960 anchors
+camera,boi-ca-directors-cut-1.0,out/shot-review.jpg,Open the underwater and return frames and preserve the takeoff-to-landing direction
+animation,boi-director-flight-1.0,out/geometry-qa.json,Stagger foot release and touchdown; test bill anchor and feather extremes
+frame-order,boi-ca-directors-cut-1.0,out/frames.json,Recalculate dynamic bounds; clear 5 differing RGB pixels at landing anchor 575
+clean-review,boi-ca-directors-cut-1.0,out/motion-review.jpg,Inspect the no-title silent excerpt from 14.0s through 31.5s
+render,boi-ca-directors-cut-1.0,out/frames.json,21 matching anchors and 864 picture frames; H264 CRF17; concurrency 6; picture render 17.97s
+mix,boi-ca-directors-cut-1.0,out/media.json,36s AAC stereo with synthesized room tone and Foley at -19.3 LUFS
+handoff,boi-ca-directors-cut-1.0,QA.md,Technical pass and agent review; final human review pending

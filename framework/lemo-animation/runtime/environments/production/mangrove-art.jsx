@@ -43,7 +43,7 @@ const banks=[
 const waterPlants=[[-1.82,-1.41,-1.14],[1.26,-1.74,-1.54],[2.14,-1.65,-.98],[-2.14,-1.67,-.77]];
 const ground=['#38554c','#73856a'],grass=['#194642','#5b8871'];
 
-export function DappledMangrove({time,waterAnchor,submerged=false}){
+export function DappledMangrove({time,waterAnchor,submerged=false,cinematicWater=false}){
   const bankTint=submerged?['#28484d','#517e76']:ground;
   return <>
     <BackdropGradient position={[0,3,-18]} size={[36,18]} bottom={submerged?'#124c60':'#32766e'}
@@ -55,7 +55,7 @@ export function DappledMangrove({time,waterAnchor,submerged=false}){
     {banks.map(item=><ErodedRock key={item.seed} {...item} palette={bankTint} detail={2}/>)}
     {waterPlants.map((position,i)=><Foliage key={i} position={position} scale={.44+i*.09} palette={grass}
       shape="strap" seed={182+i*13} density={.76} time={time} wind={.33}/>)}
-    <FresnelWaterline origin={waterAnchor} time={time} opacity={submerged?.55:.69}
+    <FresnelWaterline origin={waterAnchor} time={time} opacity={submerged?.55:.69} cinematic={cinematicWater}
       shallow="#448780" lower="#1c5e70" glint="#c6d4ad"/>
     <UnderwaterShaft position={[.24,-.60,-1.95]} length={3.15} width={1.62}
       opacity={submerged?.26:.11} angle={-.30}/>
