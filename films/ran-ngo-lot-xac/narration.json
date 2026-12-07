@@ -1,0 +1,111 @@
+[
+  {
+    "id": "01",
+    "text": "Mắt rắn ngô bỗng xanh đục? Hãy để rắn yên. Chuyện bắt đầu từ chiếc bể này.",
+    "cues": [
+      "Mắt rắn ngô bỗng xanh đục?",
+      "Hãy để rắn yên.",
+      "Chuyện bắt đầu từ chiếc bể này."
+    ]
+  },
+  {
+    "id": "02",
+    "text": "Hồi mới về, Mơ dò tới tận mép bể. Nắp có khe thoáng và khóa chắc giúp nó ở an toàn bên trong.",
+    "cues": [
+      "Hồi mới về, Mơ dò tới tận mép bể.",
+      "Nắp có khe thoáng và khóa chắc",
+      "giúp nó ở an toàn bên trong."
+    ]
+  },
+  {
+    "id": "03",
+    "text": "Rắn lấy nhiệt từ môi trường. Mơ cần một đầu ấm và một đầu mát để tự chọn. Bộ điều nhiệt kiểm soát nguồn sưởi. Nhiệt kế cho biết nhiệt độ ở mỗi đầu.",
+    "cues": [
+      "Rắn lấy nhiệt từ môi trường.",
+      "Mơ cần một đầu ấm và một đầu mát để tự chọn.",
+      "Bộ điều nhiệt kiểm soát nguồn sưởi.",
+      "Nhiệt kế cho biết nhiệt độ ở mỗi đầu."
+    ]
+  },
+  {
+    "id": "04",
+    "text": "Ở đầu mát có bát nước sạch. Nhìn sát nhé. Mơ hạ mõm chạm mặt nước. Quanh miệng chỉ khẽ động.",
+    "cues": [
+      "Ở đầu mát có bát nước sạch.",
+      "Nhìn sát nhé.",
+      "Mơ hạ mõm chạm mặt nước.",
+      "Quanh miệng chỉ khẽ động."
+    ]
+  },
+  {
+    "id": "05",
+    "text": "Một cái bóng lướt qua là Mơ khựng lại. Hai hang vừa thân cho nó chỗ trốn, dù nó đang chọn vùng ấm hay vùng mát.",
+    "cues": [
+      "Một cái bóng lướt qua là Mơ khựng lại.",
+      "Hai hang vừa thân cho nó chỗ trốn,",
+      "dù nó đang chọn vùng ấm hay vùng mát."
+    ]
+  },
+  {
+    "id": "06",
+    "text": "Mơ cũng thích luồn dưới nền. Nhìn lớp lót khẽ nhô lên. Bạn vẫn lần ra đường đi của nó, ngay cả khi phần đầu đã khuất.",
+    "cues": [
+      "Mơ cũng thích luồn dưới nền.",
+      "Nhìn lớp lót khẽ nhô lên.",
+      "Bạn vẫn lần ra đường đi của nó,",
+      "ngay cả khi phần đầu đã khuất."
+    ]
+  },
+  {
+    "id": "07",
+    "text": "Trên cành chắc, Mơ đưa đầu lên trước. Thân lần lượt uốn vòng quanh gỗ. Đến lượt đuôi rời khỏi nền, nó đã có chỗ bám ở phía trên.",
+    "cues": [
+      "Trên cành chắc, Mơ đưa đầu lên trước.",
+      "Thân lần lượt uốn vòng quanh gỗ.",
+      "Đến lượt đuôi rời khỏi nền,",
+      "nó đã có chỗ bám ở phía trên."
+    ]
+  },
+  {
+    "id": "08",
+    "text": "Vài tuần sau, da Mơ xỉn đi. Nó ở trong hang lâu hơn và có thể bỏ một bữa. Rồi người nuôi thấy đôi mắt xanh đục.",
+    "cues": [
+      "Vài tuần sau, da Mơ xỉn đi.",
+      "Nó ở trong hang lâu hơn và có thể bỏ một bữa.",
+      "Rồi người nuôi thấy đôi mắt xanh đục."
+    ]
+  },
+  {
+    "id": "09",
+    "text": "Trước khi lột, một lớp dịch tách vảy mắt cũ khỏi vảy mới. Mơ nhìn kém tạm thời nên dễ giật mình khi ta lại gần. Hãy để nó yên.",
+    "cues": [
+      "Trước khi lột, một lớp dịch tách",
+      "vảy mắt cũ khỏi vảy mới.",
+      "Mơ nhìn kém tạm thời",
+      "nên dễ giật mình khi ta lại gần.",
+      "Hãy để nó yên."
+    ]
+  },
+  {
+    "id": "10",
+    "text": "Một hộp trú có rêu ẩm cho Mơ chỗ ẩm hơn. Vài ngày sau, mắt trong lại. Mơ cọ đầu vào mặt đá sần. Mép da bật ra, rồi cả lớp da cũ lộn dần như một chiếc tất mỏng khi Mơ trườn đi.",
+    "cues": [
+      "Một hộp trú có rêu ẩm cho Mơ chỗ ẩm hơn.",
+      "Vài ngày sau, mắt trong lại.",
+      "Mơ cọ đầu vào mặt đá sần.",
+      "Mép da bật ra,",
+      "rồi cả lớp da cũ lộn dần",
+      "như một chiếc tất mỏng khi Mơ trườn đi."
+    ]
+  },
+  {
+    "id": "11",
+    "text": "Nếu mắt vẫn đục sau khi lột, da cũ còn dính hoặc rắn sụt cân, hãy hỏi bác sĩ thú y bò sát. Còn khi mắt vừa chuyển xanh đục…",
+    "cues": [
+      "Nếu mắt vẫn đục sau khi lột,",
+      "da cũ còn dính hoặc rắn sụt cân,",
+      "hãy hỏi bác sĩ thú y bò sát.",
+      "Còn khi mắt vừa chuyển xanh đục…"
+    ]
+  }
+]

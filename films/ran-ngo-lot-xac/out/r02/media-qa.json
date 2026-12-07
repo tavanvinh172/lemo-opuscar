@@ -1,0 +1,23 @@
+{
+  "sourceFingerprint": "a84f4fbb04e87d70384bfaa22c8e44a7003f5565fd973b93b55885b117182fc8",
+  "sha256": "07d3759522f0734b48d194c698c07c3428e6b41903ef0b0adf516a1d2b60c56d",
+  "decoded": true,
+  "blackSegmentsAtLeast120ms": [],
+  "video": {
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "frames": 2256,
+    "duration": 94.0
+  },
+  "audio": {
+    "codec": "aac",
+    "channels": 2,
+    "duration": 94.0,
+    "lufs": -17.9,
+    "truePeakDb": -1.5,
+    "kind": "foley-score",
+    "narration": false
+  }
+}

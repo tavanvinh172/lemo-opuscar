@@ -1,0 +1,633 @@
+{
+  "fps": 24,
+  "frames": 2256,
+  "scenes": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 121,
+      "voice": 3,
+      "duration": 4.519
+    },
+    {
+      "id": "02",
+      "start": 121,
+      "end": 291,
+      "voice": 127,
+      "duration": 6.06
+    },
+    {
+      "id": "03",
+      "start": 291,
+      "end": 524,
+      "voice": 296,
+      "duration": 8.85
+    },
+    {
+      "id": "04",
+      "start": 524,
+      "end": 709,
+      "voice": 531,
+      "duration": 6.754
+    },
+    {
+      "id": "05",
+      "start": 709,
+      "end": 880,
+      "voice": 715,
+      "duration": 6.267
+    },
+    {
+      "id": "06",
+      "start": 880,
+      "end": 1076,
+      "voice": 886,
+      "duration": 7.316
+    },
+    {
+      "id": "07",
+      "start": 1076,
+      "end": 1297,
+      "voice": 1082,
+      "duration": 8.148
+    },
+    {
+      "id": "08",
+      "start": 1297,
+      "end": 1487,
+      "voice": 1304,
+      "duration": 7.115
+    },
+    {
+      "id": "09",
+      "start": 1487,
+      "end": 1719,
+      "voice": 1493,
+      "duration": 8.915
+    },
+    {
+      "id": "10",
+      "start": 1719,
+      "end": 2058,
+      "voice": 1728,
+      "duration": 11.935
+    },
+    {
+      "id": "11",
+      "start": 2058,
+      "end": 2256,
+      "voice": 2062,
+      "duration": 7.777
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 86,
+      "scene": 0,
+      "beat": 0,
+      "camera": "extremeCloseUp",
+      "purpose": "Mắt chuyển đục"
+    },
+    {
+      "start": 86,
+      "end": 121,
+      "scene": 0,
+      "beat": 1,
+      "camera": "closeUp",
+      "purpose": "Rụt đầu trước bóng bàn tay"
+    },
+    {
+      "start": 121,
+      "end": 196,
+      "scene": 1,
+      "beat": 0,
+      "camera": "tracking",
+      "purpose": "Dò quanh bể"
+    },
+    {
+      "start": 196,
+      "end": 238,
+      "scene": 1,
+      "beat": 1,
+      "camera": "closeUp",
+      "purpose": "Ngẩng ở thành kính"
+    },
+    {
+      "start": 238,
+      "end": 291,
+      "scene": 1,
+      "beat": 2,
+      "camera": "wide",
+      "purpose": "Khóa nắp lưới"
+    },
+    {
+      "start": 291,
+      "end": 370,
+      "scene": 2,
+      "beat": 0,
+      "camera": "medium",
+      "purpose": "Đĩa mồi bị bỏ qua"
+    },
+    {
+      "start": 370,
+      "end": 426,
+      "scene": 2,
+      "beat": 1,
+      "camera": "establishing",
+      "purpose": "Đưa nguồn sưởi vào một đầu"
+    },
+    {
+      "start": 426,
+      "end": 475,
+      "scene": 2,
+      "beat": 2,
+      "camera": "explanatory",
+      "purpose": "Hai vùng nhiệt"
+    },
+    {
+      "start": 475,
+      "end": 524,
+      "scene": 2,
+      "beat": 3,
+      "camera": "closeUp",
+      "purpose": "Cận đầu dò"
+    },
+    {
+      "start": 524,
+      "end": 592,
+      "scene": 3,
+      "beat": 0,
+      "camera": "medium",
+      "purpose": "Tới bát"
+    },
+    {
+      "start": 592,
+      "end": 635,
+      "scene": 3,
+      "beat": 1,
+      "camera": "macro",
+      "purpose": "Hạ mõm qua vành"
+    },
+    {
+      "start": 635,
+      "end": 709,
+      "scene": 3,
+      "beat": 2,
+      "camera": "extremeCloseUp",
+      "purpose": "Hàm khẽ động và gợn lan"
+    },
+    {
+      "start": 709,
+      "end": 759,
+      "scene": 4,
+      "beat": 0,
+      "camera": "tracking",
+      "purpose": "Khựng trước bóng thoáng"
+    },
+    {
+      "start": 759,
+      "end": 810,
+      "scene": 4,
+      "beat": 1,
+      "camera": "topDown",
+      "purpose": "Thấy hai hang ở hai vùng"
+    },
+    {
+      "start": 810,
+      "end": 880,
+      "scene": 4,
+      "beat": 2,
+      "camera": "closeUp",
+      "purpose": "Rắn trườn vào vỏ bần"
+    },
+    {
+      "start": 880,
+      "end": 919,
+      "scene": 5,
+      "beat": 0,
+      "camera": "medium",
+      "purpose": "Mõm dò dọc nền"
+    },
+    {
+      "start": 919,
+      "end": 994,
+      "scene": 5,
+      "beat": 1,
+      "camera": "tracking",
+      "purpose": "Mảnh nền nhô và dịch về trước"
+    },
+    {
+      "start": 994,
+      "end": 1076,
+      "scene": 5,
+      "beat": 2,
+      "camera": "macro",
+      "purpose": "Lộ đầu ở phía bên kia"
+    },
+    {
+      "start": 1076,
+      "end": 1129,
+      "scene": 6,
+      "beat": 0,
+      "camera": "medium",
+      "purpose": "Nhìn lên"
+    },
+    {
+      "start": 1129,
+      "end": 1213,
+      "scene": 6,
+      "beat": 1,
+      "camera": "tracking",
+      "purpose": "Thân truyền lực quanh cành"
+    },
+    {
+      "start": 1213,
+      "end": 1297,
+      "scene": 6,
+      "beat": 2,
+      "camera": "closeUp",
+      "purpose": "Bụng và đuôi bám theo"
+    },
+    {
+      "start": 1297,
+      "end": 1367,
+      "scene": 7,
+      "beat": 0,
+      "camera": "medium",
+      "purpose": "Đĩa mồi còn lại"
+    },
+    {
+      "start": 1367,
+      "end": 1424,
+      "scene": 7,
+      "beat": 1,
+      "camera": "closeUp",
+      "purpose": "Da xỉn khi rắn thu mình"
+    },
+    {
+      "start": 1424,
+      "end": 1487,
+      "scene": 7,
+      "beat": 2,
+      "camera": "extremeCloseUp",
+      "purpose": "Macro mắt xanh đục"
+    },
+    {
+      "start": 1487,
+      "end": 1575,
+      "scene": 8,
+      "beat": 0,
+      "camera": "closeUp",
+      "purpose": "Cổ lùi khi bóng tới"
+    },
+    {
+      "start": 1575,
+      "end": 1666,
+      "scene": 8,
+      "beat": 1,
+      "camera": "cutaway",
+      "purpose": "Cắt lớp dịch và vảy mắt"
+    },
+    {
+      "start": 1666,
+      "end": 1719,
+      "scene": 8,
+      "beat": 2,
+      "camera": "medium",
+      "purpose": "Bóng rút, khoảng trống quanh Mơ"
+    },
+    {
+      "start": 1719,
+      "end": 1814,
+      "scene": 9,
+      "beat": 0,
+      "camera": "closeUp",
+      "purpose": "Hộp rêu ẩm và chuyển ngày"
+    },
+    {
+      "start": 1814,
+      "end": 1873,
+      "scene": 9,
+      "beat": 1,
+      "camera": "macro",
+      "purpose": "Mõm cọ bề mặt sần"
+    },
+    {
+      "start": 1873,
+      "end": 1929,
+      "scene": 9,
+      "beat": 2,
+      "camera": "extremeCloseUp",
+      "purpose": "Mép da cuộn bật"
+    },
+    {
+      "start": 1929,
+      "end": 1980,
+      "scene": 9,
+      "beat": 3,
+      "camera": "tracking",
+      "purpose": "Đầu trườn, da cũ lộn"
+    },
+    {
+      "start": 1980,
+      "end": 2034,
+      "scene": 9,
+      "beat": 4,
+      "camera": "reveal",
+      "purpose": "Thân rời khỏi ống da"
+    },
+    {
+      "start": 2034,
+      "end": 2058,
+      "scene": 9,
+      "beat": 5,
+      "camera": "macro",
+      "purpose": "Lớp vỏ xẹp trên nền"
+    },
+    {
+      "start": 2058,
+      "end": 2175,
+      "scene": 10,
+      "beat": 0,
+      "camera": "reveal",
+      "purpose": "Toàn bể hoàn thiện"
+    },
+    {
+      "start": 2175,
+      "end": 2226,
+      "scene": 10,
+      "beat": 1,
+      "camera": "closeUp",
+      "purpose": "Mắt trong, rắn quan sát"
+    },
+    {
+      "start": 2226,
+      "end": 2256,
+      "scene": 10,
+      "beat": 2,
+      "camera": "extremeCloseUp",
+      "purpose": "Nhìn lại trục mắt để nối vòng lặp"
+    }
+  ],
+  "captions": [
+    {
+      "start": 3,
+      "end": 40,
+      "text": "Mắt rắn ngô bỗng xanh đục?",
+      "scene": 0
+    },
+    {
+      "start": 40,
+      "end": 77,
+      "text": "Hãy để rắn yên.",
+      "scene": 0
+    },
+    {
+      "start": 77,
+      "end": 117,
+      "text": "Chuyện bắt đầu từ chiếc bể này.",
+      "scene": 0
+    },
+    {
+      "start": 127,
+      "end": 193,
+      "text": "Hồi mới về, Mơ dò tới tận mép bể.",
+      "scene": 1
+    },
+    {
+      "start": 193,
+      "end": 233,
+      "text": "Nắp có khe thoáng và khóa chắc",
+      "scene": 1
+    },
+    {
+      "start": 233,
+      "end": 278,
+      "text": "giúp nó ở an toàn bên trong.",
+      "scene": 1
+    },
+    {
+      "start": 300,
+      "end": 342,
+      "text": "Rắn lấy nhiệt từ môi trường.",
+      "scene": 2
+    },
+    {
+      "start": 342,
+      "end": 416,
+      "text": "Mơ cần một đầu ấm và một đầu mát để tự chọn.",
+      "scene": 2
+    },
+    {
+      "start": 416,
+      "end": 463,
+      "text": "Bộ điều nhiệt kiểm soát nguồn sưởi.",
+      "scene": 2
+    },
+    {
+      "start": 463,
+      "end": 514,
+      "text": "Nhiệt kế cho biết nhiệt độ ở mỗi đầu.",
+      "scene": 2
+    },
+    {
+      "start": 531,
+      "end": 577,
+      "text": "Ở đầu mát có bát nước sạch.",
+      "scene": 3
+    },
+    {
+      "start": 577,
+      "end": 613,
+      "text": "Nhìn sát nhé.",
+      "scene": 3
+    },
+    {
+      "start": 613,
+      "end": 664,
+      "text": "Mơ hạ mõm chạm mặt nước.",
+      "scene": 3
+    },
+    {
+      "start": 664,
+      "end": 699,
+      "text": "Quanh miệng chỉ khẽ động.",
+      "scene": 3
+    },
+    {
+      "start": 715,
+      "end": 772,
+      "text": "Một cái bóng lướt qua là Mơ khựng lại.",
+      "scene": 4
+    },
+    {
+      "start": 772,
+      "end": 819,
+      "text": "Hai hang vừa thân cho nó chỗ trốn,",
+      "scene": 4
+    },
+    {
+      "start": 819,
+      "end": 871,
+      "text": "dù nó đang chọn vùng ấm hay vùng mát.",
+      "scene": 4
+    },
+    {
+      "start": 886,
+      "end": 933,
+      "text": "Mơ cũng thích luồn dưới nền.",
+      "scene": 5
+    },
+    {
+      "start": 933,
+      "end": 978,
+      "text": "Nhìn lớp lót khẽ nhô lên.",
+      "scene": 5
+    },
+    {
+      "start": 978,
+      "end": 1023,
+      "text": "Bạn vẫn lần ra đường đi của nó,",
+      "scene": 5
+    },
+    {
+      "start": 1023,
+      "end": 1067,
+      "text": "ngay cả khi phần đầu đã khuất.",
+      "scene": 5
+    },
+    {
+      "start": 1082,
+      "end": 1141,
+      "text": "Trên cành chắc, Mơ đưa đầu lên trước.",
+      "scene": 6
+    },
+    {
+      "start": 1141,
+      "end": 1191,
+      "text": "Thân lần lượt uốn vòng quanh gỗ.",
+      "scene": 6
+    },
+    {
+      "start": 1191,
+      "end": 1237,
+      "text": "Đến lượt đuôi rời khỏi nền,",
+      "scene": 6
+    },
+    {
+      "start": 1237,
+      "end": 1283,
+      "text": "nó đã có chỗ bám ở phía trên.",
+      "scene": 6
+    },
+    {
+      "start": 1304,
+      "end": 1361,
+      "text": "Vài tuần sau, da Mơ xỉn đi.",
+      "scene": 7
+    },
+    {
+      "start": 1361,
+      "end": 1429,
+      "text": "Nó ở trong hang lâu hơn và có thể bỏ một bữa.",
+      "scene": 7
+    },
+    {
+      "start": 1429,
+      "end": 1480,
+      "text": "Rồi người nuôi thấy đôi mắt xanh đục.",
+      "scene": 7
+    },
+    {
+      "start": 1493,
+      "end": 1543,
+      "text": "Trước khi lột, một lớp dịch tách",
+      "scene": 8
+    },
+    {
+      "start": 1543,
+      "end": 1592,
+      "text": "vảy mắt cũ khỏi vảy mới.",
+      "scene": 8
+    },
+    {
+      "start": 1592,
+      "end": 1618,
+      "text": "Mơ nhìn kém tạm thời",
+      "scene": 8
+    },
+    {
+      "start": 1618,
+      "end": 1683,
+      "text": "nên dễ giật mình khi ta lại gần.",
+      "scene": 8
+    },
+    {
+      "start": 1683,
+      "end": 1712,
+      "text": "Hãy để nó yên.",
+      "scene": 8
+    },
+    {
+      "start": 1728,
+      "end": 1794,
+      "text": "Một hộp trú có rêu ẩm cho Mơ chỗ ẩm hơn.",
+      "scene": 9
+    },
+    {
+      "start": 1794,
+      "end": 1849,
+      "text": "Vài ngày sau, mắt trong lại.",
+      "scene": 9
+    },
+    {
+      "start": 1849,
+      "end": 1899,
+      "text": "Mơ cọ đầu vào mặt đá sần.",
+      "scene": 9
+    },
+    {
+      "start": 1899,
+      "end": 1931,
+      "text": "Mép da bật ra,",
+      "scene": 9
+    },
+    {
+      "start": 1931,
+      "end": 1967,
+      "text": "rồi cả lớp da cũ lộn dần",
+      "scene": 9
+    },
+    {
+      "start": 1967,
+      "end": 2020,
+      "text": "như một chiếc tất mỏng khi Mơ trườn đi.",
+      "scene": 9
+    },
+    {
+      "start": 2062,
+      "end": 2107,
+      "text": "Nếu mắt vẫn đục sau khi lột,",
+      "scene": 10
+    },
+    {
+      "start": 2107,
+      "end": 2160,
+      "text": "da cũ còn dính hoặc rắn sụt cân,",
+      "scene": 10
+    },
+    {
+      "start": 2160,
+      "end": 2210,
+      "text": "hãy hỏi bác sĩ thú y bò sát.",
+      "scene": 10
+    },
+    {
+      "start": 2210,
+      "end": 2254,
+      "text": "Còn khi mắt vừa chuyển xanh đục…",
+      "scene": 10
+    }
+  ]
+}

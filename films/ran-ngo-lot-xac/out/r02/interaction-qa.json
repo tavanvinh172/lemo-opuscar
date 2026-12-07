@@ -1,0 +1,15 @@
+{
+  "sourceFingerprint": "a84f4fbb04e87d70384bfaa22c8e44a7003f5565fd973b93b55885b117182fc8",
+  "skinSamples": 34,
+  "cuffAxialDrift": 1.7716379937450402e-9,
+  "minimumNoseToRockCenter": 0.12841075399323845,
+  "cloudyEyeMarker": [
+    -0.5387719900799379,
+    0.09410812316951564,
+    -0.851542733243938
+  ],
+  "stageSamples": 210,
+  "finalStage": 7,
+  "maximumSandLead": 0.04800000000000004,
+  "scope": "Mốc mõm đo tới tâm đá proxy, không phải khoảng xuyên bề mặt. Drift gờ đo theo trục thân trước khi vỏ rời đuôi."
+}

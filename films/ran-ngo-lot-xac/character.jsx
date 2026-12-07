@@ -1,9 +1,8 @@
-import React, {useLayoutEffect, useMemo} from 'react';
-import {Color, DoubleSide, Vector3} from 'three';
+import React, {useEffect, useLayoutEffect, useMemo} from 'react';
+import {DoubleSide, Vector3} from 'three';
 import {createCelPaint} from '../../framework/lemo-animation/runtime/art/materials.jsx';
-import {createEye, ease} from '../../framework/lemo-animation/runtime/characters/corn-snake/model.mjs';
 import {bone} from './motion.mjs';
-import {looks, profileGeometry, sleeveGeometry, updateCoat} from './model.mjs';
+import {eyeGeometry, looks, profileGeometry, sleeveGeometry, updateCoat} from './model.mjs';
 
 const key = new Vector3(-.61, .73, .56).normalize();
 const skinMat = () => {
@@ -35,26 +34,6 @@ const skinMat = () => {
   return material;
 };
 
-function eyeGeometry(side, art, cloud) {
-  const geometry = createEye(side);
-  const colors = geometry.attributes.color;
-  const point = new Vector3();
-  const cloudy = new Color('#9caebd');
-  const iris = new Color();
-  for (let i = 0; i < colors.count; i++) {
-    iris.setRGB(colors.getX(i), colors.getY(i), colors.getZ(i));
-    const shine = ease((iris.g - .37) * 2.19);
-    point.fromBufferAttribute(geometry.attributes.position, i);
-    const capTint = .65 + .25 * Math.cos((point.y - .032) * 62) + .17 * shine;
-    const fog = cloud * (.83 - .51 * shine);
-    iris.setRGB(iris.r * (1 - fog) + cloudy.r * capTint * fog, iris.g * (1 - fog) + cloudy.g * capTint * fog,
-      iris.b * (1 - fog) + cloudy.b * capTint * fog);
-    colors.setXYZ(i, iris.r, iris.g, iris.b);
-  }
-  geometry.translate(-.044, -.031, -side * .06).scale(art.eye, art.eye, art.eye)
-    .translate(.044, .031 * art.headHeight, side * .06 * art.headWidth);
-  return geometry;
-}
 
 function Tongue({reach}) {
   if (reach < .04) return null;
@@ -68,13 +47,14 @@ function Tongue({reach}) {
   </group>;
 }
 
-export function Mo({pose, option = 'A', cloud = 0, peeled}) {
+export function Mo({pose, option = 'A', cloud = 0, worn = cloud, peeled}) {
   const art = looks[option];
   const {g, base} = useMemo(() => profileGeometry(art), [art]);
   const material = useMemo(skinMat, []);
   const eyes = useMemo(() => [-1,1].map(side => eyeGeometry(side, art, cloud)), [art, cloud]);
+  useEffect(() => () => eyes.forEach(eye => eye.dispose()), [eyes]);
   const head = bone(pose, .047);
-  useLayoutEffect(() => updateCoat(g, base, pose, art, cloud, peeled), [g, base, pose, art, cloud, peeled]);
+  useLayoutEffect(() => updateCoat(g, base, pose, art, cloud, peeled, worn), [g, base, pose, art, cloud, peeled, worn]);
   return <>
     <mesh geometry={g} material={material} frustumCulled={false} castShadow receiveShadow/>
     <group position={head.center} quaternion={head.rotation}>

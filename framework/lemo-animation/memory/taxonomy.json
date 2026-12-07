@@ -195,6 +195,7 @@
     ]
   ],
   "topics": [
+    {"aliases": ["rắn ngô", "corn snake", "lột xác", "ecdysis", "mắt xanh đục", "snake shed", "rắn leo cành", "serpentine locomotion"], "knowledge": ["K-13", "K-06"], "anatomy": ["serpentine"]},
     {
       "aliases": [
         "avian anatomy",
@@ -649,7 +650,8 @@
         "amphibian",
         "tongue-projection"
       ]
-    }
+    },
+    "K-13": {"anatomy": ["serpentine"], "covers": []}
   },
   "negations": {
     "avian": [

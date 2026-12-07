@@ -12,12 +12,12 @@ export const branch = createBranch({points: branchPoints, radius: .096});
 export const shedAnchor = new Vector3(-.16, .073, .46);
 
 export const settle = (value) => Math.min(1, Math.max(0, value));
-const path = (points) => {
+export const path = (points) => {
   const curve = new CatmullRomCurve3(points.map(point => point instanceof Vector3 ? point : new Vector3(...point)));
   curve.arcLengthDivisions = 720;
   return curve;
 };
-const sample = (name, route, time, distance, lookProgress = 0) => sampleCharacter('mo', {
+export const sample = (name, route, time, distance, lookProgress = 0) => sampleCharacter('mo', {
   behavior: name, frame: time * FPS, fps: FPS, progress: lookProgress,
   params: {path: route, from: distance, to: distance, intensity: 1},
 }).pose;
@@ -26,7 +26,7 @@ const groundKeys = [[-1.91, -.28], [-1.63, .05], [-1.15, .37], [-.65, .63], [-.1
   [1.07, .56], [1.50, .65], [1.88, .37]];
 const restPath = path(groundKeys.map(([x, z]) => [x, 0, z]));
 const travel = motionCurve([[0, BODY_LENGTH + .08], [.55, BODY_LENGTH + .19], [2.3, 3.63], [3.42, 3.90]]);
-const groundPose = (time, inspecting) => {
+export const groundPose = (time, inspecting) => {
   const travelTime = Math.min(time, 3.42);
   const [distance] = travel(travelTime).value;
   const amplitude = .047 * Math.sin(Math.PI * settle(travelTime / 3.42)) ** 2;
@@ -76,7 +76,7 @@ function nearestBranch(point) {
   return nearest;
 }
 
-const climbPose = (t) => {
+export const climbPose = (t) => {
   const distance = climbMotion(t).value[0];
   const pose = sample('crawl', branchPath, t, distance);
   const {length} = pose;
@@ -90,7 +90,7 @@ const climbPose = (t) => {
     const normal = point.clone().sub(anchor);
     const radius = normal.length();
     const support = Math.max(width * 1.09, height);
-    const reach = branch.radius + support + .008;
+    const reach = branch.radius + support + .015;
     const influence = 1 - ease((radius - .232) / .097);
     const adjustment = reach - radius;
     const onBranch = ease((point.x - branchPoints[0][0] + .02) / .27);
@@ -122,14 +122,14 @@ const spiral = Array.from({length: 34}, (_, i) => {
 });
 const coilPath = path([[-1.79, 0, .54], [-.85, 0, .75], [-.36, 0, .48], [.10, 0, .61], ...spiral]);
 const coilMotion = motionCurve([[0, coilPath.getLength() - .84], [1.25, coilPath.getLength() - .045], [2, coilPath.getLength() - .045]]);
-const coilPose = (t) => sample('shelter', coilPath, t, coilMotion(t).value[0]);
+export const coilPose = (t) => sample('shelter', coilPath, t, coilMotion(t).value[0]);
 
 const beforeShed = [[-1.89, 0, -.03], [-2.02, 0, .36], [-1.84, 0, .75], [-1.58, 0, .64], [-1.36, 0, .36], [-1.06, 0, .45],
   [-.92, 0, .73], [-.62, 0, .57], [-.40, 0, .40]];
 const afterShed = [[.13, .018, .55], [.40, 0, .67], [.77, 0, .76], [1.17, 0, .64],
   [1.50, 0, .40], [1.63, .010, .04], [1.45, .02, -.20], [1.17, .008, -.16], [.88, 0, -.05]];
 export const shedRoute = path([...beforeShed, [shedAnchor.x, .024, shedAnchor.z], ...afterShed]);
-const peelDistance = Array.from({length: 721}, (_, i) => i / 720)
+export const peelDistance = Array.from({length: 721}, (_, i) => i / 720)
   .reduce((best, u) => shedRoute.getPointAt(u).distanceTo(shedAnchor) < shedRoute.getPointAt(best).distanceTo(shedAnchor) ? u : best, 0)
   * shedRoute.getLength();
 const shedMotion = motionCurve([[0, Math.max(BODY_LENGTH + .015, peelDistance - .047)], [.29, Math.max(BODY_LENGTH + .052, peelDistance + .012)], [2.85, shedRoute.getLength() - .058]]);

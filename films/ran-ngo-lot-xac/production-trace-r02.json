@@ -1,0 +1,892 @@
+{
+  "anatomy": [
+    "serpentine"
+  ],
+  "asset_techniques": [],
+  "assets": {
+    "behavior": [
+      {
+        "checksum": "78433c1fc6ca7b8f36091a907488e1a4c5db57c40cd238169ae8aaadf46f0d3e",
+        "classification": {
+          "aliases": [
+            "rắn ngô",
+            "corn snake"
+          ],
+          "anatomy": [
+            "reptile",
+            "serpentine"
+          ]
+        },
+        "dirty": false,
+        "excerpt": "",
+        "id": "behavior:mo:crawl",
+        "kind": "behavior",
+        "metadata": {
+          "character": "mo",
+          "classification": {
+            "aliases": [
+              "rắn ngô",
+              "corn snake"
+            ],
+            "anatomy": [
+              "reptile",
+              "serpentine"
+            ]
+          },
+          "provenance": "extracted",
+          "revision": "mo-motion-2.0",
+          "species": "Pantherophis guttatus"
+        },
+        "path": "framework/lemo-animation/runtime/characters/catalog.mjs",
+        "relationships": [
+          {
+            "origin": "revision:mo-1.2",
+            "relation": "supports_behavior",
+            "target": "behavior:mo:crawl",
+            "target_kind": "behavior"
+          }
+        ],
+        "revision": "mo-motion-2.0",
+        "source_commit": "88179c28e3e192a3e61a1aae54b946655e04ca21",
+        "species": "Pantherophis guttatus",
+        "status": "indexed",
+        "title": "crawl"
+      },
+      {
+        "checksum": "78433c1fc6ca7b8f36091a907488e1a4c5db57c40cd238169ae8aaadf46f0d3e",
+        "classification": {
+          "aliases": [
+            "rắn ngô",
+            "corn snake"
+          ],
+          "anatomy": [
+            "reptile",
+            "serpentine"
+          ]
+        },
+        "dirty": false,
+        "excerpt": "",
+        "id": "behavior:mo:inspect",
+        "kind": "behavior",
+        "metadata": {
+          "character": "mo",
+          "classification": {
+            "aliases": [
+              "rắn ngô",
+              "corn snake"
+            ],
+            "anatomy": [
+              "reptile",
+              "serpentine"
+            ]
+          },
+          "provenance": "extracted",
+          "revision": "mo-motion-2.0",
+          "species": "Pantherophis guttatus"
+        },
+        "path": "framework/lemo-animation/runtime/characters/catalog.mjs",
+        "relationships": [
+          {
+            "origin": "revision:mo-1.2",
+            "relation": "supports_behavior",
+            "target": "behavior:mo:inspect",
+            "target_kind": "behavior"
+          }
+        ],
+        "revision": "mo-motion-2.0",
+        "source_commit": "88179c28e3e192a3e61a1aae54b946655e04ca21",
+        "species": "Pantherophis guttatus",
+        "status": "indexed",
+        "title": "inspect"
+      },
+      {
+        "checksum": "78433c1fc6ca7b8f36091a907488e1a4c5db57c40cd238169ae8aaadf46f0d3e",
+        "classification": {
+          "aliases": [
+            "rắn ngô",
+            "corn snake"
+          ],
+          "anatomy": [
+            "reptile",
+            "serpentine"
+          ]
+        },
+        "dirty": false,
+        "excerpt": "",
+        "id": "behavior:mo:shelter",
+        "kind": "behavior",
+        "metadata": {
+          "character": "mo",
+          "classification": {
+            "aliases": [
+              "rắn ngô",
+              "corn snake"
+            ],
+            "anatomy": [
+              "reptile",
+              "serpentine"
+            ]
+          },
+          "provenance": "extracted",
+          "revision": "mo-motion-2.0",
+          "species": "Pantherophis guttatus"
+        },
+        "path": "framework/lemo-animation/runtime/characters/catalog.mjs",
+        "relationships": [
+          {
+            "origin": "revision:mo-1.2",
+            "relation": "supports_behavior",
+            "target": "behavior:mo:shelter",
+            "target_kind": "behavior"
+          }
+        ],
+        "revision": "mo-motion-2.0",
+        "source_commit": "88179c28e3e192a3e61a1aae54b946655e04ca21",
+        "species": "Pantherophis guttatus",
+        "status": "indexed",
+        "title": "shelter"
+      }
+    ],
+    "character": [
+      {
+        "behaviors": [
+          "crawl",
+          "inspect",
+          "shelter"
+        ],
+        "checksum": "4c5d9593677329d3deee0f968a24c2f192c9e60668983a759e48fb89efe51fa3",
+        "classification": {
+          "aliases": [
+            "rắn ngô",
+            "corn snake"
+          ],
+          "anatomy": [
+            "reptile",
+            "serpentine"
+          ]
+        },
+        "dirty": false,
+        "hasLandmarks": false,
+        "id": "character:mo",
+        "implementation": [
+          "runtime/characters/corn-snake.jsx",
+          "runtime/characters/corn-snake/model.mjs",
+          "runtime/characters/corn-snake/behaviors.mjs"
+        ],
+        "kind": "character",
+        "path": "framework/lemo-animation/runtime/characters/revisions.json",
+        "revision": "mo-1.2",
+        "score": 47.5,
+        "source_commit": "88179c28e3e192a3e61a1aae54b946655e04ca21",
+        "species": "Pantherophis guttatus",
+        "status": "indexed",
+        "title": "Mơ"
+      }
+    ],
+    "environment": [],
+    "environment_candidates": [
+      {
+        "anchors": {
+          "canopy": [
+            -1.5,
+            2.1,
+            -3
+          ],
+          "perch": [
+            0,
+            -0.56,
+            0
+          ]
+        },
+        "checksum": "cea4eca0026e3b2cb488509cc61ee9b9ba97b82c6e661b6082dd895cd386b481",
+        "classification": {
+          "aliases": [
+            "tropical forest",
+            "humid branch",
+            "cành rừng ẩm",
+            "cành rừng nhiệt đới"
+          ]
+        },
+        "dirty": false,
+        "id": "environment:tropical-perch",
+        "kind": "environment",
+        "path": "framework/lemo-animation/runtime/environments/catalog.mjs",
+        "revision": "tropical-perch-1.1",
+        "score": 115.0,
+        "source_commit": "67b6ca56325e173317b5781952f177b9a6cae412",
+        "status": "indexed",
+        "theme": "forest",
+        "title": "Cành rừng nhiệt đới"
+      }
+    ],
+    "prop": [],
+    "utility": [
+      {
+        "checksum": "c2308eaa6a21bbddbd684cf60c655d22e84789815c3352d6eff96c59940cb70d",
+        "dirty": false,
+        "id": "file:framework/lemo-animation/runtime/interaction/motion-curve.mjs",
+        "kind": "utility",
+        "path": "framework/lemo-animation/runtime/interaction/motion-curve.mjs",
+        "revision": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+        "score": 22.067,
+        "source_commit": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+        "status": "indexed",
+        "title": "motion-curve.mjs"
+      },
+      {
+        "checksum": "6f3c23484978160b265c3ce3855a5bf763ac35267c8e8f8b3323263e021b4409",
+        "dirty": false,
+        "id": "file:framework/lemo-animation/runtime/interaction/water-contact.mjs",
+        "kind": "utility",
+        "path": "framework/lemo-animation/runtime/interaction/water-contact.mjs",
+        "revision": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+        "score": 12,
+        "source_commit": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+        "status": "indexed",
+        "title": "water-contact.mjs"
+      }
+    ]
+  },
+  "closed_gaps": [],
+  "created": "2026-12-07T17:26:55.582+00:00",
+  "events": [
+    {
+      "created": "2026-12-07T17:29:44.610+00:00",
+      "data": {
+        "evidence": [
+          "films/ran-ngo-lot-xac/ART-DECISION.md"
+        ],
+        "evidence_sha256": {
+          "films/ran-ngo-lot-xac/ART-DECISION.md": "fa96cf5febe8e26510951e09205895427b6f87f9efd447c5bbdaedd742ea54b6"
+        },
+        "reason": "Người dùng chọn B, duyệt set và bốn chuyển động r01. R02 tinh chỉnh đầu/mắt, thay hình học vỏ lột và diễn xuất cọ. Sản xuất đầy đủ theo treatment với lời VieNeu."
+      },
+      "id": "p006-r02-art-direction",
+      "stage": "decision",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    },
+    {
+      "created": "2026-12-07T17:51:00.280+00:00",
+      "data": {
+        "evidence": [
+          "films/ran-ngo-lot-xac/CUT-R02.md"
+        ],
+        "evidence_sha256": {
+          "films/ran-ngo-lot-xac/CUT-R02.md": "98fed79de4e388562cda57ee7634e8dbe8c54ec8509a7721ace1bb2277c56373"
+        },
+        "reason": "Chỉ đạo mới nhất ưu tiên hình. Bản r02 lấy 94 giây, track Foley và nhạc, 43 cue chữ. Lời dẫn để sau."
+      },
+      "id": "p006-r02-picture-first",
+      "stage": "decision",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    },
+    {
+      "created": "2026-12-07T17:51:00.373+00:00",
+      "data": {
+        "ids": [
+          "revision:mo-1.2",
+          "behavior:mo:crawl",
+          "behavior:mo:inspect",
+          "behavior:mo:shelter",
+          "K-06",
+          "K-08",
+          "K-10"
+        ],
+        "reason": "Dùng thân Mơ và hành vi cung, lấy mẫu lại quanh cành, áp dụng điểm chạm nước và máy theo hành động."
+      },
+      "id": "p006-r02-usage",
+      "stage": "applied",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    },
+    {
+      "created": "2026-12-07T17:51:00.454+00:00",
+      "data": {
+        "category": "camera",
+        "evidence": [
+          "films/ran-ngo-lot-xac/VISUAL-QA-R02.md",
+          "films/ran-ngo-lot-xac/out/r02/geometry-qa.json"
+        ],
+        "evidence_sha256": {
+          "films/ran-ngo-lot-xac/VISUAL-QA-R02.md": "3e8571646dc729cf603b1c7130e1b75c9917cac05d080e853f468f80fb974554",
+          "films/ran-ngo-lot-xac/out/r02/geometry-qa.json": "c50b9a5c62a9be54288966de79c4e356ec16f327aaaabf42e2d92d9a56674878"
+        },
+        "reason": "Cắt thân và mất điểm chạm khi quay xuyên trụ bể. Đổi điểm đặt máy ngoài near plane và lệch trục cột."
+      },
+      "id": "p006-r02-water-camera",
+      "stage": "defect",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    },
+    {
+      "created": "2026-12-07T17:51:00.501+00:00",
+      "data": {
+        "category": "contact",
+        "evidence": [
+          "films/ran-ngo-lot-xac/VISUAL-QA-R02.md",
+          "films/ran-ngo-lot-xac/out/r02/geometry-qa.json"
+        ],
+        "evidence_sha256": {
+          "films/ran-ngo-lot-xac/VISUAL-QA-R02.md": "3e8571646dc729cf603b1c7130e1b75c9917cac05d080e853f468f80fb974554",
+          "films/ran-ngo-lot-xac/out/r02/geometry-qa.json": "c50b9a5c62a9be54288966de79c4e356ec16f327aaaabf42e2d92d9a56674878"
+        },
+        "reason": "Nới vòng thân dưới sau khi proxy tư thế phòng vệ xuống dưới mức .015."
+      },
+      "id": "p006-r02-s-pose",
+      "stage": "defect",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    },
+    {
+      "created": "2026-12-07T17:51:00.548+00:00",
+      "data": {
+        "category": "geometry",
+        "evidence": [
+          "films/ran-ngo-lot-xac/VISUAL-QA-R02.md",
+          "films/ran-ngo-lot-xac/out/r02/geometry-qa.json"
+        ],
+        "evidence_sha256": {
+          "films/ran-ngo-lot-xac/VISUAL-QA-R02.md": "3e8571646dc729cf603b1c7130e1b75c9917cac05d080e853f468f80fb974554",
+          "films/ran-ngo-lot-xac/out/r02/geometry-qa.json": "c50b9a5c62a9be54288966de79c4e356ec16f327aaaabf42e2d92d9a56674878"
+        },
+        "reason": "Gờ da bị chồng nếp khi vừa tách. Mô hình nếp theo chiều màng đã thoát, giảm độ dày và để nền hiện qua."
+      },
+      "id": "p006-r02-cuff",
+      "stage": "defect",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    },
+    {
+      "created": "2026-12-07T17:51:00.840+00:00",
+      "data": {
+        "evidence": [
+          "films/ran-ngo-lot-xac/TECHNICAL-QA-R02.md",
+          "films/ran-ngo-lot-xac/out/r02/visual-review.json",
+          "films/ran-ngo-lot-xac/out/r02/media-qa.json"
+        ],
+        "evidence_sha256": {
+          "films/ran-ngo-lot-xac/TECHNICAL-QA-R02.md": "c01ff21bf1f5a0ffe33a14de3a4f81e8edcaf60e8ca623c69cc1769d699edefc",
+          "films/ran-ngo-lot-xac/out/r02/media-qa.json": "1826dceea99c00ae5ac8c5f31de7c258c24fce396911954da420a9837e35a335",
+          "films/ran-ngo-lot-xac/out/r02/visual-review.json": "14e8dffc60f9a63271448534b34578cab334121e119e435ebf095690a9ce828b"
+        },
+        "gate": "production-visual-r02",
+        "notes": "Agent Review đã thực hiện. Duyệt bản hình r02 đang chờ. Bản xuất có phụ đề, Foley/nhạc và chưa ghép lời dẫn.",
+        "result": "pass",
+        "tests": [
+          "95 JS tests",
+          "10 Memory tests",
+          "film-geometry.mjs",
+          "validate-production.mjs"
+        ]
+      },
+      "id": "p006-r02-review",
+      "stage": "qa",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    },
+    {
+      "created": "2026-12-07T17:51:00.890+00:00",
+      "data": {
+        "production_seconds": 1445.3,
+        "render_seconds": 155.8,
+        "scope": "film",
+        "tests_passed": 105,
+        "tests_total": 105,
+        "visual_approval": "pending"
+      },
+      "id": "p006-r02-metrics",
+      "stage": "metric",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    },
+    {
+      "created": "2026-12-07T17:51:00.942+00:00",
+      "data": {
+        "evidence": [
+          "framework/lemo-animation/knowledge/13-ran-ngo.md",
+          "films/ran-ngo-lot-xac/PRODUCTION-LEARNING-R02.md",
+          "films/ran-ngo-lot-xac/out/r02/geometry-qa.json"
+        ],
+        "evidence_sha256": {
+          "films/ran-ngo-lot-xac/PRODUCTION-LEARNING-R02.md": "8979828bf72149b4083d51c4eac17fd6cbb395c9db034de0840829bfbf87bba8",
+          "films/ran-ngo-lot-xac/out/r02/geometry-qa.json": "c50b9a5c62a9be54288966de79c4e356ec16f327aaaabf42e2d92d9a56674878",
+          "framework/lemo-animation/knowledge/13-ran-ngo.md": "5d51d30f723917717bc443a82e68fe866baf09c889bc429b7f593b4011cf0adf"
+        },
+        "scope": "species-specific",
+        "summary": "Thêm thẻ 13 theo bằng chứng B02. Giữ thuật toán màng và set ở phạm vi phim."
+      },
+      "id": "p006-r02-knowledge",
+      "stage": "consolidation",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    },
+    {
+      "created": "2026-12-07T17:51:00.992+00:00",
+      "data": {
+        "evidence": [
+          "films/ran-ngo-lot-xac/out/r02/media-qa.json",
+          "films/ran-ngo-lot-xac/out/r02/visual-review.json"
+        ],
+        "evidence_sha256": {
+          "films/ran-ngo-lot-xac/out/r02/media-qa.json": "1826dceea99c00ae5ac8c5f31de7c258c24fce396911954da420a9837e35a335",
+          "films/ran-ngo-lot-xac/out/r02/visual-review.json": "14e8dffc60f9a63271448534b34578cab334121e119e435ebf095690a9ce828b"
+        },
+        "summary": "Bàn giao bản hình 94 giây với 36 góc, cảnh lột xong và không ghép lời dẫn theo chỉ đạo."
+      },
+      "id": "p006-r02-result",
+      "stage": "result",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    },
+    {
+      "created": "2026-12-07T17:52:35.289+00:00",
+      "data": {
+        "evidence": [
+          "films/ran-ngo-lot-xac/out/r02/interaction-qa.json",
+          "films/ran-ngo-lot-xac/TECHNICAL-QA-R02.md"
+        ],
+        "evidence_sha256": {
+          "films/ran-ngo-lot-xac/TECHNICAL-QA-R02.md": "0840111f2c148181f62ebb0925213f69685bebc2b342aaa003e8daacf12c5e48",
+          "films/ran-ngo-lot-xac/out/r02/interaction-qa.json": "d786740435179d3dc0ddba72658baf6d9e2ce9628ae29878a322fe6f4a6ec3c3"
+        },
+        "gate": "exuvium-r02-contact-supplement",
+        "notes": "34 mẫu gờ, sai lệch dọc dưới 2e-9 với tiết diện khi còn bám. 210 mẫu stage đạo cụ.",
+        "result": "pass",
+        "tests": [
+          "node check-interactions.mjs"
+        ]
+      },
+      "id": "p006-r02-collar-anchors",
+      "stage": "qa",
+      "trace_id": "04ab56e55dfd4179a31ece4a93621ea9"
+    }
+  ],
+  "index_commit": "191f1c251b42241e958d0844f8a1fa4a7f800e84",
+  "knowledge": [
+    {
+      "apis": [
+        "WaterJet",
+        "jetPoints",
+        "jetWidths",
+        "tubeMesh",
+        "DropletField",
+        "dropletState",
+        "crownDroplets",
+        "RippleRings"
+      ],
+      "checksum": "1dbc68ae04103a9c23c6dda5ca0ce51f6e7fc0ba95fbd1a195a2e5e21de1f63d",
+      "dirty": false,
+      "examples": [
+        "films/boi-ca-directors-cut/out/geometry-qa.json",
+        "films/boi-ca-directors-cut/root.jsx",
+        "films/ca-cung-thu/root.jsx"
+      ],
+      "id": "K-08",
+      "kind": "knowledge",
+      "license_and_source": "| Kỹ thuật | Nguồn | License | Trạng thái |\n| --- | --- | --- | --- |\n| Mặt nước Voronoi, caustic (V02) | stylized-components, `1cece0a2` | MIT | Adapt; PoC 08 đạt một phần |\n| Gợn theo sự kiện uniform (V03) | stylized-components, `1cece0a2` | MIT | ",
+      "limitations": "- **Dùng `fresnel` mặc định 0,25.** Ở góc camera thấp nó phủ 81–83 % vùng overlay bằng lớp sáng đều không cấu trúc. Dùng `fresnel ≤ 0,1` hoặc 0.\n- **Tưởng `WaterSurfaceFx` là mặt nước.** Nó không biết mặt nước của cảnh: không bóng đổ, không phản chiế",
+      "path": "framework/lemo-animation/knowledge/08-hieu-ung-nuoc.md",
+      "references": [
+        "films/boi-ca-directors-cut/out/geometry-qa.json",
+        "films/boi-ca-directors-cut/root.jsx",
+        "films/ca-cung-thu/root.jsx",
+        "framework/lemo-animation/API.md",
+        "framework/lemo-animation/benchmark/v1.5",
+        "framework/lemo-animation/benchmark/v1.5.1/AUDIT.md"
+      ],
+      "related_defects": [],
+      "research_ids": [
+        "L01",
+        "V02",
+        "V03",
+        "V07"
+      ],
+      "revision": "88179c28e3e192a3e61a1aae54b946655e04ca21",
+      "score": 24,
+      "source_commit": "88179c28e3e192a3e61a1aae54b946655e04ca21",
+      "source_paths": [
+        "framework/lemo-animation/runtime/index.jsx",
+        "framework/lemo-animation/runtime/vfx/ripple.mjs",
+        "framework/lemo-animation/runtime/vfx/splash.jsx",
+        "framework/lemo-animation/runtime/vfx/splash.mjs"
+      ],
+      "status": "verified",
+      "summary": "Tia nước, giọt bắn, gợn sóng, vương miện nước và lưới caustic phải là hàm thuần theo frame: cùng frame cho cùng ảnh, seek và render song song khớp nhau. Hiệu ứng giữ state (mô phỏng sóng, `Math.random`) sẽ làm phim không tái lập được.",
+      "tests": [
+        "framework/lemo-animation/tests/directors-cut.test.mjs",
+        "framework/lemo-animation/tests/ripple.test.mjs",
+        "framework/lemo-animation/tests/splash.test.mjs",
+        "framework/lemo-animation/tests/surface.test.mjs"
+      ],
+      "title": "Thẻ 08 · Hiệu ứng nước"
+    },
+    {
+      "apis": [
+        "storyCameras",
+        "establishing",
+        "medium",
+        "macro",
+        "tracking",
+        "topDown",
+        "dolly",
+        "orbit"
+      ],
+      "checksum": "e0a40ff40a51cdefac7ec33c746ac0dce90fc55fcf6e251d684c8d73026231cb",
+      "dirty": false,
+      "examples": [
+        "films/boi-ca-directors-cut/TREATMENT.md",
+        "films/boi-ca-directors-cut/camera.mjs",
+        "films/boi-ca-directors-cut/out/shot-review.jpg"
+      ],
+      "id": "K-10",
+      "kind": "knowledge",
+      "license_and_source": "Thư viện máy, `composeView` và phép đo điện ảnh là **Lemo tự viết**; không có chuyển giao từ repo ngoài. Bằng chứng: [PoC 11](../benchmark/v1.5/poc/11-cinema/PROOF.md), [render.json](../benchmark/v1.5/lab/cinema/render.json).",
+      "limitations": "- **`composeView` không đổi khoảng cách.** Nó dịch aim ở vị trí camera cố định; muốn đổi cỡ chủ thể thì dùng `span`, `horizontalSpan` hoặc đổi máy.\n- **Cắt khai báo không khớp cắt thật.** `shots[].start` phải trùng frame cắt trong ảnh; PoC 11 đo chỉ ",
+      "path": "framework/lemo-animation/knowledge/10-camera-dien-anh.md",
+      "references": [
+        "films/boi-ca-directors-cut/TREATMENT.md",
+        "films/boi-ca-directors-cut/camera.mjs",
+        "films/boi-ca-directors-cut/out/shot-review.jpg",
+        "films/ca-cung-thu/timeline.mjs",
+        "framework/lemo-animation/benchmark/v1.5/lab/cinema/render.json",
+        "framework/lemo-animation/benchmark/v1.5/lab/cinema/root.jsx"
+      ],
+      "related_defects": [
+        "defect-005-r5-fly-off-frame"
+      ],
+      "research_ids": [],
+      "revision": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+      "score": 24,
+      "source_commit": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+      "source_paths": [
+        "framework/lemo-animation/runtime/cameras.mjs",
+        "framework/lemo-animation/runtime/film/profiles.mjs",
+        "framework/lemo-animation/runtime/film/schedule.mjs"
+      ],
+      "status": "verified",
+      "summary": "Mỗi shot phải chọn máy theo mục đích kể chuyện, đặt chủ thể vào vùng an toàn của khung, và giữ chủ thể đọc được. \"Chủ thể có tách khỏi nền không\" phải đo được bằng số, không chỉ bằng mắt.",
+      "tests": [
+        "framework/lemo-animation/tests/directors-cut.test.mjs",
+        "framework/lemo-animation/tests/v1.4.test.mjs"
+      ],
+      "title": "Thẻ 10 · Camera điện ảnh"
+    },
+    {
+      "apis": [
+        "options",
+        "configureEnvironment",
+        "branch",
+        "canopy",
+        "corals",
+        "shimmer",
+        "ReliefTerrain",
+        "ErodedRock"
+      ],
+      "checksum": "4b9b771c343088231fde7c147e19349ecb9ba00f46b5cd8bb34a9e5e04d52f82",
+      "dirty": false,
+      "examples": [
+        "films/boi-ca-directors-cut/out/environment-review.jpg",
+        "films/boi-ca-directors-cut/root.jsx",
+        "films/ca-cung-thu/timeline.mjs"
+      ],
+      "id": "K-07",
+      "kind": "knowledge",
+      "license_and_source": "| Kỹ thuật | Nguồn | License | Trạng thái |\n| --- | --- | --- | --- |\n| Band/fog theo độ sâu (E04) | folio-2025, `70764a94` | MIT | Reimplement; PoC 09 đạt một phần (bounce và shadow màu chưa đo) |\n| Scatter phân tầng + hoán vị (E06) | ez-tree, `dcf3",
+      "limitations": "- **Bật `variety` trên cảnh đã khóa.** Mọi thứ ở đây là opt-in; không có `options.variety` thì `habitatScatter` chạy đúng như v1.4.\n- **Mong sương phủ nhân vật.** Sương chỉ vào vật liệu môi trường (`useMatteSurface`). Nhân vật dùng `createCelPaint`/`",
+      "path": "framework/lemo-animation/knowledge/07-moi-truong-nuoc.md",
+      "references": [
+        "films/boi-ca-directors-cut/out/environment-review.jpg",
+        "films/boi-ca-directors-cut/root.jsx",
+        "films/ca-cung-thu/timeline.mjs",
+        "framework/lemo-animation/benchmark/directors-cut/REGRESSION.md",
+        "framework/lemo-animation/benchmark/v1.5.1/REFERENCES.md",
+        "framework/lemo-animation/benchmark/v1.5/poc/04-palette/PROOF.md"
+      ],
+      "related_defects": [
+        "DEF-005-webgl-canopy"
+      ],
+      "research_ids": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "revision": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+      "score": 19,
+      "source_commit": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+      "source_paths": [
+        "framework/lemo-animation/runtime/art/presets.mjs",
+        "framework/lemo-animation/runtime/environments/registry.jsx"
+      ],
+      "status": "verified",
+      "summary": "Set nước hoặc rừng ngập mặn phải có độ sâu, tách được nhân vật khỏi nền, và có biến thể tự nhiên mà vẫn tái lập từng byte theo seed. Nếu bật biến thể trên một cảnh đã khóa production lock, phim đã xuất sẽ không render lại trùng.",
+      "tests": [
+        "framework/lemo-animation/tests/contact.test.mjs",
+        "framework/lemo-animation/tests/haze.test.mjs",
+        "framework/lemo-animation/tests/v1.4.test.mjs",
+        "framework/lemo-animation/tests/variety.test.mjs"
+      ],
+      "title": "Thẻ 07 · Môi trường nước"
+    }
+  ],
+  "knowledge_gaps": [],
+  "preventive_controls": [
+    {
+      "category": "camera",
+      "controls": "Đo vị trí mồi trong khung ở mọi khung của cảnh xác lập bằng cùng đường lấy mẫu public, không chỉ ở khung đầu và khung cuối.",
+      "id": "defect-005-r5-fly-off-frame",
+      "recurrence_of": null,
+      "revision": "ech-phong-luoi-r5",
+      "status": "candidate",
+      "symptoms": "Mắt ếch đã đổi hướng theo mồi trong khi người xem chưa thấy ruồi trong khung.",
+      "tests": []
+    },
+    {
+      "category": "environment",
+      "controls": "Đo tỷ lệ khối lá theo hàng trên ảnh môi trường ở kích thước xuất trước khi kết luận; hạ cả vị trí và tỷ lệ lá của bụi dưới, không chỉ đổi mật độ.",
+      "id": "defect-undergrowth-frame-share",
+      "recurrence_of": null,
+      "revision": "r4",
+      "status": "candidate",
+      "symptoms": "Sau khi giảm density và spread ở r3, khối lá dưới vẫn phủ hơn nửa bề ngang từ 65,6% chiều cao khung, tức vẫn hơn 30% chiều cao khung, trong khi người duyệt thấy bụi lá tối chiếm khoảng 40%. Taxonomy mỹ thuật của phim gọi lỗi này là composition.",
+      "tests": [
+        "framework/lemo-animation/tests/tree-frog.test.mjs"
+      ]
+    },
+    {
+      "category": "rendering",
+      "controls": "Dùng tools/render-evidence.mjs với backend angle và --manifest cho mọi bằng chứng checkpoint; kiểm trực tiếp, tuần tự và song song trùng SHA-256; không đưa đường raster CPU vào sourceFiles của khóa nguồn.",
+      "id": "defect-cpu-raster-art-evidence",
+      "recurrence_of": null,
+      "revision": "r2",
+      "status": "candidate",
+      "symptoms": "Instance chỉ còn một bản tại gốc nhóm, shader nền và sương theo dải biến mất, bóng và vật liệu xấp xỉ; ảnh checkpoint lệch với bản WebGL.",
+      "tests": [
+        "framework/lemo-animation/tests/tree-frog.test.mjs"
+      ]
+    },
+    {
+      "category": "rendering",
+      "controls": "Đưa bảng màu, điểm và bán kính ra phạm vi module; memo samples theo seed, count, spread, shade; phép gán instance chỉ phụ thuộc samples; bọc memo quanh khối cảnh tĩnh; kiểm bằng render-evidence với direct, sequential và parallel trùng SHA-256.",
+      "id": "defect-instanced-canopy-drift",
+      "recurrence_of": null,
+      "revision": "r2",
+      "status": "candidate",
+      "symptoms": "Tán lá sai khác giữa các cách render ở cùng frame trong khi chuyển động nhân vật giống nhau; ảnh kiểm mỹ thuật không tái lập được.",
+      "tests": [
+        "framework/lemo-animation/tools/render-evidence.mjs",
+        "framework/lemo-animation/tests/tree-frog.test.mjs"
+      ]
+    },
+    {
+      "category": "animation",
+      "controls": [
+        "Xem clip sạch ở tốc độ phát thực",
+        "Đối chiếu ba nhịp chuẩn bị, hành động và phản ứng với Cá cung thủ"
+      ],
+      "id": "defect-005-r1-acting",
+      "recurrence_of": null,
+      "revision": "r1",
+      "status": "candidate",
+      "symptoms": "Chưa có hướng mắt theo ruồi; chưa hạ trọng tâm và dồn lực chân sau; thân, đầu, hàm và lưỡi chưa phối hợp; thiếu phản lực nhẹ khi phóng; thiếu chuyển động thứ cấp của con mồi; khép hàm và nuốt mồi chưa rõ; hồi phục chưa tự nhiên.",
+      "tests": [
+        "framework/lemo-animation/tests/tree-frog.test.mjs"
+      ]
+    }
+  ],
+  "private_feedback_available": true,
+  "production": "ran-ngo-lot-xac",
+  "query": "Hoàn thành Production 006 rắn ngô Pantherophis guttatus. Dùng Mơ B Hồng quế, hoàn thiện mắt xanh đục, màu da xỉn, lột xác ống da mỏng bán trong suốt và cọ mõm, leo cành và Motion Curve, uống nước gợn sóng, luồn nền, hang, terrarium thay đổi theo thời gian, camera macro và QA cả phim.",
+  "related_experiences": [
+    {
+      "constraints": "Bảng nhịp 24 fps của hành vi strike và morphotype ếch cây; chưa đo cho loài khác, lưỡi dài hơn 1,6 đơn vị hay mồi biến dạng.",
+      "id": "EXP-005-tongue-strike",
+      "problem": "Chuỗi phóng lưỡi phải giữ bốn điểm liên tục: gốc lưỡi, điểm chạm, điểm neo của mồi và bốn chi bám cành, trong khi phim tua chậm bằng khung phân số.",
+      "revision": "ech-phong-luoi-r5",
+      "status": "verified"
+    },
+    {
+      "constraints": "Two stable contact targets and a bounded body pose; the proxy does not establish safe mesh clearance.",
+      "id": "EXP-v151-ground-contact",
+      "problem": "Feet extend beyond reach during body tilt on a perch",
+      "revision": "boi-ca-art-checkpoint-0.1",
+      "status": "verified"
+    },
+    {
+      "constraints": "Bói art variants and sampled poses. Feather collision and transfer to other birds were not measured.",
+      "id": "EXP-v151-feathers",
+      "problem": "Flat wing silhouette and degenerate wing triangles when folded",
+      "revision": "boi-ca-art-checkpoint-0.1",
+      "status": "verified"
+    },
+    {
+      "constraints": "Works for a rigid local landmark and compatible wrapper coordinates. Deforming prey needs its current local landmark.",
+      "id": "EXP-v151-held-anchor",
+      "problem": "Held prey slides out of the mouth during rotation",
+      "revision": "boi-ca-directors-cut-1.0",
+      "status": "verified"
+    },
+    {
+      "constraints": "Bói stylized flight and its specific 24 fps profile; fast non-periodic strikes need their own test.",
+      "id": "EXP-v151-animation-sampling",
+      "problem": "Wingbeat sampled too sparsely flickers at delivery FPS",
+      "revision": "boi-ca-art-checkpoint-0.1",
+      "status": "verified"
+    }
+  ],
+  "retrieval": {
+    "context_bytes": 6967,
+    "elapsed_ms": 89.766,
+    "knowledge_ids": [
+      "K-07",
+      "K-08",
+      "K-10"
+    ]
+  },
+  "revision": "r02",
+  "source_commit": "191f1c251b42241e958d0844f8a1fa4a7f800e84",
+  "tests": [
+    "framework/lemo-animation/tests/contact.test.mjs",
+    "framework/lemo-animation/tests/directors-cut.test.mjs",
+    "framework/lemo-animation/tests/haze.test.mjs",
+    "framework/lemo-animation/tests/ripple.test.mjs",
+    "framework/lemo-animation/tests/splash.test.mjs",
+    "framework/lemo-animation/tests/surface.test.mjs",
+    "framework/lemo-animation/tests/tree-frog.test.mjs",
+    "framework/lemo-animation/tests/v1.4.test.mjs",
+    "framework/lemo-animation/tests/variety.test.mjs",
+    "framework/lemo-animation/tools/render-evidence.mjs"
+  ],
+  "trace_id": "04ab56e55dfd4179a31ece4a93621ea9",
+  "visual_references": [
+    {
+      "cast": [
+        {
+          "asset": "runtime",
+          "baseline": "mo-1.2",
+          "behaviors": [
+            "crawl",
+            "inspect",
+            "shelter"
+          ],
+          "id": "mo"
+        }
+      ],
+      "checksum": "f0836c0059556d5eed02a3998e07abcff8cf102a5e7e2f8633b5f5de388bfbb7",
+      "dirty": false,
+      "environment": "terrarium-studio",
+      "id": "production:ran-ngo-lot-xac",
+      "kind": "production",
+      "path": "films/ran-ngo-lot-xac/production.json",
+      "profile": "shorts",
+      "revision": "r01",
+      "score": 43.0,
+      "source_commit": "191f1c251b42241e958d0844f8a1fa4a7f800e84",
+      "status": "indexed",
+      "title": "Đôi mắt màu sương"
+    },
+    {
+      "cast": [
+        {
+          "asset": "runtime",
+          "baseline": "archer-1.0",
+          "behaviors": [
+            "glide",
+            "watch",
+            "brace",
+            "shoot",
+            "intercept",
+            "recover"
+          ],
+          "id": "archer"
+        },
+        {
+          "asset": "runtime",
+          "baseline": "leaf-fly-1.0",
+          "behaviors": [
+            "perch",
+            "alert",
+            "tumble",
+            "float"
+          ],
+          "id": "leafFly"
+        }
+      ],
+      "checksum": "8e6372dab913278be56f270b2666680a9dceb3eb014419aaec926ce59e1a4446",
+      "dirty": false,
+      "environment": "mangrove-tide",
+      "id": "production:ca-cung-thu",
+      "kind": "production",
+      "path": "films/ca-cung-thu/production.json",
+      "profile": "shorts",
+      "revision": "ca-cung-thu-1.0",
+      "score": 13.071,
+      "source_commit": "7eb089654bde99c35829150b1f452f62e312c319",
+      "status": "indexed",
+      "title": "Cá Cung bắn nước thế nào?"
+    },
+    {
+      "cast": [
+        {
+          "asset": "runtime",
+          "baseline": "boi-art-0.1",
+          "behaviors": [
+            "perch",
+            "fly",
+            "dive",
+            "swallow"
+          ],
+          "id": "boi-art"
+        },
+        {
+          "asset": "runtime",
+          "baseline": "archer-1.0",
+          "behaviors": [
+            "glide"
+          ],
+          "id": "archer"
+        }
+      ],
+      "checksum": "04d5be7a9e685e8b02249c10194d7f9fdfac7ffb1bf152fd2b14f146d8981b1d",
+      "dirty": false,
+      "environment": "mangrove-dappled",
+      "id": "production:boi-ca-directors-cut",
+      "kind": "production",
+      "path": "films/boi-ca-directors-cut/production.json",
+      "profile": "shorts",
+      "revision": "boi-ca-directors-cut-1.0",
+      "score": 12,
+      "source_commit": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
+      "status": "indexed",
+      "title": "Bói cá · Director’s Cut"
+    },
+    {
+      "cast": [
+        {
+          "asset": "runtime",
+          "baseline": "tree-frog-1.0",
+          "behaviors": [
+            "strike",
+            "stand"
+          ],
+          "id": "treeFrog"
+        },
+        {
+          "asset": "runtime",
+          "baseline": "leaf-fly-1.0",
+          "behaviors": [
+            "flutter",
+            "alert"
+          ],
+          "id": "leafFly"
+        }
+      ],
+      "checksum": "3088d45b634f91ad223b9a778998d2984356b370f8468cce28e7037eb531b8f7",
+      "dirty": true,
+      "environment": "tropical-perch",
+      "id": "production:ech-phong-luoi",
+      "kind": "production",
+      "path": "films/ech-phong-luoi/production.json",
+      "profile": "shorts",
+      "revision": "ech-phong-luoi-r5",
+      "score": 12,
+      "source_commit": null,
+      "status": "indexed",
+      "title": "Cú phóng lưỡi của ếch"
+    }
+  ]
+}

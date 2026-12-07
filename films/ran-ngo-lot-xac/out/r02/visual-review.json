@@ -1,0 +1,91 @@
+{
+  "schema": "lemo-visual-review/1",
+  "revision": "r02",
+  "sourceFingerprint": "a84f4fbb04e87d70384bfaa22c8e44a7003f5565fd973b93b55885b117182fc8",
+  "reviewer": "Codex",
+  "status": "reviewed",
+  "gates": {
+    "characterSheet": {
+      "observation": "Hồng quế B02 đọc được ở hai trạng thái mắt, với đầu và miệng làm mềm.",
+      "evidence": [
+        "out/r02/look-review.jpg",
+        "out/r02/visual-locked/character-sheet.png"
+      ]
+    },
+    "environmentShow": {
+      "observation": "Một bể nguyên hướng r01, hai ánh sáng và các đạo cụ giữ tọa độ.",
+      "evidence": [
+        "out/r02/look-review.jpg",
+        "out/r02/shot-sheet.jpg"
+      ]
+    },
+    "animatic": {
+      "observation": "36 góc trong 11 cảnh. Danh sách góc và frame khớp timeline bản hình.",
+      "evidence": [
+        "out/r02/shot-sheet.jpg",
+        "CUT-R02.md"
+      ]
+    },
+    "keyframes": {
+      "observation": "Khớp mõm–bát, nền nhô, mắt đục và mép da đọc qua mẫu đại diện.",
+      "evidence": [
+        "out/r02/visual-locked/frame-671.png",
+        "out/r02/visual-locked/frame-956.png",
+        "out/r02/shed-review.jpg"
+      ]
+    },
+    "motionClip": {
+      "observation": "Mặt đá, màng bật ra và vỏ xẹp ở clip sạch tốc độ 1×.",
+      "evidence": [
+        "out/r02/ecdysis-final/lot-xac-1x.mp4",
+        "out/r02/shed-review.jpg"
+      ]
+    },
+    "referenceMatch": {
+      "observation": "Tách lớp set và điểm tiếp xúc so với cặp Bói cá và Cá cung thủ đã chọn.",
+      "evidence": [
+        "VISUAL-QA-R02.md",
+        "out/r02/shot-sheet.jpg"
+      ]
+    },
+    "revisionReview": {
+      "observation": "Agent Review cho r02. Quyết định người dùng đã ghi theo scope r01.",
+      "evidence": [
+        "ART-DECISION.md",
+        "TECHNICAL-QA-R02.md"
+      ]
+    }
+  },
+  "defects": [
+    {
+      "id": "water-framing",
+      "category": "camera",
+      "severity": "major",
+      "status": "fixed",
+      "observation": "Máy gần cắt ngang thân, sau đó cột bể che gợn.",
+      "evidence": "out/r02/visual-locked/frame-671.png",
+      "remedy": "Đổi trục và lùi mặt cắt máy.",
+      "accept": "Đọc liên tục được đầu, cổ và gợn tại điểm chạm."
+    },
+    {
+      "id": "shell-early-fold",
+      "category": "geometry",
+      "severity": "major",
+      "status": "fixed",
+      "observation": "Nếp nhăn dồn vào phần màng rất ngắn làm mép trông như vải.",
+      "evidence": "out/r02/shed-review.jpg",
+      "remedy": "Tính nếp theo chiều màng đã tách, giữ vùng mép mỏng và vùng rơi xẹp.",
+      "accept": "Ở macro thấy gờ lộn, vảy và nền nhìn qua lớp màng."
+    },
+    {
+      "id": "s-pose-gap",
+      "category": "contact",
+      "severity": "major",
+      "status": "fixed",
+      "observation": "Hai vòng thân lại gần nhau quá ngưỡng trong nhịp phòng vệ.",
+      "evidence": "out/r02/geometry-qa.json",
+      "remedy": "Mở vòng thân dưới, giữ hướng đầu, đo lại toàn bộ mẫu.",
+      "accept": "Khe proxy đạt 0,0382 với ngưỡng cũ 0,015."
+    }
+  ]
+}

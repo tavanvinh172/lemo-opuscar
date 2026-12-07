@@ -1,0 +1,192 @@
+{
+  "schema": "lemo-geometry-qa/1",
+  "sourceFingerprint": "a84f4fbb04e87d70384bfaa22c8e44a7003f5565fd973b93b55885b117182fc8",
+  "checks": [
+    {
+      "id": "body-area",
+      "kind": "triangleArea",
+      "scope": "Actual B02 body mesh at 11 scene poses",
+      "metrics": {
+        "faces": 1027312,
+        "invalid": 0,
+        "belowMinimum": 0,
+        "minimumArea": 1.916998873880218e-8,
+        "maximumArea": 0.0000920634060044964,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "id": "eye-area",
+      "kind": "triangleArea",
+      "scope": "Both B02 eyes, clear and cloudy",
+      "metrics": {
+        "faces": 11904,
+        "invalid": 0,
+        "belowMinimum": 0,
+        "minimumArea": 3.2979036387832725e-7,
+        "maximumArea": 0.0000021759026224233206,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "id": "skin-area",
+      "kind": "triangleArea",
+      "scope": "Visible exuvium at sampled rub-to-release sequence, open at natural ends",
+      "metrics": {
+        "faces": 260480,
+        "invalid": 0,
+        "belowMinimum": 0,
+        "minimumArea": 2.8930929261916014e-8,
+        "maximumArea": 0.00026745820948095926,
+        "threshold": 1e-9
+      }
+    },
+    {
+      "id": "length-drift",
+      "kind": "reach",
+      "scope": "113 centers, 41 poses per scene, shared mo-1.2 anatomyMetrics",
+      "metrics": {
+        "samples": 451,
+        "maximum": 0.014589249393238246
+      }
+    },
+    {
+      "id": "ground-penetration",
+      "kind": "reach",
+      "scope": "All B02 body vertices; y=0 solid floor proxy, soft substrate allowed",
+      "metrics": {
+        "samples": 451,
+        "maximum": 0
+      }
+    },
+    {
+      "id": "glass-penetration",
+      "kind": "reach",
+      "scope": "All B02 body vertices; tank inner prism",
+      "metrics": {
+        "samples": 451,
+        "maximum": 0
+      }
+    },
+    {
+      "id": "branch-penetration",
+      "kind": "reach",
+      "scope": "Every fifth B02 vertex in contact region across climb anchors; main branch radius only",
+      "metrics": {
+        "samples": 12,
+        "maximum": 0
+      }
+    },
+    {
+      "id": "mouth-water-gap",
+      "kind": "reach",
+      "scope": "Absolute gap from nose tip to water surface in drinking hold",
+      "metrics": {
+        "samples": 14,
+        "maximum": 0.0007197134778678116
+      }
+    },
+    {
+      "id": "self-gap",
+      "kind": "reach",
+      "scope": "Minimum nonadjacent 113-center envelope clearance, not mesh collision",
+      "metrics": {
+        "samples": 451,
+        "maximum": 0.03818009335317489
+      }
+    }
+  ],
+  "extra": {
+    "boundaries": [
+      {
+        "scene": 1,
+        "floor": 0.01238053198903799,
+        "glass": 0.13091291904449465
+      },
+      {
+        "scene": 2,
+        "floor": 0.0031086173839867115,
+        "glass": 0.09418217658996575
+      },
+      {
+        "scene": 3,
+        "floor": 0.006899742875248194,
+        "glass": 0.10328986167907717
+      },
+      {
+        "scene": 4,
+        "floor": 0.011049240827560425,
+        "glass": 0.25904943466186525
+      },
+      {
+        "scene": 5,
+        "floor": 0.006900948937982321,
+        "glass": 0.1440893602371216
+      },
+      {
+        "scene": 6,
+        "floor": 0.00600025150924921,
+        "glass": 0.11439337253570558
+      },
+      {
+        "scene": 7,
+        "floor": 0.004042681306600571,
+        "glass": 0.2262445878982544
+      },
+      {
+        "scene": 8,
+        "floor": 0.0069006578996777534,
+        "glass": 0.15018530607223513
+      },
+      {
+        "scene": 9,
+        "floor": 0.012374584563076496,
+        "glass": 0.12268449783325197
+      },
+      {
+        "scene": 10,
+        "floor": 0.005351782310754061,
+        "glass": 0.11189190864562981
+      },
+      {
+        "scene": 11,
+        "floor": 0.030427033081650734,
+        "glass": 0.24226249217987061
+      }
+    ],
+    "rig": {
+      "minimumClearance": 0.007199297659099102,
+      "maxRelativeLengthChange": 0.014589249393238246,
+      "minimumNonAdjacentCenterEnvelopeGap": 0.03818009335317489
+    },
+    "minimumBranch": 0.005138583770419758,
+    "mouthWaterMin": -0.0007197134778678116,
+    "mouthWaterMax": 0.00018875841586266096,
+    "eyeBoxes": [
+      {
+        "min": [
+          0.021477142348885536,
+          0.014785000123083591,
+          -0.08823076635599136
+        ],
+        "max": [
+          0.06652285903692245,
+          0.060784999281167984,
+          -0.059169236570596695
+        ]
+      },
+      {
+        "min": [
+          0.021477142348885536,
+          0.014785000123083591,
+          0.059169236570596695
+        ],
+        "max": [
+          0.06652285903692245,
+          0.060784999281167984,
+          0.08823076635599136
+        ]
+      }
+    ]
+  }
+}

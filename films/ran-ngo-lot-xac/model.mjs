@@ -1,10 +1,11 @@
 import {BufferGeometry, Color, Float32BufferAttribute, Vector3} from 'three';
-import {createBody, deformBody, ease, RINGS, SIDES} from '../../framework/lemo-animation/runtime/characters/corn-snake/model.mjs';
+import {createBody, createEye, deformBody, ease, RINGS, SIDES} from '../../framework/lemo-animation/runtime/characters/corn-snake/model.mjs';
 import {bone, section, shedAnchor, shedDrape} from './motion.mjs';
 
 export const looks = {
   A: {name: 'Hổ phách', tint: '#ed9954', stain: '#993c29', headWidth: 1.04, headHeight: 1.01, eye: 1.03},
   B: {name: 'Hồng quế', tint: '#e9b9a7', stain: '#9e5567', border:'#5a3d53', headWidth: 1.15, headHeight: 1.05, eye: 1.10},
+  B02: {name: 'Hồng quế', tint: '#e9b9a7', stain: '#9e5567', border:'#5a3d53', headWidth: 1.145, headHeight: 1.145, eye: 1.15, rounded: true},
   C: {name: 'Mật ong', tint: '#f1ce78', stain: '#a26c38', border:'#715035', headWidth: .90, headHeight: .89, eye: .94},
 };
 export function profileGeometry(art) {
@@ -29,7 +30,7 @@ export function profileGeometry(art) {
         const core = ease((shade.r - .13) / .27);
         const mixed = tint.clone().lerp(edge.clone().lerp(stain,core),dark);
         mixed.multiplyScalar(.88 + .21 * shade.g + .055 * Math.sin(u * 113 + a * 11));
-        shade.lerp(mixed, art === looks.B ? .86 : .90);
+        shade.lerp(mixed, art === looks.B || art === looks.B02 ? .86 : .90);
       }
     }
     shade.toArray(base, i * 3);
@@ -38,7 +39,7 @@ export function profileGeometry(art) {
   return {g, base};
 }
 
-export function updateCoat(g, base, pose, art, cloud, peeled) {
+export function updateCoat(g, base, pose, art, cloud, peeled, materialWear = cloud) {
   deformBody(g, pose);
   const p = g.attributes.position;
   const colors = g.attributes.color;
@@ -46,14 +47,17 @@ export function updateCoat(g, base, pose, art, cloud, peeled) {
   for (let ring = 0; ring <= RINGS; ring++) {
     const u = ring / RINGS;
     const skull = 1 - ease((u - .035) / .049);
-    const wear = peeled === undefined ? cloud : ease((u - peeled + .017) / .035) * .92;
+    const wear = peeled === undefined ? materialWear : ease((u - peeled + .013) / .026) * .89;
     const local = skull > 0 ? bone(pose, u) : null;
     for (let angle = 0; angle < SIDES; angle++) {
       const i = ring * SIDES + angle;
       if (local) {
         v.fromBufferAttribute(p, i).sub(local.center);
-        const w = v.dot(local.side) * (art.headWidth - 1) * skull;
-        const h = v.dot(local.up) * (art.headHeight - 1) * skull;
+        const muzzle = art.rounded ? Math.sin(Math.PI * ease(u/.031)) : 0;
+        const up = v.dot(local.up);
+        const w = v.dot(local.side) * ((art.headWidth - 1) * skull - muzzle * .036);
+        const jaw = art.rounded ? (pose.jawPulse ?? 0) * (1 - ease((u - .026) / .059)) : 0;
+        const h = up * ((art.headHeight - 1) * skull + muzzle * .139) - jaw * .0035 * ease(-up/.035);
         v.add(local.center).addScaledVector(local.side, w).addScaledVector(local.up, h);
         p.setXYZ(i, v.x, v.y, v.z);
       }
@@ -109,5 +113,34 @@ export function sleeveGeometry(amount, pose, seconds) {
   geometry.setAttribute('color', new Float32BufferAttribute(colors,3));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
+  return geometry;
+}
+
+export function eyeGeometry(side, art, cloud) {
+  const geometry = createEye(side);
+  const colors = geometry.attributes.color;
+  const point = new Vector3();
+  const cloudy = new Color('#a1b5cb');
+  const irisTint = new Color('#c2784e');
+  const iris = new Color();
+  for (let i = 0; i < colors.count; i++) {
+    iris.setRGB(colors.getX(i), colors.getY(i), colors.getZ(i));
+    const shine = ease((iris.g - .37) * 2.19);
+    point.fromBufferAttribute(geometry.attributes.position, i);
+    if(art.rounded) {
+      const angle = Math.atan2(point.y - .031,point.x - .045);
+      const rad = Math.hypot((point.x-.046)*.94,point.y-.030);
+      const ring = ease((rad-.005)/.004) * (1-ease((rad-.016)/.004));
+      iris.lerp(irisTint,ring * (.16 + .08 * Math.cos(angle * 17 + rad*214)));
+      iris.multiplyScalar(1 - .15 * ease((rad-.014)/.007));
+    }
+    const capTint = .65 + .25 * Math.cos((point.y - .032) * 62) + .17 * shine;
+    const fog = cloud * (.83 - .51 * shine);
+    iris.setRGB(iris.r * (1 - fog) + cloudy.r * capTint * fog, iris.g * (1 - fog) + cloudy.g * capTint * fog,
+      iris.b * (1 - fog) + cloudy.b * capTint * fog);
+    colors.setXYZ(i, iris.r, iris.g, iris.b);
+  }
+  geometry.translate(-.044, -.031, -side * .06).scale(art.eye, art.eye, art.eye)
+    .translate(.044, (art.rounded ? .033 : .031) * art.headHeight, side * (.06 * art.headWidth + (art.rounded ? .005 : 0)));
   return geometry;
 }

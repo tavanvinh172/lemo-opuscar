@@ -230,7 +230,7 @@ function Vent() {
   </instancedMesh>;
 }
 
-function WaterDish() {
+function WaterDish({ripples = []}) {
   const bowl = useMemo(() => lathe(bowlShape),[]);
   return <group position={propLocations.water}>
     <mesh geometry={bowl} castShadow receiveShadow><meshStandardMaterial color="#4c7c79" roughness={.47} metalness={.04}/></mesh>
@@ -243,6 +243,11 @@ function WaterDish() {
     <mesh position={[-.058,.157,.012]} scale={[1,.91,1]} rotation={[-Math.PI/2,0,-.65]}>
       <ringGeometry args={[.176,.183,60,1,.28,1.6]}/><meshBasicMaterial color="#d0e7d7" transparent opacity={.35} side={DoubleSide}/>
     </mesh>
+    {ripples.map(({radius,opacity,x,z},i) => <mesh key={i} position={[x,.1575 + .0001*i,z]} rotation={[-Math.PI/2,0,0]}>
+      <ringGeometry args={[Math.max(.002,radius-.0035),radius,50]}/>
+      <meshBasicMaterial color="#daece1" transparent opacity={opacity} depthWrite={false}/>
+    </mesh>)}
+
   </group>;
 }
 
@@ -296,7 +301,13 @@ const Bark = memo(function Bark() {
   </>;
 });
 
-function Chips() {
+export function substrateHeight(sand,x,z) {
+  if (!sand?.lift) return 0;
+  const q=((x-sand.x)/.43)**2+((z-sand.z)/.192)**2;
+  return sand.lift * Math.max(0,1-q)**2;
+}
+
+function Chips({sand}) {
   const ref = useRef();
   useLayoutEffect(() => {
     const o = new Object3D(), color = new Color();
@@ -304,8 +315,10 @@ function Chips() {
     const random = () => ((seed = (Math.imul(1664525,seed) + 1013904223) >>> 0) / 4294967296);
     for(let i=0;i<1180;i++) {
       const x=(random()-.5)*4.25,z=(random()-.5)*1.96;
-      o.position.set(x,-.011+random()*.011,z);
-      o.rotation.set(random()*.27,random()*6.284,random()*.28);
+      const bump = substrateHeight(sand,x,z);
+      const shove = bump*.58*Math.sign(z-(sand?.z ?? 0));
+      o.position.set(x,-.011+random()*.011+bump,z+shove);
+      o.rotation.set(random()*.27+bump*3.3,random()*6.284,random()*.28);
       o.scale.set(.018+random()*.051,.006+random()*.012,.012+random()*.026);
       o.updateMatrix();
       ref.current.setMatrixAt(i,o.matrix);
@@ -314,20 +327,47 @@ function Chips() {
     }
     ref.current.instanceMatrix.needsUpdate = true;
     ref.current.instanceColor.needsUpdate = true;
-  },[]);
+  },[sand]);
   return <instancedMesh ref={ref} args={[null,null,1180]} receiveShadow>
     <icosahedronGeometry args={[1,0]}/><meshStandardMaterial roughness={.99}/>
   </instancedMesh>;
 }
 
-export const Habitat = memo(function Habitat({stage=7, night=false, open=0, foreground=true, room=true}) {
+function TemperatureProbe({position}) {
+  return <group position={position}>
+    <Rounded size={[.18,.125,.041]} position={[0,.0,0]} color="#3f554a" radius={.016}/>
+    <Rounded size={[.116,.055,.013]} position={[0,.008,.025]} color="#94b598" radius={.008}/>
+    <Rounded size={[.078,.009,.008]} position={[.002,.013,.033]} color="#d2dfb0" radius={.004}/>
+  </group>;
+}
+
+export function FoodOffer({position}) {
+  const saucer=useMemo(()=>lathe([[0,0],[.168,0],[.195,.018],[.192,.031],[.164,.038],[.151,.017],[0,.017]]),[]);
+  return <group position={position}>
+    <mesh geometry={saucer} castShadow receiveShadow><meshStandardMaterial color="#9f9a7d" roughness={.85}/></mesh>
+    <mesh position={[.018,.058,0]} scale={[.087,.040,.043]} castShadow>
+      <sphereGeometry args={[1,24,16]}/><meshStandardMaterial color="#bf8f80" roughness={.77}/>
+    </mesh>
+    <mesh position={[.091,.057,.011]} scale={[.035,.029,.032]} castShadow>
+      <sphereGeometry args={[1,20,14]}/><meshStandardMaterial color="#c39887" roughness={.77}/>
+    </mesh>
+    <OrganicWood points={[[-.064,.053,0],[-.132,.036,-.018],[-.144,.029,-.053],[-.119,.027,-.078]]}
+      radii={[.009,.007,.005,.002]} palette={['#946f64','#c39784']} roughness={0}/>
+  </group>;
+}
+
+export const Habitat = memo(function Habitat({stage=7, night=false, open=0, foreground=true, room=true, ripples, sand, production=false}) {
+  const heightAt=useMemo(()=>sand?.lift ? (x,z)=>groundRelief(x,z)+substrateHeight(sand,x,z):groundRelief,[sand]);
   return <>
     {room && <Room night={night}/>}
     <TankFrame lid={stage>=1} open={open} foreground={foreground}/>
-    {stage>=5 ? <><ReliefTerrain bounds={innerFloor} heightAt={groundRelief} palette={sandColors} seed={86}/><Chips/></> :
+    {stage>=5 ? <><ReliefTerrain bounds={innerFloor} heightAt={heightAt} palette={sandColors} seed={86}/><Chips sand={sand}/></> :
       <ReliefTerrain bounds={innerFloor} heightAt={flat} palette={['#815d4b','#ad8365']} seed={86}/>}
-    {stage>=2 && <Heater night={night}/>}
-    {stage>=3 && <WaterDish/>}
+    {stage>=2 && <>
+      <Heater night={night}/>
+      {production && <><TemperatureProbe position={[-1.67,.21,-.983]}/><TemperatureProbe position={[1.57,.28,-.981]}/></>}
+    </>}
+    {stage>=3 && <WaterDish ripples={ripples}/>}
     {stage>=4 && <>
       <Shelter position={propLocations.coolHide} scale={[.38,.51,.36]}/>
       <group position={propLocations.warmHide} rotation={[0,.65,0]}>

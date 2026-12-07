@@ -1,0 +1,479 @@
+{
+  "schema": "lemo-production/2",
+  "title": "Đôi mắt màu sương",
+  "revision": "r02",
+  "stage": "visual-cut",
+  "cast": [
+    {
+      "id": "mo",
+      "asset": "runtime",
+      "baseline": "mo-1.2",
+      "behaviors": [
+        "crawl",
+        "inspect",
+        "shelter"
+      ]
+    }
+  ],
+  "environment": "terrarium-studio",
+  "environmentDesign": "Cửa vòm r01; show props cumulatively from the single terrarium coordinate system",
+  "environmentAssets": [
+    "branch",
+    "shelter",
+    "terrain",
+    "foliage"
+  ],
+  "profile": "shorts",
+  "narration": false,
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "frames": 2256,
+    "backend": "angle",
+    "anchors": [
+      0,
+      42,
+      103,
+      158,
+      216,
+      264,
+      330,
+      397,
+      450,
+      499,
+      557,
+      613,
+      671,
+      733,
+      784,
+      844,
+      899,
+      956,
+      1034,
+      1102,
+      1170,
+      1254,
+      1331,
+      1395,
+      1455,
+      1530,
+      1620,
+      1692,
+      1766,
+      1843,
+      1900,
+      1954,
+      2006,
+      2045,
+      2116,
+      2200,
+      2240,
+      2255
+    ]
+  },
+  "shots": [
+    {
+      "start": 0,
+      "end": 86,
+      "scene": 0,
+      "beat": 0,
+      "camera": "extremeCloseUp",
+      "purpose": "Mắt chuyển đục"
+    },
+    {
+      "start": 86,
+      "end": 121,
+      "scene": 0,
+      "beat": 1,
+      "camera": "closeUp",
+      "purpose": "Rụt đầu trước bóng bàn tay"
+    },
+    {
+      "start": 121,
+      "end": 196,
+      "scene": 1,
+      "beat": 0,
+      "camera": "tracking",
+      "purpose": "Dò quanh bể"
+    },
+    {
+      "start": 196,
+      "end": 238,
+      "scene": 1,
+      "beat": 1,
+      "camera": "closeUp",
+      "purpose": "Ngẩng ở thành kính"
+    },
+    {
+      "start": 238,
+      "end": 291,
+      "scene": 1,
+      "beat": 2,
+      "camera": "wide",
+      "purpose": "Khóa nắp lưới"
+    },
+    {
+      "start": 291,
+      "end": 370,
+      "scene": 2,
+      "beat": 0,
+      "camera": "medium",
+      "purpose": "Đĩa mồi bị bỏ qua"
+    },
+    {
+      "start": 370,
+      "end": 426,
+      "scene": 2,
+      "beat": 1,
+      "camera": "establishing",
+      "purpose": "Đưa nguồn sưởi vào một đầu"
+    },
+    {
+      "start": 426,
+      "end": 475,
+      "scene": 2,
+      "beat": 2,
+      "camera": "explanatory",
+      "purpose": "Hai vùng nhiệt"
+    },
+    {
+      "start": 475,
+      "end": 524,
+      "scene": 2,
+      "beat": 3,
+      "camera": "closeUp",
+      "purpose": "Cận đầu dò"
+    },
+    {
+      "start": 524,
+      "end": 592,
+      "scene": 3,
+      "beat": 0,
+      "camera": "medium",
+      "purpose": "Tới bát"
+    },
+    {
+      "start": 592,
+      "end": 635,
+      "scene": 3,
+      "beat": 1,
+      "camera": "macro",
+      "purpose": "Hạ mõm qua vành"
+    },
+    {
+      "start": 635,
+      "end": 709,
+      "scene": 3,
+      "beat": 2,
+      "camera": "extremeCloseUp",
+      "purpose": "Hàm khẽ động và gợn lan"
+    },
+    {
+      "start": 709,
+      "end": 759,
+      "scene": 4,
+      "beat": 0,
+      "camera": "tracking",
+      "purpose": "Khựng trước bóng thoáng"
+    },
+    {
+      "start": 759,
+      "end": 810,
+      "scene": 4,
+      "beat": 1,
+      "camera": "topDown",
+      "purpose": "Thấy hai hang ở hai vùng"
+    },
+    {
+      "start": 810,
+      "end": 880,
+      "scene": 4,
+      "beat": 2,
+      "camera": "closeUp",
+      "purpose": "Rắn trườn vào vỏ bần"
+    },
+    {
+      "start": 880,
+      "end": 919,
+      "scene": 5,
+      "beat": 0,
+      "camera": "medium",
+      "purpose": "Mõm dò dọc nền"
+    },
+    {
+      "start": 919,
+      "end": 994,
+      "scene": 5,
+      "beat": 1,
+      "camera": "tracking",
+      "purpose": "Mảnh nền nhô và dịch về trước"
+    },
+    {
+      "start": 994,
+      "end": 1076,
+      "scene": 5,
+      "beat": 2,
+      "camera": "macro",
+      "purpose": "Lộ đầu ở phía bên kia"
+    },
+    {
+      "start": 1076,
+      "end": 1129,
+      "scene": 6,
+      "beat": 0,
+      "camera": "medium",
+      "purpose": "Nhìn lên"
+    },
+    {
+      "start": 1129,
+      "end": 1213,
+      "scene": 6,
+      "beat": 1,
+      "camera": "tracking",
+      "purpose": "Thân truyền lực quanh cành"
+    },
+    {
+      "start": 1213,
+      "end": 1297,
+      "scene": 6,
+      "beat": 2,
+      "camera": "closeUp",
+      "purpose": "Bụng và đuôi bám theo"
+    },
+    {
+      "start": 1297,
+      "end": 1367,
+      "scene": 7,
+      "beat": 0,
+      "camera": "medium",
+      "purpose": "Đĩa mồi còn lại"
+    },
+    {
+      "start": 1367,
+      "end": 1424,
+      "scene": 7,
+      "beat": 1,
+      "camera": "closeUp",
+      "purpose": "Da xỉn khi rắn thu mình"
+    },
+    {
+      "start": 1424,
+      "end": 1487,
+      "scene": 7,
+      "beat": 2,
+      "camera": "extremeCloseUp",
+      "purpose": "Macro mắt xanh đục"
+    },
+    {
+      "start": 1487,
+      "end": 1575,
+      "scene": 8,
+      "beat": 0,
+      "camera": "closeUp",
+      "purpose": "Cổ lùi khi bóng tới"
+    },
+    {
+      "start": 1575,
+      "end": 1666,
+      "scene": 8,
+      "beat": 1,
+      "camera": "cutaway",
+      "purpose": "Cắt lớp dịch và vảy mắt"
+    },
+    {
+      "start": 1666,
+      "end": 1719,
+      "scene": 8,
+      "beat": 2,
+      "camera": "medium",
+      "purpose": "Bóng rút, khoảng trống quanh Mơ"
+    },
+    {
+      "start": 1719,
+      "end": 1814,
+      "scene": 9,
+      "beat": 0,
+      "camera": "closeUp",
+      "purpose": "Hộp rêu ẩm và chuyển ngày"
+    },
+    {
+      "start": 1814,
+      "end": 1873,
+      "scene": 9,
+      "beat": 1,
+      "camera": "macro",
+      "purpose": "Mõm cọ bề mặt sần"
+    },
+    {
+      "start": 1873,
+      "end": 1929,
+      "scene": 9,
+      "beat": 2,
+      "camera": "extremeCloseUp",
+      "purpose": "Mép da cuộn bật"
+    },
+    {
+      "start": 1929,
+      "end": 1980,
+      "scene": 9,
+      "beat": 3,
+      "camera": "tracking",
+      "purpose": "Đầu trườn, da cũ lộn"
+    },
+    {
+      "start": 1980,
+      "end": 2034,
+      "scene": 9,
+      "beat": 4,
+      "camera": "reveal",
+      "purpose": "Thân rời khỏi ống da"
+    },
+    {
+      "start": 2034,
+      "end": 2058,
+      "scene": 9,
+      "beat": 5,
+      "camera": "macro",
+      "purpose": "Lớp vỏ xẹp trên nền"
+    },
+    {
+      "start": 2058,
+      "end": 2175,
+      "scene": 10,
+      "beat": 0,
+      "camera": "reveal",
+      "purpose": "Toàn bể hoàn thiện"
+    },
+    {
+      "start": 2175,
+      "end": 2226,
+      "scene": 10,
+      "beat": 1,
+      "camera": "closeUp",
+      "purpose": "Mắt trong, rắn quan sát"
+    },
+    {
+      "start": 2226,
+      "end": 2256,
+      "scene": 10,
+      "beat": 2,
+      "camera": "extremeCloseUp",
+      "purpose": "Nhìn lại trục mắt để nối vòng lặp"
+    }
+  ],
+  "files": {
+    "entry": "film.jsx",
+    "treatment": "TREATMENT.md",
+    "log": "PRODUCTION-LOG-R02.md",
+    "review": "VISUAL-QA-R02.md",
+    "sourceLock": "production-lock-visual-r02.json",
+    "shotSheet": "out/r02/shot-sheet.jpg",
+    "film": "out/r02/doi-mat-mau-suong.mp4",
+    "frameEvidence": "out/r02/visual-locked/frames.json",
+    "geometryEvidence": "out/r02/geometry-qa.json",
+    "mediaEvidence": "out/r02/media-qa.json",
+    "visualEvidence": "out/r02/visual-review.json"
+  },
+  "sourceFiles": [
+    "TREATMENT.md",
+    "../../framework/lemo-animation/runtime/characters/corn-snake.jsx",
+    "ART-DECISION.md",
+    "make-cut.py",
+    "film-geometry.mjs",
+    "../../core/audio/sfx.py",
+    "mix-visual.py",
+    "out/r02/foley-score.wav"
+  ],
+  "castLook": "B02 Hồng quế",
+  "technical": "pass",
+  "agentReview": {
+    "status": "reviewed",
+    "reviewer": "Codex",
+    "revision": "r02"
+  },
+  "humanArtApproval": {
+    "status": "pending"
+  },
+  "audio": {
+    "kind": "foley-score",
+    "lufsMin": -21,
+    "lufsMax": -16
+  },
+  "geometryQA": {
+    "assertions": [
+      {
+        "id": "body-area",
+        "metric": "invalid",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "body-area",
+        "metric": "belowMinimum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "eye-area",
+        "metric": "invalid",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "eye-area",
+        "metric": "belowMinimum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "skin-area",
+        "metric": "invalid",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "skin-area",
+        "metric": "belowMinimum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "length-drift",
+        "metric": "maximum",
+        "op": "lte",
+        "limit": 0.025
+      },
+      {
+        "id": "ground-penetration",
+        "metric": "maximum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "glass-penetration",
+        "metric": "maximum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "branch-penetration",
+        "metric": "maximum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "mouth-water-gap",
+        "metric": "maximum",
+        "op": "lte",
+        "limit": 0.006
+      },
+      {
+        "id": "self-gap",
+        "metric": "maximum",
+        "op": "gte",
+        "limit": 0.015
+      }
+    ]
+  }
+}
