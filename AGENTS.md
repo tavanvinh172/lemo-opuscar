@@ -30,6 +30,19 @@ Khi yêu cầu là phim hoạt hình 3D, bắt đầu ở [Lemo Animation Framew
 
 Khi người dùng yêu cầu duyệt mỹ thuật trước, dùng [Art Checkpoint](framework/lemo-animation/QUALITY-ASSURANCE.md#art-checkpoint-độc-lập) với ảnh cùng camera và clip sạch 1×. Chỉ dựng bản phim đầy đủ sau khi nhân vật, môi trường và chuyển động đã có quyết định thực tế cho đúng revision. Dùng [Visual Reference v1.5.1](framework/lemo-animation/benchmark/v1.5.1/REFERENCES.md) để đối chiếu cánh, nước và nhịp Cá cung thủ.
 
+## Bộ nhớ sản xuất Lemo v1.6
+
+Trước khi thiết kế phim 3D, làm theo [Memory workflow](framework/lemo-animation/memory/README.md#vòng-đời-sản-xuất). Ưu tiên MCP Lemo hoặc chạy các lệnh CLI sau từ gốc repo. Đặt ID phim, revision và mô tả loài, con mồi, môi trường, hành vi bằng nội dung của đề bài.
+
+```sh
+python3 framework/lemo-animation/memory/cli.py status
+python3 framework/lemo-animation/memory/cli.py sync
+python3 framework/lemo-animation/memory/cli.py seed
+python3 framework/lemo-animation/memory/cli.py prepare <film-id> <revision> "<đề bài>" --output films/<film-id>/production-context.json
+```
+
+Đọc trace trước khi lập Production Plan. Ghi lựa chọn, áp dụng, loại trừ, QA và kết quả vào đúng trace; sau phim ghi lỗi và kinh nghiệm có bằng chứng. Nếu memory gặp lỗi, ghi rõ và tiếp tục với Registry, Knowledge Library và tài liệu trong Git. Duyệt mỹ thuật vẫn cần quyết định của người dùng theo scope. Với Production Test 005, xem [hồ sơ checkpoint](framework/lemo-animation/benchmark/v1.6/PRODUCTION-005.md) để biết định dạng và bằng chứng bàn giao.
+
 ## Current local production preference
 
 - **Narration is temporarily disabled for the user's films.** Until the user explicitly asks to turn it back on, skip all TTS, voice API/key prompts, voice dependency installs and speech-to-text checks. Keep the VieNeu integration available for later.

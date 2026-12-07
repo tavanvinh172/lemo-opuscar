@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 · 2026-12-07
+
+- Thêm Lemo Memory cục bộ, chỉ mục SQLite/FTS5, truy xuất song ngữ, CLI và MCP.
+- Lưu trace theo revision, lỗi, kỹ thuật đã áp dụng và bằng chứng QA. Giữ hồ sơ phản hồi riêng.
+- Thêm benchmark retrieval, kịch bản thử giữa phiên tách biệt và quy trình backup/restore.
+
 ## Director’s Cut · 2026-12-07
 
 - Giữ tạo hình Bói B Lam sông đã duyệt và thêm biến thể chuyển động `boi-director-flight-1.0` với bank, lông trễ theo lớp và hai mốc đặt chân.

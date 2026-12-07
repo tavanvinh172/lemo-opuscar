@@ -139,3 +139,7 @@ styles/*/demo/stills/*_v1*
 
 # isometric-picture-book: the character list its font subset step writes
 styles/isometric-picture-book/demo/tools/chars.txt
+
+# Local Lemo memory, backups and exports
+/.lemo-memory/
+._*

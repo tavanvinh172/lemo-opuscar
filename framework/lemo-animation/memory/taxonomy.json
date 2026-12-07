@@ -1,0 +1,510 @@
+{
+  "characters": {
+    "mo": {
+      "anatomy": [
+        "reptile",
+        "serpentine"
+      ],
+      "aliases": [
+        "rắn ngô",
+        "corn snake"
+      ]
+    },
+    "cam": {
+      "anatomy": [
+        "aquatic"
+      ],
+      "aliases": [
+        "cá hề",
+        "clownfish"
+      ]
+    },
+    "la": {
+      "anatomy": [
+        "reptile",
+        "quadruped"
+      ],
+      "aliases": [
+        "tắc kè hoa",
+        "chameleon"
+      ]
+    },
+    "kep": {
+      "anatomy": [
+        "arthropod"
+      ],
+      "aliases": [
+        "bọ cạp",
+        "scorpion"
+      ]
+    },
+    "archer": {
+      "anatomy": [
+        "aquatic"
+      ],
+      "aliases": [
+        "cá cung thủ",
+        "archerfish"
+      ]
+    },
+    "leafFly": {
+      "anatomy": [
+        "arthropod"
+      ],
+      "aliases": [
+        "ruồi",
+        "fly",
+        "côn trùng",
+        "insect",
+        "mồi",
+        "prey"
+      ]
+    },
+    "boi": {
+      "anatomy": [
+        "avian",
+        "biped"
+      ],
+      "aliases": [
+        "chim săn mồi",
+        "avian predator",
+        "kingfisher"
+      ]
+    },
+    "boi-art": {
+      "anatomy": [
+        "avian",
+        "biped"
+      ],
+      "aliases": [
+        "chim săn mồi",
+        "avian predator",
+        "kingfisher",
+        "bói cá"
+      ]
+    }
+  },
+  "relationships": [
+    [
+      "K-01",
+      "demonstrated_in",
+      "production:boi-ca-directors-cut"
+    ],
+    [
+      "K-09",
+      "demonstrated_in",
+      "production:boi-ca-directors-cut"
+    ],
+    [
+      "K-10",
+      "demonstrated_in",
+      "production:boi-ca-directors-cut"
+    ],
+    [
+      "K-09",
+      "demonstrated_in",
+      "production:ca-cung-thu"
+    ],
+    [
+      "K-05",
+      "demonstrated_in",
+      "production:la-hai-huong"
+    ],
+    [
+      "behavior:boi-art:fly",
+      "uses_technique",
+      "K-01"
+    ],
+    [
+      "behavior:la:walk",
+      "uses_technique",
+      "K-05"
+    ],
+    [
+      "behavior:archer:glide",
+      "uses_technique",
+      "K-04"
+    ],
+    [
+      "production:boi-ca-directors-cut",
+      "visual_reference",
+      "file:framework/lemo-animation/benchmark/directors-cut/README.md"
+    ],
+    [
+      "K-10",
+      "uses_technique",
+      "file:framework/lemo-animation/runtime/interaction/motion-curve.mjs"
+    ],
+    [
+      "K-09",
+      "uses_technique",
+      "file:framework/lemo-animation/runtime/interaction/held-anchor.mjs"
+    ],
+    [
+      "K-08",
+      "uses_technique",
+      "file:framework/lemo-animation/runtime/interaction/water-contact.mjs"
+    ]
+  ],
+  "topics": [
+    {
+      "aliases": [
+        "avian anatomy",
+        "bird model",
+        "tạo chim",
+        "bird rig",
+        "chim săn mồi",
+        "avian predator",
+        "kingfisher",
+        "bói cá"
+      ],
+      "knowledge": [
+        "K-01",
+        "K-09",
+        "K-10"
+      ],
+      "anatomy": [
+        "avian"
+      ]
+    },
+    {
+      "aliases": [
+        "feather",
+        "feathers",
+        "lông vũ",
+        "lớp lông",
+        "lông sơ cấp",
+        "cánh chim",
+        "wing geometry",
+        "wings",
+        "wing fold",
+        "silhouette cánh",
+        "flat wing"
+      ],
+      "knowledge": [
+        "K-01"
+      ],
+      "anatomy": [
+        "avian"
+      ]
+    },
+    {
+      "aliases": [
+        "flight",
+        "flying",
+        "chuyển động bay",
+        "bay tự nhiên",
+        "lượn",
+        "wingbeat",
+        "nhịp vỗ cánh"
+      ],
+      "knowledge": [
+        "K-01",
+        "K-10"
+      ],
+      "anatomy": [
+        "avian"
+      ]
+    },
+    {
+      "aliases": [
+        "two bone",
+        "two-bone",
+        "ik",
+        "foot contact",
+        "foot sliding",
+        "chân trượt",
+        "khóa chân",
+        "bám cành",
+        "ground contact",
+        "perch contact",
+        "hai điểm",
+        "two contact",
+        "reach limit",
+        "tầm với",
+        "toe curl"
+      ],
+      "knowledge": [
+        "K-02",
+        "K-06"
+      ],
+      "anatomy": []
+    },
+    {
+      "aliases": [
+        "sdf",
+        "surface nets",
+        "skin seam",
+        "khối hữu cơ",
+        "khớp liền mạch",
+        "procedural organic"
+      ],
+      "knowledge": [
+        "K-03"
+      ],
+      "anatomy": []
+    },
+    {
+      "aliases": [
+        "continuous fish body",
+        "cá uốn",
+        "cá có thân uốn",
+        "thân uốn liên tục",
+        "fish swimming",
+        "caudal fin",
+        "vây đuôi",
+        "cá bơi",
+        "cá cung thủ",
+        "archerfish",
+        "fish rig"
+      ],
+      "knowledge": [
+        "K-04",
+        "K-09"
+      ],
+      "anatomy": [
+        "aquatic"
+      ]
+    },
+    {
+      "aliases": [
+        "quadruped",
+        "bốn chân",
+        "four-legged",
+        "arc length gait",
+        "gait",
+        "bước theo cung"
+      ],
+      "knowledge": [
+        "K-05",
+        "K-02"
+      ],
+      "anatomy": [
+        "quadruped"
+      ]
+    },
+    {
+      "aliases": [
+        "branch surface",
+        "mặt cành",
+        "cành tương tác",
+        "surface spline",
+        "bán kính cành",
+        "branch radius"
+      ],
+      "knowledge": [
+        "K-06",
+        "K-02"
+      ],
+      "anatomy": []
+    },
+    {
+      "aliases": [
+        "environment",
+        "môi trường",
+        "rừng nhiệt đới",
+        "tropical forest",
+        "mangrove",
+        "ngập mặn",
+        "underwater lighting",
+        "ánh sáng dưới nước",
+        "nhuộm ánh sáng",
+        "độ sâu",
+        "underwater depth",
+        "caustic",
+        "tán cây",
+        "canopy",
+        "habitat"
+      ],
+      "knowledge": [
+        "K-07"
+      ],
+      "anatomy": []
+    },
+    {
+      "aliases": [
+        "water contact",
+        "water entry",
+        "xuyên mặt nước",
+        "cắt nước",
+        "mỏ cắt nước",
+        "splash",
+        "ripple",
+        "gợn sóng",
+        "bọt nước",
+        "fresnel",
+        "tia nước",
+        "underwater shaft"
+      ],
+      "knowledge": [
+        "K-08",
+        "K-07"
+      ],
+      "anatomy": []
+    },
+    {
+      "aliases": [
+        "interaction",
+        "tương tác",
+        "anticipation",
+        "strike",
+        "recovery",
+        "bắt côn trùng",
+        "catch insect",
+        "catch prey",
+        "săn mồi",
+        "held anchor",
+        "heldanchor",
+        "giữ con mồi",
+        "ngậm mồi",
+        "giữ mồi",
+        "beak attachment",
+        "landmark",
+        "quẫy mồi",
+        "offset khi xoay"
+      ],
+      "knowledge": [
+        "K-09"
+      ],
+      "anatomy": []
+    },
+    {
+      "aliases": [
+        "motion curve",
+        "motioncurve",
+        "tăng tốc",
+        "giảm tốc",
+        "continuous velocity",
+        "velocity",
+        "vận tốc",
+        "camera",
+        "close up",
+        "cỡ máy",
+        "storytelling",
+        "point of view",
+        "đường lao",
+        "screen direction",
+        "hướng nhìn"
+      ],
+      "knowledge": [
+        "K-10"
+      ],
+      "anatomy": []
+    },
+    {
+      "aliases": [
+        "strobing",
+        "sampling",
+        "temporal aliasing",
+        "nhấp nháy",
+        "tần số chuyển động",
+        "fps",
+        "judder"
+      ],
+      "knowledge": [
+        "K-01",
+        "K-10"
+      ],
+      "anatomy": []
+    },
+    {
+      "aliases": [
+        "dynamic geometry",
+        "vertex buffer",
+        "tái sử dụng buffer",
+        "render cost",
+        "thời gian render",
+        "giảm render",
+        "bounding sphere",
+        "per-frame geometry",
+        "render performance"
+      ],
+      "knowledge": [
+        "K-02",
+        "K-01",
+        "K-07"
+      ],
+      "anatomy": []
+    },
+    {
+      "aliases": [
+        "screen overlay",
+        "chiếu landmark",
+        "projection",
+        "đồ họa giải thích",
+        "overlay",
+        "3d to 2d",
+        "annotation",
+        "safe area"
+      ],
+      "knowledge": [
+        "K-11",
+        "K-10"
+      ],
+      "anatomy": []
+    }
+  ],
+  "anatomy": {
+    "aquatic": [
+      "aquatic",
+      "thủy sinh",
+      "cá bơi"
+    ],
+    "serpentine": [
+      "serpentine",
+      "rắn",
+      "snake"
+    ],
+    "arthropod": [
+      "arthropod",
+      "côn trùng",
+      "insect",
+      "scorpion"
+    ],
+    "reptile": [
+      "reptile",
+      "bò sát"
+    ],
+    "avian": [
+      "avian",
+      "chim",
+      "bird",
+      "kingfisher"
+    ],
+    "quadruped": [
+      "quadruped",
+      "bốn chân",
+      "four-legged"
+    ],
+    "amphibian": [
+      "amphibian",
+      "lưỡng cư",
+      "ếch",
+      "frog",
+      "toad"
+    ],
+    "biped": [
+      "biped",
+      "hai chân"
+    ],
+    "other": [
+      "other"
+    ]
+  },
+  "gaps": {
+    "amphibian": [
+      "ếch",
+      "frog",
+      "amphibian",
+      "lưỡng cư",
+      "toad"
+    ],
+    "tongue-projection": [
+      "phóng lưỡi",
+      "tongue projection",
+      "tongue strike",
+      "tongue biomechanics",
+      "lưỡi ếch"
+    ]
+  }
+}

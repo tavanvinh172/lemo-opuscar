@@ -16,3 +16,8 @@ Mở [Visual Reference Library](../../benchmark/v1.4/README.md) và [taxonomy](.
 Dùng [Visual Reference v1.5.1](../../benchmark/v1.5.1/REFERENCES.md) cho chim, bố cục qua mặt nước và so nhịp với Cá cung thủ. Chấm các tiêu chí bằng quan sát ở khung hoặc thời điểm cụ thể. Dùng `validate-art-checkpoint.mjs` khi phim cần duyệt trước render. Chế độ `--require-approval` kiểm ba scope bằng quyết định của người dùng và khóa nguồn.
 
 Ở phim bay và săn mồi, so khoảng trước/sau cut, đỉnh bank, từng lần chân nhận tải, frame mỏ cắt nước và frame cá quẫy. Đo lại chân trong tầm với, neo mồi khi quay và hai giao điểm mặt nước. Khi SHA khác ở mép lưới biến dạng, xem crop và kiểm tâm bounding sphere sau biến dạng, rồi render lại mốc lỗi đủ ba chế độ. Dùng [cặp chuẩn mỹ thuật và mốc Director’s Cut](../../benchmark/directors-cut/README.md). Gắn duyệt model hoặc preview với hồ sơ gốc của lần xem.
+
+
+## Memory v1.6
+
+[Memory workflow](../../memory/README.md#vòng-đời-sản-xuất) yêu cầu một trace từ trước khi lên kế hoạch. Ghi lại ID đã áp dụng và lý do loại bỏ, gắn kết quả Technical QA và Visual QA vào trace, rồi lưu đề xuất hoặc kinh nghiệm theo phạm vi. Giữ quyết định duyệt của người dùng trong hồ sơ đúng revision. Nếu memory không hoạt động, dùng Registry và Knowledge Library để tiếp tục.

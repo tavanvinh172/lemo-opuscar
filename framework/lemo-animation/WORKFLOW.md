@@ -26,3 +26,8 @@ Không lưu đường dẫn đến demo hoặc phim ở các module production. 
 Trước bản xuất, lưu bảng chính/phụ, ba lớp môi trường và các cỡ máy, animatic hoặc cut points, frame tiếp xúc, đoạn xem tắt chữ/âm và đối chiếu Visual Reference Library. Ghi các vòng theo loại lỗi và điều kiện chốt. Với phim có Visual QA, đính `visualEvidence` vào manifest và cùng fingerprint với lock.
 
 Sau khi xuất, phân loại bài học thành phần riêng phim, tài sản dùng lại hoặc thay đổi framework. Đưa cải tiến vào module tương ứng, bổ sung test có thể lặp và cập nhật skill. Giữ source lock cũ tại revision đã xuất để tái tạo.
+
+
+## Memory v1.6
+
+[Memory workflow](memory/README.md#vòng-đời-sản-xuất) yêu cầu một trace từ trước khi lên kế hoạch. Ghi lại ID đã áp dụng và lý do loại bỏ, gắn kết quả Technical QA và Visual QA vào trace, rồi lưu đề xuất hoặc kinh nghiệm theo phạm vi. Giữ quyết định duyệt của người dùng trong hồ sơ đúng revision. Nếu memory không hoạt động, dùng Registry và Knowledge Library để tiếp tục.
