@@ -83,12 +83,19 @@ HISTORICAL = (
 
 def seed(db, root):
     outcomes = []
+
+    def put(kind, id, data, **args):
+        prior = db.execute("SELECT version FROM current_record WHERE id=? AND kind=?", (id, kind)).fetchone()
+        if prior and prior["version"] > 1:
+            return {"id": id, "version": prior["version"], "unchanged": True}
+        return record(db, root, kind, id, data=data, **args)
+
     for item in HISTORICAL:
         slug, production, revision = (item[key] for key in ("slug", "production", "revision"))
         proof = "QA-v151-" + slug
         # The verified seed points only at checked-in reports and named existing regression tests.
         args = {"production": production, "revision": revision, "status": "verified"}
-        outcomes.append(record(db, root, "test_evidence", proof, data={
+        outcomes.append(put("test_evidence", proof, data={
             "test": item["tests"][0], "result": "pass", "evidence": item["evidence"], "tests": item["tests"],
             "provenance": "v1.5.1 baseline reports", "baseline": "fc764d6caa82aac308b5a066fd24dbb9c8dbdeab",
         }, **args))
@@ -98,11 +105,11 @@ def seed(db, root):
             "knowledge_ids": [item["knowledge"]], "test_evidence_id": proof, "provenance": "curated_from_v1.5.1",
             "species": item["species"], "constraints": item["constraint"],
         }
-        outcomes.append(record(db, root, "defect", "DEF-v151-" + slug, data={
+        outcomes.append(put("defect", "DEF-v151-" + slug, data={
             **shared, "category": item["category"], "preventive_controls": [item["control"]],
             "corrective_action": item["solution"],
         }, **args))
-        outcomes.append(record(db, root, "experience", "EXP-v151-" + slug, data={
+        outcomes.append(put("experience", "EXP-v151-" + slug, data={
             **shared, "context": "Lemo v1.5.1 Bói production and scoped regression evidence",
             "attempted_solutions": item["attempted"], "rejected_solutions": item["rejected"],
             "successful_solution": item["solution"], "apis": item["apis"], "date": "2026-12-06", "superseded_by": None,

@@ -74,7 +74,7 @@ def project(row, stale=False, detail=False):
               "checksum": row["checksum"], "dirty": bool(row["dirty"])}
     if row["kind"] == "knowledge":
         for key, bound in (("summary", 280), ("limitations", 250), ("license_and_source", 250),
-                           ("apis", 8), ("tests", 4), ("examples", 3), ("references", 6)):
+                           ("apis", 8), ("tests", 4), ("examples", 3), ("source_paths", 4), ("research_ids", 6), ("references", 6)):
             result[key] = meta.get(key, [])[:bound]
     if row["kind"] in ASSETS + ("character_revision", "production"):
         for key in ("species", "classification", "behaviors", "hasLandmarks", "implementation", "anchors", "theme",
@@ -205,8 +205,10 @@ def search_records(db, query="", kind=None, production=None, limit=10, offset=0,
     if kind is not None and kind not in PRIVATE:
         raise ValueError("Unknown record kind")
     terms = set(words(query)) - STOP
-    query_norm = " " + " ".join(words(query)) + " "
-    topics = topic_scores(query_norm, [], [])
+    norm, anatomy, excluded, gaps = analyze(query)
+    topics = topic_scores(norm, anatomy, excluded)
+    if "tongue-projection" in gaps:
+        topics.update({"K-09": 18, "K-10": 12})
     table = "record" if history else "current_record"
     matching = []
     for row in db.execute(f"SELECT * FROM {table} WHERE (? IS NULL OR kind=?) AND (? IS NULL OR production=?) "

@@ -1,0 +1,542 @@
+{
+  "k": 5,
+  "count": 38,
+  "methods": {
+    "exact": {
+      "hit_rate": 0.058823529411764705,
+      "recall_at_k": 0.058823529411764705,
+      "precision_at_k": 0.058823529411764705,
+      "mrr": 0.058823529411764705,
+      "negative_passes": 4,
+      "negative_count": 4,
+      "wrong_revision_count": 0,
+      "forbidden_count": 0,
+      "missing_gap_count": 0,
+      "median_ms": 3.8815,
+      "p95_ms": 7.399,
+      "median_context_bytes": 2.0
+    },
+    "metadata": {
+      "hit_rate": 0.4117647058823529,
+      "recall_at_k": 0.3509803921568627,
+      "precision_at_k": 0.29901960784313725,
+      "mrr": 0.375,
+      "negative_passes": 4,
+      "negative_count": 4,
+      "wrong_revision_count": 0,
+      "forbidden_count": 0,
+      "missing_gap_count": 0,
+      "median_ms": 3.767,
+      "p95_ms": 4.116,
+      "median_context_bytes": 386.5
+    },
+    "fts": {
+      "hit_rate": 0.6764705882352942,
+      "recall_at_k": 0.5235294117647059,
+      "precision_at_k": 0.37941176470588234,
+      "mrr": 0.6004901960784313,
+      "negative_passes": 3,
+      "negative_count": 4,
+      "wrong_revision_count": 0,
+      "forbidden_count": 0,
+      "missing_gap_count": 0,
+      "median_ms": 4.1055,
+      "p95_ms": 4.433,
+      "median_context_bytes": 4227.0
+    },
+    "tags": {
+      "hit_rate": 0.9705882352941176,
+      "recall_at_k": 0.9705882352941176,
+      "precision_at_k": 0.9705882352941176,
+      "mrr": 0.9705882352941176,
+      "negative_passes": 4,
+      "negative_count": 4,
+      "wrong_revision_count": 0,
+      "forbidden_count": 0,
+      "missing_gap_count": 0,
+      "median_ms": 3.882,
+      "p95_ms": 5.684,
+      "median_context_bytes": 2206.0
+    },
+    "relationships": {
+      "hit_rate": 0,
+      "recall_at_k": 0.0,
+      "precision_at_k": 0.0,
+      "mrr": 0,
+      "negative_passes": 4,
+      "negative_count": 4,
+      "wrong_revision_count": 0,
+      "forbidden_count": 0,
+      "missing_gap_count": 0,
+      "median_ms": 3.7634999999999996,
+      "p95_ms": 3.957,
+      "median_context_bytes": 2.0
+    },
+    "hybrid": {
+      "hit_rate": 1,
+      "recall_at_k": 1.0,
+      "precision_at_k": 1.0,
+      "mrr": 1.0,
+      "negative_passes": 4,
+      "negative_count": 4,
+      "wrong_revision_count": 0,
+      "forbidden_count": 0,
+      "missing_gap_count": 0,
+      "median_ms": 4.1385000000000005,
+      "p95_ms": 4.307,
+      "median_context_bytes": 2208.0
+    }
+  },
+  "hybrid_cases": [
+    {
+      "query": "Tạo động vật bốn chân đi trên cành",
+      "expected": [
+        "K-05",
+        "K-02"
+      ],
+      "actual": [
+        "K-05",
+        "K-02"
+      ],
+      "latency_ms": 4.284,
+      "context_bytes": 4132
+    },
+    {
+      "query": "Quadruped arc length gait",
+      "expected": [
+        "K-05",
+        "K-02"
+      ],
+      "actual": [
+        "K-05",
+        "K-02"
+      ],
+      "latency_ms": 3.491,
+      "context_bytes": 4126
+    },
+    {
+      "query": "Tạo cánh chim và lông vũ",
+      "expected": [
+        "K-01"
+      ],
+      "actual": [
+        "K-01"
+      ],
+      "latency_ms": 4.257,
+      "context_bytes": 2194
+    },
+    {
+      "query": "Bird wing fold with feather layers",
+      "expected": [
+        "K-01"
+      ],
+      "actual": [
+        "K-01"
+      ],
+      "latency_ms": 3.956,
+      "context_bytes": 2194
+    },
+    {
+      "query": "Tạo chuyển động bay tự nhiên",
+      "expected": [
+        "K-01",
+        "K-10"
+      ],
+      "actual": [
+        "K-01",
+        "K-10"
+      ],
+      "latency_ms": 4.253,
+      "context_bytes": 4182
+    },
+    {
+      "query": "Procedural organic SDF skin seam",
+      "expected": [
+        "K-03"
+      ],
+      "actual": [
+        "K-03"
+      ],
+      "latency_ms": 4.173,
+      "context_bytes": 1935
+    },
+    {
+      "query": "Khối hữu cơ liền mạch ở khớp",
+      "expected": [
+        "K-03"
+      ],
+      "actual": [
+        "K-03"
+      ],
+      "latency_ms": 4.2,
+      "context_bytes": 1937
+    },
+    {
+      "query": "Tạo cá có thân uốn liên tục",
+      "expected": [
+        "K-04",
+        "K-09"
+      ],
+      "actual": [
+        "K-04",
+        "K-09"
+      ],
+      "latency_ms": 3.383,
+      "context_bytes": 4245
+    },
+    {
+      "query": "Continuous fish body and caudal fin",
+      "expected": [
+        "K-04",
+        "K-09"
+      ],
+      "actual": [
+        "K-04",
+        "K-09"
+      ],
+      "latency_ms": 4.048,
+      "context_bytes": 4245
+    },
+    {
+      "query": "Giữ chân không trượt khỏi cành",
+      "expected": [
+        "K-02",
+        "K-06"
+      ],
+      "actual": [
+        "K-02",
+        "K-06"
+      ],
+      "latency_ms": 4.143,
+      "context_bytes": 4115
+    },
+    {
+      "query": "Prevent foot sliding with two-contact IK",
+      "expected": [
+        "K-02",
+        "K-06"
+      ],
+      "actual": [
+        "K-02",
+        "K-06"
+      ],
+      "latency_ms": 4.11,
+      "context_bytes": 4109
+    },
+    {
+      "query": "Giữ con mồi trên mỏ",
+      "expected": [
+        "K-09"
+      ],
+      "actual": [
+        "K-09"
+      ],
+      "latency_ms": 4.378,
+      "context_bytes": 2210
+    },
+    {
+      "query": "Held anchor when prey rotates",
+      "expected": [
+        "K-09"
+      ],
+      "actual": [
+        "K-09"
+      ],
+      "latency_ms": 4.219,
+      "context_bytes": 2206
+    },
+    {
+      "query": "Beak attachment landmark tolerance",
+      "expected": [
+        "K-09"
+      ],
+      "actual": [
+        "K-09"
+      ],
+      "latency_ms": 4.175,
+      "context_bytes": 2208
+    },
+    {
+      "query": "Tạo hiệu ứng xuyên mặt nước",
+      "expected": [
+        "K-08",
+        "K-07"
+      ],
+      "actual": [
+        "K-08",
+        "K-07"
+      ],
+      "latency_ms": 4.206,
+      "context_bytes": 4291
+    },
+    {
+      "query": "Water entry, splash and ripple",
+      "expected": [
+        "K-08",
+        "K-07"
+      ],
+      "actual": [
+        "K-08",
+        "K-07"
+      ],
+      "latency_ms": 4.138,
+      "context_bytes": 4287
+    },
+    {
+      "query": "Tạo chuyển động tăng tốc và giảm tốc",
+      "expected": [
+        "K-10"
+      ],
+      "actual": [
+        "K-10"
+      ],
+      "latency_ms": 4.135,
+      "context_bytes": 1986
+    },
+    {
+      "query": "Motion curve and continuous velocity",
+      "expected": [
+        "K-10"
+      ],
+      "actual": [
+        "K-10"
+      ],
+      "latency_ms": 4.115,
+      "context_bytes": 1982
+    },
+    {
+      "query": "Tránh hiện tượng strobing",
+      "expected": [
+        "K-01",
+        "K-10"
+      ],
+      "actual": [
+        "K-01",
+        "K-10"
+      ],
+      "latency_ms": 4.213,
+      "context_bytes": 4176
+    },
+    {
+      "query": "Prevent temporal aliasing at delivery FPS",
+      "expected": [
+        "K-01",
+        "K-10"
+      ],
+      "actual": [
+        "K-01",
+        "K-10"
+      ],
+      "latency_ms": 4.299,
+      "context_bytes": 4174
+    },
+    {
+      "query": "Tạo môi trường rừng nhiệt đới",
+      "expected": [
+        "K-07"
+      ],
+      "actual": [
+        "K-07"
+      ],
+      "latency_ms": 4.211,
+      "context_bytes": 2177
+    },
+    {
+      "query": "Mangrove habitat with canopy",
+      "expected": [
+        "K-07"
+      ],
+      "actual": [
+        "K-07"
+      ],
+      "latency_ms": 4.052,
+      "context_bytes": 2177
+    },
+    {
+      "query": "Cải thiện ánh sáng dưới nước",
+      "expected": [
+        "K-07"
+      ],
+      "actual": [
+        "K-07"
+      ],
+      "latency_ms": 4.025,
+      "context_bytes": 2179
+    },
+    {
+      "query": "Giảm thời gian render bằng vertex buffer",
+      "expected": [
+        "K-02",
+        "K-01",
+        "K-07"
+      ],
+      "actual": [
+        "K-02",
+        "K-01",
+        "K-07"
+      ],
+      "latency_ms": 4.082,
+      "context_bytes": 6492
+    },
+    {
+      "query": "Dynamic geometry reuse and bounding sphere",
+      "expected": [
+        "K-02",
+        "K-01",
+        "K-07"
+      ],
+      "actual": [
+        "K-02",
+        "K-01",
+        "K-07"
+      ],
+      "latency_ms": 4.039,
+      "context_bytes": 6492
+    },
+    {
+      "query": "Tạo đồ họa giải thích chiếu landmark",
+      "expected": [
+        "K-11",
+        "K-09",
+        "K-10"
+      ],
+      "actual": [
+        "K-11",
+        "K-09",
+        "K-10"
+      ],
+      "latency_ms": 4.277,
+      "context_bytes": 5894
+    },
+    {
+      "query": "Shot storytelling with point of view and close up",
+      "expected": [
+        "K-10"
+      ],
+      "actual": [
+        "K-10"
+      ],
+      "latency_ms": 4.307,
+      "context_bytes": 1982
+    },
+    {
+      "query": "Interaction anticipation strike recovery",
+      "expected": [
+        "K-09"
+      ],
+      "actual": [
+        "K-09"
+      ],
+      "latency_ms": 4.159,
+      "context_bytes": 2208
+    },
+    {
+      "query": "Branch surface spline and branch radius",
+      "expected": [
+        "K-06",
+        "K-02"
+      ],
+      "actual": [
+        "K-06",
+        "K-02"
+      ],
+      "latency_ms": 4.139,
+      "context_bytes": 4111
+    },
+    {
+      "query": "Chim săn mồi dùng mỏ cắt nước",
+      "expected": [
+        "K-01",
+        "K-09",
+        "K-10",
+        "K-08",
+        "K-07"
+      ],
+      "actual": [
+        "K-01",
+        "K-09",
+        "K-08",
+        "K-07",
+        "K-10"
+      ],
+      "latency_ms": 4.315,
+      "context_bytes": 10676
+    },
+    {
+      "query": "Động vật săn mồi không có cánh, giữ con mồi",
+      "expected": [
+        "K-09"
+      ],
+      "actual": [
+        "K-09"
+      ],
+      "latency_ms": 3.838,
+      "context_bytes": 2208
+    },
+    {
+      "query": "Ruồi Lá",
+      "expected": [
+        "character:leafFly"
+      ],
+      "actual": [
+        "character:leafFly"
+      ],
+      "latency_ms": 0.547,
+      "context_bytes": 774
+    },
+    {
+      "query": "kingfisher",
+      "expected": [
+        "character:boi",
+        "character:boi-art"
+      ],
+      "actual": [
+        "character:boi",
+        "character:boi-art"
+      ],
+      "latency_ms": 0.499,
+      "context_bytes": 1672
+    },
+    {
+      "query": "Bói cá",
+      "expected": [],
+      "actual": [],
+      "latency_ms": 0.496,
+      "context_bytes": 2
+    },
+    {
+      "query": "quantum cryogenic reaction chamber",
+      "expected": [],
+      "actual": [],
+      "latency_ms": 4.06,
+      "context_bytes": 2
+    },
+    {
+      "query": "mô phỏng ma sát bánh răng nhiệt hạch",
+      "expected": [],
+      "actual": [],
+      "latency_ms": 4.253,
+      "context_bytes": 2
+    },
+    {
+      "query": "zqxv certificate convolution",
+      "expected": [],
+      "actual": [],
+      "latency_ms": 3.99,
+      "context_bytes": 2
+    },
+    {
+      "query": "Tạo phim giáo dục về cách ếch phóng lưỡi bắt côn trùng",
+      "expected": [
+        "K-09",
+        "K-10"
+      ],
+      "actual": [
+        "K-09",
+        "K-10"
+      ],
+      "latency_ms": 3.783,
+      "context_bytes": 4192
+    }
+  ]
+}

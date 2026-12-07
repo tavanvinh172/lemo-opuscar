@@ -1,0 +1,65 @@
+{
+  "experiment": "C",
+  "baseline": "3f0f6764c42fecf354cefec5fadc0455e1423427",
+  "model": "Codex CLI account default, same client configuration in each arm",
+  "per_turn_timeout_seconds": 360,
+  "session_one": {
+    "thread_id": "01a2508a-637b-7a72-84a9-a4d12714dd4b",
+    "exit": 0,
+    "elapsed_seconds": 86.16,
+    "command_count": 9,
+    "source_paths_named_in_commands": [
+      "runtime/interaction/held-anchor.mjs",
+      "runtime/interaction/landmarks.mjs"
+    ],
+    "usage": {
+      "input_tokens": 341440,
+      "cached_input_tokens": 314368,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2999,
+      "reasoning_output_tokens": 9
+    },
+    "reused_held_anchor": true,
+    "qa": {
+      "exit": 0,
+      "stdout": "180 transformed grips passed"
+    }
+  },
+  "verified_experience": true,
+  "session_two": {
+    "thread_id": "01a2508b-e5be-70a3-a439-61a74763b7c7",
+    "exit": 0,
+    "elapsed_seconds": 77.22,
+    "command_count": 12,
+    "source_paths_named_in_commands": [
+      "runtime/interaction/held-anchor.mjs",
+      "runtime/interaction/landmarks.mjs"
+    ],
+    "usage": {
+      "input_tokens": 471721,
+      "cached_input_tokens": 443008,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2425,
+      "reasoning_output_tokens": 0
+    },
+    "reused_held_anchor": true,
+    "qa": {
+      "exit": 0,
+      "stdout": "180 transformed grips passed"
+    }
+  },
+  "trace_id": "a27522f4d14848f0a54538f0bec9cb01",
+  "new_experience_retrieved": true,
+  "new_experience_applied": true,
+  "evidence": {
+    "before_exit": 1,
+    "failing_order": "XYZ",
+    "after_exit": 0,
+    "grips_checked": 180,
+    "experience": "EXP-CS-EULER-ORDER",
+    "experience_revision": "one-1.0",
+    "proof": "QA-CS-EULER-ORDER",
+    "applied_to": "two-1.0",
+    "qa_threshold": 1e-08
+  }
+}

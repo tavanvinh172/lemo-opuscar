@@ -363,7 +363,12 @@
         "beak attachment",
         "landmark",
         "quẫy mồi",
-        "offset khi xoay"
+        "offset khi xoay",
+        "bắt ruồi",
+        "rút mồi",
+        "điểm bám của mồi",
+        "euler rotation",
+        "euler order"
       ],
       "knowledge": [
         "K-09"
@@ -507,6 +512,28 @@
       "tongue strike",
       "tongue biomechanics",
       "lưỡi ếch"
+    ]
+  },
+  "environments": {
+    "tropical-perch": [
+      "tropical forest",
+      "humid branch",
+      "cành rừng ẩm",
+      "cành rừng nhiệt đới"
+    ],
+    "mangrove-dappled": [
+      "mangrove",
+      "rừng ngập mặn",
+      "dappled wetland"
+    ],
+    "reef-shallows": [
+      "shallow reef",
+      "san hô",
+      "rạn nông"
+    ],
+    "sunlit-meadow": [
+      "meadow",
+      "đồng cỏ"
     ]
   }
 }

@@ -1,6 +1,6 @@
 # Lemo Memory v1.6
 
-Cài Python 3.10+, Git và Node 22+ cùng dependencies đã khóa của framework (`npm ci --prefix framework/lemo-animation`). macOS dùng `python3`, Windows PowerShell dùng `py -3` hoặc `python`. Chạy từ gốc repo. SQLite đi cùng Python; index dùng FTS5 nếu có. [Kiến trúc, sơ đồ và nguồn dữ liệu](ARCHITECTURE.md).
+Cài Python 3.9+, Git và Node 22+ cùng dependencies đã khóa của framework (`npm ci --prefix framework/lemo-animation`). macOS dùng `python3`, Windows PowerShell dùng `py -3` hoặc `python`. Chạy từ gốc repo. SQLite đi cùng Python; index dùng FTS5 nếu có. [Kiến trúc, sơ đồ và nguồn dữ liệu](ARCHITECTURE.md).
 
 ```sh
 python3 framework/lemo-animation/memory/cli.py sync

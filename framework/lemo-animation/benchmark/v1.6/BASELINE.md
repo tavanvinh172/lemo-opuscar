@@ -4,7 +4,7 @@ Nhánh `experiment/vt-remotion-three`, commit `fc764d6caa82aac308b5a066fd24dbb9c
 
 | Hệ thống hiện có | Nguồn chính thức và kết quả rà soát |
 | --- | --- |
-| Điểm vào agent | [AGENTS](../../../AGENTS.md), [CLAUDE](../../../CLAUDE.md), [skills](../../skills/) khai báo quy trình bằng Markdown. Chưa có trace truy xuất. |
+| Điểm vào agent | [AGENTS](../../../../AGENTS.md), [CLAUDE](../../../../CLAUDE.md), [skills](../../skills/) khai báo quy trình bằng Markdown. Chưa có trace truy xuất. |
 | Character, rig và behavior | [Character Registry](../../CHARACTER-REGISTRY.md), [catalog](../../runtime/characters/catalog.mjs), [revision manifest](../../runtime/characters/revisions.json). Tám ID, model/rig/motion revision và hành vi lấy từ API hiện có. |
 | Environment và Art Style Kit | [Environment Registry](../../runtime/environments/catalog.mjs), [chuẩn môi trường](../../ENVIRONMENT-STANDARD.md), [Art Style Bible](../../ART-STYLE-BIBLE.md), [kit](../../runtime/art/). Đã có descriptor, anchor, preset và revision. |
 | Interaction và Film Runtime | [API](../../API.md), [interaction](../../runtime/interaction/), [film](../../runtime/film/), [runtime revisions](../../runtime/revisions.mjs) giữ hàm thuần theo thời gian, profile và lịch diễn. |

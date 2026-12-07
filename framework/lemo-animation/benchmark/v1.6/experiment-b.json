@@ -1,0 +1,66 @@
+{
+  "experiment": "B",
+  "baseline": "3f0f6764c42fecf354cefec5fadc0455e1423427",
+  "model": "Codex CLI account default, same client configuration in each arm",
+  "per_turn_timeout_seconds": 360,
+  "disabled": {
+    "thread_id": "01a2508a-5fbb-7b51-87f1-1d4cdfdf21c8",
+    "exit": 0,
+    "elapsed_seconds": 28.33,
+    "command_count": 5,
+    "source_paths_named_in_commands": [
+      "knowledge/09-tuong-tac-hai-nhan-vat.md",
+      "knowledge/README.md",
+      "runtime/interaction/held-anchor.mjs",
+      "runtime/interaction/landmarks.mjs"
+    ],
+    "usage": {
+      "input_tokens": 157599,
+      "cached_input_tokens": 143104,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 817,
+      "reasoning_output_tokens": 0
+    },
+    "reused_held_anchor": true,
+    "qa": {
+      "exit": 0,
+      "stdout": "180 transformed grips passed"
+    }
+  },
+  "enabled": {
+    "thread_id": "01a2508a-fd8e-7323-8a93-3c1680483a58",
+    "exit": 0,
+    "elapsed_seconds": 51.37,
+    "command_count": 9,
+    "source_paths_named_in_commands": [
+      "knowledge/09-tuong-tac-hai-nhan-vat.md",
+      "knowledge/README.md",
+      "runtime/interaction/held-anchor.mjs",
+      "runtime/interaction/landmarks.mjs"
+    ],
+    "usage": {
+      "input_tokens": 302377,
+      "cached_input_tokens": 259328,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1691,
+      "reasoning_output_tokens": 0
+    },
+    "reused_held_anchor": true,
+    "qa": {
+      "exit": 0,
+      "stdout": "180 transformed grips passed"
+    }
+  },
+  "self_reported_search_seconds": {
+    "disabled": 11,
+    "enabled": 14
+  },
+  "observed_user_interventions": {
+    "disabled": 0,
+    "enabled": 0
+  },
+  "self_reported_revision_rounds": {
+    "disabled": 0,
+    "enabled": 0
+  }
+}

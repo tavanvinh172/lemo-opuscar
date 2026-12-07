@@ -58,3 +58,9 @@ Toàn bộ nhóm tương tác là **Lemo tự viết**; không có chuyển giao
 Chọn một mốc trên mỏ đã theo đủ đầu và thân, và một mốc trên thân cá. `heldAnchor` trừ offset của điểm trên cá sau quay và scale để giữ điểm ngậm trong lúc đuôi quẫy. Cho đường bơi tự do kết thúc ở đúng tâm cá khi gắn. Dùng `heldReaction` cho một đợt quẫy mạnh giảm dần, nối phase ở mốc bắt và ở cú quẫy lại. Giảm `finEffort` dần để vây không vẫy đều trong cảnh bị giữ. Khi nuốt, trượt neo về gốc mỏ và giảm scale.
 
 Quan sát góc ngang để đọc cá xoay quanh điểm giữ. Kiểm sai số của mốc đã transform trong suốt thời gian giữ và kiểm bước qua thời điểm gắn. Mốc trên thân cá là proxy. [Timeline](../../../films/boi-ca-directors-cut/timeline.mjs) · [Phép kiểm](../tests/directors-cut.test.mjs) · [Hình học 344 frame giữ mồi](../../../films/boi-ca-directors-cut/out/geometry-qa.json). Lemo tự viết.
+
+### Giữ landmark khi đạo cụ có thứ tự Euler riêng
+
+Truyền cùng `order` vào `heldAnchor(anchor, localPoint, {scale, rotation, order})` và phép biến đổi landmark của đạo cụ. Khi thiếu tham số, solver dùng thứ tự mặc định của `toWorld`; lệch thứ tự quay làm offset của điểm nắm sai dù vị trí neo đúng. `scale` trong API là một hệ số đồng nhất. Đo sai số bằng cách biến đổi lại chính landmark local trong cùng hệ tọa độ.
+
+Hai phiên thử độc lập đã tái hiện lỗi, sửa và áp dụng lại trong bài toán thứ hai. Phép hồi quy giữ 180 mẫu qua XYZ, ZYX và YZX dưới ngưỡng sai số 1e-8. [Bằng chứng hai phiên](../benchmark/v1.6/experiment-c.json) · [Test](../tests/memory-learning.test.mjs).

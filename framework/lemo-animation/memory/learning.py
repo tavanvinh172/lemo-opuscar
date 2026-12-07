@@ -38,8 +38,13 @@ def check_data(data):
     rendered = encode(data)
     if not isinstance(data, dict) or len(rendered) > 32000:
         raise ValueError("Expected a JSON object below 32,000 characters")
-    if SECRET.search(rendered.replace('\\"', '"')):
+    if SECRET.search(rendered.replace(chr(92) + '"', '"')):
         raise ValueError("Credentials are forbidden in memory")
+    if re.search(r'"(?:api[_-]?key|credentials?|password|private[_-]?key|access[_-]?token)"\s*:', rendered, re.I):
+        raise ValueError("Credentials are forbidden in memory")
+    if re.search(r'"(?:human[_-]?art[_-]?approval|approval[_-]?decision)"\s*:', rendered, re.I):
+        raise ValueError("Only the official review may issue art approval")
+
 
 
 def check_paths(root, paths, must_exist=False):
@@ -144,6 +149,10 @@ def record(db, root, kind, id, revision, data, production=None, status="candidat
             successor = db.execute("SELECT id FROM current_record WHERE id=? AND kind=?", (data["superseded_by"], kind)).fetchone()
             if successor is None or successor["id"] == id:
                 raise ValueError("Supersession requires another existing record of the same kind")
+        for conflict_id in data.get("conflicts_with", []):
+            conflict = db.execute("SELECT id FROM current_record WHERE id=? AND kind=?", (conflict_id, kind)).fetchone()
+            if conflict is None or conflict_id == id or not data.get("constraints"):
+                raise ValueError("Conflict references require another same-kind record and an applicability constraint")
         if data.get("recurrence_of"):
             original = db.execute("SELECT id FROM current_record WHERE id=? AND kind='defect'", (data["recurrence_of"],)).fetchone()
             if original is None or original["id"] == id or kind != "defect":
@@ -220,6 +229,7 @@ def prepare(db, root, query, production, revision, anatomy=None, limit=5):
                                 for item in experiences],
         "preventive_controls": controls, "tests": tests, "knowledge_gaps": sorted(set(gaps)),
         "visual_references": list({r["id"]: r for r in refs}.values()),
+        "private_feedback_available": db.execute("SELECT EXISTS(SELECT 1 FROM current_record WHERE kind='feedback')").fetchone()[0] == 1,
         "retrieval": {"knowledge_ids": sorted(relevant_knowledge), "elapsed_ms": km["elapsed_ms"],
                       "context_bytes": km["context_bytes"]},
     }

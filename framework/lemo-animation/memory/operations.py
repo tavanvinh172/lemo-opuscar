@@ -41,6 +41,18 @@ def search_tool(name, description, kinds):
         lambda db, root, **args: search(db, kinds=kinds, **args))
 
 
+def related_tests(db, root, id):
+    item = get(db, id)
+    tests = set(item["metadata"].get("tests", []))
+    for edge in item["relationships"]:
+        if edge["target_kind"] == "test":
+            tests.add(edge["target"].removeprefix("file:"))
+        if edge["relation"] in {"uses_technique", "demonstrated_in"}:
+            other = edge["target"] if edge["origin"] == id else edge["origin"]
+            tests.update(get(db, other)["metadata"].get("tests", []))
+    return {"id": id, "tests": sorted(tests)[:25]}
+
+
 def record_search_tool(name, description, kind):
     add(name, description, RECORD_FILTER, [],
         lambda db, root, **args: search_records(db, kind=kind, **args))
@@ -58,7 +70,7 @@ add("get_knowledge", "Read one indexed card or reference with provenance, API, l
 add("get_asset_revision", "Get a catalog revision by its indexed ID, including related model and rig.",
     IDENTITY, ["id"], lambda db, root, id: get(db, id if ":" in id else "revision:" + id))
 add("get_related_tests", "Get tests referenced by an indexed knowledge or asset ID.", IDENTITY, ["id"],
-    lambda db, root, id: {"id": id, "tests": get(db, id)["metadata"].get("tests", [])})
+    related_tests)
 record_search_tool("search_experiences", "Retrieve evidence and constraints from previous productions.", "experience")
 record_search_tool("search_defects", "Find historical symptoms, fixes and recurrences.", "defect")
 record_search_tool("get_user_preferences", "Read private scoped feedback. Exclude from shared artifacts.", "feedback")

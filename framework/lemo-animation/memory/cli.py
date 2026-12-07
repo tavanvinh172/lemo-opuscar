@@ -107,6 +107,7 @@ def run(db, root, args):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     args = parser().parse_args()
     if os.environ.get("LEMO_MEMORY_DISABLED") == "1":
         print("Lemo Memory disabled by process environment", file=sys.stderr)
@@ -117,7 +118,7 @@ def main():
         if result is not None:
             print(encode(result))
         if args.command == "verify" and (result["integrity_errors"] or
-           (args.strict and any(result[key] for key in ("new_sources", "changed_sources", "missing_sources", "stale", "lock_drift")))):
+           (args.strict and any(result[key] for key in ("new_sources", "changed_sources", "missing_sources", "stale", "lock_drift", "stale_operational_evidence")))):
             return 1
     except (ValueError, OSError, TypeError, KeyError, sqlite3.Error, subprocess.SubprocessError) as exc:
         print(f"Lemo Memory: {exc}", file=sys.stderr)

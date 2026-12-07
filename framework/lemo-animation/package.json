@@ -1,6 +1,6 @@
 {
   "name": "lemo-animation-framework",
-  "version": "1.6.0",
+  "version": "1.5.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,6 @@
     "sheet:pilot": "remotion still examples/corn-snake/root.jsx CornSnakeSheet examples/corn-snake/out/character-sheet.png --gl=angle",
     "evidence:pilot": "node tools/render-evidence.mjs examples/corn-snake/root.jsx CornSnakePilot examples/corn-snake/out 0,94,215",
     "test": "node --test tests/*.test.mjs",
-    "test:memory": "python3 -m unittest discover -s memory/tests",
     "lock": "node tools/production-lock.mjs",
     "validate:production": "node tools/validate-production.mjs",
     "test:render": "node tools/regression-render.mjs"

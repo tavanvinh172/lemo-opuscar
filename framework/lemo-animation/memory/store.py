@@ -70,6 +70,7 @@ def connect(path):
     db.row_factory = sqlite3.Row
     try:
         db.execute("PRAGMA foreign_keys=ON")
+        db.execute("PRAGMA secure_delete=ON")
         with transaction(db):
             version = db.execute("PRAGMA user_version").fetchone()[0]
             if version > SCHEMA:
@@ -140,7 +141,13 @@ def private_output(path, writer):
         temp = Path(item.name)
     try:
         writer(temp)
-        os.link(temp, path)
+        descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(descriptor)
+        try:
+            os.replace(temp, path)
+        except OSError:
+            path.unlink(missing_ok=True)
+            raise
     finally:
         temp.unlink(missing_ok=True)
     return {"path": str(path)}
@@ -151,6 +158,7 @@ def backup(db, path):
         copy = sqlite3.connect(temp)
         try:
             db.backup(copy)
+            copy.execute("PRAGMA journal_mode=DELETE")
             if integrity(copy):
                 raise ValueError("Backup failed SQLite integrity check")
         finally:
@@ -160,7 +168,7 @@ def backup(db, path):
 
 def restore(db, path):
     path = Path(path).expanduser().resolve(strict=True)
-    source = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+    source = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
     source.row_factory = sqlite3.Row
     try:
         version = source.execute("PRAGMA user_version").fetchone()[0]

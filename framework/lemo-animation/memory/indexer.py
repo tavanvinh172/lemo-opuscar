@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import posixpath
@@ -14,6 +15,7 @@ TEXT = {".md", ".mjs", ".js", ".jsx", ".py", ".csv", ".json", ".txt", ".glsl"}
 MEDIA = {".glb", ".gltf", ".blend", ".png", ".jpg", ".jpeg", ".webp", ".mp4", ".wav", ".mov"}
 FILM_MANIFESTS = {"production.json", "checkpoint.json", "benchmark.json", "production-lock.json"}
 ROOT_DOCS = {"AGENTS.md", "CLAUDE.md", "DIRECTOR.md", "TECHNIQUE.md", "LICENSE", "REUSE.toml"}
+SENSITIVE_NAMES = {"credentials", "credential", "secrets", "secret", "token", "tokens", "api-keys"}
 EXCLUDED = {"node_modules", "__pycache__", "tmp", "scratch", ".lemo-memory", "voices"}
 PATH_PATTERN = re.compile(r'(?:(?:\.\./)+|(?<![\w/])(?:runtime|tests|tools|examples|films|benchmark|framework)/)[\w./-]+\.[a-zA-Z0-9]+')
 SECRET = re.compile(
@@ -70,7 +72,8 @@ def source_paths(root):
             dirs[:] = sorted(d for d in dirs if d not in EXCLUDED and not d.startswith("."))
             for name in sorted(files):
                 path = Path(directory) / name
-                if name.startswith(".") or path.suffix.lower() not in TEXT | MEDIA or name == "package-lock.json":
+                if (name.startswith(".") or path.suffix.lower() not in TEXT | MEDIA or name == "package-lock.json"
+                        or path.stem.lower() in SENSITIVE_NAMES):
                     continue
                 rel = path.relative_to(root).as_posix()
                 inside_framework = rel.startswith(FRAMEWORK + "/")
@@ -182,8 +185,19 @@ def file_entry(path, body, data):
         metadata["license_and_source"] = sections.get("nguon va license", "")[:600]
         metadata["apis"] = list(dict.fromkeys(re.findall(r"`([A-Za-z_$][\w.$]*)\s*(?:\(|`)", sections.get("api va module", body))))[:45]
         metadata["tests"] = [ref for ref in metadata["references"] if "/tests/" in ref]
+        metadata["source_paths"] = [ref for ref in metadata["references"] if "/runtime/" in ref]
+        metadata["research_ids"] = sorted(set(re.findall(r"\b[A-Z]\d{2}\b", metadata["license_and_source"])))
         metadata["examples"] = [ref for ref in metadata["references"] if "/examples/" in ref or ref.startswith("films/")]
         status = "verified" if metadata["tests"] and metadata["license_and_source"] else "candidate"
+    if kind == "transfer":
+        sources = []
+        for line in body.splitlines():
+            if not re.match(r"^\| [A-Z]\d{2} \|", line):
+                continue
+            columns = [column.strip().strip("`") for column in line.strip("|").split("|")]
+            if len(columns) == 8 and re.fullmatch(r"[0-9a-f]{7,40}", columns[4]):
+                sources.append(dict(zip(("id", "technique", "repository", "stars", "commit", "license", "source_path", "api"), columns)))
+        metadata["research_sources"] = sources
     if kind == "production":
         slug = PurePosixPath(path).parent.name
         entry_id = "production:" + slug
@@ -193,7 +207,7 @@ def file_entry(path, body, data):
         metadata.update({key: data[key] for key in ("entry", "characters", "environment", "files", "fingerprint") if key in data})
     if kind in {"qa", "regression", "character_manifest"}:
         metadata.update({key: data[key] for key in ("schema", "status", "scope", "approval", "technicalPass", "agentReview",
-                       "humanArtApproval", "render", "duration", "durationSeconds") if key in data})
+                       "humanArtApproval", "human", "render", "duration", "durationSeconds") if key in data})
     if isinstance(revision, (int, float)):
         revision = str(revision)
     return (entry_id, kind, str(title), path, revision if isinstance(revision, str) else None, status, body, encode(metadata))
@@ -236,13 +250,28 @@ def catalog_entries(root):
         for key, item in catalog[group].items():
             if not isinstance(item, dict):
                 item = {"revision" if group == "runtime" else "description": item}
+            if kind == "environment":
+                item["classification"] = {"aliases": taxonomy.get("environments", {}).get(key, [])}
             add(kind + ":" + key, kind, item.get("label", key), path, item)
     return out, edges
+
+
+def historical_checksum(root, commit, path):
+    result = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{path}"],
+                            capture_output=True, timeout=15, check=False)
+    return hashlib.sha256(result.stdout).hexdigest() if result.returncode == 0 else None
 
 
 def sync(db, root, rebuild=False):
     head, dirty, commits = provenance(root)
     files = sorted(set(source_paths(root)))
+    baseline_available = subprocess.run(["git", "-C", str(root), "cat-file", "-e", BASELINE + "^{commit}"],
+                                        capture_output=True, timeout=15).returncode == 0
+    historical = {}
+    if baseline_available:
+        tracked_baseline_changes = set(git(root, "diff", BASELINE, "HEAD", "--name-only", "-z").split("\0"))
+    else:
+        tracked_baseline_changes = set()
     with transaction(db):
         prior = {row["path"]: row for row in db.execute("SELECT * FROM source")}
         if rebuild:
@@ -285,6 +314,14 @@ def sync(db, root, rebuild=False):
                         value = previous
                     else:
                         value = digest(target) if target.is_file() else None
+                        # Fresh indexes retain the expected revision of unchanged baseline cards.
+                        if (row[1] == "knowledge" and old is None and path not in dirty and baseline_available
+                                and path not in tracked_baseline_changes and "/runtime/" in ref
+                                and (ref in tracked_baseline_changes or ref in dirty)):
+                            if ref not in historical:
+                                historical[ref] = historical_checksum(root, BASELINE, ref)
+                            if historical[ref] is not None:
+                                value = historical[ref]
                     db.execute("INSERT INTO dependency VALUES (?,?,?)", (row[0], ref, value))
         removed = set(prior) - set(files)
         db.executemany("DELETE FROM source WHERE path=?", ((p,) for p in removed))
@@ -387,7 +424,13 @@ def verify(db, root):
         if isinstance(environment, dict) and active_envs.get(environment.get("id")) != environment.get("revision"):
             drift.append({"lock": row["id"], "asset": environment.get("id"), "locked_revision": environment.get("revision"),
                           "current_revision": active_envs.get(environment.get("id"))})
-    return {"integrity_errors": integrity(db), "new_sources": sorted(set(source_paths(root)) - sources.keys()),
+    stale_experiences = []
+    for row in db.execute("SELECT id, revision, data FROM current_record WHERE status='verified' "
+                          "AND kind IN ('experience','defect','test_evidence')"):
+        for path, expected in json.loads(row["data"]).get("evidence_sha256", {}).items():
+            if checksum(path) != expected:
+                stale_experiences.append({"id": row["id"], "revision": row["revision"], "path": path})
+    return {"integrity_errors": integrity(db), "stale_operational_evidence": stale_experiences, "new_sources": sorted(set(source_paths(root)) - sources.keys()),
             "changed_sources": sorted(changed), "missing_sources": sorted(missing), "stale": stale, "lock_drift": drift,
             "unresolved_references": [dict(row) for row in db.execute(
                 "SELECT origin,path FROM dependency WHERE checksum IS NULL ORDER BY origin,path")]}
