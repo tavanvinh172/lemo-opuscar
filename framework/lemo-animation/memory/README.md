@@ -58,6 +58,8 @@ Khi chuẩn bị phim hoặc bản thử kịch bản, đưa nhu cầu kể chuy
 | Người dùng duyệt hoặc góp ý | `feedback` với `source` là `human`, hoặc quyết định duyệt trong hồ sơ có hash | Quyết định thật, ngày, scope, đúng bản xem. Tách khỏi Agent Review và dữ liệu khán giả. |
 | Phản hồi và dữ liệu giữ chân người xem | Phản hồi trực tiếp ghi `feedback` với `classification: production_feedback`, nêu `aspect` và nguồn là khán giả. Báo cáo số liệu đính kèm `production_result` dưới dạng bằng chứng. | Nguồn thực, cửa sổ đo, phiên bản xuất và ánh xạ timecode → scene. Ghi nhóm người xem và giới hạn khi có. |
 
+Với Causal Problem Chain và Progressive World Building, ghi trong trace hiện có dạng kể chuyện, mốc W0–W-final, loại nguyên nhân và scene ID của các phép kiểm. Dùng `decision` cho các cạnh nhân quả đã chọn và `applied` cho kỹ thuật duy trì trạng thái. Khi xuất, gắn trước/sau cùng góc và bản sạch với `qa`; dùng `result` hoặc `consolidation` để phân biệt bài học riêng phim, riêng loài và dùng lại. Dùng phạm vi hẹp khi chỉ kiểm được sự tích lũy đạo cụ hoặc một phép thử. Quyết định ở checkpoint và kết quả kiểm bản cuối lưu riêng theo revision. Các trường này nằm trong dữ liệu sự kiện của Memory v1.6.
+
 Nếu người dùng cung cấp Analytics, đối chiếu mốc hook, tình huống, đoạn giải thích và payoff với thời điểm rời hoặc xem lại. So cùng điều kiện nếu có thể. Giữ số liệu riêng tư trong scope của production, tránh suy diễn nguyên nhân từ một đường giữ chân.
 
 ## MCP cục bộ
