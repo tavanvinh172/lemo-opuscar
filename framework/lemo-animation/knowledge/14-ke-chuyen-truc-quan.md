@@ -14,6 +14,10 @@ Cảnh đẹp và một đạo cụ hoạt động đúng kỹ thuật vẫn có
 
 [Storyboard B01](../storytelling/benchmark/STORYBOARD-EXAMPLE.md) có hình đọc ở 1×, năm cửa sổ cue và lệnh dựng lại. [Benchmark 5 đề bài](../storytelling/benchmark/README.md) cho thấy cấu trúc thay đổi theo câu hỏi.
 
+Ở Production 007 r02, phép thử lặp cùng góc và cùng thao tác, đổi dấu hiệu kết quả ngay trong cảnh. Kết quả kiểm lại dẫn thẳng đến cửa mở và cá tự bơi qua. Rà đoạn liên tiếp khi tắt tiếng và chữ để thấy liên hệ giữa phép thử và hành động. Với đoạn qua một lỗ mở, lấy mẫu cả vây đang gập và mở gần mặt phẳng cửa theo từng khung.
+
+Khi sửa ánh sáng theo ảnh tham chiếu, đặt ảnh tham chiếu, khung cũ và khung mới cạnh nhau. Giữ cùng mốc, camera và tạo hình ở hai khung render để đọc đúng thay đổi về màu. Gắn quyết định CP3 với bằng chứng của bản được xem. [Production 007](../benchmark/v1.6/PRODUCTION-007.md)
+
 ## Test bảo vệ
 
 `test_storytelling_knowledge_has_no_species_requirement` trong bộ regression Memory kiểm truy xuất K-14 với câu hỏi kể chuyện có và không có ngữ cảnh loài. [Preview regression](../storytelling/benchmark/tests/verify_preview.py) kiểm luồng hình giống nhau, thời lượng, frame, audio và cửa sổ cue của các MP4 đã dựng. Số đo không thay thế lượt xem người thật.
