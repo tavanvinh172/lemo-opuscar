@@ -195,6 +195,7 @@
     ]
   ],
   "topics": [
+    {"aliases": ["kể chuyện", "biên kịch", "storytelling", "story structure", "progressive problem solving", "storyboard", "silent story test", "nhịp kể chuyện", "nhịp lời dẫn", "narrative editing"], "knowledge": ["K-14"], "anatomy": []},
     {"aliases": ["rắn ngô", "corn snake", "lột xác", "ecdysis", "mắt xanh đục", "snake shed", "rắn leo cành", "serpentine locomotion"], "knowledge": ["K-13", "K-06"], "anatomy": ["serpentine"]},
     {
       "aliases": [
@@ -651,7 +652,8 @@
         "tongue-projection"
       ]
     },
-    "K-13": {"anatomy": ["serpentine"], "covers": []}
+    "K-13": {"anatomy": ["serpentine"], "covers": []},
+    "K-14": {"anatomy": [], "covers": []}
   },
   "negations": {
     "avian": [

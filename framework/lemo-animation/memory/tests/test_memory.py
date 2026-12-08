@@ -28,6 +28,7 @@ class MemoryTests(unittest.TestCase):
         cls.source.mkdir(parents=True)
         shutil.copytree(ROOT / FRAMEWORK / "runtime", cls.source / "runtime")
         shutil.copytree(ROOT / FRAMEWORK / "knowledge", cls.source / "knowledge")
+        shutil.copytree(ROOT / FRAMEWORK / "storytelling", cls.source / "storytelling", ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT / FRAMEWORK / "tests", cls.source / "tests")
         shutil.copytree(HERE, cls.source / "memory", ignore=shutil.ignore_patterns("tests", "__pycache__"))
         (cls.source / "node_modules").symlink_to(ROOT / FRAMEWORK / "node_modules", target_is_directory=True)
@@ -109,6 +110,18 @@ class MemoryTests(unittest.TestCase):
         fish = search(self.db, "Ruồi Lá", ("character",), revision="leaf-fly-1.0")
         self.assertEqual(fish["results"][0]["id"], "character:leafFly")
         self.assertEqual(search(self.db, "Ruồi Lá", ("character",), revision="leaf-fly-9.0")["total"], 0)
+
+    def test_storytelling_knowledge_has_no_species_requirement(self):
+        sync(self.db, self.root)
+        card = get(self.db, "K-14")
+        self.assertEqual(card["status"], "verified")
+        self.assertIn(f"{FRAMEWORK}/storytelling/benchmark/tests/verify_preview.py", card["tests"])
+        for query in ("kể chuyện trực quan cho hamster", "silent story test cho rắn ngô"):
+            with self.subTest(query=query):
+                results = search(self.db, query)["results"]
+                self.assertIn("K-14", [item["id"] for item in results])
+        context = prepare(self.db, self.root, "storyboard về rắn ngô", "script-test", "r1")
+        self.assertIn("K-14", context["retrieval"]["knowledge_ids"])
 
     def feedback(self, feedback="Thích cách chuyển động của phim."):
         return {"feedback": feedback, "evidence_reference": "test-human-note", "source": "human",

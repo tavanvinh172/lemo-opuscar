@@ -8,6 +8,7 @@ This repository is a library of film styles. Each style has a `styles/<slug>/STY
 | A film about the user's topic (the normal case) | **Style and story**, **Workflow** below |
 | "Which styles are there?" / no style chosen | **Finding the style** below |
 | Directing: story, sound, rhythm, camera, maps, checks, delivery | [`DIRECTOR.md`](DIRECTOR.md) |
+| Biên kịch, storyboard hoặc rà câu chuyện giáo dục và hoạt hình | [Lemo Storytelling Skill](framework/lemo-animation/skills/lemo-storytelling/SKILL.md) |
 | Building: install, pages, voice, music, mix | [`TECHNIQUE.md`](TECHNIQUE.md) |
 | Tool commands and flags | [`core/README.md`](core/README.md) |
 | The user wants to change a style and keep it as their own, or make their own style from a blank page, or names a style in `~/lemo-my-styles/` | [`MY-STYLES.md`](MY-STYLES.md) |
@@ -22,14 +23,16 @@ This repository is a library of film styles. Each style has a `styles/<slug>/STY
 
 Khi yêu cầu là phim hoạt hình 3D, bắt đầu ở [Lemo Animation Framework](framework/lemo-animation/README.md). Dùng Remotion, Three.js và React Three Fiber. Đây là lối vào thư viện production cho các đề bài về động vật, kể cả khi người dùng chỉ nêu tên loài.
 
+Tự động đọc [Lemo Storytelling Skill](framework/lemo-animation/skills/lemo-storytelling/SKILL.md) khi phát triển hoặc sửa câu chuyện, storyboard hay nhịp dựng. Sau trace Memory, nghiên cứu đề bài, đề xuất ba hướng, chọn cấu trúc, viết treatment và Story Specification, rồi rà storyboard hoặc animatic với Silent Story Test và Storytelling Quality Gate. Chốt phần kịch bản này trước khi tạo model/rig production hoặc duyệt mỹ thuật. Với đề bài đơn giản, giữ tối thiểu câu hỏi, hành động, bằng chứng và hình kết. Phim có lời theo brief mới dùng phần thu và đo giọng của Narration & Editing Profile.
+
 1. Chốt phong cách, nội dung, định dạng và lựa chọn narration.
 2. Từ gốc repo chạy `node framework/lemo-animation/tools/registry.mjs <tên-loài>`. Dò tên Việt, tên khoa học hoặc ID; danh sách hiện hành nằm trong [Character Registry](framework/lemo-animation/CHARACTER-REGISTRY.md).
-3. Đối chiếu Character Registry và Environment Registry. Xem các behavior, điểm tương tác, camera và Production Profile trước khi dựng. Tra [Technical Knowledge Library](framework/lemo-animation/knowledge/README.md) theo bài toán trước khi viết code; kỹ thuật chưa có thẻ là kỹ thuật chưa đo.
+3. Đối chiếu Character Registry và Environment Registry. Xem các behavior, điểm tương tác, camera và Production Profile trước khi dựng. Tra [Technical Knowledge Library](framework/lemo-animation/knowledge/README.md) theo bài toán trước khi viết code. Hoàn thành hồ sơ câu chuyện và rà kịch bản theo skill trước khi bước sang sản xuất.
 4. Dùng lại tài sản phù hợp qua public API. Chỉ tạo model, rig, hành vi hoặc môi trường mới nếu thư viện chưa đáp ứng đề bài. Đưa tài sản và cải tiến dùng chung vào framework với revision và kiểm thử.
-5. Viết treatment và dựng phim theo [workflow 3D](framework/lemo-animation/WORKFLOW.md). Tạo production lock và thực hiện Quality Gates. Ghi Technical Pass, Agent Review và Human Art Approval theo đúng bằng chứng và phạm vi.
+5. Dựng phim theo [workflow 3D](framework/lemo-animation/WORKFLOW.md). Tạo production lock và thực hiện Quality Gates. Ghi Technical Pass, Agent Review và Human Art Approval theo đúng bằng chứng và phạm vi.
 6. Bàn giao bản xuất cùng manifest, log và hướng dẫn dựng lại. Chạy lại regression bị ảnh hưởng trước khi chốt revision.
 7. Theo Art Style Bible v1.4, xem bảng nhân vật chính/phụ, showcase môi trường, animatic hoặc cut points, keyframes và clip tắt chữ/tiếng trước khi render cuối. Ghi lỗi theo taxonomy và so Visual Reference Library.
-8. Cuối phim ghi Post-production Review, phân loại film-specific, reusable và framework-level. Chuyển bài học dùng chung vào đúng module cùng API và test.
+8. Cuối phim thực hiện Narrative Review và Post-production Review, phân loại film-specific, reusable và framework-level. Chuyển bài học dùng chung vào đúng module cùng API và test.
 
 Khi người dùng yêu cầu duyệt mỹ thuật trước, dùng [Art Checkpoint](framework/lemo-animation/QUALITY-ASSURANCE.md#art-checkpoint-độc-lập) với ảnh cùng camera và clip sạch 1×. Chỉ dựng bản phim đầy đủ sau khi nhân vật, môi trường và chuyển động đã có quyết định thực tế cho đúng revision. Dùng [Visual Reference v1.5.1](framework/lemo-animation/benchmark/v1.5.1/REFERENCES.md) để đối chiếu cánh, nước và nhịp Cá cung thủ.
 

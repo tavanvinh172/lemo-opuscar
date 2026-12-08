@@ -1,0 +1,142 @@
+{
+  "duration": 19.5,
+  "fps": 24,
+  "size": [
+    540,
+    960
+  ],
+  "picture": "silent.mp4",
+  "common_gain": 0.791036,
+  "baseline_sha256": {
+    "hook": "d4d2217ede98337fdf8705c4d75841d7c9cbd01c9337c42c7748f40ef7c4d14a",
+    "cause": "051d766ded55b46c755cab9d9460200be968b942751aa711fe126da8f891ad60",
+    "filter": "4dba82d7b95aec1486ecbd15c8a31182c2e52ce0f8d69f4d6ebc791d4cb09f6e",
+    "test": "8eb9cfe2bd0907bf77e1c2d20311435225d5daa0b4819e5a03f2a51aa594d574",
+    "payoff": "be44461f1ec35a26ef5811048f89edb342145086fbca616b026e326c59a06ebe"
+  },
+  "variants": {
+    "1.25": {
+      "file": "preview-1.25x.mp4",
+      "cues": [
+        {
+          "id": "hook",
+          "start": 0.35,
+          "window_end": 3.8,
+          "audio_duration": 2.114,
+          "window_remaining": 1.336
+        },
+        {
+          "id": "cause",
+          "start": 4.1,
+          "window_end": 7.7,
+          "audio_duration": 2.462,
+          "window_remaining": 1.138
+        },
+        {
+          "id": "filter",
+          "start": 8.0,
+          "window_end": 11.8,
+          "audio_duration": 2.344,
+          "window_remaining": 1.456
+        },
+        {
+          "id": "test",
+          "start": 12.1,
+          "window_end": 15.8,
+          "audio_duration": 2.24,
+          "window_remaining": 1.46
+        },
+        {
+          "id": "payoff",
+          "start": 16.1,
+          "window_end": 19.45,
+          "audio_duration": 1.432,
+          "window_remaining": 1.918
+        }
+      ],
+      "audio_seconds": 10.592
+    },
+    "1.4": {
+      "file": "preview-1.4x.mp4",
+      "cues": [
+        {
+          "id": "hook",
+          "start": 0.35,
+          "window_end": 3.8,
+          "audio_duration": 1.885,
+          "window_remaining": 1.565
+        },
+        {
+          "id": "cause",
+          "start": 4.1,
+          "window_end": 7.7,
+          "audio_duration": 2.195,
+          "window_remaining": 1.405
+        },
+        {
+          "id": "filter",
+          "start": 8.0,
+          "window_end": 11.8,
+          "audio_duration": 2.094,
+          "window_remaining": 1.706
+        },
+        {
+          "id": "test",
+          "start": 12.1,
+          "window_end": 15.8,
+          "audio_duration": 2.0,
+          "window_remaining": 1.7
+        },
+        {
+          "id": "payoff",
+          "start": 16.1,
+          "window_end": 19.45,
+          "audio_duration": 1.261,
+          "window_remaining": 2.089
+        }
+      ],
+      "audio_seconds": 9.435
+    },
+    "1.5": {
+      "file": "preview-1.5x.mp4",
+      "cues": [
+        {
+          "id": "hook",
+          "start": 0.35,
+          "window_end": 3.8,
+          "audio_duration": 1.748,
+          "window_remaining": 1.702
+        },
+        {
+          "id": "cause",
+          "start": 4.1,
+          "window_end": 7.7,
+          "audio_duration": 2.041,
+          "window_remaining": 1.559
+        },
+        {
+          "id": "filter",
+          "start": 8.0,
+          "window_end": 11.8,
+          "audio_duration": 1.956,
+          "window_remaining": 1.844
+        },
+        {
+          "id": "test",
+          "start": 12.1,
+          "window_end": 15.8,
+          "audio_duration": 1.862,
+          "window_remaining": 1.838
+        },
+        {
+          "id": "payoff",
+          "start": 16.1,
+          "window_end": 19.45,
+          "audio_duration": 1.193,
+          "window_remaining": 2.157
+        }
+      ],
+      "audio_seconds": 8.8
+    }
+  }
+}

@@ -45,6 +45,21 @@ Dữ liệu riêng tư (DB, backup, export, trace vận hành, phản hồi ngư
 
 `call <tên-tool> '<JSON>'` dùng cùng API với MCP. Dùng `call <tên-tool> -` để nạp JSON từ stdin. `delete-feedback <id>` xóa các phiên bản của phản hồi khỏi hồ sơ hiện hành. Dùng `export` để lưu hồ sơ riêng; bản export/backup đã tạo trước đó vẫn theo chính sách lưu trữ của người dùng.
 
+## Storytelling Memory
+
+Khi chuẩn bị phim hoặc bản thử kịch bản, đưa nhu cầu kể chuyện vào query `prepare`, chẳng hạn `storyboard môi trường sống cho hamster, phép thử trước và sau`. Dùng [K-14](../knowledge/14-ke-chuyen-truc-quan.md) và ghi ID áp dụng cùng Story Structure (`S01`–`S06`), hook, vòng tò mò, cảnh kiểm chứng, máy, diễn xuất và payoff trong `decision`/`applied`. Gắn scene ID và mốc vào từng bài học. Sau storyboard, ghi `qa` với `gate: storytelling`, bằng chứng, kết quả và các điểm cần sửa. Sau bản xuất, ghi `result` hoặc `consolidation` từ Narrative Review.
+
+| Bài học hoặc nguồn | Chỗ lưu trong schema hiện có | Bằng chứng tối thiểu |
+| --- | --- | --- |
+| Kỹ thuật quan sát từ mẫu | Báo cáo nghiên cứu được index và sự kiện `decision` | Tên nguồn, mốc, điều quan sát, phần suy luận tách riêng. |
+| Giả thuyết về hook, nhịp, diễn xuất, camera, payoff | `experience` ở `candidate` hoặc `experimental` | Câu hỏi và điều sẽ đo. Ghi rõ chưa có dữ liệu hiệu quả. |
+| Kỹ thuật đã áp dụng ở Lemo | Trace `applied`, `production_result` hoặc `experience` | Story ID, revision, scene ID, nguồn trước/sau hoặc proof. Verified chỉ trong scope đã qua phép kiểm. |
+| Lỗi kịch bản | `defect` nhóm `story` | Triệu chứng, mốc, hậu quả, biện pháp và lần kiểm lại. |
+| Người dùng duyệt hoặc góp ý | `feedback` với `source` là `human`, hoặc quyết định duyệt trong hồ sơ có hash | Quyết định thật, ngày, scope, đúng bản xem. Tách khỏi Agent Review và dữ liệu khán giả. |
+| Phản hồi và dữ liệu giữ chân người xem | Phản hồi trực tiếp ghi `feedback` với `classification: production_feedback`, nêu `aspect` và nguồn là khán giả. Báo cáo số liệu đính kèm `production_result` dưới dạng bằng chứng. | Nguồn thực, cửa sổ đo, phiên bản xuất và ánh xạ timecode → scene. Ghi nhóm người xem và giới hạn khi có. |
+
+Nếu người dùng cung cấp Analytics, đối chiếu mốc hook, tình huống, đoạn giải thích và payoff với thời điểm rời hoặc xem lại. So cùng điều kiện nếu có thể. Giữ số liệu riêng tư trong scope của production, tránh suy diễn nguyên nhân từ một đường giữ chân.
+
 ## MCP cục bộ
 
 Codex CLI, ở thư mục repo, cấu hình bằng đường dẫn tuyệt đối:

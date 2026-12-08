@@ -1,0 +1,10 @@
+{
+  "duration": 19.5,
+  "cues": [
+    {"id": "hook", "start": 0.35, "end": 3.8, "text": "Nước rất trong. Nhưng hồ mới đã sẵn sàng đón cá chưa?"},
+    {"id": "cause", "start": 4.1, "end": 7.7, "text": "Chất thải tạo ra amoniac. Nước trong vẫn có thể chứa chất này.", "say": "Chất thải tạo ra a mô ni ắc. Nước trong vẫn có thể chứa chất này."},
+    {"id": "filter", "start": 8.0, "end": 11.8, "text": "Hồ chưa có cá. Vi khuẩn trong bộ lọc cần thời gian phát triển."},
+    {"id": "test", "start": 12.1, "end": 15.8, "text": "Thử lại amoniac và nitrit. Nước vẫn trong như cũ.", "say": "Thử lại a mô ni ắc và ni trít. Nước vẫn trong như cũ."},
+    {"id": "payoff", "start": 16.1, "end": 19.45, "text": "Hãy chuyển cá sau khi các chỉ số đạt."}
+  ]
+}

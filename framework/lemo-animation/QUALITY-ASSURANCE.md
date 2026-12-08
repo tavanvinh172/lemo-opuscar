@@ -18,6 +18,10 @@
 
 Technical Pass dựa vào build và bằng chứng đo. Agent Review ghi các mốc đã xem cùng giới hạn. Human Art Approval yêu cầu quyết định của người có thẩm quyền, revision nguồn, phạm vi và bằng chứng. Xem [hợp đồng release](API.md#phiên-bản-và-phát-hành).
 
+## Storytelling Quality Gate
+
+Trước Character Art Approval và production, rà mục tiêu, quan hệ nguyên nhân, hành động và bằng chứng thị giác theo [checklist](storytelling/QUALITY-GATE.md). Lưu kết quả [Silent Story Test](storytelling/SILENT-STORY-TEST.md) trên storyboard hoặc animatic đã ghi revision. Sau bản xuất, Narrative Review so lại các mốc đã rà với frame và cue thực tế. Ghi cổng kịch bản theo hồ sơ sản xuất và trace Memory.
+
 ## Art checkpoint độc lập
 
 Với phim có checkpoint trước render đầy đủ, dùng `tools/validate-art-checkpoint.mjs` trên manifest và báo cáo mỹ thuật. Schema `lemo-art-checkpoint/1` ghi nhận 10 tiêu chí, người rà, mã băm của ảnh/clip và fingerprint của revision. Trạng thái `reviewed` là agent đã xem ở phạm vi được ghi. Các mục `needs-changes` phải được xử lý trước bản đầy đủ. Kiểm từ công cụ là tính toàn vẹn hồ sơ.

@@ -9,6 +9,8 @@ Tra [Technical Knowledge Library](../../knowledge/README.md) theo bài toán c�
 
 Xem clip không nhãn và không tiếng trước khi đọc tên hành vi. Ghi điều thực sự nhìn thấy ở từng mốc. Xem thêm cận cảnh và ảnh thu nhỏ để phân biệt lỗi thiết kế với lỗi camera. Kiểm hỗ trợ kể chuyện qua hành động, đạo cụ và hệ quả. Với vai phụ có mặt, xác nhận hình khối và mức hoàn thiện cạnh vai chính.
 
+Nếu rà câu chuyện, dùng [Silent Story Test](../../storytelling/SILENT-STORY-TEST.md) và [Storytelling Quality Gate](../../storytelling/QUALITY-GATE.md). Khi đã có bản xuất, đối chiếu hình cuối và cue với Story Specification theo [lemo-storytelling](../lemo-storytelling/SKILL.md).
+
 Báo Technical Pass, Agent Review và Human Art Approval riêng. Ghi rõ phạm vi hình học, phiên bản hệ điều hành, GPU, Chromium và giới hạn chưa kiểm. Chỉ ghi `approved` khi có quyết định của người duyệt cho đúng revision, nguồn, scope và tài liệu đã duyệt.
 
 Mở [Visual Reference Library](../../benchmark/v1.4/README.md) và [taxonomy](../../benchmark/v1.4/DEFECTS.md). Ghi bảy mốc review trong Visual QA của phim. Với mẫu có sự cố, giữ ảnh trước và sau. Báo rõ frame, pose, severity và phạm vi đo. Technical Pass không suy ra mỹ thuật đã được duyệt.

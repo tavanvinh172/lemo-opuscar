@@ -34,6 +34,7 @@ Thư viện này tra cứu theo **bài toán**, không theo file. Mỗi thẻ tr
 | 11 | Đưa landmark 3D lên lớp giải thích 2D, tắt được khi xem diễn xuất | [11-do-hoa-giai-thich.md](11-do-hoa-giai-thich.md) | Baseline v1.4, PoC 11 |
 | 12 | Động vật lưỡng cư phóng lưỡi, giữ mồi và bám cành | [12-luong-cu.md](12-luong-cu.md) | Production Test 005 |
 | 13 | Rắn ngô bám cành, mắt đục và lộn da | [13-ran-ngo.md](13-ran-ngo.md) | Production 006 r02 |
+| 14 | Kể bằng hình, thử lại quan sát được và căn nhịp lời với hình | [14-ke-chuyen-truc-quan.md](14-ke-chuyen-truc-quan.md) | [Storytelling Benchmark](../storytelling/benchmark/STORYBOARD-EXAMPLE.md) |
 
 Bằng chứng nằm ở [benchmark/v1.5](../benchmark/v1.5/README.md); quyết định chuyển giao và license nằm ở [TRANSFER-MATRIX.md](../benchmark/v1.5/TRANSFER-MATRIX.md).
 
