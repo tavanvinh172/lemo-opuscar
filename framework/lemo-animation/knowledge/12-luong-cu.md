@@ -39,7 +39,7 @@ Một loài phóng lưỡi bắt mồi phải giải được bốn việc trong
 ## Lỗi thường gặp
 
 - **Đầu lưỡi nhô qua phía trên mõm lúc bật.** Gốc lưỡi phải là điểm ở phía trước hàm dưới (`jawPoint` của đầu hàm) và đường đi phải hạ thấp trước khi vươn tới mồi. Kiểm ở khung ngay sau nhịp phóng.
-- **Chi bị kẹo lêch khỏi cành.** Khi thân dồn quá xa, `twoBoneIK` kẹp ở `upper + lower` và bàn chân rời điểm bám. Đo bằng `contactMetrics` trên `end` đã đưa về tọa độ cảnh; khe phải bằng 0 ở mọi khung.
+- **Chi bị kéo lệch khỏi cành.** Khi thân dồn quá xa, `twoBoneIK` kẹp ở `upper + lower` và bàn chân rời điểm bám. Đo bằng `contactMetrics` trên `end` đã đưa về tọa độ cảnh. Khe phải bằng 0 ở mọi khung.
 - **Lưỡi quá ngắn sinh mặt thoái hóa.** Ống lưỡi dựng bằng `tubeMesh(arc, radii)`; đo `triangleAreas` ở mọi khung có lưỡi để chắc không có mặt hỏng hoặc dưới ngưỡng.
 - **Tua chậm bằng cách đổi bảng nhịp.** Đổi nhịp làm đổi diễn xuất. Hãy giữ `strikeTiming` và lấy mẫu frame phân số; mỗi cảnh chỉ cần ánh xạ khung phim sang khung hành vi.
 - **Chọn lớp màu trong phim.** Lớp màu đi theo pose (`params.look`), nên phim đổi được coat mà không đụng actor. Đừng copy actor vào thư mục phim.
@@ -52,4 +52,4 @@ Kỹ thuật dựng, rig và chuỗi hành vi là **Lemo tự viết**; không c
 - Noel, A. C. và cộng sự (2017), *Frog saliva and soft tongue: material properties and their role in prey capture* — https://hu.gatech.edu/wp-content/uploads/2017/02/Hu17-frog.pdf
 - Kleinteich, T. và Gorb, S. N. (2015), *Frog tongue acts as muscle-powered adhesive tape* — https://pubmed.ncbi.nlm.nih.gov/26473054/
 
-Bằng chứng trong repo: [Test](../tests/tree-frog.test.mjs) · [Đăng ký](../CHARACTER-REGISTRY.md) · [Production Test 005](../benchmark/v1.6/PRODUCTION-005.md).
+Bằng chứng trong repo gồm [test tiếp xúc](../tests/tree-frog.test.mjs), [hồ sơ đăng ký `tree-frog-1.0`](../runtime/characters/tree-frog/README.md) và [Production Test 005](../benchmark/v1.6/PRODUCTION-005.md).
