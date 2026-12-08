@@ -7,6 +7,8 @@ description: Tạo hoặc chuyển thể nhân vật 3D cho VT Clips theo Lemo A
 
 Khi đề bài là một câu chuyện hoặc phim giáo dục, chạy [lemo-storytelling](../lemo-storytelling/SKILL.md) trước đầu tư tài sản. Dùng hành động và hình kiểm chứng trong Story Specification để chọn rig, đạo cụ và điểm tương tác cần thiết.
 
+Với Storytelling Production Test 3D, bàn giao clip từ pipeline production và bằng chứng render cùng revision. Hồ sơ Narrative Animatic Benchmark hỗ trợ chỉnh kịch bản và timing. Bằng chứng để rà mỹ thuật là nhân vật, môi trường và hành động trên clip 3D thực.
+
 Tra [Technical Knowledge Library](../../knowledge/README.md) theo bài toán trước khi viết code. Mỗi thẻ dẫn tới API, ví dụ chạy được, test bảo vệ, lỗi thường gặp và nguồn kèm license. Kỹ thuật chưa có thẻ là kỹ thuật chưa đo, không tự viết lại.
 
 Dùng model, rig và set hiện có qua [API production](../../API.md) nếu đạt yêu cầu. Chỉ scaffold tài sản mới khi registry thiếu khả năng cần thiết. Xác thực đặc trưng loài và chọn phương pháp dựng theo chuẩn. Dùng set cùng điểm tương tác thực tế để thử tư thế biên và mỗi hành vi phải có dấu hiệu đọc được khi tắt chữ, tiếng.

@@ -9,6 +9,7 @@ import {kingfisherBehaviors} from './kingfisher/behaviors.mjs';
 import {kingfisherLandmarks} from './kingfisher/landmarks.mjs';
 import {flyBehaviors} from './leaf-fly/behaviors.mjs';
 import {treeFrogBehaviors} from './tree-frog/behaviors.mjs';
+import {bettaBehaviors} from './betta/behaviors.mjs';
 import revisions from './revisions.json' with {type:'json'};
 
 const kepBehaviors=Object.fromEntries(Object.keys(kepModes).map(mode=>[mode,({frame,fps,progress,params})=>{
@@ -19,7 +20,7 @@ const kepBehaviors=Object.fromEntries(Object.keys(kepModes).map(mode=>[mode,({fr
   return {...state,detail};
 }]));
 
-const implementations={mo:snakeBehaviors,cam:fishBehaviors,la:perchBehaviors,kep:kepBehaviors,archer:archerBehaviors,leafFly:flyBehaviors,boi:kingfisherBehaviors,'boi-art':kingfisherArtBehaviors,treeFrog:treeFrogBehaviors};
+const implementations={mo:snakeBehaviors,cam:fishBehaviors,la:perchBehaviors,kep:kepBehaviors,archer:archerBehaviors,leafFly:flyBehaviors,boi:kingfisherBehaviors,'boi-art':kingfisherArtBehaviors,treeFrog:treeFrogBehaviors,betta:bettaBehaviors};
 const landmarkSolvers={archer:archerLandmarks,boi:kingfisherLandmarks,'boi-art':kingfisherLandmarks};
 export const characterCatalog=Object.freeze(Object.fromEntries(Object.entries(revisions).map(([id,metadata])=>[id,
   Object.freeze({...metadata,id,assets:Object.freeze({runtime:Object.freeze({format:'r3f',animated:true,component:id})}),

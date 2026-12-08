@@ -24,4 +24,4 @@ Thử lại với mục tiêu hay góc khác khiến người xem không so đư
 
 ## Nguồn và license
 
-Lemo tự viết phương pháp, animatic và kịch bản. Nguồn nghiên cứu và giới hạn nằm trong [Research Report](../storytelling/RESEARCH.md). Bản lời thử dùng Piper ngoại tuyến với model `vi_VN-vais1000-medium` theo [model card](https://huggingface.co/rhasspy/piper-voices/blob/e929968/vi/vi_VN/vais1000/medium/MODEL_CARD). Tập dữ liệu VAIS-1000 ghi CC BY 4.0. Scope proof là storyboard phim giáo dục và một đoạn thử 19,5 giây trên một giọng tổng hợp. Hiệu quả khán giả chưa được đo.
+Lemo tự viết phương pháp, animatic và kịch bản. Nguồn nghiên cứu và giới hạn nằm trong [Research Report](../storytelling/RESEARCH.md). Bản lời thử dùng Piper ngoại tuyến với model `vi_VN-vais1000-medium` theo [model card](https://huggingface.co/rhasspy/piper-voices/blob/e929968/vi/vi_VN/vais1000/medium/MODEL_CARD). Tập dữ liệu VAIS-1000 ghi CC BY 4.0. Narrative Animatic Benchmark đo storyboard và đoạn thử lời 19,5 giây. [Production Test 007](../benchmark/v1.6/PRODUCTION-007.md) giữ bằng chứng 3D riêng. Hiệu quả khán giả chưa được đo.

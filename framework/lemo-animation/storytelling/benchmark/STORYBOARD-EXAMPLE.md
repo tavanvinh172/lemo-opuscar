@@ -1,6 +1,8 @@
-# Storyboard và thử nhịp · B01 r01
+# Narrative Animatic Benchmark · B01 r01
 
 Trích đoạn 19,5 giây từ kịch bản [Hai cốc nước trong](01-be-ca-moi.md). Media dọc 540 × 960, 24 fps, dựng bằng Pillow và FFmpeg. Ba bản tốc độ dùng chung hoàn toàn hình ảnh để so nhịp lời với cùng thời gian nhìn. Bản storyboard và MP4 sạch đều chỉ có hình.
+
+Phạm vi bằng chứng là storyboard, diễn tiến ý tưởng và Test A với hình cố định. Hồ sơ kiểm chứng Remotion/Three/R3F và Test B nằm ở [Production Test 007](../../benchmark/v1.6/PRODUCTION-007.md).
 
 ![Năm khung cùng một bể, từ mẫu thử đầu, chất trong nước, bộ lọc, hai cặp mẫu thử đến cá bơi trong bể đã chuẩn bị](storyboard.jpg)
 

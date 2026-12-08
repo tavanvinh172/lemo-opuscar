@@ -15,6 +15,8 @@ description: Develop, storyboard, and review Lemo animation stories, especially 
 
 ## Duyệt và học lại
 
+Phân loại đúng bằng chứng. Narrative Animatic Benchmark dùng để rà ý tưởng, thời lượng và câu chữ. Khi brief yêu cầu Storytelling Production Test 3D, dựng bằng Remotion, Three.js, R3F, Character Registry và Environment/Art Style System. Rà clip 3D thật và so với Visual Reference Library trước khi ghi kết luận mỹ thuật. Test A giữ ảnh và lời để đo ảnh hưởng tempo. Test B chỉnh lại cue, hành động, cut, Foley và phụ đề theo bản dựng. Ghi `retrieved`, `selected`, `applied` và `verified` theo nguồn, mốc và phương pháp kiểm.
+
 Xem bản sạch chữ và âm theo [Silent Story Test](../../storytelling/SILENT-STORY-TEST.md), sau đó ghi [Storytelling Quality Gate](../../storytelling/QUALITY-GATE.md) bằng scene ID hoặc timecode. Sửa mục bắt buộc trước khi modeling/animation production. Tách kết quả rà kịch bản, kỹ thuật và quyết định mỹ thuật của người dùng. Với yêu cầu chỉ có kịch bản, bàn giao treatment, story spec và storyboard đã rà trong đúng phạm vi.
 
 Sau bản dựng, xem lại hook, chuỗi nhân quả, phép thử, cue và payoff. Ghi lựa chọn, lỗi, bài học và phạm vi bằng chứng vào [Storytelling Memory](../../memory/README.md#storytelling-memory). Một lần áp dụng hoặc duyệt không chứng minh giữ chân khán giả. Dùng [benchmark](../../storytelling/benchmark/README.md) khi cần ví dụ từ đề bài đến bằng chứng.

@@ -1,6 +1,8 @@
-# Storytelling Benchmark · 5 đề bài
+# Narrative Animatic Benchmark · 5 đề bài
 
 Kịch bản và storyboard bàn giấy, phạm vi giáo dục. Mỗi kịch bản có ba mở đầu, chuỗi cảnh, phép kiểm, hình kết và phần tài sản dùng lại. [Storyboard dựng thử và ba preview tốc độ](STORYBOARD-EXAMPLE.md).
+
+Bản 2D trong hồ sơ này đo cách tổ chức ý tưởng, thời lượng và cửa sổ lời. Bằng chứng mỹ thuật và kể chuyện bằng pipeline 3D được ghi tại [Storytelling Production Test](../../benchmark/v1.6/PRODUCTION-007.md).
 
 | Đề bài | Cấu trúc chọn | Nếu chỉ minh họa kiến thức | Thay đổi qua kể chuyện | Hạn chế cần kiểm ở animatic |
 | --- | --- | --- | --- | --- |

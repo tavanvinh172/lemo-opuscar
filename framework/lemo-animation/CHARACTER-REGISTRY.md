@@ -24,3 +24,5 @@ Bói là asset nguyên gốc v1.5: sọ – mỏ – cổ dựng bằng SDF, th�
 Ếch cây là asset nguyên gốc v1.6 cho Production Test 005: model, art profile, rig và behavior tách thành bốn module, ba phối màu `moss`, `lime`, `jade` chọn qua `params.look`. `strike` là hàm thuần theo frame và liên tục, nên frame phân số cho phép tua chậm. Bằng chứng đăng ký: 12 mốc 1080 × 1920 của checkpoint r4 trùng SHA-256 sau khi tách module và chuyển sang public API. [Test](tests/tree-frog.test.mjs) · [Bảng nhân vật và môi trường của phim 005](../../films/ech-phong-luoi/README.md).
 
 Mơ Hồng quế B02 là art revision dành cho [Production 006 r02](../../films/ran-ngo-lot-xac/README.md), dựa trên runtime mo-1.2. Đầu/mắt, vật liệu trước lột và quỹ đạo tiếp xúc có [phép đo của phim](../../films/ran-ngo-lot-xac/TECHNICAL-QA-R02.md). Cài đặt theo phim nằm cạnh nguồn sản xuất. [Thẻ 13](knowledge/13-ran-ngo.md).
+
+Betta vây ngắn (`betta-1.0`, *Betta splendens*) có thân dạng tiết diện, vây khép lưới hai mặt, lắc từ thân đến đuôi và hai hành vi `hover` / `swim`. [Runtime](runtime/characters/betta/README.md) · [Production Test 007](benchmark/v1.6/PRODUCTION-007.md).

@@ -19,6 +19,10 @@
         "clownfish"
       ]
     },
+    "betta": {
+      "anatomy": ["aquatic"],
+      "aliases": ["cá betta", "cá xiêm", "cá lia thia", "shortfin betta", "betta splendens"]
+    },
     "la": {
       "anatomy": [
         "reptile",

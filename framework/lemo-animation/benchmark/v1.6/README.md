@@ -1,5 +1,7 @@
 # Nghiệm thu Lemo Memory v1.6
 
+- [Storytelling Production Test 007 · Nước trong, cá chờ](PRODUCTION-007.md) dùng phim 3D và nguồn theo revision để kiểm kỹ thuật kể chuyện bằng hành động.
+
 ## Truy xuất · A
 
 Bộ 38 câu hỏi Việt/Anh gồm 34 trường hợp có kết quả và bốn trường hợp thiếu tri thức hoặc revision. Nhãn được ghi trong dataset trước khi đo. Trên bộ này, hybrid đạt hit rate, recall@5, precision@5 và MRR đều 1,00; bốn câu âm tính trả rỗng, không có sai revision. Median khoảng 4,6 ms và 2,5 KB/kết quả trên máy thử. Dataset nhỏ, cùng miền với các alias đã dùng để hiệu chỉnh. Điểm đo chỉ phản ánh bộ này. So sánh exact, metadata, FTS5, tags và quan hệ trong JSON. Quan hệ phục vụ mở rộng asset, test và nguồn sau khi tìm thấy thẻ; khi chạy một mình trên đích thẻ, nó không đủ làm bộ tìm kiếm. [Dataset](queries.json) · [Số đo](experiment-a.json).

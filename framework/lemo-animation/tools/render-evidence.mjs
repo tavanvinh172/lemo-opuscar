@@ -2,14 +2,14 @@ import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {arch,platform,release} from 'node:os';
-import {createProductionLock} from './production-lock.mjs';
+import {createProductionLock,framework} from './production-lock.mjs';
 import {bundle} from '@remotion/bundler';
 import {openBrowser,renderFrames,renderMedia,renderStill,selectComposition} from '@remotion/renderer';
 
 const args=process.argv.slice(2);
 const [entry,id,dir,frameList]=args.filter(arg=>!arg.startsWith('--'));
 if(!entry||!id||!dir||!frameList){
-  console.error('Usage: node tools/render-evidence.mjs entry.jsx ID out/ 0,100,215 [--sheet=ID] [--film=pilot.mp4] [--public-dir=path] [--browser-executable=...]');
+  console.error('Usage: node tools/render-evidence.mjs entry.jsx ID out/ 0,100,215 [--sheet=ID] [--film=pilot.mp4] [--public-dir=path] [--browser-executable=...] [--framework-deps]');
   process.exit(2);
 }
 const backend='angle';
@@ -27,7 +27,11 @@ const keepVariants=args.includes('--keep-variants');
 const anchors=frameList.split(',').map(Number);
 await mkdir(dir,{recursive:true});
 const start=performance.now();
-const serveUrl=await bundle({entryPoint:resolve(entry),...(publicDir?{publicDir:resolve(publicDir)}:{})});
+const frameworkDeps=args.includes('--framework-deps')?{
+  webpackOverride:config=>({...config,resolve:{...config.resolve,modules:[resolve(framework,'node_modules'),
+    ...(config.resolve.modules??['node_modules'])]}}),
+}:{};
+const serveUrl=await bundle({entryPoint:resolve(entry),...(publicDir?{publicDir:resolve(publicDir)}:{}),...frameworkDeps});
 const bundleSeconds=(performance.now()-start)/1000;
 const browser=await openBrowser('chrome',{browserExecutable:executable,chromiumOptions:{gl:backend}});
 const base={serveUrl,puppeteerInstance:browser,logLevel:'error',scale:1};
