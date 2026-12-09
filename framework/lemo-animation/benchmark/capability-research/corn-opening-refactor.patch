@@ -1,0 +1,70 @@
+--- a/audit-r04/opening-motion.mjs
++++ b/audit-r04/opening-motion.mjs
+@@ -1,6 +1,7 @@
+ import {CatmullRomCurve3, Vector3} from 'three';
+ import {section} from '../../../framework/lemo-animation/runtime/characters/corn-snake/model.mjs';
+ import {clamp, ramp} from '../timeline.mjs';
++import {sampleBodyRoute} from '../../../framework/lemo-animation/runtime/interaction/body-route.mjs';
+ 
+ export const RINGS = 128;
+ export const SIDES = 30;
+@@ -107,23 +108,9 @@
+ 
+ export function openingPose(time) {
+   const sampleTime = motionTime(time);
+-  let distance = headStation(sampleTime);
+-  const pose = [pointAt(distance,0,sampleTime)];
+-  const distances = [distance];
+-  for (let i=1; i<=RINGS; i++) {
+-    // Solve each link on the route after applying support heights. Chord length
+-    // is an invariant of the rendered ring lattice, including the curved rim.
+-    let low = Math.max(0,distance-REST_EDGE*2), high = distance;
+-    const previous = pose[i-1];
+-    for(let step=0; step<24; step++){
+-      const middle = (low+high)/2;
+-      if(pointAt(middle,i,sampleTime).distanceTo(previous)>REST_EDGE) low=middle;
+-      else high=middle;
+-    }
+-    distance=(low+high)/2;
+-    distances.push(distance);
+-    pose.push(pointAt(distance,i,sampleTime));
+-  }
++  const {points:pose,distances}=sampleBodyRoute({
++    pointAt,headDistance:headStation(sampleTime),length:LENGTH,segments:RINGS,time:sampleTime,
++  });
+   routeDistances.set(pose,distances);
+   return pose;
+ }
+--- a/audit-r04/render-opening.mjs
++++ b/audit-r04/render-opening.mjs
+@@ -8,7 +8,7 @@
+ 
+ const film=fileURLToPath(new URL('../',import.meta.url));
+ const audit=fileURLToPath(new URL('./',import.meta.url));
+-const evidence=join(audit,'evidence','prototype');
++const evidence=process.env.LEMO_OPENING_STORAGE??join(audit,'evidence','prototype');
+ const clean=process.argv.includes('--clean');
+ const direct=process.argv.includes('--direct');
+ const trial=process.argv.includes('--trial');
+--- a/audit-r04/verify-opening.mjs
++++ b/audit-r04/verify-opening.mjs
+@@ -1,7 +1,8 @@
+ import {build} from '../../../framework/lemo-animation/node_modules/esbuild/lib/main.js';
+ import {createHash} from 'node:crypto';
+ import {readFile,writeFile,mkdir,unlink} from 'node:fs/promises';
+-import {fileURLToPath} from 'node:url';
++import {fileURLToPath,pathToFileURL} from 'node:url';
++import {resolve} from 'node:path';
+ import {Box3,Triangle,Vector3} from 'three';
+ import {ramp,stateAt} from '../timeline.mjs';
+ import {
+@@ -222,7 +223,8 @@
+   return samples;
+ }
+ 
+-const output=new URL('evidence/',audit);
++const output=process.env.LEMO_OPENING_STORAGE
++  ?pathToFileURL(resolve(process.env.LEMO_OPENING_STORAGE)+'/'):new URL('evidence/',audit);
+ await mkdir(output,{recursive:true});
+ const before=run('r04'), after=run('prototype');
+ for(const [name,samples] of [['before',before],['after',after]]){

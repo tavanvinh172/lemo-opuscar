@@ -32,6 +32,8 @@ Phân loại đúng bằng chứng. Narrative Animatic Benchmark dùng để rà
 
 Xem bản sạch chữ và âm theo [Silent Story Test](../../storytelling/SILENT-STORY-TEST.md), sau đó ghi [Storytelling Quality Gate](../../storytelling/QUALITY-GATE.md) bằng scene ID hoặc timecode. Sửa mục bắt buộc trước khi modeling/animation production. Tách kết quả rà kịch bản, kỹ thuật và quyết định mỹ thuật của người dùng. Với yêu cầu chỉ có kịch bản, bàn giao treatment, story spec và storyboard đã rà trong đúng phạm vi.
 
+Trong cảnh kiểm chứng, chọn mốc hành động và hệ quả thấy được trước khi đặt cue. Với bản 3D, lấy hai landmark phải đọc được và chạy `shotVisibility` tại mốc diễn ra hành động. Dùng `ActionCue` cho chú thích; đối chiếu onset của từng track qua `checkEventSync` và kiểm Foley trên bản đã mux. Rà bằng bản sạch để xác nhận khán giả có thể nhìn thấy hành động. [Ví dụ B04–B06](../../benchmark/capability-research/BENCHMARK-RESULTS.md).
+
 Khi sửa màu ở checkpoint, đối chiếu cùng camera và frame rồi nối quyết định duyệt với bản người dùng đã xem. Khi phép thử mở đường cho nhân vật hành động, rà hai bước liền nhau trên bản sạch đã xuất. Xem trường hợp Production 007 trong [K-14](../../knowledge/14-ke-chuyen-truc-quan.md).
 
 Sau bản dựng, xem lại hook, chuỗi nhân quả, phép thử, cue và payoff. Ghi lựa chọn, lỗi, bài học và phạm vi bằng chứng vào [Storytelling Memory](../../memory/README.md#storytelling-memory). Một lần áp dụng hoặc duyệt không chứng minh giữ chân khán giả. Dùng [benchmark](../../storytelling/benchmark/README.md) khi cần ví dụ từ đề bài đến bằng chứng.

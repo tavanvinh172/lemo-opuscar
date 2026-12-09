@@ -26,6 +26,19 @@ Với bản sửa mỹ thuật, thử các phương án ở cùng camera, ánh s
 Với chim săn mồi, giữ model đã duyệt và xây nhịp bằng quỹ đạo có vận tốc, bank khi đổi hướng, lông thứ cấp/sơ cấp trễ theo vai và chân đặt lệch nhịp. Cho mồi xoay quanh neo trên mỏ. Dùng cùng event mỏ cắt nước cho gợn, giọt và Foley. Đối chiếu [Bói v1.5.1 và Cá cung thủ v1.4](../../benchmark/directors-cut/README.md) và tra các thẻ 01, 07, 08, 09, 10 của [Technical Knowledge Library](../../knowledge/README.md).
 
 
+## Chọn capability trước khi viết thuật toán
+
+Đọc [Capability Inventory](../../benchmark/capability-research/CAPABILITY-INVENTORY.md) và [Integration Decisions](../../benchmark/capability-research/INTEGRATION-DECISIONS.md).
+
+- Thân dài đi qua mép hoặc cửa có tuyến đạo diễn sẵn thì gọi `sampleBodyRoute`. Khi bracket lỗi, kiểm tuyến đủ dài và độ cong từng link. Đo chiều dài, bán kính, tự giao và xuyên vật trên mesh đã deform. Với rig chi, bắt đầu ở `twoBoneIK` và `constrainTwoContacts`.
+- Rơi hoặc lao có quỹ đạo chỉ đạo sẵn thì dùng `fallAt`, `motionCurve` và event tiếp xúc. Khi prop cần truyền lực hoặc hạt phải va chạm, thử bake ở lab. Chạy `bakeFrames` với timestep, seed, phiên bản và thứ tự object khóa. Renderer chỉ cần `sampleBakedFrame`.
+- Chọn shot từ `storyCameras`, sau đó lấy hai landmark liên quan tới hành động và đo `shotVisibility` trong các frame chuẩn bị/chạm/phản ứng. Xem cả khung sạch vì fit bounds có thể che khuất tiếp xúc.
+- Dùng `eventFrame` để lên lịch. Dùng `checkEventSync` với onset lấy riêng từ action, camera, Foley, phụ đề, đồ họa và trạng thái thế giới. Nếu có lời thì đưa word onset được kiểm vào track narration. Kiểm yêu cầu offset và thử một onset cố ý sai.
+- Dùng `ActionCue` hoặc primitive SVG sẵn có. Neo vào landmark qua `makeProjection`. Kiểm bản sạch trước khi thêm đồ họa.
+- BVH, Rapier và camera-controls là ứng viên lab. Xem [bằng chứng](../../benchmark/capability-research/BENCHMARK-RESULTS.md) và chạy fixture đúng loại scene trước khi thêm gói hoặc nhận QA.
+
+Chạy `node framework/lemo-animation/tools/capability-validation.mjs <production-storage>` từ gốc repo sau khi cài lab theo lock. So cache và render theo tuần tự, seek ngẫu nhiên và nhiều worker trong cùng môi trường. [Dựng lại](../../benchmark/capability-research/README.md).
+
 ## Memory v1.6
 
 [Memory workflow](../../memory/README.md#vòng-đời-sản-xuất) yêu cầu một trace từ trước khi lên kế hoạch. Ghi lại ID đã áp dụng và lý do loại bỏ, gắn kết quả Technical QA và Visual QA vào trace, rồi lưu đề xuất hoặc kinh nghiệm theo phạm vi. Giữ quyết định duyệt của người dùng trong hồ sơ đúng revision. Nếu memory không hoạt động, dùng Registry và Knowledge Library để tiếp tục.

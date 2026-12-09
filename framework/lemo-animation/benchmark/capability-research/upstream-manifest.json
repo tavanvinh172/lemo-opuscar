@@ -1,0 +1,1168 @@
+[
+  {
+    "repo": "Breakthrough/PySceneDetect",
+    "commit": "30337dd07c3ae399def2d685e3bff3c5c26518b8",
+    "commitDate": "2026-12-05T19:59:43Z",
+    "license": {
+      "key": "bsd-3-clause",
+      "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+      "spdx_id": "BSD-3-Clause",
+      "url": "https://api.github.com/licenses/bsd-3-clause",
+      "node_id": "MDc6TGljZW5zZTU="
+    },
+    "release": {
+      "tag_name": "v0.7.4",
+      "html_url": "https://github.com/Breakthrough/PySceneDetect/releases/tag/v0.7.4"
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "e855ca89e457a7d0b6b7c92ad475d1120a9a5b5bf4e5048c706b1b3889fbc349",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/LICENSE"
+      },
+      {
+        "path": "packaging/windows/LICENSE-PYTHON",
+        "local": "01-LICENSE-PYTHON",
+        "sha256": "3bfa48594b143c44e1b4f35c7b0f605ba676537d01ba2fa172bf233b23718f51",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/packaging/windows/LICENSE-PYTHON"
+      },
+      {
+        "path": "packaging/windows/installer/license65.dat.enc",
+        "local": "02-license65.dat.enc",
+        "sha256": "c394f81423655058a5862c22e449008e43f43866f60179e6c205a99805ca0820",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/packaging/windows/installer/license65.dat.enc"
+      },
+      {
+        "path": "pyproject.toml",
+        "local": "03-pyproject.toml",
+        "sha256": "f5f8b4e45adc0bfc09c55fb287eeab893dabb4bfed8d4536c41183d981799ef2",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/pyproject.toml"
+      },
+      {
+        "path": "scenedetect/detector.py",
+        "local": "04-detector.py",
+        "sha256": "8ae59cc1571574550aa23b77c34abe39c82c7ddaa03143bff5e05789444954a7",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/scenedetect/detector.py"
+      },
+      {
+        "path": "scenedetect/detectors/__init__.py",
+        "local": "05-__init__.py",
+        "sha256": "21c55ce2211466b7d4c06378ea4444ccc4b9c1269092fdc187e5d8aba4159997",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/scenedetect/detectors/__init__.py"
+      },
+      {
+        "path": "scenedetect/detectors/adaptive_detector.py",
+        "local": "06-adaptive_detector.py",
+        "sha256": "78471a94e4cc4390060e18ecf3a8f0c640803e3c80952415494330a63dcdf8d2",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/scenedetect/detectors/adaptive_detector.py"
+      },
+      {
+        "path": "scenedetect/detectors/content_detector.py",
+        "local": "07-content_detector.py",
+        "sha256": "c6875ec01c86b541f6e04be742916abd4d03410dcdab9a93b59e5a7d7f09fa4a",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/scenedetect/detectors/content_detector.py"
+      },
+      {
+        "path": "tests/__init__.py",
+        "local": "08-__init__.py",
+        "sha256": "87c6f4a40e5f463c622ea49f8de318e53e7f4ba953139ed7389a91d5348d237b",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/tests/__init__.py"
+      },
+      {
+        "path": "tests/conftest.py",
+        "local": "09-conftest.py",
+        "sha256": "a583a66009e35c0444bb702f234b099bacb5decf082804203ec55f6b5c6d6a66",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/30337dd07c3ae399def2d685e3bff3c5c26518b8/tests/conftest.py"
+      },
+      {
+        "path": "LICENSE",
+        "local": "f8e1914-LICENSE",
+        "sha256": "7e12ac97d04790cb7d3e2e80992ce2157cb77d08d555d4bcf685e86d8ca0d619",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/f8e1914f9057a2d9692738ca0fece14fc4b2ecad/LICENSE"
+      },
+      {
+        "path": "scenedetect/detectors/content_detector.py",
+        "local": "f8e1914-content_detector.py",
+        "sha256": "9c0e89c77cb15efdd36a8c6ed2c27a453423bb272bc1f341eb3bb721e9e0f649",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/f8e1914f9057a2d9692738ca0fece14fc4b2ecad/scenedetect/detectors/content_detector.py"
+      },
+      {
+        "path": "scenedetect/detectors/adaptive_detector.py",
+        "local": "f8e1914-adaptive_detector.py",
+        "sha256": "240dea19b0b2cf2aee14d237ba535c686442e5f89d01f4fafed95d24be0cc3f1",
+        "url": "https://github.com/Breakthrough/PySceneDetect/blob/f8e1914f9057a2d9692738ca0fece14fc4b2ecad/scenedetect/detectors/adaptive_detector.py"
+      }
+    ],
+    "testedTag": {
+      "tag": "v0.6.7.1-release",
+      "commit": "f8e1914f9057a2d9692738ca0fece14fc4b2ecad"
+    }
+  },
+  {
+    "repo": "InteractiveComputerGraphics/PositionBasedDynamics",
+    "commit": "10a70bc146a97873dc3c8fef372f5217e010542e",
+    "commitDate": "2026-09-01T06:08:28Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "release": {
+      "tag_name": "2.2.0",
+      "published_at": "2022-12-13T17:04:25Z",
+      "html_url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/releases/tag/2.2.0",
+      "error": null
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "825d46292692c501a88ddd745cddf69e2198b8354f44ae1f192627d79bad2ae7",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/LICENSE"
+      },
+      {
+        "path": "extern/eigen/COPYING.APACHE",
+        "local": "01-COPYING.APACHE",
+        "sha256": "03379001a7b12a2ec997a25554247d985270b353c10d5bafee9ac8d6519820b7",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/extern/eigen/COPYING.APACHE"
+      },
+      {
+        "path": "extern/eigen/COPYING.BSD",
+        "local": "02-COPYING.BSD",
+        "sha256": "51928dce36213c5333ba3172e847d735d4c6e9b7ff2722a326c49067155b82eb",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/extern/eigen/COPYING.BSD"
+      },
+      {
+        "path": "CMakeLists.txt",
+        "local": "03-CMakeLists.txt",
+        "sha256": "c3a90d7543fab61cfda1754b6c3b3aeed58b2eb9a696d99eb162eceaf24bc5dc",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/CMakeLists.txt"
+      },
+      {
+        "path": "Demos/DistanceFieldDemos/ClothCollisionDemo.cpp",
+        "local": "04-ClothCollisionDemo.cpp",
+        "sha256": "fa646431a140a69d0247c1f040b448e6c4e4526f560360100c63840e1606b90f",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/Demos/DistanceFieldDemos/ClothCollisionDemo.cpp"
+      },
+      {
+        "path": "Demos/DistanceFieldDemos/DeformableCollisionDemo.cpp",
+        "local": "05-DeformableCollisionDemo.cpp",
+        "sha256": "7f5ecc440e69155ffa843d0f1cf4b47ea525cddc2165b6c129902f7ba3b45e41",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/Demos/DistanceFieldDemos/DeformableCollisionDemo.cpp"
+      },
+      {
+        "path": "Demos/DistanceFieldDemos/RigidBodyCollisionDemo.cpp",
+        "local": "06-RigidBodyCollisionDemo.cpp",
+        "sha256": "46453f52afe1cbc8c4ed90299ce53f0775b93b7f49a65848b9b5919b7c48ecab",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/Demos/DistanceFieldDemos/RigidBodyCollisionDemo.cpp"
+      },
+      {
+        "path": "Demos/GenericConstraintsDemos/GenericConstraints.cpp",
+        "local": "07-GenericConstraints.cpp",
+        "sha256": "ab759baba2260d06d065273434f6acdd45f37383a5154bbc1b8a1d3ca107d8b9",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/Demos/GenericConstraintsDemos/GenericConstraints.cpp"
+      },
+      {
+        "path": "Demos/BarDemo/main.cpp",
+        "local": "08-main.cpp",
+        "sha256": "ae6bc97bb5628f47c955eff6c86f460dc42bc24cbf67fece6d949ca1f918fa4b",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/Demos/BarDemo/main.cpp"
+      },
+      {
+        "path": "Demos/ClothDemo/main.cpp",
+        "local": "09-main.cpp",
+        "sha256": "623d0ef09baa973525c8bdaad51d7eb0630d1489587626bd8429f6cbd28d1b69",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/Demos/ClothDemo/main.cpp"
+      },
+      {
+        "path": "PositionBasedDynamics/PositionBasedDynamics.cpp",
+        "local": "detail-PositionBasedDynamics.cpp",
+        "sha256": "9eab9c633258bb58bab99f9ed979da0ac9eb1499d86829b7637d28650eb84a52",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/PositionBasedDynamics/PositionBasedDynamics.cpp"
+      },
+      {
+        "path": "PositionBasedDynamics/XPBD.cpp",
+        "local": "detail-XPBD.cpp",
+        "sha256": "884158fcf17cbc7498f5ca0e8f52f936f1dbc33906d1cb4723807889c671b791",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/PositionBasedDynamics/XPBD.cpp"
+      },
+      {
+        "path": "PositionBasedDynamics/PositionBasedElasticRods.cpp",
+        "local": "detail-PositionBasedElasticRods.cpp",
+        "sha256": "2e0fca926ff386445cc9252b4f651904d3f60e8567143db963b6383a5ac46751",
+        "url": "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/PositionBasedDynamics/PositionBasedElasticRods.cpp"
+      }
+    ]
+  },
+  {
+    "repo": "argonautcode/animal-proc-anim",
+    "commit": "cb171e8c386494a9d92dd47ea3422f84f7fbaa8d",
+    "commitDate": "2024-07-17T06:58:46Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "release": {
+      "tag_name": null,
+      "published_at": null,
+      "html_url": null,
+      "error": "HTTP Error 404: Not Found"
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "79a85181aa6283ebc0ce0f2d39e6033fa9fda01974dbc4d5e81d5388d18e5091",
+        "url": "https://github.com/argonautcode/animal-proc-anim/blob/cb171e8c386494a9d92dd47ea3422f84f7fbaa8d/LICENSE"
+      },
+      {
+        "path": "Chain.pde",
+        "local": "01-Chain.pde",
+        "sha256": "ca87e9a1c85157398d4ee16dc5d5f6c1e2d5cffc6f428c10cc3d6d37e7b832ed",
+        "url": "https://github.com/argonautcode/animal-proc-anim/blob/cb171e8c386494a9d92dd47ea3422f84f7fbaa8d/Chain.pde"
+      },
+      {
+        "path": "Snake.pde",
+        "local": "cb171e8-Snake.pde",
+        "sha256": "855baed39dfb3ef2d938a0e9dfa49bbc7df39629e8afabba2eb163631c19b312",
+        "url": "https://github.com/argonautcode/animal-proc-anim/blob/cb171e8c386494a9d92dd47ea3422f84f7fbaa8d/Snake.pde"
+      },
+      {
+        "path": "Fish.pde",
+        "local": "cb171e8-Fish.pde",
+        "sha256": "714ca08d936cb8eb59e80496428e9b26e36ab673187593539b657f07aabfb978",
+        "url": "https://github.com/argonautcode/animal-proc-anim/blob/cb171e8c386494a9d92dd47ea3422f84f7fbaa8d/Fish.pde"
+      },
+      {
+        "path": "Lizard.pde",
+        "local": "cb171e8-Lizard.pde",
+        "sha256": "7af6b12f33d31f342caf7b9ded86bba096c90fcb8f20b60859d94c2393275928",
+        "url": "https://github.com/argonautcode/animal-proc-anim/blob/cb171e8c386494a9d92dd47ea3422f84f7fbaa8d/Lizard.pde"
+      }
+    ]
+  },
+  {
+    "repo": "dimforge/rapier",
+    "commit": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+    "commitDate": "2026-10-10T12:08:56Z",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "release": {
+      "tag_name": null,
+      "published_at": null,
+      "html_url": null,
+      "error": "HTTP Error 404: Not Found"
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/LICENSE"
+      },
+      {
+        "path": "bindings/bevy_rapier/LICENSE",
+        "local": "01-LICENSE",
+        "sha256": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/bevy_rapier/LICENSE"
+      },
+      {
+        "path": "bindings/bevy_rapier/ci/LICENSE",
+        "local": "02-LICENSE",
+        "sha256": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/bevy_rapier/ci/LICENSE"
+      },
+      {
+        "path": "Cargo.toml",
+        "local": "03-Cargo.toml",
+        "sha256": "73769c4956e32c9d23b52c73ac099af147d6049ff6d73962fffbd78a39848323",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/Cargo.toml"
+      },
+      {
+        "path": "bindings/bevy_rapier/bevy_rapier2d/examples/contact_filter2.rs",
+        "local": "04-contact_filter2.rs",
+        "sha256": "14692be13914f893690efb0a581067a9c0f1318f93cab2ef9cdf2daf025b13ed",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/bevy_rapier/bevy_rapier2d/examples/contact_filter2.rs"
+      },
+      {
+        "path": "bindings/bevy_rapier/bevy_rapier3d/examples/contact_filter3.rs",
+        "local": "05-contact_filter3.rs",
+        "sha256": "f7f2d9ed19f7a25d205387db9b6936b7c9605ff3fc4948c7694984b6525c2047",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/bevy_rapier/bevy_rapier3d/examples/contact_filter3.rs"
+      },
+      {
+        "path": "bindings/bevy_rapier/src/pipeline/query_filter.rs",
+        "local": "06-query_filter.rs",
+        "sha256": "5ef2fcf0a629a6d9569d7e9a931149862cc7333e22b111ebfe606454dbad7c92",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/bevy_rapier/src/pipeline/query_filter.rs"
+      },
+      {
+        "path": "bindings/bevy_rapier/src/plugin/narrow_phase.rs",
+        "local": "07-narrow_phase.rs",
+        "sha256": "1b2b94fe5a1635dcac4fb974904894c3b8179a79be8e9b8017e7bdab2aa2c5bd",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/bevy_rapier/src/plugin/narrow_phase.rs"
+      },
+      {
+        "path": "bindings/c/testbed/update_catalog.py",
+        "local": "08-update_catalog.py",
+        "sha256": "7c7807f1da314cee2e01a01db33f937d66429669f5b0ba70a7fda36781714967",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/c/testbed/update_catalog.py"
+      },
+      {
+        "path": "bindings/c/tests/array_views.cpp",
+        "local": "09-array_views.cpp",
+        "sha256": "cb913b9fa3024133476f8f7bbe317db2b16e3b1fc89bcc9c5b09d91774707307",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/c/tests/array_views.cpp"
+      },
+      {
+        "path": "bindings/typescript/src/pipeline/physics_pipeline.rs",
+        "local": "detail-physics_pipeline.rs",
+        "sha256": "662354c72c0ec9640e679dd55220f9681740b3a2c71cedf554a64fcc7593939e",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/typescript/src/pipeline/physics_pipeline.rs"
+      },
+      {
+        "path": "src/pipeline/query_pipeline.rs",
+        "local": "detail-query_pipeline.rs",
+        "sha256": "25446aa58265f356360889889eec2c3352fb47401ec61790045147c55f63cc0a",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/src/pipeline/query_pipeline.rs"
+      },
+      {
+        "path": "bindings/typescript/src.ts/pipeline/world.ts",
+        "local": "475caa3-world.ts",
+        "sha256": "6e917d3dd48d73e7ffa00007a632bfcb4eb587850e1c14e1b28a50f6a0fc3e18",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/typescript/src.ts/pipeline/world.ts"
+      },
+      {
+        "path": "bindings/typescript/src.ts/geometry/shape.ts",
+        "local": "475caa3-shape.ts",
+        "sha256": "7afb5ad73cda96b8832c18b133ec998a0b417962686f34a0752d4dce4e390d2d",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/typescript/src.ts/geometry/shape.ts"
+      },
+      {
+        "path": "bindings/typescript/src.ts/pipeline/event_queue.ts",
+        "local": "475caa3-event_queue.ts",
+        "sha256": "ca07e0d3c30332aa50d089d0ce0354f4c520222fc1ef06ad8ca965acbe5e2c5d",
+        "url": "https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/typescript/src.ts/pipeline/event_queue.ts"
+      }
+    ],
+    "testedPackages": [
+      "@dimforge/rapier3d-compat@0.21.0",
+      "@dimforge/rapier3d-deterministic-compat@0.21.0"
+    ]
+  },
+  {
+    "repo": "gkjohnson/three-mesh-bvh",
+    "commit": "ecd2a16927255f7e9a278e6d0150d68018482408",
+    "commitDate": "2026-12-09T04:49:00Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "release": {
+      "tag_name": "v0.10.0",
+      "published_at": "2026-11-24T14:51:24Z",
+      "html_url": "https://github.com/gkjohnson/three-mesh-bvh/releases/tag/v0.10.0",
+      "error": null
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "b106ef6198a9862ed2b5b873e944ecf3583c631a84a7462d400ecc1910ce7fee",
+        "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/ecd2a16927255f7e9a278e6d0150d68018482408/LICENSE"
+      },
+      {
+        "path": "package.json",
+        "local": "01-package.json",
+        "sha256": "57eac37ebb56c3c774ad8d1b1e57cdbb265384ac114d7ad7841ee87662b5d38a",
+        "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/ecd2a16927255f7e9a278e6d0150d68018482408/package.json"
+      },
+      {
+        "path": "example/distancecast.js",
+        "local": "02-distancecast.js",
+        "sha256": "7c3eae33efc6b5bf76dba8056a69aa7f8085af0717769a26d28138dfac27cc7d",
+        "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/ecd2a16927255f7e9a278e6d0150d68018482408/example/distancecast.js"
+      },
+      {
+        "path": "example/objectbvh_characterMovement.js",
+        "local": "03-objectbvh_characterMovement.js",
+        "sha256": "5819e2ba9d55fb7065f959523d261f0adb2dc8504c84c170e86a97cc0d431a10",
+        "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/ecd2a16927255f7e9a278e6d0150d68018482408/example/objectbvh_characterMovement.js"
+      },
+      {
+        "path": "example/objectbvh_frustumCulling.js",
+        "local": "04-objectbvh_frustumCulling.js",
+        "sha256": "408035d72a164425708719c046b275ef2249e49c8f9c13c43a0f4840d751204a",
+        "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/ecd2a16927255f7e9a278e6d0150d68018482408/example/objectbvh_frustumCulling.js"
+      },
+      {
+        "path": "example/objectbvh_sceneRaycast.js",
+        "local": "05-objectbvh_sceneRaycast.js",
+        "sha256": "7ecea24460bcc5ab19caaba6b6a6c3ecde338f0ce1e8b63c25ede7e79e38a818",
+        "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/ecd2a16927255f7e9a278e6d0150d68018482408/example/objectbvh_sceneRaycast.js"
+      },
+      {
+        "path": "example/3dtex_repro.html",
+        "local": "06-3dtex_repro.html",
+        "sha256": "1470c5ceb12356fa98be8e978e6fcb7ab3c57165199b73337ed0623e4e8bee67",
+        "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/ecd2a16927255f7e9a278e6d0150d68018482408/example/3dtex_repro.html"
+      },
+      {
+        "path": "example/3dtex_repro.js",
+        "local": "07-3dtex_repro.js",
+        "sha256": "e456224cc7e6394cbc2b96e1a3d958d6963bfce3da47ccea6f5b11dbf35c2299",
+        "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/ecd2a16927255f7e9a278e6d0150d68018482408/example/3dtex_repro.js"
+      },
+      {
+        "path": "src/core/MeshBVH.js",
+        "local": "detail-MeshBVH.js",
+        "sha256": "de87efcd3e0b49f1a06e346dbe7f775adc15ec5f702b53fbfa3cfb96a933968b",
+        "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/ecd2a16927255f7e9a278e6d0150d68018482408/src/core/MeshBVH.js"
+      },
+      {
+        "path": "src/core/cast/shapecast.js",
+        "local": "detail-shapecast.js",
+        "sha256": "9fa4aed17f4e2895c2b1a34cb0f072c37acc8ded99868066d4f07fa0e2f570a2",
+        "url": "https://github.com/gkjohnson/three-mesh-bvh/blob/ecd2a16927255f7e9a278e6d0150d68018482408/src/core/cast/shapecast.js"
+      }
+    ]
+  },
+  {
+    "repo": "jrouwe/JoltPhysics.js",
+    "commit": "9d1d7aa73729b726c05402a28cbdbe129e5e2e43",
+    "commitDate": "2026-11-21T14:44:05Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "release": {
+      "tag_name": "1.1.2",
+      "published_at": "2026-11-21T14:43:25Z",
+      "html_url": "https://github.com/jrouwe/JoltPhysics.js/releases/tag/1.1.2",
+      "error": null
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "Examples/assets/LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "bbd6e65a516e546e06bad3424428fb1da182bc934f3b03b88a4fcb197343d425",
+        "url": "https://github.com/jrouwe/JoltPhysics.js/blob/9d1d7aa73729b726c05402a28cbdbe129e5e2e43/Examples/assets/LICENSE"
+      },
+      {
+        "path": "LICENSE",
+        "local": "01-LICENSE",
+        "sha256": "9907e3cd4976e88e7b4d8aee1a035ffa7d3ebe84993d00b6b273f716c74b794c",
+        "url": "https://github.com/jrouwe/JoltPhysics.js/blob/9d1d7aa73729b726c05402a28cbdbe129e5e2e43/LICENSE"
+      },
+      {
+        "path": "CMakeLists.txt",
+        "local": "02-CMakeLists.txt",
+        "sha256": "6dd228841bff953caa674f0278b56e245d3bc517d57b602924acf08d69e66a8e",
+        "url": "https://github.com/jrouwe/JoltPhysics.js/blob/9d1d7aa73729b726c05402a28cbdbe129e5e2e43/CMakeLists.txt"
+      },
+      {
+        "path": "package.json",
+        "local": "03-package.json",
+        "sha256": "f62660f3f19de32f3164a8176aba8081a72243892589377fd77c09ddb9fa7f04",
+        "url": "https://github.com/jrouwe/JoltPhysics.js/blob/9d1d7aa73729b726c05402a28cbdbe129e5e2e43/package.json"
+      },
+      {
+        "path": "helloworld/HelloWorld.js",
+        "local": "04-HelloWorld.js",
+        "sha256": "48f78050d2b173c74ba1bf0ea820a729d9d98da419e2c62de2ea7a60a74ec2cb",
+        "url": "https://github.com/jrouwe/JoltPhysics.js/blob/9d1d7aa73729b726c05402a28cbdbe129e5e2e43/helloworld/HelloWorld.js"
+      },
+      {
+        "path": "Examples/2d_funnel.html",
+        "local": "05-2d_funnel.html",
+        "sha256": "98764d72fdfc1862214bdafdb89a7a6a74669fc784c1931cbcab694e66bf04d5",
+        "url": "https://github.com/jrouwe/JoltPhysics.js/blob/9d1d7aa73729b726c05402a28cbdbe129e5e2e43/Examples/2d_funnel.html"
+      },
+      {
+        "path": "Examples/add_remove_bodies.html",
+        "local": "06-add_remove_bodies.html",
+        "sha256": "574331784a186350f6bd0209c00fe921cd8fcb5cda44610f49275ca37bdf6c02",
+        "url": "https://github.com/jrouwe/JoltPhysics.js/blob/9d1d7aa73729b726c05402a28cbdbe129e5e2e43/Examples/add_remove_bodies.html"
+      },
+      {
+        "path": "Examples/soft/soft_body.html",
+        "local": "9d1d7aa-soft_body.html",
+        "sha256": "92e75ef1375553cad7a6807e807bd034a7b464973943c90a89728df06b00a4ca",
+        "url": "https://github.com/jrouwe/JoltPhysics.js/blob/9d1d7aa73729b726c05402a28cbdbe129e5e2e43/Examples/soft/soft_body.html"
+      },
+      {
+        "path": "Examples/js/soft-body-creator.js",
+        "local": "9d1d7aa-soft-body-creator.js",
+        "sha256": "5eb6b1b0a366cd8d02b6a77c6cf6aca0c5b88383f08ed3ecbeb9190de45b0010",
+        "url": "https://github.com/jrouwe/JoltPhysics.js/blob/9d1d7aa73729b726c05402a28cbdbe129e5e2e43/Examples/js/soft-body-creator.js"
+      }
+    ]
+  },
+  {
+    "repo": "m-bain/whisperX",
+    "commit": "8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365",
+    "commitDate": "2026-11-21T12:32:21Z",
+    "license": {
+      "key": "bsd-2-clause",
+      "name": "BSD 2-Clause \"Simplified\" License",
+      "spdx_id": "BSD-2-Clause",
+      "url": "https://api.github.com/licenses/bsd-2-clause",
+      "node_id": "MDc6TGljZW5zZTQ="
+    },
+    "release": {
+      "tag_name": "v3.8.6",
+      "published_at": "2026-05-25T12:35:47Z",
+      "html_url": "https://github.com/m-bain/whisperX/releases/tag/v3.8.6",
+      "error": null
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "cddc25bce26226b4a04ed12839d9006b7a4403da9020ef6428ef7282a6567441",
+        "url": "https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/LICENSE"
+      },
+      {
+        "path": "pyproject.toml",
+        "local": "01-pyproject.toml",
+        "sha256": "35516a23c3a01c230eeff2a95192bf3db6365171c4875468d6d8a4e35544d061",
+        "url": "https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/pyproject.toml"
+      },
+      {
+        "path": "tests/test_align_model_fallback.py",
+        "local": "02-test_align_model_fallback.py",
+        "sha256": "dc03e0f418be126e83d20c75bf9a6f152cb781bb234c5dd3be62c7c2a44811b3",
+        "url": "https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/tests/test_align_model_fallback.py"
+      },
+      {
+        "path": "whisperx/alignment.py",
+        "local": "03-alignment.py",
+        "sha256": "df1e565ebe9e039c9c32f2fafff427ee1b7107bdb45699f0fe636163a62957f2",
+        "url": "https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/alignment.py"
+      },
+      {
+        "path": "tests/test_word_timestamp_interpolation.py",
+        "local": "04-test_word_timestamp_interpolation.py",
+        "sha256": "ccbbe143acad144fbb2967547fd6fb193e62464411799e5658787cb471df8d7f",
+        "url": "https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/tests/test_word_timestamp_interpolation.py"
+      },
+      {
+        "path": "whisperx/alignment.py",
+        "local": "detail-alignment.py",
+        "sha256": "df1e565ebe9e039c9c32f2fafff427ee1b7107bdb45699f0fe636163a62957f2",
+        "url": "https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/alignment.py"
+      },
+      {
+        "path": "whisperx/asr.py",
+        "local": "detail-asr.py",
+        "sha256": "59711b297bde2d644e4d5875231208818041fc494e132ceaa49b4faf19efa505",
+        "url": "https://github.com/m-bain/whisperX/blob/8d8e43bf3698dd1df4b011c0f1a8dd1d468ae365/whisperx/asr.py"
+      }
+    ]
+  },
+  {
+    "repo": "motion-canvas/motion-canvas",
+    "commit": "7b91435c301d530351dcf5ebb91dd139c002e405",
+    "commitDate": "2026-07-02T20:01:32Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "release": {
+      "tag_name": "v3.17.2",
+      "published_at": "2024-12-14T20:26:49Z",
+      "html_url": "https://github.com/motion-canvas/motion-canvas/releases/tag/v3.17.2",
+      "error": null
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "b3f12201916c5d478263cd210cf17f3d0c007d03bd574e0b77cac6307953068e",
+        "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/LICENSE"
+      },
+      {
+        "path": "package.json",
+        "local": "01-package.json",
+        "sha256": "df32afdf6b799ee90d201f2b5812809d2cfbea68260f6f05d1669861977d370b",
+        "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/package.json"
+      },
+      {
+        "path": "packages/2d/src/lib/components/Camera.ts",
+        "local": "02-Camera.ts",
+        "sha256": "86fea163c17849796c2108855904d26c44b6fd9fe558b10f15ff39f8c89d1f5d",
+        "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/2d/src/lib/components/Camera.ts"
+      },
+      {
+        "path": "packages/2d/src/lib/components/__tests__/query.test.tsx",
+        "local": "03-query.test.tsx",
+        "sha256": "01422ea66c9d82117a68a11562e9dc80de2344a69b33561792fc25f18c5dbc24",
+        "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/2d/src/lib/components/__tests__/query.test.tsx"
+      },
+      {
+        "path": "packages/2d/src/lib/curves/getPointAtDistance.ts",
+        "local": "04-getPointAtDistance.ts",
+        "sha256": "bd972ea43c2f20ac79957e4c9d92fcbbfd089aee5ee87b5bb9e3ecb15ecef193",
+        "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/2d/src/lib/curves/getPointAtDistance.ts"
+      },
+      {
+        "path": "packages/core/src/flow/chain.ts",
+        "local": "05-chain.ts",
+        "sha256": "ba15383a3bc83f3a5a3af268b3dae6306b24d79593c1225e8229bd6467f96473",
+        "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/core/src/flow/chain.ts"
+      },
+      {
+        "path": "packages/2d/src/lib/code/CodeRange.test.ts",
+        "local": "06-CodeRange.test.ts",
+        "sha256": "42c284c806a83a4c8cf7e5c2f6f3a3feb3e9e5bcfc9638490f0f4d916c6f97f2",
+        "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/2d/src/lib/code/CodeRange.test.ts"
+      },
+      {
+        "path": "packages/2d/src/lib/code/diff.test.ts",
+        "local": "07-diff.test.ts",
+        "sha256": "c5911c2db26c8fa6824a1e593542cf087b6e81341b37095a9bb91cee29394dc9",
+        "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/2d/src/lib/code/diff.test.ts"
+      },
+      {
+        "path": "packages/core/src/tweening/tween.ts",
+        "local": "detail-tween.ts",
+        "sha256": "a97974e00a462c1b13996ec325b719a0e60ff3860ccc22fca7a83073b6912f58",
+        "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/core/src/tweening/tween.ts"
+      },
+      {
+        "path": "packages/2d/src/lib/components/Line.ts",
+        "local": "detail-Line.ts",
+        "sha256": "fa3133be38d8e225ff0587905b9844823c084eaa5e8e4c5a9f1b7e0b54f32ace",
+        "url": "https://github.com/motion-canvas/motion-canvas/blob/7b91435c301d530351dcf5ebb91dd139c002e405/packages/2d/src/lib/components/Line.ts"
+      }
+    ]
+  },
+  {
+    "repo": "mrdoob/three.js",
+    "commit": "1939c35f2d92a4c870568da011aab54dabdfdd30",
+    "license": {
+      "spdx_id": "MIT"
+    },
+    "archived": false,
+    "release": {
+      "tag_name": "r183",
+      "html_url": "https://github.com/mrdoob/three.js/releases/tag/r183"
+    },
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "1939c35-LICENSE",
+        "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+        "url": "https://github.com/mrdoob/three.js/blob/1939c35f2d92a4c870568da011aab54dabdfdd30/LICENSE"
+      },
+      {
+        "path": "package.json",
+        "local": "1939c35-package.json",
+        "sha256": "36decc507ff2d53321e599db7d99f9c0e90b88a63802c2d53772e2159e582e2a",
+        "url": "https://github.com/mrdoob/three.js/blob/1939c35f2d92a4c870568da011aab54dabdfdd30/package.json"
+      },
+      {
+        "path": "src/extras/core/Curve.js",
+        "local": "1939c35-Curve.js",
+        "sha256": "e15b70663608e578e693813d88e46d1da9e4103b56b457334f6858613690bda2",
+        "url": "https://github.com/mrdoob/three.js/blob/1939c35f2d92a4c870568da011aab54dabdfdd30/src/extras/core/Curve.js"
+      },
+      {
+        "path": "src/extras/curves/CatmullRomCurve3.js",
+        "local": "1939c35-CatmullRomCurve3.js",
+        "sha256": "f0b6b119f9ca4d179c1e74299c7971b3a2fa9ac658b8d4460792fb4becf0e449",
+        "url": "https://github.com/mrdoob/three.js/blob/1939c35f2d92a4c870568da011aab54dabdfdd30/src/extras/curves/CatmullRomCurve3.js"
+      },
+      {
+        "path": "src/geometries/TubeGeometry.js",
+        "local": "1939c35-TubeGeometry.js",
+        "sha256": "8b63d228b7589a1397d961c76a13e72e047d5a4e0f74fe81e123374654f9f072",
+        "url": "https://github.com/mrdoob/three.js/blob/1939c35f2d92a4c870568da011aab54dabdfdd30/src/geometries/TubeGeometry.js"
+      },
+      {
+        "path": "examples/webgl_geometry_extrude_splines.html",
+        "local": "1939c35-webgl_geometry_extrude_splines.html",
+        "sha256": "2ea24a8582326bea909ef74e47645b6d8f52623aa056a3a62de65c88b8be3d86",
+        "url": "https://github.com/mrdoob/three.js/blob/1939c35f2d92a4c870568da011aab54dabdfdd30/examples/webgl_geometry_extrude_splines.html"
+      }
+    ]
+  },
+  {
+    "repo": "pixijs/pixijs",
+    "commit": "5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5",
+    "commitDate": "2026-11-30T11:14:14Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "release": {
+      "tag_name": "v8.23.0",
+      "published_at": "2026-11-11T13:17:41Z",
+      "html_url": "https://github.com/pixijs/pixijs/releases/tag/v8.23.0",
+      "error": null
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "5ce7447bc57f7349ffc48338782fbcabe613696e00712b20d66bc58e780f9473",
+        "url": "https://github.com/pixijs/pixijs/blob/5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5/LICENSE"
+      },
+      {
+        "path": "package.json",
+        "local": "01-package.json",
+        "sha256": "c822906fc3b3b27d05c1fc27d59fd7ef74b4a7c89e742ea6ca138a43c12c365c",
+        "url": "https://github.com/pixijs/pixijs/blob/5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5/package.json"
+      },
+      {
+        "path": "examples/gsap_animation_timeline.ts",
+        "local": "02-gsap_animation_timeline.ts",
+        "sha256": "8e4f8f8ddf3e46d406093473f14cddb7ed2bd432e86f54fa30af4be56c3e5434",
+        "url": "https://github.com/pixijs/pixijs/blob/5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5/examples/gsap_animation_timeline.ts"
+      },
+      {
+        "path": "examples/text_trim_bounds.ts",
+        "local": "03-text_trim_bounds.ts",
+        "sha256": "c551d7f0855964f93186245c8548bcaeffb03118b5f527f9973bae6f03889706",
+        "url": "https://github.com/pixijs/pixijs/blob/5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5/examples/text_trim_bounds.ts"
+      },
+      {
+        "path": "src/maths/misc/squaredDistanceToLineSegment.ts",
+        "local": "04-squaredDistanceToLineSegment.ts",
+        "sha256": "dfbb9b68a5452a76ba2f9dc80221140ce5500bd571dd53a59ebdf51b9ad0997a",
+        "url": "https://github.com/pixijs/pixijs/blob/5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5/src/maths/misc/squaredDistanceToLineSegment.ts"
+      },
+      {
+        "path": "src/rendering/mask/utils/addMaskBounds.ts",
+        "local": "05-addMaskBounds.ts",
+        "sha256": "2b9316519608150a871d30360555a56540a96ae53e9d8452419c4f010a7dddf5",
+        "url": "https://github.com/pixijs/pixijs/blob/5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5/src/rendering/mask/utils/addMaskBounds.ts"
+      },
+      {
+        "path": "examples/animated-sprite_animation.ts",
+        "local": "06-animated-sprite_animation.ts",
+        "sha256": "19d04ee8cefd2e58723dccf967feb6b137c72032365cd9f0868b8715056a5247",
+        "url": "https://github.com/pixijs/pixijs/blob/5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5/examples/animated-sprite_animation.ts"
+      },
+      {
+        "path": "examples/animated-sprite_particles.ts",
+        "local": "07-animated-sprite_particles.ts",
+        "sha256": "419272f33d629ea92a0bbf1979f015cd607987fa085a057b018c1907eadee35d",
+        "url": "https://github.com/pixijs/pixijs/blob/5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5/examples/animated-sprite_particles.ts"
+      },
+      {
+        "path": "src/ticker/Ticker.ts",
+        "local": "detail-Ticker.ts",
+        "sha256": "a032a08ee56cc0762ab56ae52ad19a0dc0837a5a3cfaa947b59f0cbfc0fca30a",
+        "url": "https://github.com/pixijs/pixijs/blob/5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5/src/ticker/Ticker.ts"
+      },
+      {
+        "path": "src/scene/graphics/shared/Graphics.ts",
+        "local": "detail-Graphics.ts",
+        "sha256": "2f26a040f18dff9688df63269972da6db5fe1793353ab858300eff40682c0520",
+        "url": "https://github.com/pixijs/pixijs/blob/5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5/src/scene/graphics/shared/Graphics.ts"
+      }
+    ]
+  },
+  {
+    "repo": "pmndrs/drei",
+    "commit": "cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823",
+    "commitDate": "2026-12-03T17:50:07Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "release": {
+      "tag_name": "v10.7.9",
+      "published_at": "2026-09-25T15:32:38Z",
+      "html_url": "https://github.com/pmndrs/drei/releases/tag/v10.7.9",
+      "error": null
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "2e36b208b403882158daf95cae207087bbb830db4d434a79ebafffca177244c8",
+        "url": "https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/LICENSE"
+      },
+      {
+        "path": "package.json",
+        "local": "01-package.json",
+        "sha256": "889bb72a2d8c9639454a93fef951ada9b601b1068cb565658015be087a521036",
+        "url": "https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/package.json"
+      },
+      {
+        "path": ".storybook/stories/AccumulativeShadows.stories.tsx",
+        "local": "02-AccumulativeShadows.stories.tsx",
+        "sha256": "14673228cac26bb7c82b02745033ea0e151994f549dedb99854b5a637524c8fc",
+        "url": "https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/.storybook/stories/AccumulativeShadows.stories.tsx"
+      },
+      {
+        "path": ".storybook/stories/Bvh.stories.tsx",
+        "local": "03-Bvh.stories.tsx",
+        "sha256": "55864155187e5c640dad1b58d24ed420387cae43c662012460e6adb291c89c7a",
+        "url": "https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/.storybook/stories/Bvh.stories.tsx"
+      },
+      {
+        "path": ".storybook/stories/CameraControls.stories.tsx",
+        "local": "04-CameraControls.stories.tsx",
+        "sha256": "4028326c28bfc4d5dbac0a973e07fb17654f2491b930c26dd116ceba33892286",
+        "url": "https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/.storybook/stories/CameraControls.stories.tsx"
+      },
+      {
+        "path": ".storybook/stories/CameraShake.stories.tsx",
+        "local": "05-CameraShake.stories.tsx",
+        "sha256": "37491396aa48b24059680a1098d961778c30995d70cd153f6361698b9d5d22f3",
+        "url": "https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/.storybook/stories/CameraShake.stories.tsx"
+      },
+      {
+        "path": ".storybook/stories/Example.stories.tsx",
+        "local": "06-Example.stories.tsx",
+        "sha256": "6e4791da3b552e3154d188ba9689ddcf40b4ede1200bc18546868904fe74a44c",
+        "url": "https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/.storybook/stories/Example.stories.tsx"
+      },
+      {
+        "path": "src/core/Example.tsx",
+        "local": "07-Example.tsx",
+        "sha256": "7e729cbee276831bd21c0cb8222f01535edd3cde54fd554d99258c670401ed29",
+        "url": "https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/src/core/Example.tsx"
+      },
+      {
+        "path": "src/core/Bounds.tsx",
+        "local": "detail-Bounds.tsx",
+        "sha256": "1b9345abb537905af2c645491702277b8e11742ec476a1d6a4bf66fb034dacc1",
+        "url": "https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/src/core/Bounds.tsx"
+      },
+      {
+        "path": "src/core/ContactShadows.tsx",
+        "local": "detail-ContactShadows.tsx",
+        "sha256": "ac47cde6a8c655ebc04753868e52b9a6d84e59110e8e6f46d8f67857b622780b",
+        "url": "https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/src/core/ContactShadows.tsx"
+      }
+    ]
+  },
+  {
+    "repo": "pmndrs/postprocessing",
+    "commit": "a1f103559d15cf56cbcbb15d4373711b09418f3f",
+    "commitDate": "2026-11-01T13:53:09Z",
+    "license": {
+      "key": "zlib",
+      "name": "zlib License",
+      "spdx_id": "Zlib",
+      "url": "https://api.github.com/licenses/zlib",
+      "node_id": "MDc6TGljZW5zZTI3"
+    },
+    "release": {
+      "tag_name": "v6.39.6",
+      "published_at": "2026-11-01T13:58:03Z",
+      "html_url": "https://github.com/pmndrs/postprocessing/releases/tag/v6.39.6",
+      "error": null
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE.md",
+        "local": "00-LICENSE.md",
+        "sha256": "b7650918449bd5fb011ce30ce0e5bcda27aa9639db1fb3aef8c67c32945237f2",
+        "url": "https://github.com/pmndrs/postprocessing/blob/a1f103559d15cf56cbcbb15d4373711b09418f3f/LICENSE.md"
+      },
+      {
+        "path": "manual/static/img/svg/LICENSE.md",
+        "local": "01-LICENSE.md",
+        "sha256": "19790cb7dcd4f36c22b647987c4c016acfaefc0a28c82b98a2b2dc083e888b68",
+        "url": "https://github.com/pmndrs/postprocessing/blob/a1f103559d15cf56cbcbb15d4373711b09418f3f/manual/static/img/svg/LICENSE.md"
+      },
+      {
+        "path": "manual/static/img/textures/LICENSE.md",
+        "local": "02-LICENSE.md",
+        "sha256": "0f216e794b2a06c1961f395c8723ac98b5b3afd558ceb0104b72eb664de10170",
+        "url": "https://github.com/pmndrs/postprocessing/blob/a1f103559d15cf56cbcbb15d4373711b09418f3f/manual/static/img/textures/LICENSE.md"
+      },
+      {
+        "path": "package.json",
+        "local": "03-package.json",
+        "sha256": "567a942e42a91e1bb1167d548549bbac6c3ab3e873ef65aa12a0381a7324b80c",
+        "url": "https://github.com/pmndrs/postprocessing/blob/a1f103559d15cf56cbcbb15d4373711b09418f3f/package.json"
+      },
+      {
+        "path": "manual/assets/js/src/utils/CameraUtils.js",
+        "local": "04-CameraUtils.js",
+        "sha256": "62be9d558c6e0a37827fba82d96151fe2061293350aa05454e66985a86140371",
+        "url": "https://github.com/pmndrs/postprocessing/blob/a1f103559d15cf56cbcbb15d4373711b09418f3f/manual/assets/js/src/utils/CameraUtils.js"
+      },
+      {
+        "path": "demo/src/demos/AntialiasingDemo.js",
+        "local": "05-AntialiasingDemo.js",
+        "sha256": "cbe5b3ae33b825b7ac526f019db278e076058641d008306252b114f581b7dc55",
+        "url": "https://github.com/pmndrs/postprocessing/blob/a1f103559d15cf56cbcbb15d4373711b09418f3f/demo/src/demos/AntialiasingDemo.js"
+      },
+      {
+        "path": "demo/src/demos/BloomDemo.js",
+        "local": "06-BloomDemo.js",
+        "sha256": "394c7a325c4a92101359f5ddfba3a8bfd1b4c9dd35648a27186d633dedc7c46b",
+        "url": "https://github.com/pmndrs/postprocessing/blob/a1f103559d15cf56cbcbb15d4373711b09418f3f/demo/src/demos/BloomDemo.js"
+      },
+      {
+        "path": "src/core/EffectComposer.js",
+        "local": "detail-EffectComposer.js",
+        "sha256": "6492e29dc0f880d824d93042f1d115055024fa72e3652e6f33c6665cf6a5123a",
+        "url": "https://github.com/pmndrs/postprocessing/blob/a1f103559d15cf56cbcbb15d4373711b09418f3f/src/core/EffectComposer.js"
+      },
+      {
+        "path": "src/effects/SSAOEffect.js",
+        "local": "detail-SSAOEffect.js",
+        "sha256": "c6cfe2de04d070bc37d0c4d708a03c46d0531a19f6f692b8ff73c4dd12de0961",
+        "url": "https://github.com/pmndrs/postprocessing/blob/a1f103559d15cf56cbcbb15d4373711b09418f3f/src/effects/SSAOEffect.js"
+      }
+    ]
+  },
+  {
+    "repo": "pmndrs/react-three-rapier",
+    "commit": "ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98",
+    "commitDate": "2025-11-03T00:38:25Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "release": {
+      "tag_name": null,
+      "published_at": null,
+      "html_url": null,
+      "error": "HTTP Error 403: rate limit exceeded"
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "cd14add33d47bcecae9fed5559224ae135c5ec41e1d3a126601f5fbd82291834",
+        "url": "https://github.com/pmndrs/react-three-rapier/blob/ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98/LICENSE"
+      },
+      {
+        "path": "package.json",
+        "local": "01-package.json",
+        "sha256": "cbacb58dcf881d65eb5319cc101a4f44b73f95191a33e78c964311deeec02810",
+        "url": "https://github.com/pmndrs/react-three-rapier/blob/ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98/package.json"
+      },
+      {
+        "path": "demo/src/examples/contact-force-events/ContactForceEventsExample.tsx",
+        "local": "02-ContactForceEventsExample.tsx",
+        "sha256": "0295520886df15e6f9fc1ce59df996fdcb0d57423858432fed071de38f0a0377",
+        "url": "https://github.com/pmndrs/react-three-rapier/blob/ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98/demo/src/examples/contact-force-events/ContactForceEventsExample.tsx"
+      },
+      {
+        "path": "demo/src/examples/contact-skin/ContactSkinExample.tsx",
+        "local": "03-ContactSkinExample.tsx",
+        "sha256": "7d5da2d9c2de3d24c88a0f28f453d12baa3a0ad2f33337f5c7fd08ce85128944",
+        "url": "https://github.com/pmndrs/react-three-rapier/blob/ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98/demo/src/examples/contact-skin/ContactSkinExample.tsx"
+      },
+      {
+        "path": "demo/index.html",
+        "local": "04-index.html",
+        "sha256": "f6dcf3d1f51fa5e8e765a28a4f22879c6421c7264100a73c2fe2bbbdb88488a1",
+        "url": "https://github.com/pmndrs/react-three-rapier/blob/ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98/demo/index.html"
+      },
+      {
+        "path": "demo/src/App.tsx",
+        "local": "05-App.tsx",
+        "sha256": "aa365be40e9858c8bf380cd63a863af9c4e04fa91c01425ae36b388687d84621",
+        "url": "https://github.com/pmndrs/react-three-rapier/blob/ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98/demo/src/App.tsx"
+      },
+      {
+        "path": "packages/react-three-rapier/package.json",
+        "local": "ae5c3fe-package.json",
+        "sha256": "41071155785dab9ffa7935210903c966431efdbb0a0e1188f95b7b279cfbe69a",
+        "url": "https://github.com/pmndrs/react-three-rapier/blob/ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98/packages/react-three-rapier/package.json"
+      },
+      {
+        "path": "packages/react-three-rapier/src/components/Physics.tsx",
+        "local": "ae5c3fe-Physics.tsx",
+        "sha256": "2c160b6dfddc270ddd43d901e35f129d05debaa498ab53185f9ecd5d06c13741",
+        "url": "https://github.com/pmndrs/react-three-rapier/blob/ae5c3fede5ca489fd7eaa8271e9d9c5eabc88e98/packages/react-three-rapier/src/components/Physics.tsx"
+      }
+    ]
+  },
+  {
+    "repo": "theatre-js/theatre",
+    "commit": "6ea82b938ea49609489f6377ded693ccc6ee8f5b",
+    "commitDate": "2024-04-11T09:35:04Z",
+    "license": {
+      "key": "apache-2.0",
+      "name": "Apache License 2.0",
+      "spdx_id": "Apache-2.0",
+      "url": "https://api.github.com/licenses/apache-2.0",
+      "node_id": "MDc6TGljZW5zZTI="
+    },
+    "release": {
+      "tag_name": null,
+      "published_at": null,
+      "html_url": null,
+      "error": "HTTP Error 404: Not Found"
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "32a36fa187169c24228aaf6889371e7ffb4273d327ef37e340994e7ca157879b",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/LICENSE"
+      },
+      {
+        "path": "packages/app/LICENSE",
+        "local": "01-LICENSE",
+        "sha256": "a58098c0bf575be3a32d061b4dc3fbf795ea6aa63930084e691c718ac5b5ca60",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/app/LICENSE"
+      },
+      {
+        "path": "packages/benchmarks/LICENSE",
+        "local": "02-LICENSE",
+        "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/benchmarks/LICENSE"
+      },
+      {
+        "path": "package.json",
+        "local": "03-package.json",
+        "sha256": "ea94f8ccaed5edcc6a5c06c05d802ae2e441b706f114fd634ce7931a633cfaf3",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/package.json"
+      },
+      {
+        "path": "packages/core/src/sequences/Sequence.ts",
+        "local": "04-Sequence.ts",
+        "sha256": "412fa389ee5a756522802af22281bbdcf736fc1d3c6cc1b8399f845a7ae39a13",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/Sequence.ts"
+      },
+      {
+        "path": "packages/core/src/sequences/TheatreSequence.ts",
+        "local": "05-TheatreSequence.ts",
+        "sha256": "ceff382429aecb3725823fe5355d4f28592db5551970470e08df051ef0962cec",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/TheatreSequence.ts"
+      },
+      {
+        "path": "packages/core/src/sequences/interpolationTripleAtPosition.ts",
+        "local": "06-interpolationTripleAtPosition.ts",
+        "sha256": "96738463f1a22f9cb1ffb09ded1064149c0090b9be77da17e7bb0d8a99c11cbb",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/interpolationTripleAtPosition.ts"
+      },
+      {
+        "path": "packages/core/src/sequences/playbackControllers/AudioPlaybackController.ts",
+        "local": "07-AudioPlaybackController.ts",
+        "sha256": "0ac274953193e7dddc3909f45239fdae243397590428f8ba24b38720e5c09f35",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/playbackControllers/AudioPlaybackController.ts"
+      },
+      {
+        "path": "compat-tests/fixtures/basic-react17/package/index.html",
+        "local": "08-index.html",
+        "sha256": "4887a06e9bebad8176f4fe44aa2b524deed636c7ac812ff73a6d03abfa250821",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/compat-tests/fixtures/basic-react17/package/index.html"
+      },
+      {
+        "path": "compat-tests/fixtures/basic-react17/package/src/App/Scene.tsx",
+        "local": "09-Scene.tsx",
+        "sha256": "29bbb1d7d6d7b500ae1fb3906f870f8aefdcc5bc9789ddf878691b93364067da",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/compat-tests/fixtures/basic-react17/package/src/App/Scene.tsx"
+      },
+      {
+        "path": "packages/core/src/sequences/Sequence.ts",
+        "local": "detail-Sequence.ts",
+        "sha256": "412fa389ee5a756522802af22281bbdcf736fc1d3c6cc1b8399f845a7ae39a13",
+        "url": "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/core/src/sequences/Sequence.ts"
+      }
+    ]
+  },
+  {
+    "repo": "yomotsu/camera-controls",
+    "commit": "c51601107e266097edf6a9caa57bfa9eaa77427c",
+    "commitDate": "2026-02-02T04:56:00Z",
+    "license": {
+      "key": "mit",
+      "name": "MIT License",
+      "spdx_id": "MIT",
+      "url": "https://api.github.com/licenses/mit",
+      "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "release": {
+      "tag_name": "v3.1.2",
+      "published_at": "2025-11-17T01:53:07Z",
+      "html_url": "https://github.com/yomotsu/camera-controls/releases/tag/v3.1.2",
+      "error": null
+    },
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "local": "00-LICENSE",
+        "sha256": "d175c34ca3b4fb17d0568627ef8fd9363ae6f63f9ffdc97d4da71f0d7f3473ee",
+        "url": "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/LICENSE"
+      },
+      {
+        "path": "package.json",
+        "local": "01-package.json",
+        "sha256": "a446bc98fa41b25445b3d9565a65589e6924a9918b17df150ca7a97001c75896",
+        "url": "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/package.json"
+      },
+      {
+        "path": "src/CameraControls.ts",
+        "local": "02-CameraControls.ts",
+        "sha256": "71d74b5d7a7583d92ba1b9553d7efe40baf3f8f0b84ffe20826bea2cb9e2d6e4",
+        "url": "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/CameraControls.ts"
+      },
+      {
+        "path": "src/utils/notSupportedInOrthographicCamera.ts",
+        "local": "03-notSupportedInOrthographicCamera.ts",
+        "sha256": "ae0b001f7fcd31c576d42198c4928269ad8f8b621c86bdbd0a5d2f3435d7a00c",
+        "url": "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/src/utils/notSupportedInOrthographicCamera.ts"
+      },
+      {
+        "path": "examples/PseudoElement.js",
+        "local": "04-PseudoElement.js",
+        "sha256": "3a8b44a3fcba13a7972194dc15f843b152ffc008c006a3a4a14a44d4aeecadaf",
+        "url": "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/examples/PseudoElement.js"
+      },
+      {
+        "path": "examples/auto-rotate.html",
+        "local": "05-auto-rotate.html",
+        "sha256": "7566cd1849d0709ac871bfd1d208d661f4a06ab2b9511d990d12671415a13ceb",
+        "url": "https://github.com/yomotsu/camera-controls/blob/c51601107e266097edf6a9caa57bfa9eaa77427c/examples/auto-rotate.html"
+      }
+    ]
+  }
+]

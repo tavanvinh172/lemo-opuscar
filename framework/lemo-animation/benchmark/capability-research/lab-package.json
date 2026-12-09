@@ -1,0 +1,1 @@
+{"private":true,"type":"module","dependencies":{"@dimforge/rapier3d-compat":"0.21.0","@dimforge/rapier3d-deterministic-compat":"0.21.0","camera-controls":"3.1.2","three":"0.183.2","three-mesh-bvh":"0.10.0"}}

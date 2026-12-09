@@ -11,6 +11,7 @@ Lớp giải thích phải bám đúng landmark 3D trên khung 2D (đánh dấu,
 | Chiếu 3D → 2D | `makeProjection(view,width,height)` → hàm `point → [x,y]` | `runtime/film/visual-explanation.jsx` |
 | Khung SVG | `ExplanatoryGraphics({width,height,children})` | `runtime/film/graphics.jsx` |
 | SVG | `TargetHighlight`, `GuideLine`, `SectionPlane`, `MeasureMark`, `Magnification` | `runtime/film/visual-explanation.jsx` |
+| Cue theo frame | `ActionCue` dùng progress do caller cấp và cùng khung SVG | `runtime/film/action-cues.jsx` |
 | HTML | `VisualTag`, `ComparisonPanels`, `BeatStrip` (nhận `profile`) | `runtime/film/visual-explanation.jsx` |
 | Bố cục và chữ | `SafeArea`, `FilmTitle`, `Caption`, `DirectionMark` | `runtime/film/graphics.jsx` |
 | Tắt lớp giải thích | `FilmComposition defaultProps={{clean:true}}` | `runtime/film/film.jsx` |
@@ -23,7 +24,7 @@ Dùng trong callback `Graphics` của scene.
 
 ## Test bảo vệ
 
-**Chưa có test Node riêng cho lớp giải thích.** `tests/v1.4.test.mjs` không import `visual-explanation.jsx`, và không test nào kiểm `clean`.
+Reel B05 so hai trạng thái pixel cho chín cue. Rà thêm `clean` bằng render để thấy hành động và mốc kiểm chứng sau khi tắt lớp giải thích. [Benchmark B05](../benchmark/capability-research/BENCHMARK-RESULTS.md).
 
 Bằng chứng thay thế: [PoC 11](../benchmark/v1.5/poc/11-cinema/PROOF.md) đo những pixel chênh hơn 8 mức luma giữa phim sạch và phim có chữ, trên toàn bộ frame của phim 003. Khi thêm test, đặt ở `tests/` và cập nhật thẻ này.
 

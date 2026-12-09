@@ -1,0 +1,810 @@
+{
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v26.13.1",
+    "cpu": "Apple M5",
+    "systemRamBytes": 17179869184,
+    "processRssBytes": 572080128,
+    "packages": {
+      "three": {
+        "version": "0.183.0",
+        "license": "MIT"
+      },
+      "three-mesh-bvh": {
+        "version": "0.10.0",
+        "license": "MIT",
+        "peerDependencies": {
+          "three": ">= 0.159.0"
+        }
+      },
+      "camera-controls": {
+        "version": "3.1.2",
+        "license": "MIT",
+        "peerDependencies": {
+          "three": ">=0.126.1"
+        }
+      },
+      "@dimforge/rapier3d-compat": {
+        "version": "0.21.0",
+        "license": "Apache-2.0"
+      },
+      "@dimforge/rapier3d-deterministic-compat": {
+        "version": "0.21.0",
+        "license": "Apache-2.0"
+      }
+    },
+    "wallMs": 535.4573330000001
+  },
+  "reports": {
+    "B01": {
+      "cases": [
+        {
+          "scene": "floor",
+          "morph": "snake",
+          "frames": 90,
+          "arcError": 3.11042554209523e-06,
+          "linkError": 2.2339525229675417e-09,
+          "totalError": 2.4459066549908925e-08,
+          "minGap": 0.14584350367101062,
+          "minClearance": 0.020000000000000004,
+          "radiusError": 1.0408340855860843e-16
+        },
+        {
+          "scene": "floor",
+          "morph": "tapered prehensile tail",
+          "frames": 90,
+          "arcError": 3.1104703051218485e-06,
+          "linkError": 2.2330697499461927e-09,
+          "totalError": 1.532112103852512e-08,
+          "minGap": 0.13392782141146412,
+          "minClearance": 0.03,
+          "radiusError": 1.0061396160665481e-16
+        },
+        {
+          "scene": "rim",
+          "morph": "snake",
+          "frames": 90,
+          "arcError": 0.0007876930550310551,
+          "linkError": 2.2355906917348456e-09,
+          "totalError": 2.3911245650154456e-08,
+          "minGap": 0.08367880287790387,
+          "minClearance": 0.02849503486510585,
+          "radiusError": 2.42861286636753e-16
+        },
+        {
+          "scene": "rim",
+          "morph": "tapered prehensile tail",
+          "frames": 90,
+          "arcError": 0.0007873636653357163,
+          "linkError": 2.2350605255461176e-09,
+          "totalError": 1.4271259951570414e-08,
+          "minGap": 0.0893322143359996,
+          "minClearance": 0.08188952497089175,
+          "radiusError": 2.3592239273284576e-16
+        },
+        {
+          "scene": "portal",
+          "morph": "snake",
+          "frames": 90,
+          "arcError": 0.00010940165049996148,
+          "linkError": 2.453972927640713e-09,
+          "totalError": 2.689393419075259e-08,
+          "minGap": 0.145804484371733,
+          "minClearance": 0.06908253780761262,
+          "radiusError": 7.632783294297951e-17
+        },
+        {
+          "scene": "portal",
+          "morph": "tapered prehensile tail",
+          "frames": 90,
+          "arcError": 8.450642406757775e-05,
+          "linkError": 2.2339246077973662e-09,
+          "totalError": 1.728875365092364e-08,
+          "minGap": 0.1342775844388374,
+          "minClearance": 0.07876099147033254,
+          "radiusError": 7.632783294297951e-17
+        }
+      ],
+      "scope": "Analytic radius rings and nonlocal ring proxy. The fixture route supplies obstacle clearance."
+    },
+    "B02": {
+      "surfaces": [
+        {
+          "surface": "one-sided glass",
+          "triangles": 512,
+          "queries": 135,
+          "buildMs": 1.2506250000000136,
+          "lemoMs": 19.435541999999998,
+          "bvhMs": 1.0679170000000227
+        },
+        {
+          "surface": "rim",
+          "triangles": 400,
+          "queries": 135,
+          "buildMs": 0.240333000000021,
+          "lemoMs": 10.515541999999982,
+          "bvhMs": 14.878167000000019
+        }
+      ],
+      "containedSurfaceHit": false,
+      "branch": {
+        "gap": 0.0020264387130737305,
+        "penetration": -0.0019976585172116756,
+        "point": {
+          "x": 0.20000000298023224,
+          "y": 0.1013784408569336,
+          "z": 0
+        }
+      },
+      "crossing": {
+        "toi": 0.44750162959098816,
+        "witness": {
+          "x": -0.02500000037252903,
+          "y": -0.00034236907958984375,
+          "z": -0.00034236907958984375
+        }
+      },
+      "water": {
+        "time": 0.4500000000698492,
+        "center": [
+          0.3,
+          0,
+          0.4
+        ],
+        "direction": "down"
+      }
+    },
+    "B03": {
+      "fps": 60,
+      "frames": 181,
+      "bakeMs": 71.70862499999998,
+      "grainFloorHits": 9,
+      "maximumDepositHeight": 0.28290247917175293,
+      "releaseFrame": 42,
+      "heldDrift": 0,
+      "receiverTravel": 0.22341865301132202,
+      "lowFrictionTravel": 3.6363161206245422,
+      "analyticalDropFrame": 37.34294328041158,
+      "lemoFloorFrame": 38,
+      "fallDeviation": 0.006302648234366881,
+      "impactFrames": {
+        "push": 3,
+        "drop": 38,
+        "actor": 72
+      },
+      "r04Baseline": "Authored slide, fall and independent floor instances. See r04-object-diagnostics.json.",
+      "hash": "d298eae8c52590000d9cdd808525837ad4c0f67336d9ea768e7d610a581c2a32",
+      "cacheBytes": 945833,
+      "seekFrames": 181,
+      "parallelWorkers": 3,
+      "deterministicBuild": {
+        "fps": 60,
+        "frames": 181,
+        "bakeMs": 87.599625,
+        "grainFloorHits": 9,
+        "maximumDepositHeight": 0.28290247917175293,
+        "releaseFrame": 42,
+        "heldDrift": 0,
+        "receiverTravel": 0.22341865301132202,
+        "lowFrictionTravel": 3.6363161206245422,
+        "analyticalDropFrame": 37.34294328041158,
+        "lemoFloorFrame": 38,
+        "fallDeviation": 0.006302648234366881,
+        "impactFrames": {
+          "push": 3,
+          "drop": 38,
+          "actor": 72
+        },
+        "r04Baseline": "Authored slide, fall and independent floor instances. See r04-object-diagnostics.json.",
+        "hash": "d298eae8c52590000d9cdd808525837ad4c0f67336d9ea768e7d610a581c2a32",
+        "cacheBytes": 945833,
+        "seekFrames": 181,
+        "parallelWorkers": 3
+      },
+      "crossBuildCacheEqual": true,
+      "snapshot": {
+        "checkpointBytes": 3359,
+        "resumedSteps": 120,
+        "equalTransforms": true,
+        "equalFinalSnapshot": true
+      }
+    },
+    "B04": {
+      "fitFramed": 11,
+      "mediumFramed": 0,
+      "landmarks": 11,
+      "wideVisible": 9,
+      "fittedContactVisible": false,
+      "blockedFrames": 39,
+      "transitionFrames": 61,
+      "closeActionSpanPixels": 398.13558145531755,
+      "scope": "Projected landmarks/rays against an authored opaque mesh, plus pixel separation. No silhouette or human readability score."
+    },
+    "B05": {
+      "kinds": [
+        "arrow",
+        "label",
+        "checkmark",
+        "diagram",
+        "measurement",
+        "temperature",
+        "time",
+        "rewind",
+        "highlight"
+      ],
+      "evidence": "capability-reel.mjs renders all SVG cues in Chromium; see reel-report.json for pixel assertions."
+    },
+    "B06": {
+      "passed": true,
+      "rows": [
+        {
+          "event": "drop",
+          "track": "action",
+          "expected": 38,
+          "observed": 38,
+          "delta": 0,
+          "issue": null
+        },
+        {
+          "event": "drop",
+          "track": "camera",
+          "expected": 37,
+          "observed": 37,
+          "delta": 0,
+          "issue": null
+        },
+        {
+          "event": "drop",
+          "track": "subtitle",
+          "expected": 38,
+          "observed": 38,
+          "delta": 0,
+          "issue": null
+        },
+        {
+          "event": "drop",
+          "track": "foley",
+          "expected": 38,
+          "observed": 38,
+          "delta": 0,
+          "issue": null
+        },
+        {
+          "event": "drop",
+          "track": "explanation",
+          "expected": 40,
+          "observed": 40,
+          "delta": 0,
+          "issue": null
+        },
+        {
+          "event": "drop",
+          "track": "worldState",
+          "expected": 38,
+          "observed": 38,
+          "delta": 0,
+          "issue": null
+        }
+      ],
+      "events": [
+        {
+          "id": "drop",
+          "time": 0.6333333333333333
+        }
+      ],
+      "negative": [
+        {
+          "event": "drop",
+          "track": "foley",
+          "expected": 38,
+          "observed": 43,
+          "delta": 5,
+          "issue": "timing"
+        }
+      ],
+      "missing": [
+        {
+          "event": "drop",
+          "track": "camera",
+          "expected": 37,
+          "issue": "missing or invalid onset"
+        }
+      ],
+      "narration": "Disabled. Source narration windows are historical metadata; no speech recognition or new voice production."
+    }
+  },
+  "media": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "scenedetect": "0.6.7.1",
+    "opencv": "5.1.0",
+    "hardCuts": [
+      120,
+      300
+    ],
+    "cutToleranceFrames": 1,
+    "detectors": {
+      "ContentDetector": {
+        "detectedFrames": [],
+        "matched": [],
+        "precision": 0,
+        "recall": 0.0,
+        "seconds": 0.138015625
+      },
+      "AdaptiveDetector": {
+        "detectedFrames": [
+          120
+        ],
+        "matched": [
+          [
+            120,
+            120
+          ]
+        ],
+        "precision": 1.0,
+        "recall": 0.5,
+        "seconds": 0.11165862500000001
+      }
+    },
+    "foley": {
+      "sampleThreshold": 1000,
+      "plannedFrame": 158,
+      "decodedFrame": 158.0225,
+      "passedWithinOneFrame": true
+    }
+  },
+  "reel": {
+    "frames": 420,
+    "fps": 60,
+    "browser": "158.0.4370.61",
+    "sequentialRandomParallelEqual": true,
+    "parallelPages": 3,
+    "hashes": {
+      "0": "ef2bbbbb03b1c6e2340bc032eaffa7cc3f83dcf78bebcef227689c8ceb5766fd",
+      "42": "3b42eb6e8e4bd1aa5a57751f8703fc4e4fa514c3c7982b19ad3ec80e8ac45f96",
+      "119": "6340ac98edc6e5acdef1ac78c50eaa91998c4ff6d947aca9eb4602578489a832",
+      "121": "fd24a6dd520c062c7559095eb62f1366c452732d0e901f9947cc3d124fd41a10",
+      "158": "fc497f038e203a27cd3aa3b3bff30b5ee7b88fd9222e6709d5662e46073bf856",
+      "207": "4f78da06b635966e16694f7d977ed7fbdccb137891b7316eeaa1ed7095b87610",
+      "299": "49b115766107ff25685612ea8e803b607b9a3069c383fb3db3db5c690d044315",
+      "316": "ac076bf24b6eb0d74c18476dfeb59f06564c14a6fbabb2c023bdb5bc9ee460a6",
+      "381": "7a91a0500fc7be93cabd2edb3586475f3dd0c56b087341a936cc5216d75ba890",
+      "419": "b269a2fe08687a3cdc68e098d4487925b7aca0cafe6f762d2ab0cee0985ee4a4"
+    },
+    "cues": [
+      {
+        "kind": "arrow",
+        "changes": true
+      },
+      {
+        "kind": "label",
+        "changes": true
+      },
+      {
+        "kind": "checkmark",
+        "changes": true
+      },
+      {
+        "kind": "diagram",
+        "changes": true
+      },
+      {
+        "kind": "measurement",
+        "changes": true
+      },
+      {
+        "kind": "temperature",
+        "changes": true
+      },
+      {
+        "kind": "time",
+        "changes": true
+      },
+      {
+        "kind": "rewind",
+        "changes": true
+      },
+      {
+        "kind": "highlight",
+        "changes": true
+      }
+    ],
+    "foleyTimelineFrame": 158,
+    "hardCuts": [
+      120,
+      300
+    ]
+  },
+  "legacyWindows": {
+    "environment": {
+      "platform": "win32",
+      "node": "v26.14.0",
+      "packages": {
+        "three": {
+          "version": "0.183.0",
+          "license": "MIT"
+        },
+        "three-mesh-bvh": {
+          "version": "0.10.0",
+          "license": "MIT",
+          "peerDependencies": {
+            "three": ">= 0.159.0"
+          }
+        },
+        "camera-controls": {
+          "version": "3.1.2",
+          "license": "MIT",
+          "peerDependencies": {
+            "three": ">=0.126.1"
+          }
+        },
+        "@dimforge/rapier3d-compat": {
+          "version": "0.21.0",
+          "license": "Apache-2.0"
+        }
+      },
+      "rss": 207323136
+    },
+    "reports": {
+      "B01": {
+        "cases": [
+          {
+            "name": "floor",
+            "morph": "snake",
+            "maxLinkError": 1.6761807532239548e-09,
+            "minNonlocalRingGap": 0.13050216864614,
+            "portalClearance": null,
+            "intendedLength": 1.8,
+            "baselineMorphLength": 0.5396940783738675,
+            "radius": 0.06
+          },
+          {
+            "name": "floor",
+            "morph": "tail",
+            "maxLinkError": 2.233308094012898e-09,
+            "minNonlocalRingGap": 0.10639239719988754,
+            "portalClearance": null,
+            "intendedLength": 0.9,
+            "baselineMorphLength": 0.04888723825954469,
+            "radius": 0.04
+          },
+          {
+            "name": "rim",
+            "morph": "snake",
+            "maxLinkError": 2.0217197221894523e-09,
+            "minNonlocalRingGap": 0.0938502099899402,
+            "portalClearance": null,
+            "intendedLength": 1.8,
+            "baselineMorphLength": 0.04899085643211835,
+            "radius": 0.06
+          },
+          {
+            "name": "rim",
+            "morph": "tail",
+            "maxLinkError": 2.235345519796539e-09,
+            "minNonlocalRingGap": 0.08648874935342744,
+            "portalClearance": null,
+            "intendedLength": 0.9,
+            "baselineMorphLength": 2.6822089882472255e-08,
+            "radius": 0.04
+          },
+          {
+            "name": "portal",
+            "morph": "snake",
+            "maxLinkError": 1.6759926189935381e-09,
+            "minNonlocalRingGap": 0.1330047723266613,
+            "portalClearance": 0.07754656500484053,
+            "intendedLength": 1.8,
+            "baselineMorphLength": 0.18102634307788662,
+            "radius": 0.06
+          },
+          {
+            "name": "portal",
+            "morph": "tail",
+            "maxLinkError": 2.2351650322272043e-09,
+            "minNonlocalRingGap": 0.10744921596883074,
+            "portalClearance": 0.0975466864251622,
+            "intendedLength": 0.9,
+            "baselineMorphLength": 0.019512929158198827,
+            "radius": 0.04
+          }
+        ],
+        "scope": "Fixed-radius tubes and joint tail. Path must already clear obstacles; ring-gap proxy is not full mesh self-collision."
+      },
+      "B02": {
+        "rows": [
+          {
+            "x": -0.5,
+            "baselineHit": false,
+            "bvhHit": false,
+            "baselineMs": 2.4049999999999727,
+            "bvhMs": 1.2795999999998457
+          },
+          {
+            "x": -0.12,
+            "baselineHit": false,
+            "bvhHit": false,
+            "baselineMs": 0.1734999999998763,
+            "bvhMs": 0.2738000000001648
+          },
+          {
+            "x": -0.02,
+            "baselineHit": true,
+            "bvhHit": true,
+            "baselineMs": 51.734500000000025,
+            "bvhMs": 6.291200000000117
+          },
+          {
+            "x": 0,
+            "baselineHit": true,
+            "bvhHit": true,
+            "baselineMs": 16.447200000000066,
+            "bvhMs": 0.6005000000000109
+          },
+          {
+            "x": 0.02,
+            "baselineHit": true,
+            "bvhHit": true,
+            "baselineMs": 19.697200000000066,
+            "bvhMs": 0.3405999999999949
+          },
+          {
+            "x": 0.12,
+            "baselineHit": false,
+            "bvhHit": false,
+            "baselineMs": 0.10730000000012296,
+            "bvhMs": 0.17859999999996035
+          },
+          {
+            "x": 0.5,
+            "baselineHit": false,
+            "bvhHit": false,
+            "baselineMs": 0.22979999999984102,
+            "bvhMs": 0.1512000000000171
+          }
+        ],
+        "nearestDistance": 0.18000000044703485,
+        "waterEvent": {
+          "time": 0.9999999997671694,
+          "center": [
+            0.9999999997671694,
+            0,
+            0
+          ],
+          "direction": "down"
+        },
+        "branchSurfaceGap": 0.07999999701976779,
+        "bodyRadius": 0.08,
+        "existingContactDepthAxisDrift": 0.1,
+        "expectedDepthAxisDrift": 0.1,
+        "scope": "BVH boolean surface intersection and nearest point. Capsule triangle surface proxy. Branch tangent and full-body rim contacts use the existing r04 audit; no CCD proof."
+      },
+      "B03": {
+        "bakeMs": 349.8387,
+        "frames": 181,
+        "bodies": 14,
+        "pushedReceiverDisplacement": 0.814300537109375,
+        "landingSeconds": 0.6333333333333333,
+        "analyticalLanding": 0.6240180869853144,
+        "bytes": 137231,
+        "replayHash": "962bb8a1320948e7b7b69174eddedde8782b0014045818a6888da7c2cce4c863",
+        "repeatedBake": true,
+        "reverseSeek": true,
+        "parallelWorkers": 3,
+        "scope": "14 rigid bodies, fixed 120 Hz. Released sphere stands for detached actor. Impulse block collides with receiver. Articulated detach and force-coupled hide are pending."
+      },
+      "B04": {
+        "candidateCoverage": 1,
+        "presetCoverage": 0,
+        "candidatePosition": [
+          0,
+          0.5000000000000006,
+          9.777618810480082
+        ],
+        "scope": "Headless fit bounds with explicit update(0). Easing, transition occlusion and action readability require a rendered scene."
+      },
+      "B05": {
+        "kinds": [
+          "arrow",
+          "label",
+          "checkmark",
+          "diagram",
+          "measurement",
+          "temperature",
+          "time",
+          "rewind",
+          "highlight"
+        ],
+        "existing": [
+          "GuideLine",
+          "TargetHighlight",
+          "MeasureMark",
+          "VisualTag",
+          "BeatStrip"
+        ],
+        "scope": "Reusable cue schema and render reel. No Pixi/Motion Canvas runtime dependency is required for these nine glyphs."
+      },
+      "B06": {
+        "events": [
+          {
+            "id": "impact",
+            "time": 0.6333333333333333
+          }
+        ],
+        "tracks": [
+          {
+            "id": "subtitle",
+            "frame": 38
+          },
+          {
+            "id": "camera",
+            "frame": 38
+          },
+          {
+            "id": "action",
+            "frame": 38
+          },
+          {
+            "id": "foley",
+            "frame": 38
+          },
+          {
+            "id": "explanation",
+            "frame": 38
+          },
+          {
+            "id": "worldState",
+            "frame": 38
+          }
+        ],
+        "narration": "disabled; imported timestamps are accepted, no new TTS/ASR run",
+        "maxSpreadFrames": 0,
+        "negativeFixtureRejected": true,
+        "importedOpeningEvents": [
+          {
+            "id": "rim-crossing",
+            "time": 5.541666666666667,
+            "narrationCue": 2,
+            "subtitle": "and slides",
+            "note": "Metadata association only; word-level acoustic onset has not been measured."
+          },
+          {
+            "id": "counter-contact",
+            "time": 6.475,
+            "narrationCue": 2,
+            "subtitle": "over the edge",
+            "note": "Metadata association only; word-level acoustic onset has not been measured."
+          }
+        ]
+      }
+    }
+  },
+  "repository": {
+    "baseline": "dcf49ce171cd1717cfd9be22a84b21b9a89b1e7d",
+    "objects": 4872,
+    "textFiles": 3234,
+    "bytes": 381495572,
+    "topLevel": {
+      ".claude-plugin": 1,
+      ".env.example": 1,
+      ".gitattributes": 1,
+      ".github": 4,
+      ".gitignore": 1,
+      "AGENTS.md": 1,
+      "CLAUDE.md": 1,
+      "DIRECTOR.md": 1,
+      "LICENSE": 1,
+      "LICENSES": 13,
+      "MAINTAINING.md": 1,
+      "MY-STYLES.md": 1,
+      "README.md": 1,
+      "README.zh-CN.md": 1,
+      "REUSE.toml": 1,
+      "TECHNIQUE.md": 1,
+      "core": 54,
+      "docs": 605,
+      "films": 223,
+      "framework": 689,
+      "package-lock.json": 1,
+      "package.json": 1,
+      "plugin": 3,
+      "requirements-dev.txt": 1,
+      "requirements-music.txt": 1,
+      "requirements-voice.txt": 1,
+      "requirements.txt": 1,
+      "sample": 3,
+      "scripts": 1,
+      "styleboard": 239,
+      "styles": 3004,
+      "tools": 14
+    }
+  },
+  "exactThreeCompatibility": {
+    "environment": {
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v26.13.1",
+      "cpu": "Apple M5",
+      "systemRamBytes": 17179869184,
+      "processRssBytes": 569098240,
+      "packages": {
+        "three": {
+          "version": "0.183.2",
+          "license": "MIT"
+        },
+        "three-mesh-bvh": {
+          "version": "0.10.0",
+          "license": "MIT",
+          "peerDependencies": {
+            "three": ">= 0.159.0"
+          }
+        },
+        "camera-controls": {
+          "version": "3.1.2",
+          "license": "MIT",
+          "peerDependencies": {
+            "three": ">=0.126.1"
+          }
+        },
+        "@dimforge/rapier3d-compat": {
+          "version": "0.21.0",
+          "license": "Apache-2.0"
+        },
+        "@dimforge/rapier3d-deterministic-compat": {
+          "version": "0.21.0",
+          "license": "Apache-2.0"
+        }
+      },
+      "wallMs": 567.745458
+    },
+    "B02": {
+      "surfaces": [
+        {
+          "surface": "one-sided glass",
+          "triangles": 512,
+          "queries": 135,
+          "buildMs": 1.2487919999999804,
+          "lemoMs": 18.729708000000016,
+          "bvhMs": 0.9923750000000382
+        },
+        {
+          "surface": "rim",
+          "triangles": 400,
+          "queries": 135,
+          "buildMs": 0.23725000000001728,
+          "lemoMs": 10.653874999999971,
+          "bvhMs": 14.449332999999967
+        }
+      ],
+      "containedSurfaceHit": false,
+      "branch": {
+        "gap": 0.0020264387130737305,
+        "penetration": -0.0019976585172116756,
+        "point": {
+          "x": 0.20000000298023224,
+          "y": 0.1013784408569336,
+          "z": 0
+        }
+      },
+      "crossing": {
+        "toi": 0.44750162959098816,
+        "witness": {
+          "x": -0.02500000037252903,
+          "y": -0.00034236907958984375,
+          "z": -0.00034236907958984375
+        }
+      },
+      "water": {
+        "time": 0.4500000000698492,
+        "center": [
+          0.3,
+          0,
+          0.4
+        ],
+        "direction": "down"
+      }
+    },
+    "samePhysicsHash": true,
+    "sameCameraReport": true
+  }
+}

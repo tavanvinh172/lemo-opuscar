@@ -106,17 +106,19 @@ export function contactMetrics(samples){
   let penetration=0,maxStanceGap=0,maxStanceDrift=0,stanceSamples=0;
   const previous=new Map();
   for(const {id,frame,position,gap,stance} of samples){
-    if(!Number.isFinite(gap)||!position.every(Number.isFinite))throw new Error('Invalid contact sample');
+    if(!Number.isFinite(gap)||![2,3].includes(position.length)||!position.every(Number.isFinite))
+      throw new Error('Invalid contact sample');
+    const [x,y,z=0]=position;
     penetration=Math.max(penetration,-gap);
     if(stance){
       stanceSamples++;
       maxStanceGap=Math.max(maxStanceGap,gap);
       const before=previous.get(id);
       if(before?.stance&&frame===before.frame+1){
-        maxStanceDrift=Math.max(maxStanceDrift,Math.hypot(position[0]-before.position[0],position[1]-before.position[1]));
+        maxStanceDrift=Math.max(maxStanceDrift,Math.hypot(x-before.x,y-before.y,z-before.z));
       }
     }
-    previous.set(id,{frame,position,stance});
+    previous.set(id,{frame,x,y,z,stance});
   }
   return {samples:samples.length,stanceSamples,penetration,maxStanceGap,maxStanceDrift};
 }

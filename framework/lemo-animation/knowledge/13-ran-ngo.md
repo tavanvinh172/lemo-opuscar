@@ -21,6 +21,8 @@ Thân cần giữ chiều dài khi đổi từ nền sang cành. Trạng thái m
 
 ## Test bảo vệ
 
+Với tuyến đã biết qua vành hoặc cửa, `sampleBodyRoute` bảo toàn chiều dài link với bán kính do model quyết định. Chạy kiểm lưới sau deform để bắt vị trí xuyên vật giữa các vòng. Prototype mở đầu r04 và fixture đuôi thuôn dùng cùng API. [Benchmark B01](../benchmark/capability-research/BENCHMARK-RESULTS.md).
+
 [film-geometry.mjs](../../../films/ran-ngo-lot-xac/film-geometry.mjs) dùng chính pose và model B02 của phim. Kiểm 451 pose, 113 điểm tâm/pose, lưới thân và mắt tại các pose đại diện, tam giác màng lột, tiếp xúc nước và cành chính. Hồi quy đường cung Mơ nằm trong [behavior.test.mjs](../tests/behavior.test.mjs). [Số đo](../../../films/ran-ngo-lot-xac/out/r02/geometry-qa.json) · [QA phim](../../../films/ran-ngo-lot-xac/TECHNICAL-QA-R02.md). Scope: rắn ngô, cành và mặt nền riêng của Production 006.
 
 ## Lỗi thường gặp

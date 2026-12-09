@@ -1,5 +1,17 @@
 # API production v1.3
 
+## Capabilities kiểm chứng riêng
+
+Các helper xuất qua `runtime/index.jsx`. [Bằng chứng và giới hạn](benchmark/capability-research/BENCHMARK-RESULTS.md).
+
+- `sampleBodyRoute({pointAt,headDistance,length,segments,time,iterations})` trả `points`, `distances`, `edge` và `errorBound` trong đơn vị tham số khoảng đường. Callback thuần `pointAt(distance,index,time)` trả `Vector3`. Mỗi link cần một nghiệm trong khoảng lùi tối đa hai độ dài rest edge, với khoảng cách tới điểm trước tăng về phía đuôi trong khoảng giải. Kiểm bán kính, va chạm và tự giao trên mesh cuối.
+- `bakeFrames({frames,fps,substeps,reset,step,snapshot})` lưu frame 0 trước lần step đầu. `sampleBakedFrame(cache,frame)` trả bản sao và kiểm chỉ số frame nguyên. Khóa dependency, seed, bước và thứ tự thêm object khi bake. Lưu cache vào production storage.
+- `eventFrame(events,id,{fps,offset})` đổi giây sang số frame nguyên với offset có dấu. `checkEventSync(events,tracks,{fps,required,offsets,tolerance})` đối chiếu mỗi `{event,track,frame}` đã quan sát với mốc đo, báo onset thiếu/trùng/lệch và trả `passed`. Phải lấy onset riêng từ từng track.
+- `shotVisibility(view,{width,height,landmarks,occluders,margin})` trả tọa độ pixel, `framed`, `blocked`, `visible` theo ID landmark. Truyền các mesh che khuất thực sự và margin pixel, đo các mốc cùng frame actor. Rà silhouette và vùng chữ trên bản xuất.
+- `ActionCue({kind,at,to,label,progress,color})` dựng SVG arrow, label, checkmark, diagram, measurement, temperature, time, rewind hoặc highlight. Đặt trong SVG screen-space, dùng `makeProjection` khi neo vào world. Progress do caller lấy từ frame, tua cảnh vẫn thuộc timeline.
+
+Dependency ứng viên BVH, Rapier và camera-controls chỉ được cài vào lab benchmark, không là dependency bắt buộc của API này.
+
 Dùng `runtime/index.jsx` trong Remotion hoặc `lemo-animation-framework` khi package được cài cho dự án. Node có thể dùng `runtime/characters/catalog.mjs`, `runtime/film/profiles.mjs` và `runtime/film/schedule.mjs`. Chạy `node tools/registry.mjs` để thấy tài sản và ID chính xác.
 
 ## Nhân vật và mặt tương tác

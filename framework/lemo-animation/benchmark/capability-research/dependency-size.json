@@ -1,0 +1,7 @@
+{
+  "@dimforge/rapier3d-compat": 15038573,
+  "@dimforge/rapier3d-deterministic-compat": 15125817,
+  "camera-controls": 376206,
+  "three": 36491016,
+  "three-mesh-bvh": 2643287
+}

@@ -23,6 +23,8 @@ Shot khai báo `camera` + `args` để dùng `storyCameras`, hoặc `view(contex
 
 ## Test bảo vệ
 
+`shotVisibility` đo chỗ landmark nằm trong khung và hướng nhìn có bị mesh che hay không. B04 có ca fit đủ mốc nhưng che điểm chạm, cùng một dolly hồi phục tầm nhìn ở cuối. [Benchmark B04](../benchmark/capability-research/BENCHMARK-RESULTS.md).
+
 `tests/v1.4.test.mjs`:
 
 - camera library can reframe the same subject for Shorts and Standard
