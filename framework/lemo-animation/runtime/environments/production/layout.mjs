@@ -6,6 +6,7 @@ export const terrainProfiles=Object.freeze({
   tank:(x,z)=>-.78+.078*Math.sin(x*1.92+z)*Math.cos(z*.78)+.12*smooth(.6,2.8,x),
   mangrove:(x,z)=>-1.94+.12*Math.cos(x*.75-z)+1.62*smooth(-2.6,-7,z),
   indoor:()=>-.87,
+  courtyard:()=>0,
 });
 
 const make=(label,theme,background,fog,lighting,focus,floorBounds,anchors,artDirection)=>Object.freeze({
@@ -28,6 +29,8 @@ export const productionEnvironments=Object.freeze({
     {water:[0,0,0],perch:[-.92,1.43,0],root:[2.5,-.54,-1.7]},'dappled'),
   'indoor-studio':make('Phòng sáng cửa sổ','indoor','#c3c8ae',.028,'indoor',[0,-.33,0],[9,8],
     {cabinet:[0,-1,0],window:[1.2,1.75,-4.2]}),
+  'koi-courtyard':make('Sân vườn có ao koi','courtyard','#d8c7a5',.022,'golden-hour',[0,.7,1.8],[12,12],
+    {cabinet:[1.0,.92,-1.55],window:[1.0,1.8,0],pond:[0,.06,3.2],release:[1.1,.32,1.95]}),
 });
 
 export function seededRandom(seed){

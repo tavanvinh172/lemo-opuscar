@@ -53,6 +53,8 @@ python3 framework/lemo-animation/memory/cli.py prepare <film-id> <revision> "<đ
 
 - **Narration is temporarily disabled for the user's films.** Until the user explicitly asks to turn it back on, skip all TTS, voice API/key prompts, voice dependency installs and speech-to-text checks. Keep the VieNeu integration available for later.
 - Build the video from visuals and on-screen text; music and sound effects may still be used. State "no narration" in the film's treatment. This preference takes precedence over the narration defaults below and in `DIRECTOR.md` / `TECHNIQUE.md`.
+- **Shorts pace at 1.5× the standard rhythm.** Every 1080×1920 film opens on the hook image or action within 1.5 s, targets 2.5–3.5 s per beat, and keeps ordinary shots under 4 s, allowing one held breath per film. Shorten caption copy to read in that window, never under 1.8 s. Write the beat map in the treatment before animating. This preference takes precedence over slower pacing guidance in `DIRECTOR.md`.
+- **Open with "Nếu bạn…", close with "Và đó là…".** The first on-screen line is a conditional that puts the viewer inside the scene; the last line is the naming sentence that closes the loop. In another language use the same move ("If you…" / "And that's…"). The opening line must land inside the 1.5 s hook window and the closing line on the final beat, never after it. With narration off, both are captions.
 
 ## Tiêu chuẩn dựng theo video mẫu
 
