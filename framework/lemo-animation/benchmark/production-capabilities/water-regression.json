@@ -1,0 +1,55 @@
+{
+  "baseline": "films/boi-ca-directors-cut/out/frames.json",
+  "sameEnvironment": true,
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "samples": [
+    {
+      "frame": 378,
+      "baseline": "89b6a246c16698154038830023a03ba21e296b380fb590219489438804db1847",
+      "current": "89b6a246c16698154038830023a03ba21e296b380fb590219489438804db1847",
+      "matches": true,
+      "deterministic": true
+    },
+    {
+      "frame": 408,
+      "baseline": "f6498c59bf59ed271e19fe2c14e71e4a849a0a82fc83827ed79e14efedbc79e5",
+      "current": "f6498c59bf59ed271e19fe2c14e71e4a849a0a82fc83827ed79e14efedbc79e5",
+      "matches": true,
+      "deterministic": true
+    },
+    {
+      "frame": 423,
+      "baseline": "655a0be4e15d0178b436ac9807a3fe373276bb154dce22d503cca495b2bf0d7d",
+      "current": "655a0be4e15d0178b436ac9807a3fe373276bb154dce22d503cca495b2bf0d7d",
+      "matches": true,
+      "deterministic": true
+    },
+    {
+      "frame": 468,
+      "baseline": "7ad3f25701b2f1cc0d0e99b8ee157483de81940edae0a3f627277a2a0c1bec4e",
+      "current": "7ad3f25701b2f1cc0d0e99b8ee157483de81940edae0a3f627277a2a0c1bec4e",
+      "matches": true,
+      "deterministic": true
+    },
+    {
+      "frame": 499,
+      "baseline": "9a8788e4577994333d25ae06ee254c875dec3b18c114fa0855625dd7dcffc091",
+      "current": "9a8788e4577994333d25ae06ee254c875dec3b18c114fa0855625dd7dcffc091",
+      "matches": true,
+      "deterministic": true
+    },
+    {
+      "frame": 540,
+      "baseline": "30da7e6729d3dc0adcaab54c6bf6cfe1dad9ed7587a909f50e694f374661c5c0",
+      "current": "30da7e6729d3dc0adcaab54c6bf6cfe1dad9ed7587a909f50e694f374661c5c0",
+      "matches": true,
+      "deterministic": true
+    }
+  ]
+}

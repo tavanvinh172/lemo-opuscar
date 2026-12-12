@@ -1,0 +1,65 @@
+{
+  "schema": "lemo-vfx-portability/1",
+  "method": "Same semantic recipes and sampler, non-koi characters and new event coordinates.",
+  "characters": [
+    "corn-snake",
+    "panther-chameleon"
+  ],
+  "frames": "all frames sampled every 2 frames, 24 fps",
+  "passed": true,
+  "cases": [
+    {
+      "id": "P01",
+      "character": "corn-snake",
+      "title": "Corn snake leaves the substrate and sheds",
+      "energy": "natural",
+      "events": 3,
+      "effects": [
+        "DustPuff",
+        "ImpactBurst",
+        "PunchZoom",
+        "Shockwave",
+        "Sparkle"
+      ],
+      "skipped": [
+        "Checkmark",
+        "SquashStretch"
+      ],
+      "maxConcurrent": 2,
+      "gate": "pass",
+      "gateIssues": [],
+      "deterministic": true,
+      "hash": "3780b8679cc1789ac1deb807e5c60bafb8e7391c01e9378fd75d66e6973990c0"
+    },
+    {
+      "id": "P02",
+      "character": "panther-chameleon",
+      "title": "Chameleon tongue strike and catch",
+      "energy": "playful-toon",
+      "events": 3,
+      "effects": [
+        "CameraShake",
+        "Checkmark",
+        "Exclamation",
+        "PunchZoom",
+        "Shockwave",
+        "Sparkle",
+        "SquashStretch"
+      ],
+      "skipped": [],
+      "maxConcurrent": 3,
+      "gate": "pass",
+      "gateIssues": [],
+      "deterministic": true,
+      "hash": "445cfb87590821658b91ee830d511f1a65ffabfffe92b8ced0636e68ee23c367"
+    }
+  ],
+  "performance": {
+    "resolveAndGateMs": 7.49,
+    "environment": "node v26.13.1"
+  },
+  "limits": [
+    "Data-level reuse check only; it does not render the character models.",
+    "No taste review; a human still decides whether the effect fits the new species."
+  ]
+}

@@ -1,0 +1,1640 @@
+{
+  "schema": "lemo-vfx-catalog/1",
+  "categories": [
+    {
+      "id": "motion",
+      "label": "Motion"
+    },
+    {
+      "id": "impact",
+      "label": "Impact"
+    },
+    {
+      "id": "emotion",
+      "label": "Emotion and Comedy"
+    },
+    {
+      "id": "appearance",
+      "label": "Appearance and Disappearance"
+    },
+    {
+      "id": "environmental",
+      "label": "Environmental"
+    },
+    {
+      "id": "camera",
+      "label": "Camera"
+    },
+    {
+      "id": "educational",
+      "label": "Educational"
+    },
+    {
+      "id": "time",
+      "label": "Time and Transformation"
+    }
+  ],
+  "effects": [
+    {
+      "id": "DropIn",
+      "category": "motion",
+      "description": "Vật rơi vào khung từ phía trên rồi dừng bằng một nhịp nén nhẹ.",
+      "tags": [
+        "drop",
+        "fall",
+        "enter",
+        "gravity",
+        "rơi",
+        "xuất hiện"
+      ],
+      "events": [
+        "appear",
+        "drop"
+      ],
+      "defaultDuration": 0.62,
+      "intensity": 0.85,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.85,
+        "distance": 0.55,
+        "overshoot": 1.12
+      },
+      "space": "world",
+      "anchor": "object",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "<EffectLayer instances={sampleEffect(\"DropIn\",{age})}/>",
+      "useCases": [
+        "thả cá vào bể",
+        "vật thể rơi vào khung"
+      ]
+    },
+    {
+      "id": "Stagger",
+      "category": "motion",
+      "description": "Nhóm vật thể vào lệch nhịp theo index thay vì cùng một frame.",
+      "tags": [
+        "group",
+        "sequence",
+        "delay",
+        "stagger",
+        "lệch nhịp",
+        "nhóm"
+      ],
+      "events": [
+        "group-appear",
+        "appear"
+      ],
+      "defaultDuration": 0.55,
+      "intensity": 0.8,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.8,
+        "delay": 4,
+        "step": 3
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "Stagger delay = 4 frames; step = 3 frames per index",
+      "useCases": [
+        "ba chú koi lần lượt vào khung",
+        "các bộ phận lắp theo thứ tự"
+      ]
+    },
+    {
+      "id": "PopIn",
+      "category": "motion",
+      "description": "Bật ra từ 0 với overshoot ngắn, dùng cho nhãn, biểu tượng và đồ vật nhỏ.",
+      "tags": [
+        "pop",
+        "reveal",
+        "scale",
+        "appear",
+        "bật ra",
+        "hiện"
+      ],
+      "events": [
+        "appear",
+        "reveal",
+        "install"
+      ],
+      "defaultDuration": 0.34,
+      "intensity": 1,
+      "seed": 1,
+      "defaults": {
+        "intensity": 1,
+        "overshoot": 1.18
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "PopIn: scale = spring(t), opacity = easeOut(t)",
+      "useCases": [
+        "nhãn số liệu",
+        "phụ kiện mới xuất hiện"
+      ]
+    },
+    {
+      "id": "Bounce",
+      "category": "motion",
+      "description": "Nảy tắt dần sau khi chạm đất hoặc chạm nước.",
+      "tags": [
+        "bounce",
+        "land",
+        "settle",
+        "nảy",
+        "chạm"
+      ],
+      "events": [
+        "land",
+        "impact"
+      ],
+      "defaultDuration": 0.48,
+      "intensity": 0.7,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.7,
+        "height": 0.18,
+        "cycles": 2.5
+      },
+      "space": "world",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "Bounce: y = height * abs(sin(cycles*pi*t)) * (1-t)^2",
+      "useCases": [
+        "cá rơi vào nước",
+        "vật đặt xuống bàn"
+      ]
+    },
+    {
+      "id": "SquashStretch",
+      "category": "motion",
+      "description": "Nén và giãn theo trục tiếp xúc để truyền lực, không đổi vị trí gốc.",
+      "tags": [
+        "squash",
+        "stretch",
+        "impact",
+        "cartoon",
+        "nén",
+        "giãn"
+      ],
+      "events": [
+        "land",
+        "impact"
+      ],
+      "defaultDuration": 0.3,
+      "intensity": 0.45,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.45,
+        "axis": "y"
+      },
+      "space": "world",
+      "anchor": "object",
+      "styles": [
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "SquashStretch: scale=[1+s,1-s]",
+      "useCases": [
+        "cú nhảy tiếp đất",
+        "vật nặng chạm sàn"
+      ]
+    },
+    {
+      "id": "SpeedLines",
+      "category": "motion",
+      "description": "Các vệt tốc độ song song hướng chuyển động, chỉ dùng cho nhịp nhanh.",
+      "tags": [
+        "speed",
+        "lines",
+        "dash",
+        "fast",
+        "tốc độ",
+        "vệt"
+      ],
+      "events": [
+        "dash",
+        "launch",
+        "fast-move"
+      ],
+      "defaultDuration": 0.3,
+      "intensity": 0.75,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.75,
+        "lines": 7,
+        "length": 0.36
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "SpeedLines: seven tapered strokes around direction",
+      "useCases": [
+        "cá phóng qua khung",
+        "cú bật nhanh"
+      ]
+    },
+    {
+      "id": "MotionTrail",
+      "category": "motion",
+      "description": "Đuôi mờ ngược hướng vận tốc, độ dài theo tốc độ và giảm dần.",
+      "tags": [
+        "trail",
+        "motion",
+        "ghost",
+        "vệt",
+        "chuyển động"
+      ],
+      "events": [
+        "move",
+        "launch",
+        "water-entry",
+        "fast-move"
+      ],
+      "defaultDuration": 0.38,
+      "intensity": 0.8,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.8,
+        "length": 0.42,
+        "samples": 3
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "MotionTrail: 3 ghost sprites behind the event point",
+      "useCases": [
+        "cá lao qua mặt nước",
+        "vật thể bị ném"
+      ]
+    },
+    {
+      "id": "Smear",
+      "category": "motion",
+      "description": "Một khối kéo dài thay cho nhiều frame trung gian khi chuyển động rất nhanh.",
+      "tags": [
+        "smear",
+        "fast",
+        "blur",
+        "kéo",
+        "nhòe"
+      ],
+      "events": [
+        "fast-move",
+        "turn"
+      ],
+      "defaultDuration": 0.18,
+      "intensity": 0.6,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.6,
+        "stretch": 0.7
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "Smear: one elongated ellipse along direction",
+      "useCases": [
+        "cá đổi hướng đột ngột",
+        "cú quật đuôi"
+      ]
+    },
+    {
+      "id": "ImpactBurst",
+      "category": "impact",
+      "description": "Chùm tia ngắn bung ra từ điểm chạm, đọc được trong một frame.",
+      "tags": [
+        "impact",
+        "burst",
+        "hit",
+        "contact",
+        "va chạm",
+        "bung"
+      ],
+      "events": [
+        "impact",
+        "hit",
+        "land"
+      ],
+      "defaultDuration": 0.32,
+      "intensity": 0.9,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.9,
+        "rays": 8,
+        "length": 0.22
+      },
+      "space": "world",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "ImpactBurst: 8 rays from contact, length decays",
+      "useCases": [
+        "mõm cá chạm nước",
+        "dụng cụ chạm đất"
+      ]
+    },
+    {
+      "id": "DustPuff",
+      "category": "impact",
+      "description": "Cụm bụi dâng lên và tản ra sau va chạm hoặc khi đào.",
+      "tags": [
+        "dust",
+        "puff",
+        "dirt",
+        "dig",
+        "bụi",
+        "đào"
+      ],
+      "events": [
+        "land",
+        "impact",
+        "excavation",
+        "material-removal"
+      ],
+      "defaultDuration": 0.7,
+      "intensity": 0.65,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.65,
+        "particles": 9,
+        "spread": 0.24,
+        "rise": 0.18
+      },
+      "space": "world",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [
+        "particles"
+      ],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "DustPuff: 9 seeded particles, upward drift",
+      "useCases": [
+        "đào hố",
+        "vật nặng đặt xuống"
+      ]
+    },
+    {
+      "id": "Shockwave",
+      "category": "impact",
+      "description": "Vòng xung lực lan nhanh trên mặt phẳng, dùng cho va chạm mạnh.",
+      "tags": [
+        "shockwave",
+        "ring",
+        "blast",
+        "xung lực",
+        "vòng"
+      ],
+      "events": [
+        "impact",
+        "explosion"
+      ],
+      "defaultDuration": 0.55,
+      "intensity": 0.85,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.85,
+        "radius": 0.5,
+        "thickness": 0.035
+      },
+      "space": "world",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "Shockwave: expanding ring, alpha = (1-t)^2",
+      "useCases": [
+        "cú nhảy đáp mạnh",
+        "thiết bị khởi động"
+      ]
+    },
+    {
+      "id": "WaterSplash",
+      "category": "environmental",
+      "description": "Vương miện nước tại điểm chạm mặt nước, dùng chung mốc contact với ripple.",
+      "tags": [
+        "water",
+        "splash",
+        "entry",
+        "nước",
+        "bắn"
+      ],
+      "events": [
+        "water-entry"
+      ],
+      "defaultDuration": 0.8,
+      "intensity": 0.9,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.9,
+        "droplets": 18,
+        "speed": 1.2
+      },
+      "space": "world",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [
+        "particles"
+      ],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "WaterSplash: crown height = (1-t)^2",
+      "useCases": [
+        "cá rơi vào ao",
+        "vật chạm mặt nước"
+      ]
+    },
+    {
+      "id": "WaterRipple",
+      "category": "environmental",
+      "description": "Gợn lan trên mặt nước, kéo dài hơn splash và tắt dần.",
+      "tags": [
+        "water",
+        "ripple",
+        "surface",
+        "gợn",
+        "mặt nước"
+      ],
+      "events": [
+        "water-entry",
+        "surface"
+      ],
+      "defaultDuration": 1.6,
+      "intensity": 0.7,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.7,
+        "radius": 0.7,
+        "rings": 2
+      },
+      "space": "world",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "WaterRipple: 2 rings, radius = age * speed",
+      "useCases": [
+        "cá ngoi mặt",
+        "thả cá xuống ao"
+      ]
+    },
+    {
+      "id": "BubbleBurst",
+      "category": "environmental",
+      "description": "Bọt khí nổi từ dưới điểm chạm lên mặt nước.",
+      "tags": [
+        "water",
+        "bubble",
+        "underwater",
+        "bọt",
+        "khí"
+      ],
+      "events": [
+        "water-entry",
+        "surface"
+      ],
+      "defaultDuration": 1.1,
+      "intensity": 0.6,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.6,
+        "bubbles": 6,
+        "depth": 0.16
+      },
+      "space": "world",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [
+        "particles"
+      ],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "BubbleBurst: bubbles rise and stop at surface",
+      "useCases": [
+        "cá lặn xuống",
+        "máy sục khí chạy"
+      ]
+    },
+    {
+      "id": "Sparkle",
+      "category": "emotion",
+      "description": "Các điểm sáng nhấp nháy quanh vật thể hoặc nhãn khi có kết quả tốt.",
+      "tags": [
+        "sparkle",
+        "shine",
+        "success",
+        "magic",
+        "lấp lánh",
+        "tốt"
+      ],
+      "events": [
+        "success",
+        "reveal",
+        "growth"
+      ],
+      "defaultDuration": 0.7,
+      "intensity": 0.55,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.55,
+        "stars": 7,
+        "radius": 0.28
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [
+        "particles"
+      ],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "Sparkle: 7 seeded four-point stars",
+      "useCases": [
+        "ao mới hoàn thành",
+        "cá đạt đúng cỡ"
+      ]
+    },
+    {
+      "id": "Exclamation",
+      "category": "emotion",
+      "description": "Biểu tượng chấm than bật ra trên đầu nhân vật khi bất ngờ.",
+      "tags": [
+        "surprise",
+        "exclamation",
+        "icon",
+        "bất ngờ",
+        "chấm than"
+      ],
+      "events": [
+        "surprise"
+      ],
+      "defaultDuration": 0.65,
+      "intensity": 0.9,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.9,
+        "offset": 0.22
+      },
+      "space": "screen",
+      "anchor": "object",
+      "styles": [
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "Exclamation: icon pop + float",
+      "useCases": [
+        "cú nhảy bất ngờ",
+        "phát hiện lỗi"
+      ]
+    },
+    {
+      "id": "QuestionMark",
+      "category": "emotion",
+      "description": "Dấu hỏi lơ lửng khi nhân vật hoặc người xem đang phân vân.",
+      "tags": [
+        "confusion",
+        "question",
+        "icon",
+        "phân vân",
+        "dấu hỏi"
+      ],
+      "events": [
+        "confusion"
+      ],
+      "defaultDuration": 0.8,
+      "intensity": 0.8,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.8,
+        "offset": 0.24,
+        "tilt": 0.12
+      },
+      "space": "screen",
+      "anchor": "object",
+      "styles": [
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "QuestionMark: icon sway",
+      "useCases": [
+        "vì sao cá vẫn chật",
+        "chọn sai dung tích"
+      ]
+    },
+    {
+      "id": "AngerIcon",
+      "category": "emotion",
+      "description": "Bốn vệt giận bung quanh đầu, dùng tiết chế cho tình huống bực bội.",
+      "tags": [
+        "anger",
+        "frustration",
+        "icon",
+        "giận",
+        "bực"
+      ],
+      "events": [
+        "anger",
+        "frustration"
+      ],
+      "defaultDuration": 0.7,
+      "intensity": 0.8,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.8,
+        "offset": 0.2
+      },
+      "space": "screen",
+      "anchor": "object",
+      "styles": [
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "AngerIcon: four arc strokes",
+      "useCases": [
+        "bể chật",
+        "lọc hỏng"
+      ]
+    },
+    {
+      "id": "Checkmark",
+      "category": "appearance",
+      "description": "Dấu kiểm vẽ theo nét khi một bước hoàn thành hoặc được xác nhận.",
+      "tags": [
+        "check",
+        "success",
+        "complete",
+        "done",
+        "kiểm",
+        "xong"
+      ],
+      "events": [
+        "success",
+        "complete",
+        "install"
+      ],
+      "defaultDuration": 0.7,
+      "intensity": 0.85,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.85,
+        "size": 0.18
+      },
+      "space": "screen",
+      "anchor": "object",
+      "styles": [
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "Checkmark: stroke-dashoffset 1 -> 0",
+      "useCases": [
+        "lắp lọc xong",
+        "ao đạt độ sâu"
+      ]
+    },
+    {
+      "id": "CrossMark",
+      "category": "appearance",
+      "description": "Dấu gạch chéo khi một cách làm thất bại hoặc bị từ chối.",
+      "tags": [
+        "cross",
+        "failure",
+        "deny",
+        "wrong",
+        "sai",
+        "thất bại"
+      ],
+      "events": [
+        "failure",
+        "deny"
+      ],
+      "defaultDuration": 0.6,
+      "intensity": 0.85,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.85,
+        "size": 0.17
+      },
+      "space": "screen",
+      "anchor": "object",
+      "styles": [
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "CrossMark: two strokes grow from centre",
+      "useCases": [
+        "bể 240 lít vẫn không đủ",
+        "lọc sai vị trí"
+      ]
+    },
+    {
+      "id": "PunchZoom",
+      "category": "camera",
+      "description": "Cú zoom bật vào chủ thể rồi trả về, chỉ trả offset để camera áp dụng.",
+      "tags": [
+        "camera",
+        "zoom",
+        "punch",
+        "reveal",
+        "máy",
+        "cận"
+      ],
+      "events": [
+        "surprise",
+        "impact",
+        "reveal"
+      ],
+      "defaultDuration": 0.38,
+      "intensity": 0.7,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.7,
+        "zoom": 0.08
+      },
+      "space": "screen",
+      "anchor": "object",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [
+        "camera"
+      ],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "camera.zoom = 1 + zoom * impulse(t)",
+      "useCases": [
+        "khoảnh khắc phát hiện",
+        "điểm nhấn payoff"
+      ]
+    },
+    {
+      "id": "CameraShake",
+      "category": "camera",
+      "description": "Rung máy ngắn, tắt dần, biên độ do profile năng lượng quyết định.",
+      "tags": [
+        "camera",
+        "shake",
+        "impact",
+        "rung",
+        "va chạm"
+      ],
+      "events": [
+        "impact",
+        "land",
+        "water-entry"
+      ],
+      "defaultDuration": 0.45,
+      "intensity": 0.45,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.45,
+        "amplitude": 0.012,
+        "frequency": 17
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [
+        "camera"
+      ],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "camera.shake = amp * decay * sin(freq*age*2pi)",
+      "useCases": [
+        "cá đáp nước",
+        "dụng cụ va đất"
+      ]
+    },
+    {
+      "id": "Rewind",
+      "category": "time",
+      "description": "Chỉ báo tua ngược bằng mũi tên kép; không tự đổi tốc độ phát.",
+      "tags": [
+        "rewind",
+        "time",
+        "reverse",
+        "recap",
+        "tua",
+        "lặp"
+      ],
+      "events": [
+        "rewind",
+        "recap"
+      ],
+      "defaultDuration": 0.8,
+      "intensity": 0.8,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.8,
+        "size": 0.16
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon",
+        "comic"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "Rewind: two chevrons + label, no clock access",
+      "useCases": [
+        "nhắc lại lỗi cũ",
+        "recap trước khi sửa"
+      ]
+    },
+    {
+      "id": "TimePassage",
+      "category": "time",
+      "description": "Vòng đồng hồ và tiến trình thời gian cho giai đoạn lớn lên hoặc chờ.",
+      "tags": [
+        "time",
+        "clock",
+        "growth",
+        "passage",
+        "thời gian",
+        "lớn"
+      ],
+      "events": [
+        "time-passage",
+        "growth",
+        "wait"
+      ],
+      "defaultDuration": 1.2,
+      "intensity": 0.7,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.7,
+        "size": 0.16,
+        "turns": 1
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "TimePassage: clock hand sweeps 0..1",
+      "useCases": [
+        "mỗi tháng cá dài thêm",
+        "chờ nước trong"
+      ]
+    },
+    {
+      "id": "MeasurePulse",
+      "category": "educational",
+      "description": "Nhịp sáng chạy dọc đường đo để nhấn số liệu đang được đọc.",
+      "tags": [
+        "measure",
+        "data",
+        "pulse",
+        "dimension",
+        "đo",
+        "số liệu"
+      ],
+      "events": [
+        "measure",
+        "reveal"
+      ],
+      "defaultDuration": 0.6,
+      "intensity": 0.5,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.5,
+        "length": 0.3,
+        "width": 2
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "MeasurePulse: a bright segment travels along a line",
+      "useCases": [
+        "đọc chiều sâu ao",
+        "so dung tích bể"
+      ]
+    },
+    {
+      "id": "CalloutReveal",
+      "category": "educational",
+      "description": "Đường dẫn từ nhãn tới chi tiết, vẽ dần rồi giữ nhãn.",
+      "tags": [
+        "callout",
+        "label",
+        "explain",
+        "diagram",
+        "chú thích",
+        "giải thích"
+      ],
+      "events": [
+        "explain",
+        "reveal"
+      ],
+      "defaultDuration": 0.65,
+      "intensity": 0.6,
+      "seed": 1,
+      "defaults": {
+        "intensity": 0.6,
+        "length": 0.24,
+        "labelOffset": 0.18
+      },
+      "space": "screen",
+      "anchor": "contact",
+      "styles": [
+        "natural",
+        "educational",
+        "playful-toon"
+      ],
+      "resources": [],
+      "license": "Lemo-Opuscar repository licence; original code, no external assets",
+      "example": "CalloutReveal: line grows, label fades in",
+      "useCases": [
+        "chỉ bộ lọc",
+        "chỉ chiều sâu"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "drop-and-land",
+      "name": "Drop and Land",
+      "trigger": [
+        "drop",
+        "land"
+      ],
+      "audio": [
+        "impact",
+        "dust"
+      ],
+      "components": [
+        {
+          "effect": "DropIn",
+          "phase": "approach",
+          "delay": 0,
+          "order": 0,
+          "events": [
+            "drop"
+          ],
+          "params": {}
+        },
+        {
+          "effect": "Bounce",
+          "phase": "contact",
+          "delay": 0,
+          "order": 1,
+          "events": [
+            "land"
+          ],
+          "params": {}
+        },
+        {
+          "effect": "SquashStretch",
+          "phase": "contact",
+          "delay": 1,
+          "order": 2,
+          "events": [
+            "land"
+          ],
+          "params": {}
+        },
+        {
+          "effect": "DustPuff",
+          "phase": "contact",
+          "delay": 0,
+          "order": 3,
+          "events": [
+            "land"
+          ],
+          "params": {}
+        },
+        {
+          "effect": "CameraShake",
+          "phase": "contact",
+          "delay": 0,
+          "order": 4,
+          "events": [
+            "land"
+          ],
+          "params": {
+            "amplitude": 0.006
+          }
+        }
+      ]
+    },
+    {
+      "id": "water-entry",
+      "name": "Water Entry",
+      "trigger": [
+        "water-entry"
+      ],
+      "audio": [
+        "splash",
+        "bubbles"
+      ],
+      "components": [
+        {
+          "effect": "MotionTrail",
+          "phase": "approach",
+          "delay": 0,
+          "order": 0,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "WaterSplash",
+          "phase": "contact",
+          "delay": 0,
+          "order": 1,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "WaterRipple",
+          "phase": "contact",
+          "delay": 0,
+          "order": 2,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "BubbleBurst",
+          "phase": "settle",
+          "delay": 1,
+          "order": 3,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "CameraShake",
+          "phase": "contact",
+          "delay": 0,
+          "order": 4,
+          "events": [],
+          "params": {
+            "amplitude": 0.008
+          }
+        }
+      ]
+    },
+    {
+      "id": "object-installation",
+      "name": "Object Installation",
+      "trigger": [
+        "install",
+        "complete"
+      ],
+      "audio": [
+        "click",
+        "sparkle"
+      ],
+      "components": [
+        {
+          "effect": "DropIn",
+          "phase": "approach",
+          "delay": 0,
+          "order": 0,
+          "events": [
+            "install"
+          ],
+          "params": {}
+        },
+        {
+          "effect": "DustPuff",
+          "phase": "contact",
+          "delay": 0,
+          "order": 1,
+          "events": [
+            "install"
+          ],
+          "params": {}
+        },
+        {
+          "effect": "Checkmark",
+          "phase": "contact",
+          "delay": 4,
+          "order": 2,
+          "events": [
+            "complete"
+          ],
+          "params": {}
+        },
+        {
+          "effect": "Sparkle",
+          "phase": "contact",
+          "delay": 3,
+          "order": 3,
+          "events": [
+            "complete"
+          ],
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "surprise",
+      "name": "Surprise",
+      "trigger": [
+        "surprise"
+      ],
+      "audio": [
+        "sting"
+      ],
+      "components": [
+        {
+          "effect": "Exclamation",
+          "phase": "contact",
+          "delay": 0,
+          "order": 0,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "PunchZoom",
+          "phase": "contact",
+          "delay": 0,
+          "order": 1,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "CameraShake",
+          "phase": "contact",
+          "delay": 0,
+          "order": 2,
+          "events": [],
+          "params": {
+            "amplitude": 0.005
+          }
+        }
+      ]
+    },
+    {
+      "id": "confusion",
+      "name": "Confusion",
+      "trigger": [
+        "confusion"
+      ],
+      "audio": [
+        "murmur"
+      ],
+      "components": [
+        {
+          "effect": "QuestionMark",
+          "phase": "contact",
+          "delay": 0,
+          "order": 0,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "PunchZoom",
+          "phase": "contact",
+          "delay": 0,
+          "order": 1,
+          "events": [],
+          "params": {
+            "zoom": 0.025
+          }
+        }
+      ]
+    },
+    {
+      "id": "failure",
+      "name": "Failure",
+      "trigger": [
+        "failure"
+      ],
+      "audio": [
+        "thud"
+      ],
+      "components": [
+        {
+          "effect": "CrossMark",
+          "phase": "contact",
+          "delay": 0,
+          "order": 0,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "DustPuff",
+          "phase": "contact",
+          "delay": 0,
+          "order": 1,
+          "events": [],
+          "params": {
+            "particles": 5
+          }
+        },
+        {
+          "effect": "CameraShake",
+          "phase": "contact",
+          "delay": 0,
+          "order": 2,
+          "events": [],
+          "params": {
+            "amplitude": 0.005
+          }
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "name": "Success",
+      "trigger": [
+        "success"
+      ],
+      "audio": [
+        "chime"
+      ],
+      "components": [
+        {
+          "effect": "Checkmark",
+          "phase": "contact",
+          "delay": 0,
+          "order": 0,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "Sparkle",
+          "phase": "contact",
+          "delay": 0,
+          "order": 1,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "PunchZoom",
+          "phase": "contact",
+          "delay": 0,
+          "order": 2,
+          "events": [],
+          "params": {
+            "zoom": 0.04
+          }
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "Growth",
+      "trigger": [
+        "growth"
+      ],
+      "audio": [
+        "swell"
+      ],
+      "components": [
+        {
+          "effect": "TimePassage",
+          "phase": "contact",
+          "delay": 0,
+          "order": 0,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "Sparkle",
+          "phase": "contact",
+          "delay": 6,
+          "order": 1,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "PopIn",
+          "phase": "contact",
+          "delay": 2,
+          "order": 2,
+          "events": [],
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "transformation",
+      "name": "Transformation",
+      "trigger": [
+        "transformation"
+      ],
+      "audio": [
+        "whoosh",
+        "sparkle"
+      ],
+      "components": [
+        {
+          "effect": "SquashStretch",
+          "phase": "contact",
+          "delay": 0,
+          "order": 0,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "Sparkle",
+          "phase": "contact",
+          "delay": 0,
+          "order": 1,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "Shockwave",
+          "phase": "contact",
+          "delay": 2,
+          "order": 2,
+          "events": [],
+          "params": {
+            "radius": 0.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "construction",
+      "name": "Construction",
+      "trigger": [
+        "excavation",
+        "material-placement",
+        "construction-complete"
+      ],
+      "audio": [
+        "dig",
+        "clack"
+      ],
+      "components": [
+        {
+          "effect": "DustPuff",
+          "phase": "contact",
+          "delay": 0,
+          "order": 0,
+          "events": [
+            "excavation",
+            "material-placement"
+          ],
+          "params": {}
+        },
+        {
+          "effect": "ImpactBurst",
+          "phase": "contact",
+          "delay": 0,
+          "order": 1,
+          "events": [
+            "excavation",
+            "material-placement"
+          ],
+          "params": {
+            "rays": 5,
+            "length": 0.16
+          }
+        },
+        {
+          "effect": "Checkmark",
+          "phase": "contact",
+          "delay": 5,
+          "order": 2,
+          "events": [
+            "construction-complete"
+          ],
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "knowledge-reveal",
+      "name": "Knowledge Reveal",
+      "trigger": [
+        "explain",
+        "reveal"
+      ],
+      "audio": [],
+      "components": [
+        {
+          "effect": "CalloutReveal",
+          "phase": "contact",
+          "delay": 0,
+          "order": 0,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "MeasurePulse",
+          "phase": "contact",
+          "delay": 3,
+          "order": 1,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "Sparkle",
+          "phase": "contact",
+          "delay": 2,
+          "order": 2,
+          "events": [],
+          "params": {
+            "stars": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "time-passage",
+      "name": "Time Passage",
+      "trigger": [
+        "time-passage",
+        "recap"
+      ],
+      "audio": [
+        "tick"
+      ],
+      "components": [
+        {
+          "effect": "TimePassage",
+          "phase": "contact",
+          "delay": 0,
+          "order": 0,
+          "events": [],
+          "params": {}
+        },
+        {
+          "effect": "Sparkle",
+          "phase": "contact",
+          "delay": 8,
+          "order": 1,
+          "events": [],
+          "params": {
+            "stars": 5
+          }
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "natural",
+      "label": "Natural",
+      "exaggeration": 0.38,
+      "particleIntensity": 0.35,
+      "shake": 0.12,
+      "icon": 0.3,
+      "motionGraphics": 0.35,
+      "density": 0.55,
+      "colorIntensity": 0.6,
+      "durationScale": 1.15,
+      "maxEvents": 1,
+      "maxEffectsPerEvent": 3
+    },
+    {
+      "id": "educational",
+      "label": "Educational",
+      "exaggeration": 0.55,
+      "particleIntensity": 0.3,
+      "shake": 0.08,
+      "icon": 1,
+      "motionGraphics": 1,
+      "density": 0.65,
+      "colorIntensity": 0.85,
+      "durationScale": 1.15,
+      "maxEvents": 2,
+      "maxEffectsPerEvent": 4
+    },
+    {
+      "id": "playful-toon",
+      "label": "Playful Toon",
+      "exaggeration": 1,
+      "particleIntensity": 0.8,
+      "shake": 0.55,
+      "icon": 0.9,
+      "motionGraphics": 0.8,
+      "density": 0.8,
+      "colorIntensity": 1.1,
+      "durationScale": 1,
+      "maxEvents": 2,
+      "maxEffectsPerEvent": 5
+    },
+    {
+      "id": "comic",
+      "label": "Comic",
+      "exaggeration": 1.25,
+      "particleIntensity": 1,
+      "shake": 1,
+      "icon": 1.15,
+      "motionGraphics": 1,
+      "density": 1,
+      "colorIntensity": 1.3,
+      "durationScale": 0.9,
+      "maxEvents": 2,
+      "maxEffectsPerEvent": 5
+    }
+  ]
+}

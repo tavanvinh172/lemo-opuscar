@@ -1,0 +1,35 @@
+{
+  "id": "ExplanationDemo",
+  "width": 720,
+  "height": 430,
+  "fps": 24,
+  "frames": 96,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "bundleSeconds": 10.064945834,
+  "wallSeconds": 11.330587416999998,
+  "samples": [
+    {
+      "frame": 0,
+      "direct": "3be8920c791ccc9a72d1397dcb93bba1f8e4e3ec3281c4c1ccbb856516c271ec",
+      "sequential": "3be8920c791ccc9a72d1397dcb93bba1f8e4e3ec3281c4c1ccbb856516c271ec",
+      "parallel": "3be8920c791ccc9a72d1397dcb93bba1f8e4e3ec3281c4c1ccbb856516c271ec"
+    },
+    {
+      "frame": 60,
+      "direct": "5b233a00750d92dd0006cceb53c4efa06dc3a56f20782d0eb7fac7bf9ffe9f98",
+      "sequential": "5b233a00750d92dd0006cceb53c4efa06dc3a56f20782d0eb7fac7bf9ffe9f98",
+      "parallel": "5b233a00750d92dd0006cceb53c4efa06dc3a56f20782d0eb7fac7bf9ffe9f98"
+    }
+  ]
+}

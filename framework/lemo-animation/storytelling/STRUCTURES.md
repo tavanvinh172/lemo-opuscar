@@ -12,3 +12,21 @@ Chọn cấu trúc chính theo điều khán giả cần chờ đợi hoặc t�
 | S06 | **Hidden World** · vi sinh, tổ kiến, ngụy trang, giải phẫu | Hiện tượng quen thuộc → tín hiệu nhỏ → đổi tỷ lệ/góc nhìn → cơ chế → trở lại hiện tượng với cách hiểu mới | Từ macro hoặc cutaway trở về khung mở đầu. Giữ landmark để người xem hiểu vật đang thấy nằm ở đâu và biết hình nào là sơ đồ. |
 
 Để thu hẹp lựa chọn, viết ba hook có hành động và ba hình kết tương ứng. Gạch hướng mà phần kết phải dựa chủ yếu vào lời giải thích hoặc yêu cầu asset/behavior vượt giá trị của đề bài. Đối chiếu với [năm kịch bản thử](benchmark/README.md).
+
+### S01 · Chồng nhu cầu
+
+Dùng một mục tiêu xuyên suốt và giữ dấu nhận diện của nhân vật, đạo cụ hoặc vị trí qua các lần thay đổi.
+
+| Nhịp | Hình mới cần thấy |
+| --- | --- |
+| Trạng thái đầu | Nhân vật sử dụng môi trường hiện tại cùng vật mốc. |
+| Lớn lên hoặc thay đổi | So với vật mốc để thấy điều kiện đã khác. |
+| Vấn đề | Hành vi hoặc phép thử cho thấy nhu cầu chưa được đáp ứng. |
+| Giải pháp đầu | Nhân vật dùng giải pháp và cho thấy phần đã cải thiện. |
+| Giới hạn còn lại | Dấu hiệu mới giải thích vì sao cần bước tiếp. |
+| Giải pháp tốt hơn | Chọn hoặc chỉ ra địa điểm, vật liệu hay cách mới. |
+| Thi công | Dụng cụ tác động, môi trường đổi trạng thái và giữ kết quả qua cú cắt. |
+| Kiểm chứng | Nhân vật thử lại cùng mục tiêu hoặc có bằng chứng so được. |
+| Hình kết | Trở về vật mốc hay trục đầu, thấy nhân vật dùng thành quả. |
+
+Gộp hoặc bỏ nhịp khi hình bên cạnh đã cho cùng thông tin. Chỉ giữ lần thử thứ hai khi nó cho thấy một giới hạn thật. Ở mỗi panel ghi “điều mắt vừa biết thêm”. Nếu bỏ panel mà quan hệ nhân quả, vị trí và nhịp đọc vẫn rõ, bỏ hoặc rút ngắn. Dùng [Silent Story Test](SILENT-STORY-TEST.md) trước khi làm animation production. Ví dụ đối chiếu [bể koi](../../../films/ca-koi-ra-be/STORY-GATE-r04.md).

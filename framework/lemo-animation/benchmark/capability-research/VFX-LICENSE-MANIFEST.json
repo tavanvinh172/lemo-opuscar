@@ -1,0 +1,172 @@
+{
+  "schema": "lemo-vfx-license-manifest/1",
+  "verified": "2026-12-12",
+  "scope": "Runtime VFX toolkit research and implementation in framework/lemo-animation",
+  "policy": {
+    "codeCopied": false,
+    "runtimeDependencyAdded": false,
+    "externalAssetsAdded": false,
+    "note": "Only architecture and interaction patterns were studied. All runtime/vfx toolkit code is original Lemo code."
+  },
+  "projects": [
+    {
+      "project": "Alchemist0823/three.quarks",
+      "license": "MIT",
+      "url": "https://github.com/Alchemist0823/three.quarks",
+      "licenseUrl": "https://github.com/Alchemist0823/three.quarks/blob/master/LICENSE",
+      "decision": "LEARN",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "effekseer/EffekseerForWeb",
+      "license": "MIT",
+      "url": "https://github.com/effekseer/EffekseerForWeb",
+      "licenseUrl": "https://github.com/effekseer/EffekseerForWeb/blob/master/LICENSE",
+      "decision": "LEARN",
+      "runtimeDecision": "REJECT",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "motion-canvas/motion-canvas",
+      "license": "MIT",
+      "url": "https://github.com/motion-canvas/motion-canvas",
+      "licenseUrl": "https://github.com/motion-canvas/motion-canvas/blob/main/LICENSE",
+      "decision": "LEARN",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "airbnb/lottie-web",
+      "license": "MIT",
+      "url": "https://github.com/airbnb/lottie-web",
+      "licenseUrl": "https://github.com/airbnb/lottie-web",
+      "decision": "ADAPT",
+      "runtimeDecision": "REJECT",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "reunono/MMFeedbacksPublic",
+      "license": "CC-BY-NC-4.0",
+      "url": "https://github.com/reunono/MMFeedbacksPublic",
+      "licenseUrl": "https://github.com/reunono/MMFeedbacksPublic#license",
+      "decision": "REJECT",
+      "reason": "Non-commercial and no redistribution",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "sunjiali/motion-primitives",
+      "license": "MIT",
+      "url": "https://github.com/sunjiali/motion-primitives",
+      "licenseUrl": "https://github.com/sunjiali/motion-primitives/blob/main/LICENSE",
+      "decision": "ADAPT",
+      "reason": "Frame-pure primitives and headless renderer confirm the architecture; no code or package used",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "Pixerate/flair",
+      "license": "MIT",
+      "url": "https://github.com/Pixerate/flair",
+      "licenseUrl": "https://github.com/Pixerate/flair/blob/main/LICENSE",
+      "decision": "LEARN",
+      "runtimeDecision": "REJECT",
+      "reason": "Catalog/control-schema taxonomy studied; WebGL shader runtime not adopted",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "GovinduSasanka/opus-motion-library",
+      "license": "MIT",
+      "url": "https://github.com/GovinduSasanka/opus-motion-library",
+      "licenseUrl": "https://github.com/GovinduSasanka/opus-motion-library/blob/main/LICENSE",
+      "decision": "LEARN",
+      "reason": "Named recipes, style engine, registry schema and intent CLI studied; no motions imported",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "sochen.dev/motion",
+      "license": "NOT PUBLISHED",
+      "url": "https://sochen.dev/motion",
+      "licenseUrl": null,
+      "decision": "LEARN",
+      "reason": "Frame-pure effect playground; no license or package published, so no code or assets used",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "oxinosa/juicee",
+      "license": "MIT",
+      "url": "https://github.com/oxinosa/juicee",
+      "licenseUrl": "https://github.com/oxinosa/juicee/blob/main/LICENSE",
+      "decision": "LEARN",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "kezhihao/godot-game-feel-flow",
+      "license": "MIT",
+      "url": "https://github.com/kezhihao/godot-game-feel-flow",
+      "licenseUrl": "https://github.com/kezhihao/godot-game-feel-flow/blob/main/addons/game_feel_flow/LICENSE",
+      "decision": "LEARN",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "ibelick/motion-primitives",
+      "license": "MIT",
+      "url": "https://github.com/ibelick/motion-primitives",
+      "licenseUrl": "https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md",
+      "decision": "REJECT",
+      "reason": "Web UI component kit, not deterministic film rendering",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "m4bwav/game-juice",
+      "license": "MIT",
+      "url": "https://github.com/m4bwav/game-juice",
+      "licenseUrl": "https://github.com/m4bwav/game-juice",
+      "decision": "LEARN",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "Kenney game assets",
+      "license": "CC0-1.0",
+      "url": "https://kenney.nl/assets",
+      "licenseUrl": "https://kenney.nl/assets",
+      "decision": "DEFERRED",
+      "reason": "No bitmap assets are used in v1",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    },
+    {
+      "project": "Lemo runtime/vfx toolkit",
+      "license": "Lemo-Opuscar repository licence",
+      "url": "../../runtime/vfx/",
+      "decision": "ORIGINAL",
+      "codeCopied": false,
+      "dependencyAdded": false,
+      "assetsAdded": false
+    }
+  ]
+}

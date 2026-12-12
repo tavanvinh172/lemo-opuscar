@@ -1,0 +1,447 @@
+{
+  "schema": "lemo-event-sync/1",
+  "sourceFingerprint": "867fafc143a6bce0f9f2d1cc142db52e39162026bba0cf343994f8f75f2e2417",
+  "fps": 24,
+  "events": [
+    {
+      "id": "swapLift",
+      "time": 12.166666666666666,
+      "scene": "S04",
+      "tracks": [
+        "prop",
+        "foley"
+      ]
+    },
+    {
+      "id": "installDone",
+      "time": 14.333333333333334,
+      "scene": "S04",
+      "tracks": [
+        "prop",
+        "foley"
+      ]
+    },
+    {
+      "id": "jump",
+      "time": 16.166666666666668,
+      "scene": "S04",
+      "tracks": [
+        "character",
+        "foley"
+      ]
+    },
+    {
+      "id": "digStart",
+      "time": 20.25,
+      "scene": "S06",
+      "tracks": [
+        "prop",
+        "foley"
+      ]
+    },
+    {
+      "id": "liner",
+      "time": 22.25,
+      "scene": "S06",
+      "tracks": [
+        "prop",
+        "foley"
+      ]
+    },
+    {
+      "id": "fillDone",
+      "time": 25,
+      "scene": "S06",
+      "tracks": [
+        "prop"
+      ]
+    },
+    {
+      "id": "release",
+      "time": 28.5,
+      "scene": "S07",
+      "tracks": [
+        "character",
+        "caption",
+        "foley"
+      ]
+    },
+    {
+      "id": "surfaceLoop",
+      "time": 39.583333333333336,
+      "scene": "S09",
+      "tracks": [
+        "character",
+        "caption",
+        "foley"
+      ]
+    }
+  ],
+  "cuts": [
+    36,
+    82,
+    154,
+    226,
+    278,
+    296,
+    352,
+    360,
+    412,
+    474,
+    558,
+    600,
+    672,
+    748,
+    820,
+    880
+  ],
+  "measured": {
+    "prop": {
+      "swapLift": 293,
+      "installDone": 344,
+      "digStart": 489,
+      "liner": 537,
+      "fillDone": 600
+    },
+    "character": {
+      "jump": 388,
+      "release": 684,
+      "surfaceLoop": 950
+    },
+    "caption": {
+      "release": 682,
+      "surfaceLoop": 950
+    },
+    "foley": {
+      "swapLift": 298,
+      "installDone": 344,
+      "jump": 381,
+      "digStart": 488,
+      "liner": 542,
+      "release": 680,
+      "surfaceLoop": 943
+    }
+  },
+  "tracks": {
+    "prop": {
+      "tolerance": 8,
+      "passed": true,
+      "rows": [
+        {
+          "event": "swapLift",
+          "track": "prop",
+          "expected": 292,
+          "observed": 293,
+          "delta": 1,
+          "issue": null
+        },
+        {
+          "event": "installDone",
+          "track": "prop",
+          "expected": 344,
+          "observed": 344,
+          "delta": 0,
+          "issue": null
+        },
+        {
+          "event": "digStart",
+          "track": "prop",
+          "expected": 486,
+          "observed": 489,
+          "delta": 3,
+          "issue": null
+        },
+        {
+          "event": "liner",
+          "track": "prop",
+          "expected": 534,
+          "observed": 537,
+          "delta": 3,
+          "issue": null
+        },
+        {
+          "event": "fillDone",
+          "track": "prop",
+          "expected": 600,
+          "observed": 600,
+          "delta": 0,
+          "issue": null
+        }
+      ]
+    },
+    "character": {
+      "tolerance": 10,
+      "passed": true,
+      "rows": [
+        {
+          "event": "jump",
+          "track": "character",
+          "expected": 388,
+          "observed": 388,
+          "delta": 0,
+          "issue": null
+        },
+        {
+          "event": "release",
+          "track": "character",
+          "expected": 684,
+          "observed": 684,
+          "delta": 0,
+          "issue": null
+        },
+        {
+          "event": "surfaceLoop",
+          "track": "character",
+          "expected": 950,
+          "observed": 950,
+          "delta": 0,
+          "issue": null
+        }
+      ]
+    },
+    "caption": {
+      "tolerance": 6,
+      "passed": true,
+      "rows": [
+        {
+          "event": "release",
+          "track": "caption",
+          "expected": 684,
+          "observed": 682,
+          "delta": -2,
+          "issue": null
+        },
+        {
+          "event": "surfaceLoop",
+          "track": "caption",
+          "expected": 950,
+          "observed": 950,
+          "delta": 0,
+          "issue": null
+        }
+      ]
+    },
+    "foley": {
+      "tolerance": 8,
+      "passed": true,
+      "rows": [
+        {
+          "event": "swapLift",
+          "track": "foley",
+          "expected": 292,
+          "observed": 298,
+          "delta": 6,
+          "issue": null
+        },
+        {
+          "event": "installDone",
+          "track": "foley",
+          "expected": 344,
+          "observed": 344,
+          "delta": 0,
+          "issue": null
+        },
+        {
+          "event": "jump",
+          "track": "foley",
+          "expected": 388,
+          "observed": 381,
+          "delta": -7,
+          "issue": null
+        },
+        {
+          "event": "digStart",
+          "track": "foley",
+          "expected": 486,
+          "observed": 488,
+          "delta": 2,
+          "issue": null
+        },
+        {
+          "event": "liner",
+          "track": "foley",
+          "expected": 534,
+          "observed": 542,
+          "delta": 8,
+          "issue": null
+        },
+        {
+          "event": "release",
+          "track": "foley",
+          "expected": 684,
+          "observed": 680,
+          "delta": -4,
+          "issue": null
+        },
+        {
+          "event": "surfaceLoop",
+          "track": "foley",
+          "expected": 950,
+          "observed": 943,
+          "delta": -7,
+          "issue": null
+        }
+      ]
+    }
+  },
+  "waterFoley": [
+    {
+      "id": "pond-entry-ogon",
+      "contact": 703.0804792130366,
+      "observed": 703,
+      "ratio": 57.69814740361258
+    },
+    {
+      "id": "pond-entry-kohaku",
+      "contact": 708.9804944936186,
+      "observed": 709,
+      "ratio": 81.82932165059752
+    },
+    {
+      "id": "pond-entry-showa",
+      "contact": 714.8791700247675,
+      "observed": 715,
+      "ratio": 70.9613940010529
+    }
+  ],
+  "rows": [
+    {
+      "event": "swapLift",
+      "track": "prop",
+      "expected": 292,
+      "observed": 293,
+      "delta": 1,
+      "issue": null
+    },
+    {
+      "event": "installDone",
+      "track": "prop",
+      "expected": 344,
+      "observed": 344,
+      "delta": 0,
+      "issue": null
+    },
+    {
+      "event": "digStart",
+      "track": "prop",
+      "expected": 486,
+      "observed": 489,
+      "delta": 3,
+      "issue": null
+    },
+    {
+      "event": "liner",
+      "track": "prop",
+      "expected": 534,
+      "observed": 537,
+      "delta": 3,
+      "issue": null
+    },
+    {
+      "event": "fillDone",
+      "track": "prop",
+      "expected": 600,
+      "observed": 600,
+      "delta": 0,
+      "issue": null
+    },
+    {
+      "event": "jump",
+      "track": "character",
+      "expected": 388,
+      "observed": 388,
+      "delta": 0,
+      "issue": null
+    },
+    {
+      "event": "release",
+      "track": "character",
+      "expected": 684,
+      "observed": 684,
+      "delta": 0,
+      "issue": null
+    },
+    {
+      "event": "surfaceLoop",
+      "track": "character",
+      "expected": 950,
+      "observed": 950,
+      "delta": 0,
+      "issue": null
+    },
+    {
+      "event": "release",
+      "track": "caption",
+      "expected": 684,
+      "observed": 682,
+      "delta": -2,
+      "issue": null
+    },
+    {
+      "event": "surfaceLoop",
+      "track": "caption",
+      "expected": 950,
+      "observed": 950,
+      "delta": 0,
+      "issue": null
+    },
+    {
+      "event": "swapLift",
+      "track": "foley",
+      "expected": 292,
+      "observed": 298,
+      "delta": 6,
+      "issue": null
+    },
+    {
+      "event": "installDone",
+      "track": "foley",
+      "expected": 344,
+      "observed": 344,
+      "delta": 0,
+      "issue": null
+    },
+    {
+      "event": "jump",
+      "track": "foley",
+      "expected": 388,
+      "observed": 381,
+      "delta": -7,
+      "issue": null
+    },
+    {
+      "event": "digStart",
+      "track": "foley",
+      "expected": 486,
+      "observed": 488,
+      "delta": 2,
+      "issue": null
+    },
+    {
+      "event": "liner",
+      "track": "foley",
+      "expected": 534,
+      "observed": 542,
+      "delta": 8,
+      "issue": null
+    },
+    {
+      "event": "release",
+      "track": "foley",
+      "expected": 684,
+      "observed": 680,
+      "delta": -4,
+      "issue": null
+    },
+    {
+      "event": "surfaceLoop",
+      "track": "foley",
+      "expected": 950,
+      "observed": 943,
+      "delta": -7,
+      "issue": null
+    }
+  ],
+  "passed": true,
+  "problems": []
+}

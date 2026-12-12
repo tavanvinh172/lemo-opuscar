@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "serious": [],
+  "reuse": {
+    "runtimeFiles": [
+      "art/camera.jsx",
+      "art/lighting.jsx",
+      "art/materials.jsx",
+      "art/outline.jsx",
+      "art/showcase.jsx",
+      "interaction/contact-event.mjs",
+      "interaction/entity-transition.mjs",
+      "interaction/motion-curve.mjs"
+    ],
+    "productionFiles": 2,
+    "ratio": 0.8,
+    "productionLines": 242
+  },
+  "motionIssues": []
+}

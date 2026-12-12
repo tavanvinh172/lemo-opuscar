@@ -104,6 +104,17 @@ if(sourceLock){
     errors.push(...checkSourceEvidence(report,sourceLock,name));
   }
 }
+if(sourceLock){
+  for(const [key,label] of [['motionEvidence','Motion continuity'],['eventEvidence','Event sync']]){
+    if(!files[key])continue;
+    const report=await json(files[key],label);
+    if(!report)continue;
+    errors.push(...checkSourceEvidence(report,sourceLock,label));
+    need(report.passed===true,label+' must pass');
+    if(key==='motionEvidence')need(Number.isInteger(report.frames)&&report.frames>=2&&
+      Array.isArray(report.issues)&&report.issues.length===0,'Motion continuity needs sampled frames and zero issues');
+  }
+}
 if(sourceLock&&files.visualEvidence){
   const visual=await json(files.visualEvidence,'Visual review evidence');
   errors.push(...inspectVisualReview(visual,sourceLock));

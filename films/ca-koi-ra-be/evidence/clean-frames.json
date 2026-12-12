@@ -1,0 +1,114 @@
+{
+  "id": "CaKoiRaBeClean",
+  "width": 540,
+  "height": 960,
+  "fps": 24,
+  "frames": 1000,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/153.0.8010.12",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "sourceFingerprint": "867fafc143a6bce0f9f2d1cc142db52e39162026bba0cf343994f8f75f2e2417",
+  "bundleSeconds": 9.742509083,
+  "wallSeconds": 31.510231625,
+  "samples": [
+    {
+      "frame": 252,
+      "direct": "d152236cd912d3f05931aa3f5584035f48fa8460535a54381813f01ca684af9c",
+      "sequential": "d152236cd912d3f05931aa3f5584035f48fa8460535a54381813f01ca684af9c",
+      "parallel": "d152236cd912d3f05931aa3f5584035f48fa8460535a54381813f01ca684af9c"
+    },
+    {
+      "frame": 321,
+      "direct": "a90f760791ac3b926ec6aa411c52becc05330566b4995360c7c3db733bda400e",
+      "sequential": "a90f760791ac3b926ec6aa411c52becc05330566b4995360c7c3db733bda400e",
+      "parallel": "a90f760791ac3b926ec6aa411c52becc05330566b4995360c7c3db733bda400e"
+    },
+    {
+      "frame": 501,
+      "direct": "226398c341202083b8cf8cc66016ee487ffc8b9db0f7bc952b139e6a37cc156b",
+      "sequential": "226398c341202083b8cf8cc66016ee487ffc8b9db0f7bc952b139e6a37cc156b",
+      "parallel": "226398c341202083b8cf8cc66016ee487ffc8b9db0f7bc952b139e6a37cc156b"
+    },
+    {
+      "frame": 540,
+      "direct": "5fd017fa46441f7b348391a3f5f65ec1c9a0f28a3c946b45a8b0682b7f9391c6",
+      "sequential": "5fd017fa46441f7b348391a3f5f65ec1c9a0f28a3c946b45a8b0682b7f9391c6",
+      "parallel": "5fd017fa46441f7b348391a3f5f65ec1c9a0f28a3c946b45a8b0682b7f9391c6"
+    },
+    {
+      "frame": 580,
+      "direct": "76a6763751a3ad16782cbbbcff63e8b719207f93e0d5db72fcd35a41165c816f",
+      "sequential": "76a6763751a3ad16782cbbbcff63e8b719207f93e0d5db72fcd35a41165c816f",
+      "parallel": "76a6763751a3ad16782cbbbcff63e8b719207f93e0d5db72fcd35a41165c816f"
+    },
+    {
+      "frame": 681,
+      "direct": "9e7292985df0f4293bbb63c18ffcb3e3051ef7f90c3fa36390ecdb14fb9dddd0",
+      "sequential": "9e7292985df0f4293bbb63c18ffcb3e3051ef7f90c3fa36390ecdb14fb9dddd0",
+      "parallel": "9e7292985df0f4293bbb63c18ffcb3e3051ef7f90c3fa36390ecdb14fb9dddd0"
+    },
+    {
+      "frame": 699,
+      "direct": "3fc66c2f728be85fb536573ba8d2a091e37632f9c2a01d7b5e9b3972d528f497",
+      "sequential": "3fc66c2f728be85fb536573ba8d2a091e37632f9c2a01d7b5e9b3972d528f497",
+      "parallel": "3fc66c2f728be85fb536573ba8d2a091e37632f9c2a01d7b5e9b3972d528f497"
+    },
+    {
+      "frame": 703,
+      "direct": "d93d9e1fcc22d62cdd6d15fd8ab527490b00f45e7776c8752e3c899e312f0431",
+      "sequential": "d93d9e1fcc22d62cdd6d15fd8ab527490b00f45e7776c8752e3c899e312f0431",
+      "parallel": "d93d9e1fcc22d62cdd6d15fd8ab527490b00f45e7776c8752e3c899e312f0431"
+    },
+    {
+      "frame": 710,
+      "direct": "0ae5bba043b23c7fca3e10c12b529b5061bfdca71a4cb1e7efb532be91360bf7",
+      "sequential": "0ae5bba043b23c7fca3e10c12b529b5061bfdca71a4cb1e7efb532be91360bf7",
+      "parallel": "0ae5bba043b23c7fca3e10c12b529b5061bfdca71a4cb1e7efb532be91360bf7"
+    },
+    {
+      "frame": 716,
+      "direct": "8c657717b75fe1b7f073fda74c06c011b5f8427fb09f39b914645cd094868614",
+      "sequential": "8c657717b75fe1b7f073fda74c06c011b5f8427fb09f39b914645cd094868614",
+      "parallel": "8c657717b75fe1b7f073fda74c06c011b5f8427fb09f39b914645cd094868614"
+    },
+    {
+      "frame": 728,
+      "direct": "1784773c8a53bf58d0f57d23afccd6d4efa449a3b9ff6c3b40860fab3a32e400",
+      "sequential": "1784773c8a53bf58d0f57d23afccd6d4efa449a3b9ff6c3b40860fab3a32e400",
+      "parallel": "1784773c8a53bf58d0f57d23afccd6d4efa449a3b9ff6c3b40860fab3a32e400"
+    },
+    {
+      "frame": 784,
+      "direct": "0956e3b2a5d0892806926931fb6c5a90bce1ed29d43d6874066d1998672572e7",
+      "sequential": "0956e3b2a5d0892806926931fb6c5a90bce1ed29d43d6874066d1998672572e7",
+      "parallel": "0956e3b2a5d0892806926931fb6c5a90bce1ed29d43d6874066d1998672572e7"
+    },
+    {
+      "frame": 850,
+      "direct": "afe34a6bd7f25fcf51f1e1d11624dd57fc419c2dcb279b0863fdb8c6cf06a6b7",
+      "sequential": "afe34a6bd7f25fcf51f1e1d11624dd57fc419c2dcb279b0863fdb8c6cf06a6b7",
+      "parallel": "afe34a6bd7f25fcf51f1e1d11624dd57fc419c2dcb279b0863fdb8c6cf06a6b7"
+    },
+    {
+      "frame": 976,
+      "direct": "29f0ed29ef7beac35d22d2f6c16753dc81193ca64061f85905023cd3540b18b8",
+      "sequential": "29f0ed29ef7beac35d22d2f6c16753dc81193ca64061f85905023cd3540b18b8",
+      "parallel": "29f0ed29ef7beac35d22d2f6c16753dc81193ca64061f85905023cd3540b18b8"
+    }
+  ],
+  "mediaRender": {
+    "codec": "h264",
+    "crf": 17,
+    "concurrency": 4
+  },
+  "filmSeconds": 17.690385167000002
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "lemo-geometry-qa/1",
+  "sourceFingerprint": "867fafc143a6bce0f9f2d1cc142db52e39162026bba0cf343994f8f75f2e2417",
+  "checks": [
+    {
+      "id": "koi-body",
+      "kind": "triangleArea",
+      "scope": "Posed koi body surfaces in the small tank, at the surface, mid-jump and at release",
+      "metrics": {
+        "faces": 28480,
+        "invalid": 0,
+        "belowMinimum": 0,
+        "minimumArea": 0.00002159312083002152,
+        "maximumArea": 0.003222794280892013,
+        "threshold": 1e-12
+      }
+    },
+    {
+      "id": "fish-water",
+      "kind": "contact",
+      "scope": "Every visible fish centre against the water volume of its current tank, tub or pond, all frames except the authored jump and release flights",
+      "metrics": {
+        "samples": 2776,
+        "stanceSamples": 0,
+        "penetration": 0,
+        "maxStanceGap": 0,
+        "maxStanceDrift": 0
+      }
+    },
+    {
+      "id": "fish-clearance",
+      "kind": "contact",
+      "scope": "Nose and tail of every fish in the large tank and the pond against the same water volumes, flight frames excluded",
+      "metrics": {
+        "samples": 3044,
+        "stanceSamples": 0,
+        "penetration": 0,
+        "maxStanceGap": 0,
+        "maxStanceDrift": 0
+      }
+    },
+    {
+      "id": "jump-below-bar",
+      "kind": "contact",
+      "scope": "Top of the jumping koi (body half-height 0.236 model units) against the tank light bar underside at 1.476 m, authored jump frames",
+      "metrics": {
+        "samples": 32,
+        "stanceSamples": 0,
+        "penetration": 0,
+        "maxStanceGap": 0,
+        "maxStanceDrift": 0
+      }
+    },
+    {
+      "id": "release-entry",
+      "kind": "contact",
+      "scope": "The three release entries against the pond surface ellipse (1.62 x 1.14 m, centre 0.1 / 3.3)",
+      "metrics": {
+        "samples": 3,
+        "stanceSamples": 0,
+        "penetration": 0,
+        "maxStanceGap": 0,
+        "maxStanceDrift": 0
+      }
+    }
+  ]
+}

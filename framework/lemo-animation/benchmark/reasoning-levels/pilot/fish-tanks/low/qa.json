@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "serious": [],
+  "reuse": {
+    "runtimeFiles": [
+      "art/camera.jsx",
+      "art/lighting.jsx",
+      "art/materials.jsx",
+      "art/outline.jsx",
+      "art/showcase.jsx",
+      "characters/koi/actor.jsx",
+      "characters/koi/model.mjs",
+      "environments/assets/geometry.jsx",
+      "environments/contact.jsx",
+      "interaction/contact-event.mjs",
+      "interaction/entity-transition.mjs",
+      "interaction/landmarks.mjs",
+      "interaction/motion-curve.mjs",
+      "mesh.mjs",
+      "vfx/contact-effects.mjs",
+      "vfx/splash.jsx",
+      "vfx/splash.mjs",
+      "vfx/water.mjs"
+    ],
+    "productionFiles": 2,
+    "ratio": 0.9,
+    "productionLines": 186
+  },
+  "motionIssues": []
+}

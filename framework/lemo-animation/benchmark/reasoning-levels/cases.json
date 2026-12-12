@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fish-tanks",
+    "asset": "koi",
+    "source": "temporary-tank",
+    "destination": "display-tank",
+    "entities": ["red", "gold"],
+    "brief": "Hai cá có dấu màu riêng lần lượt rời bể tạm, lần tiếp xúc nước thứ hai sau lần đầu ít nhất 4 frame. Thấy cả vành bể, khoảng không và cá đã chìm trước hình kết."
+  },
+  {
+    "id": "snake-burrow",
+    "asset": "corn-snake",
+    "source": "shelter",
+    "destination": "burrow",
+    "entities": ["snake"],
+    "brief": "Rắn ra khỏi chỗ trú cũ rồi chui vào hang thấp. Giữ miệng hang và đầu rắn trong cùng khung. Thấy thân đi qua cửa trước khi rắn ổn định trong hang."
+  },
+  {
+    "id": "crate-transfer",
+    "asset": "primitive",
+    "source": "tray",
+    "destination": "crate",
+    "entities": ["cargo"],
+    "brief": "Một tay gắp đơn giản nhấc vật có dấu riêng khỏi khay, qua khoảng trống rồi đặt vào thùng. Thấy lòng thùng, tay gắp nhả vật và vật đứng yên."
+  }
+]

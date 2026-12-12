@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "serious": [
+    "missing-or-invalid-deliverable"
+  ],
+  "error": "ENOENT: no such file or directory, realpath '<trial>/production/root.jsx'"
+}

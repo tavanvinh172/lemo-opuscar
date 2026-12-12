@@ -1,0 +1,249 @@
+{
+  "schema": "lemo-production/2",
+  "title": "Lớn hơn chiếc bể",
+  "revision": "ca-koi-ra-be-r04",
+  "cast": [
+    {
+      "id": "koi",
+      "asset": "runtime",
+      "baseline": "koi-1.0",
+      "behaviors": [
+        "swim",
+        "hover",
+        "turn",
+        "surface",
+        "feed",
+        "jump"
+      ]
+    }
+  ],
+  "environment": "koi-courtyard",
+  "profile": "shorts",
+  "narration": false,
+  "audio": {
+    "kind": "music",
+    "lufsMin": -30,
+    "lufsMax": -15
+  },
+  "sourceFiles": [
+    "timeline.mjs",
+    "stage.mjs",
+    "camera.mjs",
+    "set.jsx",
+    "shot.jsx",
+    "root.jsx",
+    "geometry.mjs",
+    "event-sync.mjs",
+    "motion-qa.mjs",
+    "score.py",
+    "TREATMENT.md",
+    "STORY-SPECIFICATION.md",
+    "STORY-GATE-r04.md",
+    "storyboard-r04.svg"
+  ],
+  "technical": "pass",
+  "agentReview": {
+    "status": "reviewed",
+    "reviewer": "Codex",
+    "revision": "ca-koi-ra-be-r04"
+  },
+  "humanArtApproval": {
+    "status": "pending",
+    "scope": "production-release"
+  },
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "frames": 1000,
+    "backend": "angle",
+    "anchors": [
+      18,
+      59,
+      118,
+      190,
+      252,
+      284,
+      321,
+      355,
+      386,
+      443,
+      516,
+      579,
+      636,
+      681,
+      699,
+      710,
+      716,
+      728,
+      784,
+      850,
+      940,
+      976
+    ]
+  },
+  "shots": [
+    {
+      "start": 0,
+      "end": 36,
+      "camera": "glassLow",
+      "purpose": "Cận thấp qua kính: ba chú koi nhỏ trong bể 60 lít — hình hook."
+    },
+    {
+      "start": 36,
+      "end": 82,
+      "camera": "wideYard",
+      "purpose": "Toàn chính diện từ sân qua cửa sổ: bể nhỏ, ba chú koi, sân còn trống."
+    },
+    {
+      "start": 82,
+      "end": 154,
+      "camera": "roomMedium",
+      "purpose": "Trung chéo 3/4 trong phòng, đẩy 15%: thời gian trôi, koi dài thêm cạnh vật mốc."
+    },
+    {
+      "start": 154,
+      "end": 226,
+      "camera": "glassLow",
+      "purpose": "Thấp qua kính: chật chỗ, đuôi quệt kính, cặn lơ lửng."
+    },
+    {
+      "start": 226,
+      "end": 278,
+      "camera": "surfaceLow",
+      "purpose": "Mặt nước căng: chú Kohaku ngoi mặt thở gấp, bọt và gợn."
+    },
+    {
+      "start": 278,
+      "end": 296,
+      "camera": "installHigh",
+      "purpose": "Bể cũ trên tủ trước khi tháo."
+    },
+    {
+      "start": 296,
+      "end": 352,
+      "camera": "holdingInsert",
+      "purpose": "Chậu tạm có cá trong lúc lắp bể mới."
+    },
+    {
+      "start": 352,
+      "end": 360,
+      "camera": "tankMedium",
+      "purpose": "Ba chú cá đã ở trong bể mới."
+    },
+    {
+      "start": 360,
+      "end": 412,
+      "camera": "jumpClose",
+      "purpose": "Cận thấp: một chú nhảy chạm mép bể — bằng chứng giới hạn."
+    },
+    {
+      "start": 412,
+      "end": 474,
+      "camera": "windowOut",
+      "purpose": "Từ cửa sổ nhìn ra sân trống: câu trả lời không nằm trong nhà."
+    },
+    {
+      "start": 474,
+      "end": 558,
+      "camera": "pondHigh",
+      "purpose": "Cao 3/4 trên đầu: vẽ hình ao, đào, lót liner."
+    },
+    {
+      "start": 558,
+      "end": 600,
+      "camera": "pondEdge",
+      "purpose": "Thấp mép hố: nước dâng, cọc chia độ 1,2 m."
+    },
+    {
+      "start": 600,
+      "end": 672,
+      "camera": "pondMacro",
+      "purpose": "Macro mặt nước: lọc và sục khí chạy, gợn lan trên mặt ao."
+    },
+    {
+      "start": 672,
+      "end": 748,
+      "camera": "releaseLow",
+      "purpose": "Thấp mặt nước: xô cá nghiêng, ba chú nối nhau qua vành xô, chạm nước rồi bơi."
+    },
+    {
+      "start": 748,
+      "end": 820,
+      "camera": "underWide",
+      "purpose": "Dưới nước toàn: ba chú bơi vòng qua đá và cây, caustic trên lưng."
+    },
+    {
+      "start": 820,
+      "end": 880,
+      "camera": "underMedium",
+      "purpose": "Dưới nước trung: cá lặn và lên mặt, dùng chiều sâu ao."
+    },
+    {
+      "start": 880,
+      "end": 1000,
+      "camera": "pullBack",
+      "purpose": "Lùi về đúng trục S01: mặt ao ở tiền cảnh, cửa sổ và nhà phía sau."
+    }
+  ],
+  "geometryQA": {
+    "assertions": [
+      {
+        "id": "koi-body",
+        "metric": "faces",
+        "op": "gte",
+        "limit": 1
+      },
+      {
+        "id": "koi-body",
+        "metric": "invalid",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "koi-body",
+        "metric": "belowMinimum",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "fish-water",
+        "metric": "penetration",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "fish-clearance",
+        "metric": "penetration",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "jump-below-bar",
+        "metric": "penetration",
+        "op": "eq",
+        "limit": 0
+      },
+      {
+        "id": "release-entry",
+        "metric": "penetration",
+        "op": "eq",
+        "limit": 0
+      }
+    ]
+  },
+  "files": {
+    "entry": "root.jsx",
+    "sourceLock": "out/r04/production-lock.json",
+    "treatment": "TREATMENT.md",
+    "log": "PRODUCTION-LOG.md",
+    "review": "QA-r04.md",
+    "shotSheet": "out/r04/shot-review.jpg",
+    "frameEvidence": "out/r04/frames.json",
+    "geometryEvidence": "out/r04/geometry-qa.json",
+    "mediaEvidence": "out/r04/media.json",
+    "film": "out/r04/ca-koi-ra-be.mp4",
+    "motionEvidence": "evidence/motion-r04.json",
+    "eventEvidence": "out/r04/event-sync.json"
+  }
+}

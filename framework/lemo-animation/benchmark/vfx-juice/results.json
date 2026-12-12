@@ -1,0 +1,191 @@
+{
+  "schema": "lemo-vfx-juice-benchmark/1",
+  "method": "A = story timing without an effect layer; B = shared recipes on the same typed events, camera and model quality.",
+  "frames": "all frames sampled every 2 frames, 24 fps",
+  "passed": true,
+  "cases": [
+    {
+      "id": "B01",
+      "title": "Drop three fish into the tank",
+      "energy": "playful-toon",
+      "events": 6,
+      "durationFrames": 84,
+      "a": {
+        "effects": 0,
+        "maxConcurrent": 0,
+        "gate": "n/a"
+      },
+      "b": {
+        "effects": [
+          "Bounce",
+          "CameraShake",
+          "DropIn",
+          "DustPuff",
+          "SquashStretch"
+        ],
+        "maxConcurrent": 8,
+        "particleSamples": 126,
+        "gate": "pass",
+        "gateIssues": []
+      },
+      "deterministic": true,
+      "hash": "de11f7caede49bc74db2d58047ee75a68f1b14d74e7043e5337d551a8136d853"
+    },
+    {
+      "id": "B02",
+      "title": "Growth and crowding",
+      "energy": "educational",
+      "events": 2,
+      "durationFrames": 120,
+      "a": {
+        "effects": 0,
+        "maxConcurrent": 0,
+        "gate": "n/a"
+      },
+      "b": {
+        "effects": [
+          "Checkmark",
+          "PopIn",
+          "PunchZoom",
+          "Sparkle",
+          "TimePassage"
+        ],
+        "maxConcurrent": 3,
+        "particleSamples": 0,
+        "gate": "pass",
+        "gateIssues": []
+      },
+      "deterministic": true,
+      "hash": "39724cfc6087503075442037e74f010171030e42d1b2e248a3c008b6029f3f8d"
+    },
+    {
+      "id": "B03",
+      "title": "Jump and water entry",
+      "energy": "playful-toon",
+      "events": 2,
+      "durationFrames": 72,
+      "a": {
+        "effects": 0,
+        "maxConcurrent": 0,
+        "gate": "n/a"
+      },
+      "b": {
+        "effects": [
+          "Bounce",
+          "BubbleBurst",
+          "CameraShake",
+          "DustPuff",
+          "MotionTrail",
+          "SquashStretch",
+          "WaterRipple",
+          "WaterSplash"
+        ],
+        "maxConcurrent": 6,
+        "particleSamples": 146,
+        "gate": "pass",
+        "gateIssues": []
+      },
+      "deterministic": true,
+      "hash": "a8e125c0f7aafd0fe16e596bd184908c74342133e829b274010c3354d6658e81"
+    },
+    {
+      "id": "B04",
+      "title": "Dig the pond and remove soil",
+      "energy": "natural",
+      "events": 3,
+      "durationFrames": 108,
+      "a": {
+        "effects": 0,
+        "maxConcurrent": 0,
+        "gate": "n/a"
+      },
+      "b": {
+        "effects": [
+          "DustPuff",
+          "ImpactBurst"
+        ],
+        "maxConcurrent": 2,
+        "particleSamples": 40,
+        "gate": "pass",
+        "gateIssues": []
+      },
+      "deterministic": true,
+      "hash": "0dce6cbaf71926629a37b128b23a49d2b5aee3b8ae9a4278e4236c6c4ba7d9a8"
+    },
+    {
+      "id": "B05",
+      "title": "Install the filter",
+      "energy": "educational",
+      "events": 3,
+      "durationFrames": 96,
+      "a": {
+        "effects": 0,
+        "maxConcurrent": 0,
+        "gate": "n/a"
+      },
+      "b": {
+        "effects": [
+          "Checkmark",
+          "DropIn",
+          "DustPuff",
+          "PunchZoom",
+          "Sparkle"
+        ],
+        "maxConcurrent": 5,
+        "particleSamples": 20,
+        "gate": "pass",
+        "gateIssues": []
+      },
+      "deterministic": true,
+      "hash": "639315f0b0d1999ff39cafa43f361e7c96f6e865b72cf049b6c5444f5d0d6cf3"
+    },
+    {
+      "id": "B06",
+      "title": "Release and final payoff",
+      "energy": "playful-toon",
+      "events": 4,
+      "durationFrames": 120,
+      "a": {
+        "effects": 0,
+        "maxConcurrent": 0,
+        "gate": "n/a"
+      },
+      "b": {
+        "effects": [
+          "BubbleBurst",
+          "CameraShake",
+          "Checkmark",
+          "MotionTrail",
+          "PunchZoom",
+          "Sparkle",
+          "WaterRipple",
+          "WaterSplash"
+        ],
+        "maxConcurrent": 9,
+        "particleSamples": 283,
+        "gate": "pass",
+        "gateIssues": []
+      },
+      "deterministic": true,
+      "hash": "2c8a4eee4e87a0b9e525fabb75c5c7c8a52b836b5124e808cdc540db1af93d17"
+    }
+  ],
+  "totals": {
+    "cases": 6,
+    "effectsA": 0,
+    "effectsB": 33,
+    "determinism": "pass",
+    "gate": "pass"
+  },
+  "performance": {
+    "resolveAndGateMs": 22.53,
+    "msPerCase": 1.88,
+    "environment": "node v26.13.1",
+    "note": "Resolve + gate only; Remotion/Three render cost is measured separately in production QA."
+  },
+  "limits": [
+    "No human audience study; the A/B comparison measures capability coverage and determinism, not taste.",
+    "One macOS arm64 environment; GPU/platform variance is not sampled.",
+    "Effects are validated on event-linked fixtures, not on a finished film in this report."
+  ]
+}

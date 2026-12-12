@@ -84,7 +84,18 @@ styles/*/demo/stills/*
 !styles/news-package/demo/assets/plates/*.jpg
 
 # The user's own films (what the agent makes)
-/films/
+/films/*
+!/films/ca-koi-ra-be/
+/films/ca-koi-ra-be/*
+!/films/ca-koi-ra-be/*.mjs
+!/films/ca-koi-ra-be/*.jsx
+!/films/ca-koi-ra-be/*.py
+!/films/ca-koi-ra-be/*.md
+!/films/ca-koi-ra-be/production.json
+!/films/ca-koi-ra-be/storyboard-r04.svg
+!/films/ca-koi-ra-be/evidence/
+/films/ca-koi-ra-be/evidence/*
+!/films/ca-koi-ra-be/evidence/*.json
 
 
 # Production logs are internal: they stay local
@@ -113,6 +124,7 @@ styles/*/demo/**/*.pdf
 
 # ---- Process notes and drafts stay local, anywhere in the repo ----
 **/TREATMENT.md
+!/films/ca-koi-ra-be/TREATMENT.md
 **/PRODUCTION_LOG*
 **/HANDOFF*.md
 **/NOTES.md

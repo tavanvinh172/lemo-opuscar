@@ -47,8 +47,16 @@ Có thể thêm `--browser-executable=…` sau `--` nếu dùng Chromium đã c�
 
 Dùng [lệnh cho hai pilot mới](GENERALIZATION.md#tạo-lại-đầu-ra) để chạy các composition và phép đo tương ứng.
 
-Các Agent Skills được đóng gói ở [skills/](skills/). Giữ nguyên cây thư mục framework khi chia sẻ vì skill dùng tài liệu và công cụ đi kèm qua đường dẫn tương đối. Dùng [lemo-storytelling](skills/lemo-storytelling/SKILL.md) cho biên kịch và dựng thử, [vt-character-production](skills/vt-character-production/SKILL.md) cho sản xuất, [vt-character-review](skills/vt-character-review/SKILL.md) cho nghiệm thu.
+Các Agent Skills được đóng gói ở [skills/](skills/). Giữ nguyên cây thư mục framework khi chia sẻ vì skill dùng tài liệu và công cụ đi kèm qua đường dẫn tương đối. Dùng [lemo-storytelling](skills/lemo-storytelling/SKILL.md) cho biên kịch và dựng thử, [effect-director](skills/effect-director/SKILL.md) cho Effect Plan và cổng VFX, [vt-character-production](skills/vt-character-production/SKILL.md) cho sản xuất, [vt-character-review](skills/vt-character-review/SKILL.md) cho nghiệm thu.
 
 ## Ranh giới tái sử dụng
 
 Bản đầu trích bốn module art, thư viện camera và phương pháp so hash từ Kẹp. `runtime/` độc lập với model và scene của các ví dụ. Pipeline Kẹp giữ entry point cũ và dùng các module production đã chuyển vị trí. Bản rắn có hình học liên tục và cách deform riêng theo chiều dài cơ thể.
+
+## Capability từ production koi
+
+[Chuyển môi trường, thi công, giải thích và nước](benchmark/production-capabilities/README.md)
+có ví dụ nhỏ, regression và audit thư viện. [Benchmark reasoning](benchmark/reasoning-levels/README.md)
+chuẩn hóa ba đề và hai mức reasoning trên cùng model, assets và snapshot runtime.
+
+[Visual Juice toolkit](benchmark/vfx-juice/README.md) thêm registry 26 preset, 12 event recipe, bốn năng lượng, VFX Gate, gallery và A/B B01–B06. Audit và quyết định license ở [VFX inventory](benchmark/capability-research/VFX-CAPABILITY-INVENTORY.md) và [VFX open-source research](benchmark/capability-research/OPEN-SOURCE-VFX-RESEARCH.md). Dùng [effect-director](skills/effect-director/SKILL.md) để lập Effect Plan trước khi animate.

@@ -1,6 +1,6 @@
 # Technical Knowledge Library · Lemo Animation Framework
 
-Ngày: 2026-12-07. Phiên bản: v1.6. Baseline đo: `7eb0896`; thẻ 12 đo trên revision `ech-phong-luoi-r5`.
+Ngày: 2026-12-12. Phiên bản: v1.6. Baseline đo: `7eb0896`; thẻ 12 đo trên revision `ech-phong-luoi-r5`.
 
 Thư viện này tra cứu theo **bài toán**, không theo file. Mỗi thẻ trả lời sáu câu theo cùng một thứ tự:
 
@@ -35,6 +35,8 @@ Thư viện này tra cứu theo **bài toán**, không theo file. Mỗi thẻ tr
 | 12 | Động vật lưỡng cư phóng lưỡi, giữ mồi và bám cành | [12-luong-cu.md](12-luong-cu.md) | Production Test 005 |
 | 13 | Rắn ngô bám cành, mắt đục và lộn da | [13-ran-ngo.md](13-ran-ngo.md) | Production 006 r02 |
 | 14 | Kể bằng hình, thử lại quan sát được và căn nhịp lời với hình | [14-ke-chuyen-truc-quan.md](14-ke-chuyen-truc-quan.md) | [Storytelling Benchmark](../storytelling/benchmark/STORYBOARD-EXAMPLE.md) |
+| 15 | Chuyển nhân vật qua biên, QA tiếp xúc và quyền sở hữu | [15-chuyen-moi-truong.md](15-chuyen-moi-truong.md) | [Koi r04](../../../films/ca-koi-ra-be/QA-r04.md) |
+| 16 | Chọn hiệu ứng theo event, giữ tất định và qua VFX Gate | [16-visual-juice.md](16-visual-juice.md) | [VFX A/B](../benchmark/vfx-juice/README.md) |
 
 Bằng chứng nằm ở [benchmark/v1.5](../benchmark/v1.5/README.md); quyết định chuyển giao và license nằm ở [TRANSFER-MATRIX.md](../benchmark/v1.5/TRANSFER-MATRIX.md).
 

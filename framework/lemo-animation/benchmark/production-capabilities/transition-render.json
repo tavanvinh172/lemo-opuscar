@@ -1,0 +1,41 @@
+{
+  "id": "TransferDemo",
+  "width": 720,
+  "height": 380,
+  "fps": 24,
+  "frames": 112,
+  "backend": "angle",
+  "concurrency": [
+    1,
+    3
+  ],
+  "environment": {
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "HeadlessChrome/158.0.8127.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Version 26.5.1 (Build 25F80))"
+  },
+  "bundleSeconds": 1.2445539170000002,
+  "wallSeconds": 3.3456054170000002,
+  "samples": [
+    {
+      "frame": 12,
+      "direct": "19ffd82290fa277f1a195cf13c16a469366295e48b64abd7d285a3c1faa4696c",
+      "sequential": "19ffd82290fa277f1a195cf13c16a469366295e48b64abd7d285a3c1faa4696c",
+      "parallel": "19ffd82290fa277f1a195cf13c16a469366295e48b64abd7d285a3c1faa4696c"
+    },
+    {
+      "frame": 56,
+      "direct": "e186a077a5fef736fd02c16b7441c804efaa7ea5e60fab51d2c6c444e1d87e1c",
+      "sequential": "e186a077a5fef736fd02c16b7441c804efaa7ea5e60fab51d2c6c444e1d87e1c",
+      "parallel": "e186a077a5fef736fd02c16b7441c804efaa7ea5e60fab51d2c6c444e1d87e1c"
+    },
+    {
+      "frame": 92,
+      "direct": "f74ef0089c4a60bff0963bb37845ce510a5ccbd798ddf273ae9a91b3c4bcf1fa",
+      "sequential": "f74ef0089c4a60bff0963bb37845ce510a5ccbd798ddf273ae9a91b3c4bcf1fa",
+      "parallel": "f74ef0089c4a60bff0963bb37845ce510a5ccbd798ddf273ae9a91b3c4bcf1fa"
+    }
+  ]
+}

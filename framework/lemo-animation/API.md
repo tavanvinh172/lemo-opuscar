@@ -313,3 +313,88 @@ Các entry point dưới đây nhận thời gian tính bằng giây và trả k
 | `runtime/vfx/contact-water.jsx` · `ContactWater`, `WaterCaustics`, `waterCameraLight` | `ContactWater` nhận events từ crossing có thêm `strength` và `time` hiện tại. `WaterCaustics` nhận position và time. `waterCameraLight(profile,elevation,height)` trả ánh sáng hòa theo cao độ máy. Bật `cinematicWater:true` trong options của rừng ngập mặn vệt nắng để thêm phản sáng trên bề mặt. |
 
 Rig `boi-art` nhận `pose.wings`, `bank`, `toeGrip` và `gripAxes` trong biến thể chuyển động `boi-director-flight-1.0`. `pose.wings` là hai hàng `{spread,flap,follow,feather}`; `feather` gồm `primary`, `secondary`, `ripple`. Mảng lông, sắc độ và model `boi-feather-0.1` của mẫu B được giữ qua các phép biến dạng. [Ví dụ phim](../../films/boi-ca-directors-cut/README.md) · [Test](tests/directors-cut.test.mjs).
+
+## Chuyển môi trường, thi công và giải thích
+
+- [Ví dụ chạy được và số đo](benchmark/production-capabilities/README.md)
+- [Hợp đồng chuyển cảnh và phép kiểm](QUALITY-ASSURANCE.md#motion-continuity)
+
+`defineEntityTransition({id,source,destination,fps,phases,keys,held,active,enteringContact,visibility})`
+nhận năm mốc frame tăng dần trong `phases` gồm `exit`, `transit`, `enter`, `settle`, `active`.
+Mỗi key là `[frame,x,y,z,yaw?,pitch?]` trong tọa độ world. `held(frame)` và
+`active(frame)` trả `{position,yaw?,pitch?}`. Hàm `at(frame)` trả một pose, độ thấy,
+hướng (+X của rig), vận tốc theo giây, điểm tiếp xúc đã xảy ra và owner. Nguồn sở hữu
+CONTAINED, EXITING. Owner bằng `null` trong IN_TRANSIT. Đích sở hữu từ ENTERING.
+Nối C1 từ nguồn đang di chuyển vào route và từ route vào đường active bằng cửa sổ riêng.
+Dùng một renderer cho mỗi id. Khi vật bị che thật, giữ nó trong scene để depth test xử lý.
+
+`measureContact({id,entity,samplePoint,signedDistance,contains,from,to,step})` đo với landmark
+đã đưa sang world và hình học thực tế. Signed distance đi từ dương đến 0/âm, `contains`
+kiểm vùng hữu hạn. Frame trả về có phần lẻ. Sau khi xác định enter, đo lại từ pose render
+để QA sự kiện. `waterContactEffects(events,frame,{fps,surfaceAt,contains})` trả splash,
+ripple, bubble và cường độ caustic theo tuổi của sự kiện. Đặt `direction:'up'` cho gợn khi ngoi mặt.
+Tên và kiểu event của các VFX cũ vẫn dùng được.
+
+`defineConstruction(steps)` nhận các bước có `id`, `kind`, `start`, `end`, `requires?`,
+và `tool:{id,keys,signedDistance,contains?}`. Mỗi key của tool là `[frame,x,y,z]`
+tại đầu dụng cụ. `sequence.at(frame)[id]` trả `progress`, trạng thái, dụng cụ và contact.
+Dùng `tool.tip` để vẽ điểm công tác và `progress` cho biến đổi tương ứng. Reveal có thể
+không có tool. Xem [mặt cắt bể](examples/production-capabilities/construction.jsx).
+
+Các component giải thích dùng XY màn hình trong `ExplanatoryGraphics`. Dùng `makeProjection`
+để chiếu mốc world. `DimensionLine`, `ObjectHighlight` và `BeforeAfter` là tên dễ tìm
+của `MeasureMark`, `TargetHighlight` và `ComparisonPanels` với props cũ. `MeasurementScale`
+nhận `from,to,min,max,ticks,format`. `CapacityComparison` nhận `at,items:[{label,value}],unit`.
+`TimePassage` nhận `from,to,progress,label`. `FlowArrow` nhận `from,to,progress`.
+`OxygenIndicator` nhận `at,value?,unit?`. `CrossSection` nhận props của `SectionPlane`
+và nội dung mặt cắt đã dựng. `MechanismDiagram` nhận `nodes:[{id,at,label}],links:[{from,to}],progress`.
+`BeforeAfter` nằm trong lớp layout HTML như `ComparisonPanels`.
+
+## Visual Juice và event-driven VFX
+
+- [Audit năng lực](benchmark/capability-research/VFX-CAPABILITY-INVENTORY.md), [nghiên cứu license](benchmark/capability-research/OPEN-SOURCE-VFX-RESEARCH.md)
+- [Effect Plan skill](skills/effect-director/SKILL.md), [gallery](examples/vfx-gallery/root.jsx), [A/B B01–B06](benchmark/vfx-juice/README.md)
+
+Toolkit VFX nhập trực tiếp để phim cũ không đổi production lock khi framework thêm năng lực mới.
+
+```jsx
+import {effects, getEffect, searchEffects} from './runtime/vfx/catalog.mjs';
+import {sampleEffect} from './runtime/vfx/presets.mjs';
+import {resolveVisualEnergy} from './runtime/vfx/energy.mjs';
+import {recipes, resolveRecipes} from './runtime/vfx/recipes.mjs';
+import {checkVfxPlan} from './runtime/qa/vfx-gate.mjs';
+import {EffectLayer, EffectStage} from './runtime/vfx/effects.jsx';
+```
+
+Registry có 26 preset, gồm 24 ID bắt buộc, chia 8 category. Mỗi entry khai báo category,
+tag, event, duration, intensity, seed mặc định, space, anchor, style, resource, license và
+usage example. `getEffect(id)` trả metadata đông lạnh;
+`searchEffects({query,category,event,style,limit})` trả danh sách đã lọc.
+`effectCatalog()` và file `runtime/vfx/catalog.json` dùng cùng schema `lemo-vfx-catalog/1`;
+`node tools/build-vfx-catalog.mjs` ghi lại JSON.
+
+`sampleEffect(id,{age|frame,startFrame,fps,seed,energy,intensity,durationScale,direction,params})`
+là hàm thuần, không đọc clock. Kết quả gồm `visible`, `done`, `opacity`, `offset`, `scale`,
+`rotation`, `strokes`, `particles`, `icons`, `camera:{zoom,shake,rotation}` và `time`.
+`resolveVisualEnergy(name, controls)` nhận `natural`, `educational`, `playful-toon`, `comic`;
+control gồm `exaggeration`, `particleIntensity`, `shake`, `icon`, `motionGraphics`, `density`,
+`colorIntensity`, `durationScale`, `maxEvents`, `maxEffectsPerEvent` và bị clamp.
+
+`resolveRecipes(events,{frame,fps,energy,recipeIds,disabledEffects,audio,strictStyle})`
+chỉ nhận event có `id`, `type`, `frame`; `at` hoặc `screenAt` là vị trí. Recipe có 12 nhóm:
+`drop-and-land`, `water-entry`, `object-installation`, `surprise`, `confusion`, `failure`,
+`success`, `growth`, `transformation`, `construction`, `knowledge-reveal`, `time-passage`.
+Tắt component bằng `disabledEffects`; giữ riêng nhóm bằng `onlyEffects` trên event; tắt âm
+bằng `audio:false`. `audioCues` trả cue để Foley dùng, không tự phát. Kết quả gồm
+`{instances,skipped,audioCues,energy}`; `skipped` ghi effect không hợp style.
+
+`checkVfxPlan({events,instances,frame,fps,energy,viewport,captions,protectedRegions,safeArea,motionIssues,previousInstances,positionTolerance})`
+trả `{passed,issues,...}`. Gate bắt lỗi event thiếu/không kiểu/không frame, effect sai vị trí,
+sai thời lượng, lingering, lặp cùng effect trên một event, opacity nhấp nháy, che caption,
+che vùng hành động/nhãn được bảo vệ, ra ngoài safe area, clip, style không hợp, vượt ngân sách,
+hoặc che lỗi motion như teleport. `safeArea` và `protectedRegions` là toạ độ pixel của viewport;
+truyền chúng ở production QA. Gọi tại frame bắt đầu/kết thúc effect và frame có contact.
+
+`EffectLayer({instances,width,height,color,worldUnit})` vẽ instance đã resolve vào `<g>`;
+`EffectStage` bọc `<svg>`. Layer không đọc clock nên still, seek và render song song cho cùng
+kết quả. `width/height` quyết định đơn vị screen-space; `worldUnit` dùng cho effect world.

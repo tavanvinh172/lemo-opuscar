@@ -16,3 +16,5 @@ Mục đích là xem người xem có hiểu diễn biến chính bằng hình h
 | Cuối cùng đã đạt được gì? |  |  |  |
 
 Bằng chứng mẫu nằm ở [storyboard bể cá](benchmark/STORYBOARD-EXAMPLE.md).
+
+Với mỗi revision thay đổi hành động hoặc nguyên nhân, lưu bản sạch có thể mở và phiếu xem trước khi dựng đầy đủ. Phiếu ghi revision, file, người xem, thứ tự hoặc tốc độ phát, năm câu trả lời, lỗi và quyết định sửa. Nếu bản sạch vẫn mơ hồ ở hành động chính, sửa storyboard hoặc animatic rồi xem lại trước khi chuyển sang production. Lượt xem MP4 cuối kiểm phần thực thi theo cùng câu hỏi.

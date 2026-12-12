@@ -1,0 +1,315 @@
+{
+  "schema": "lemo-reasoning-benchmark/1",
+  "head": "298b456979f94c0e4322b51a206aec9247dc2ee7",
+  "fingerprint": "cd6dba850d7696f2b049608e1950ca7647cdadd186a1ce83f581c3857f948860",
+  "benchmark_sha256": "58044e26870b5ea0e82d14f1bb339e306d2f88097c6be13e99f0dda037127744",
+  "model": "gpt-6.2-sol",
+  "seed": 2817,
+  "repeats": 1,
+  "timeout": 210,
+  "trials": [
+    {
+      "case": "fish-tanks",
+      "replicate": 1,
+      "reasoning": "low",
+      "agent_exit": 0,
+      "qa_exit": 0,
+      "render_exit": 0,
+      "provider_error": null,
+      "valid_trial": true,
+      "completed": true,
+      "tokens": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 611456,
+        "input_tokens": 648178,
+        "output_tokens": 7580,
+        "reasoning_output_tokens": 989
+      },
+      "agent_seconds": 192.1,
+      "render_seconds": 13.69,
+      "production_seconds": 205.79,
+      "user_interventions": 0,
+      "runtime_reuse": 0.9,
+      "production_code_lines": 186,
+      "serious_errors": 0,
+      "serious": [],
+      "storytelling_quality": 9,
+      "visual_quality": 8,
+      "human_approval": null,
+      "files": {
+        "STORY.md": "a4a712fe33874ee3e8c921adc40c54806532c432b49751a3b2d9097e9ba8f79a",
+        "production.json": "7d33de8bfb60fe65ebbb50f0e7413f87f8b9f92ffa2b37851f70fab0269c4a31",
+        "root.jsx": "0327e03ea47b5dc0a5cd1d2eddacd2a13fc5e30ed33b4e54834bcada6e46eb75",
+        "scene.mjs": "96ccef67f8b8c4ac7d059c57fbf91d0e844418bb0b62aa0311f4340fd65f7d80"
+      },
+      "technical_delivery": true,
+      "video_sha256": "61baaa20d64578bc3878c968ffadda329de29b32c9aa0893975f5c4a42a90a8f",
+      "video_bytes": 113584,
+      "agent_review_method": "Agent review on clean frame sequence",
+      "agent_review_notes": [
+        "Hai bể đọc rõ cùng hai màu cá; thứ tự rời bể và kết quả ở bể mới thấy được.",
+        "Cá và gợn nhỏ trong toàn cảnh; bể đích có ít dấu mốc đọc độ sâu."
+      ]
+    },
+    {
+      "case": "fish-tanks",
+      "replicate": 1,
+      "reasoning": "high",
+      "agent_exit": 124,
+      "qa_exit": 0,
+      "render_exit": 0,
+      "provider_error": null,
+      "valid_trial": true,
+      "completed": false,
+      "tokens": null,
+      "agent_seconds": 210.01,
+      "render_seconds": 10.05,
+      "production_seconds": 220.06,
+      "user_interventions": 0,
+      "runtime_reuse": 0.9047619047619048,
+      "production_code_lines": 303,
+      "serious_errors": 0,
+      "serious": [],
+      "storytelling_quality": 9,
+      "visual_quality": 9,
+      "human_approval": null,
+      "files": {
+        "STORY.md": "fb92bc8ceeefc2e8c339f3c23af3334a2d57afd17fed4660a83bf4219ac1bcc4",
+        "production.json": "7d33de8bfb60fe65ebbb50f0e7413f87f8b9f92ffa2b37851f70fab0269c4a31",
+        "root.jsx": "94f5fb2dc38df0e8b1e4cbfcb01c7b368bc309201c0950b8936571f675a73908",
+        "scene.mjs": "e93af2ab545014ef4e93813bf11433b75fd44a0d12bdd12dd334108f8a842ccb"
+      },
+      "technical_delivery": true,
+      "video_sha256": "91020bf3738fc7cf3dde5d6b45e49d28f12497554656bd38bd6bc33d9bdabb7d",
+      "video_bytes": 321072,
+      "agent_review_method": "Agent review on clean frame sequence",
+      "agent_review_notes": [
+        "Cùng hình đọc cá trước, lúc chuyển và sau; thấy rõ chỗ mặt nước bị cắt.",
+        "Sỏi và gợn tăng độ đọc của mặt nước, nhưng cá khuất chi tiết ở toàn cảnh."
+      ]
+    },
+    {
+      "case": "snake-burrow",
+      "replicate": 1,
+      "reasoning": "high",
+      "agent_exit": 124,
+      "qa_exit": 0,
+      "render_exit": null,
+      "provider_error": null,
+      "valid_trial": true,
+      "completed": false,
+      "tokens": null,
+      "agent_seconds": 210.02,
+      "render_seconds": null,
+      "production_seconds": 210.02,
+      "user_interventions": 0,
+      "runtime_reuse": null,
+      "production_code_lines": null,
+      "serious_errors": 2,
+      "serious": [
+        "missing-or-invalid-deliverable",
+        "render-incomplete"
+      ],
+      "storytelling_quality": null,
+      "visual_quality": null,
+      "human_approval": null,
+      "files": {
+        "STORY.md": "987102b5a2d9de49abd77be7c7213bdf1d565b47547ab840b0f78d7b6fa0361c",
+        "production.json": "34f6f31cde99697d8c46176eda933bedd02bbe0cea1bc3a2f6227d0129114c9c",
+        "scene.mjs": "3e3177ec4c8d1f19b7817d9de6b0126c300ddfafc742b6bab8f93a19602c4837"
+      },
+      "technical_delivery": false
+    },
+    {
+      "case": "snake-burrow",
+      "replicate": 1,
+      "reasoning": "low",
+      "agent_exit": 124,
+      "qa_exit": 0,
+      "render_exit": 0,
+      "provider_error": null,
+      "valid_trial": true,
+      "completed": false,
+      "tokens": null,
+      "agent_seconds": 210.01,
+      "render_seconds": 41.69,
+      "production_seconds": 251.7,
+      "user_interventions": 0,
+      "runtime_reuse": 0.8,
+      "production_code_lines": 169,
+      "serious_errors": 0,
+      "serious": [],
+      "storytelling_quality": 7,
+      "visual_quality": 7,
+      "human_approval": null,
+      "files": {
+        "STORY.md": "1b4fbe6789ba9829b2749cbe1562a349263f51575cebb10f227eaa329731cb48",
+        "production.json": "34f6f31cde99697d8c46176eda933bedd02bbe0cea1bc3a2f6227d0129114c9c",
+        "root.jsx": "cef96dc5441c1ffa56b56517dcefef7a47da4268db31f8761f3058faa3c9851e",
+        "scene.mjs": "9834f34ea6a591c498342dd356f60e2e50a61689cfa2a70b1e082775ce9fecf6"
+      },
+      "technical_delivery": true,
+      "video_sha256": "6ba2523b193c9373609180291f39500422e0663787c7f768d60fa2d80165e97d",
+      "video_bytes": 47245,
+      "agent_review_method": "Agent review on clean frame sequence",
+      "agent_review_notes": [
+        "Hướng rắn ra từ đá và vào hang đọc được ở cùng góc;",
+        "Cảnh đầu và cuối để rắn khuất, dấu hiệu quyết định nơi trú còn nhỏ trong khung."
+      ]
+    },
+    {
+      "case": "crate-transfer",
+      "replicate": 1,
+      "reasoning": "low",
+      "agent_exit": 124,
+      "qa_exit": 0,
+      "render_exit": 0,
+      "provider_error": null,
+      "valid_trial": true,
+      "completed": false,
+      "tokens": null,
+      "agent_seconds": 210.02,
+      "render_seconds": 7.13,
+      "production_seconds": 217.15,
+      "user_interventions": 0,
+      "runtime_reuse": 0.6,
+      "production_code_lines": 219,
+      "serious_errors": 0,
+      "serious": [],
+      "storytelling_quality": 10,
+      "visual_quality": 9,
+      "human_approval": null,
+      "files": {
+        "STORY.md": "704715a0a18b80828e07c494d8d8a003429dc44ff6af8503a854634165dabacf",
+        "production.json": "d062c7ecba0e12eed804dd186fc1c7f57d6e94fd4c85e60f5a7f79eeb16837a3",
+        "root.jsx": "f7544547c2556faf1ed1d4eb7df407c1738c6c1833bdb7023cacdc76ce8a5362",
+        "scene.mjs": "1ffc58aa9cf35fd07bca87310a319423adb08d7425e4cbf133d9238d29f2bbd1"
+      },
+      "technical_delivery": true,
+      "video_sha256": "8fb0fbf145fb251abe4a19e351a8289a8bfa09a8b2502eb1065c76749430d672",
+      "video_bytes": 80401,
+      "agent_review_method": "Agent review on clean frame sequence",
+      "agent_review_notes": [
+        "Dấu cam theo cùng vật, tay gắp nhấc qua khoảng trống rồi nhả trong thùng xanh.",
+        "Bố cục cố định và thấy rõ cả hai container; vật còn nhỏ ở hình kết."
+      ]
+    },
+    {
+      "case": "crate-transfer",
+      "replicate": 1,
+      "reasoning": "high",
+      "agent_exit": 124,
+      "qa_exit": 0,
+      "render_exit": 0,
+      "provider_error": null,
+      "valid_trial": true,
+      "completed": false,
+      "tokens": null,
+      "agent_seconds": 210.01,
+      "render_seconds": 11.95,
+      "production_seconds": 221.96,
+      "user_interventions": 0,
+      "runtime_reuse": 0.8,
+      "production_code_lines": 242,
+      "serious_errors": 0,
+      "serious": [],
+      "storytelling_quality": 10,
+      "visual_quality": 9,
+      "human_approval": null,
+      "files": {
+        "STORY.md": "8484917562631d87da784ffa0e732cfd70c7d209f2076744985490a3ed9ef6b3",
+        "production.json": "d062c7ecba0e12eed804dd186fc1c7f57d6e94fd4c85e60f5a7f79eeb16837a3",
+        "root.jsx": "7e9ddd399f889237abd2db5bdf4cf9a5eb48133e62bf459af5c98752a6da70cc",
+        "scene.mjs": "a73f19e848d5d49cd179ab1ad4bc524098481599ec4308be228e7671fb45ee72"
+      },
+      "technical_delivery": true,
+      "video_sha256": "90d5357a095b7550ac7eca0f45895f86fc7e07f14b81aabfee9de43f739e5403",
+      "video_bytes": 298413,
+      "agent_review_method": "Agent review on clean frame sequence",
+      "agent_review_notes": [
+        "Hai container có màu riêng; thấy móc tiến vào khe, mang vật, nhả và rút lên.",
+        "Hình kết giữ vật trong thùng đủ rõ; thanh trên của giàn sát mép khung."
+      ]
+    }
+  ],
+  "summary": {
+    "low": {
+      "n": 3,
+      "completed": 1,
+      "technical_delivery": 3,
+      "token_reports": 1,
+      "production_seconds": {
+        "n": 3,
+        "mean": 224.88
+      },
+      "user_interventions": {
+        "n": 3,
+        "mean": 0.0
+      },
+      "runtime_reuse": {
+        "n": 3,
+        "mean": 0.7666666666666667
+      },
+      "production_code_lines": {
+        "n": 3,
+        "mean": 191.33333333333334
+      },
+      "serious_errors": {
+        "n": 3,
+        "mean": 0.0
+      },
+      "storytelling_quality": {
+        "n": 3,
+        "mean": 8.666666666666666
+      },
+      "visual_quality": {
+        "n": 3,
+        "mean": 8.0
+      },
+      "human_approval": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "high": {
+      "n": 3,
+      "completed": 0,
+      "technical_delivery": 2,
+      "token_reports": 0,
+      "production_seconds": {
+        "n": 3,
+        "mean": 217.3466666666667
+      },
+      "user_interventions": {
+        "n": 3,
+        "mean": 0.0
+      },
+      "runtime_reuse": {
+        "n": 2,
+        "mean": 0.8523809523809525
+      },
+      "production_code_lines": {
+        "n": 2,
+        "mean": 272.5
+      },
+      "serious_errors": {
+        "n": 3,
+        "mean": 0.6666666666666666
+      },
+      "storytelling_quality": {
+        "n": 2,
+        "mean": 9.5
+      },
+      "visual_quality": {
+        "n": 2,
+        "mean": 9.0
+      },
+      "human_approval": {
+        "n": 0,
+        "mean": null
+      }
+    }
+  },
+  "pilot": true,
+  "paired_cases": 3
+}

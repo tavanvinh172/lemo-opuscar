@@ -3,6 +3,7 @@
 Baseline `dcf49ce171cd1717cfd9be22a84b21b9a89b1e7d` của `experiment/vt-remotion-three`.
 
 - [Capability inventory](CAPABILITY-INVENTORY.md) và [Open-source research](OPEN-SOURCE-RESEARCH.md)
+- [VFX capability inventory](VFX-CAPABILITY-INVENTORY.md), [VFX open-source research](OPEN-SOURCE-VFX-RESEARCH.md) và [VFX license manifest](VFX-LICENSE-MANIFEST.json)
 - [Dependency evaluation](DEPENDENCY-EVALUATION.md) và [Integration decisions](INTEGRATION-DECISIONS.md)
 - [Benchmark results](BENCHMARK-RESULTS.md) và [Framework roadmap](FRAMEWORK-ROADMAP.md)
 - [Pinned upstream source](upstream-manifest.json), [lab package manifest](lab-package.json) và [lab lock](lab-package-lock.json)

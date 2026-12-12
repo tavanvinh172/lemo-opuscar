@@ -47,3 +47,11 @@ export {shotVisibility} from './qa/shot-visibility.mjs';
 export {ActionCue} from './film/action-cues.jsx';
 export {kingfisherLooks} from './characters/kingfisher/art-model.mjs';
 export {treeFrogLooks,treeFrogPalette} from './characters/tree-frog/art-model.mjs';
+export {defineEntityTransition,transitionStates} from './interaction/entity-transition.mjs';
+export {measureContact} from './interaction/contact-event.mjs';
+export {checkMotionContinuity} from './qa/motion-continuity.mjs';
+export {defineConstruction,constructionKinds} from './environments/production/construction.mjs';
+export {waterContactEffects} from './vfx/contact-effects.mjs';
+export {ContactWater,WaterCaustics} from './vfx/contact-water.jsx';
+export {DimensionLine,MeasurementScale,CapacityComparison,TimePassage,FlowArrow,OxygenIndicator,
+  ObjectHighlight,CrossSection,BeforeAfter,MechanismDiagram} from './film/visual-explanation.jsx';
